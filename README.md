@@ -13,7 +13,7 @@ npm run dev
 
 Yayın için `npm run build`, çıktı `dist/` klasörüne yazılır ve her statik sunucuda, alt klasörde de çalışır.
 
-Filmin anlatıcı sesi repoda yoktur ([nedeni](DATA_LICENSES.md#anlatıcı-sesi)). `public/narration.mp3` dosyası eklenirse çalar, eklenmezse film sessiz anlatımla oynar.
+Anlatıcı sesi repoda yoktur ([nedeni](DATA_LICENSES.md#anlatıcı-sesi)). Film `public/narration.mp3`, deprem kartları `public/narration/<deprem kimliği>.mp3` dosyasını bulursa çalar, bulamazsa anlatım yazılı kalır.
 
 > **Durum:** Uygulama çalışan bir prototipten taşındı. Kod modüllere ayrıldı, değişken ve veri alanı adları İngilizce. Gölgelendirici (GLSL) kodunun içindeki kısa adlar ile HTML kimlikleri ve CSS sınıfları hâlâ Türkçe.
 

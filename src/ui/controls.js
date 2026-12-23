@@ -9,7 +9,8 @@ import { catalogMaterial } from '../scene/catalog.js';
 import { OVERVIEW_END, showOverview } from '../modes/overview.js';
 import { zoomBy } from '../camera.js';
 import { crossfade, setPlayButton, updateSpeedButton } from './panel.js';
-import { showEarthquake, toggleTerrainClose } from '../modes/earthquake.js';
+import { replayEarthquake, showEarthquake, toggleTerrainClose } from '../modes/earthquake.js';
+import { isStorySpeaking, setSound, soundOn } from '../film/sound.js';
 import { showTerrainStop, terrainStop } from '../modes/terrain.js';
 import { setCatalogYear, showDepth } from '../modes/depth.js';
 import { lastTrigger, showTrigger, triggerAt } from '../modes/trigger.js';
@@ -38,7 +39,7 @@ $('oyn').onclick = () => {
       state.paused = false;
     } else state.paused = !state.paused;
   } else if (state.mode === 'earthquake') {
-    if (state.lossProgress >= 1)
+    if (state.lossProgress >= 1 && !isStorySpeaking())
       showEarthquake(EARTHQUAKES[state.selected].isFollowUp ? state.selected - 1 : state.selected);
     else state.paused = !state.paused;
   } else if (state.mode === 'depth') {
@@ -93,6 +94,15 @@ $('b-renk').onclick = () => {
   $('b-renk').setAttribute('aria-checked', state.hazardOn);
   $('olcek').classList.toggle('so', !state.hazardOn);
 };
+
+const toggleSound = () => {
+  setSound(!soundOn);
+  state.soundDeclined = !soundOn;
+  // The narrator starts at the beginning.
+  if (soundOn && state.mode === 'earthquake') replayEarthquake();
+};
+
+$('f-ses').onclick = $('b-ses').onclick = toggleSound;
 
 const setShake = (on) => {
   state.shakeOn = on;
@@ -162,6 +172,10 @@ $('kart').addEventListener('click', (event) => {
   const data = button.dataset;
   if ('terrain' in data) {
     toggleTerrainClose(button);
+    return;
+  }
+  if ('listen' in data) {
+    toggleSound();
     return;
   }
   if ('details' in data) {

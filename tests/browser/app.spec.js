@@ -29,6 +29,74 @@ test('detailed terrain replaces the coarse height map', async ({ page }) => {
   expectNoErrors(errors);
 });
 
+test('the story of an earthquake follows the animation', async ({ page }) => {
+  const errors = await openAtlas(page);
+  const shown = () => page.locator('#anlat .var').count();
+  await page.evaluate(() => __test.showEarthquake(0));
+  await steps(page, 2);
+  expect(await shown(), 'before the rupture').toBe(1);
+  await page.evaluate(() => (__test.state.quake.time = 20));
+  await steps(page, 2);
+  expect(await shown(), 'while it grows').toBe(2);
+  await page.evaluate(() => (__test.state.quake.time = __test.state.quake.ruptureEnd + 1));
+  await steps(page, 2);
+  expect(await shown(), 'afterwards').toBe(3);
+  await page.setViewportSize({ width: 1400, height: 1000 });
+  await expect(page.locator('#anlat p:visible'), 'room for all steps').toHaveCount(3);
+  await page.setViewportSize({ width: 390, height: 800 });
+  await expect(page.locator('#anlat p:visible'), 'a phone shows the current step').toHaveCount(1);
+  await press(page, '#kart [data-details]');
+  await expect(page.locator('#anlat p:visible'), 'and all of them with the details').toHaveCount(3);
+  expectNoErrors(errors);
+});
+
+test('the narrator follows the animation of an earthquake', async ({ page }) => {
+  // One minute of silence stands in for the recordings.
+  const samples = 60 * 8000,
+    wav = Buffer.alloc(44 + samples, 128);
+  wav.write('RIFF', 0);
+  wav.writeUInt32LE(36 + samples, 4);
+  wav.write('WAVEfmt ', 8);
+  wav.writeUInt32LE(16, 16);
+  for (const [offset, value] of [
+    [20, 1],
+    [22, 1],
+    [32, 1],
+    [34, 8],
+  ])
+    wav.writeUInt16LE(value, offset);
+  wav.writeUInt32LE(8000, 24);
+  wav.writeUInt32LE(8000, 28);
+  wav.write('data', 36);
+  wav.writeUInt32LE(samples, 40);
+  await page.route('**/narration/*.mp3', (route) => route.fulfill({ body: wav, contentType: 'audio/wav' }));
+
+  const errors = await openAtlas(page);
+  // The sound follows the clock, not the steps of the test.
+  const voice = async () => {
+    await page.waitForTimeout(60);
+    await steps(page, 1, 0);
+    return page.evaluate(() => __test.storyVoiceInfo());
+  };
+  await page.evaluate(() => __test.showEarthquake(0));
+  await steps(page, 2);
+  await expect(page.locator('#kart [data-listen]')).toHaveText('Dinle');
+  await page.locator('#kart [data-listen]').click();
+  await expect(page.locator('#kart [data-listen]')).toHaveText('Sesi kapat');
+  await expect.poll(voice, 'starts with the first step').toEqual({ playing: 0, waiting: [], loading: false });
+  await press(page, '#oyn');
+  expect(await voice(), 'is silent while paused').toMatchObject({ playing: null });
+  await press(page, '#oyn');
+  expect(await voice(), 'goes on afterwards').toMatchObject({ playing: 0 });
+  await page.evaluate(() => (__test.state.quake.time = 20));
+  expect(await voice(), 'finishes a step before the next one').toMatchObject({ playing: 0, waiting: [1] });
+  await page.evaluate(() => __test.showEarthquake(1));
+  await expect.poll(voice, 'starts again with another earthquake').toMatchObject({ playing: 0, waiting: [] });
+  await page.evaluate(() => __test.showOverview(false));
+  expect(await voice(), 'stops with the card').toMatchObject({ playing: null, waiting: [] });
+  expectNoErrors(errors);
+});
+
 test('every stop of the terrain tour has detailed ground', async ({ page }) => {
   const errors = await openAtlas(page);
   const count = await page.evaluate(() => __test.TERRAIN_STOPS.length);
@@ -191,6 +259,8 @@ test.describe('phone', () => {
 test('production build: loads, plays the film and has no test access', async ({ page }) => {
   const errors = collectErrors(page);
   await blockExternal(page);
+  // The only test with the real frame loop. Without a graphics card a large window takes seconds per frame.
+  await page.setViewportSize({ width: 800, height: 450 });
   await page.goto('/site/index.html');
   await expect(page.locator('#yuk')).toHaveCount(0, { timeout: 60_000 });
   expect(await page.evaluate(() => '__test' in self)).toBe(false);

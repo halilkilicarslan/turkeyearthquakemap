@@ -9,6 +9,7 @@ dist/
 *.tiff
 # Narration audio is not redistributed, see DATA_LICENSES.md
 narration.mp3
+public/narration/
 
 dist-test/
 test-results/

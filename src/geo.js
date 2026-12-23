@@ -29,15 +29,53 @@ export function distanceKm(a, b) {
   return Math.hypot((a[0] - b[0]) * LON_SCALE, (a[1] - b[1]) * LAT_SCALE) * 100;
 }
 
-export function densify(line) {
+function divideLine(line, step) {
   const result = [line[0]];
   for (let i = 1; i < line.length; i++) {
-    const steps = Math.max(1, Math.ceil(distanceKm(line[i - 1], line[i]) / 2));
+    const steps = Math.max(1, Math.ceil(distanceKm(line[i - 1], line[i]) / step));
     for (let j = 1; j <= steps; j++)
       result.push([
         line[i - 1][0] + ((line[i][0] - line[i - 1][0]) * j) / steps,
         line[i - 1][1] + ((line[i][1] - line[i - 1][1]) * j) / steps,
       ]);
+  }
+  return result;
+}
+
+/** Straight pieces of at most two kilometres. */
+export const densify = (line) => divideLine(line, 2);
+
+/**
+ * A smooth curve through all points of a line, one point per step in km. The fault map has a point every five
+ * kilometres, straight pieces between them would show as corners.
+ */
+export function smoothLine(line, step) {
+  if (line.length < 3) return divideLine(line, step);
+  const last = line.length - 1,
+    extend = (end, inner) => [2 * end[0] - inner[0], 2 * end[1] - inner[1]],
+    points = [extend(line[0], line[1]), ...line, extend(line[last], line[last - 1])],
+    result = [line[0]];
+  for (let i = 1; i <= last; i++) {
+    const p = points.slice(i - 1, i + 3),
+      // Centripetal Catmull-Rom: no loops where a long piece follows a short one.
+      knots = [0];
+    for (let j = 1; j < 4; j++) knots.push(knots[j - 1] + Math.max(Math.sqrt(distanceKm(p[j - 1], p[j])), 1e-3));
+    const steps = Math.max(1, Math.ceil(distanceKm(p[1], p[2]) / step));
+    for (let k = 1; k <= steps; k++) {
+      const t = knots[1] + ((knots[2] - knots[1]) * k) / steps,
+        mix = (a, b, from, to) => {
+          const share = (t - from) / (to - from);
+          return [a[0] + (b[0] - a[0]) * share, a[1] + (b[1] - a[1]) * share];
+        },
+        first = mix(p[0], p[1], knots[0], knots[1]),
+        second = mix(p[1], p[2], knots[1], knots[2]),
+        third = mix(p[2], p[3], knots[2], knots[3]);
+      result.push(
+        k === steps
+          ? p[2]
+          : mix(mix(first, second, knots[0], knots[2]), mix(second, third, knots[1], knots[3]), knots[1], knots[2]),
+      );
+    }
   }
   return result;
 }

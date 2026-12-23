@@ -6,11 +6,11 @@ import {
   LON_SCALE,
   MAX_SOURCES,
   RUPTURE_SPEED,
-  densify,
   distanceKm,
   latToZ,
   lonToX,
   nearestPoint,
+  smoothLine,
 } from '../geo.js';
 import { EARTHQUAKES } from '../content/earthquakes.js';
 import { ruptures } from '../data.js';
@@ -70,7 +70,7 @@ export function createRibbon(line) {
 export function createRupture(path, start, delay = 0, maxDistance = 1e9, options = {}) {
   const depth = options.bottomDepth || 18,
     dip = options.dip || 0;
-  const allPoints = densify(path);
+  const allPoints = smoothLine(path, 2);
   let [startIndex] = nearestPoint(allPoints, start),
     distances = [0];
   for (let i = 1; i < allPoints.length; i++)

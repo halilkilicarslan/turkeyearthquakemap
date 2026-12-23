@@ -20,7 +20,9 @@ test('earthquakes are in order of time and have unique ids', () => {
 
 for (const quake of EARTHQUAKES)
   test(`${quake.id} ${quake.name}: record is complete`, () => {
-    for (const field of ['name', 'magnitudeText', 'date', 'text']) assert.ok(quake[field], `${field} is missing`);
+    for (const field of ['name', 'magnitudeText', 'date']) assert.ok(quake[field], `${field} is missing`);
+    assert.equal(quake.story.length, 3, 'the story has three steps');
+    for (const step of quake.story) assert.ok(step.length < 230 && /[.]$/.test(step), `"${step}"`);
     assert.ok(quake.magnitude > 6 && quake.magnitude < 8, `magnitude ${quake.magnitude}`);
     assert.ok(insideMap(...quake.epicentre), 'epicentre is outside the map');
 
@@ -42,6 +44,17 @@ for (const quake of EARTHQUAKES)
 test('close-ups belong to an earthquake and have a name', () => {
   assert.deepEqual(Object.keys(CLOSEUPS).sort(), Object.keys(CLOSEUP_NAMES).sort());
   for (const id of Object.keys(CLOSEUPS)) assert.ok(EARTHQUAKES.some((quake) => quake.id === id));
+});
+
+test('the narrator reads every step of a story in one go', () => {
+  for (const { id, story, voice } of EARTHQUAKES) {
+    assert.equal(voice.length, story.length, id);
+    voice.forEach(([start, duration], i) => {
+      if (i) assert.ok(start >= voice[i - 1][0] + voice[i - 1][1], `${id}: step ${i} starts too early`);
+      const speed = story[i].split(' ').length / duration;
+      assert.ok(speed > 1 && speed < 3.5, `${id}: step ${i} has ${speed.toFixed(1)} words per second`);
+    });
+  }
 });
 
 test('film: camera keys and chapters move forward and end with the film', () => {

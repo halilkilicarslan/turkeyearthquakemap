@@ -11,6 +11,8 @@ import { detailsButton, detailsPanel, setBreadcrumb, setPlayButton, updateSpeedB
 import { resetView } from './reset.js';
 import { startQuake } from '../waves.js';
 import { placeStation } from '../station.js';
+import { listenLabel, soundOn } from '../film/sound.js';
+import { loadStoryVoice, restartStoryVoice } from '../story-voice.js';
 
 function renderEarthquakeCard(quake) {
   const losses = quake.losses,
@@ -18,7 +20,11 @@ function renderEarthquakeCard(quake) {
       `<div><span>${escapeHtml(label)}<b id="kb${i}">0</b></span><u><i id="kc${i}" style="width:0"></i></u></div>`;
   $('kart').innerHTML =
     `<h2>${escapeHtml(quake.name)}</h2><p>${escapeHtml(quake.date)}, ${escapeHtml(quake.magnitudeText)} büyüklüğünde</p>` +
-    detailsButton(quake.terrainView ? `<button class="lk" data-terrain><span>Araziye yaklaş</span></button>` : '') +
+    `<div id="anlat">${quake.story.map((step) => `<p>${escapeHtml(step)}</p>`).join('')}</div>` +
+    detailsButton(
+      `<button class="lk" data-listen><span>${listenLabel()}</span></button>` +
+        (quake.terrainView ? `<button class="lk" data-terrain><span>Araziye yaklaş</span></button>` : ''),
+    ) +
     (losses
       ? `<div id="kay" style="visibility:hidden"><div class="dev"><strong id="ko">0</strong><span>can kaybı</span></div>${losses.injured ? `<div class="yar"><span id="ky">0</span> yaralı</div>` : ''}<div class="bina">${damageRow(losses.buildings[0], 0)}</div></div>`
       : '') +
@@ -36,7 +42,6 @@ function renderEarthquakeCard(quake) {
               .map((row) => `<div><span>${escapeHtml(row[0])}</span><b>${formatNumber(row[3])}</b></div>`)
               .join('')}</div>`
           : '') +
-        `<p style="margin-top:14px">${escapeHtml(quake.text)}</p>` +
         (losses ? `<p class="s">${escapeHtml(losses.note)} Her ışık on can.</p>` : '') +
         `<p class="s">Haritaya dokun, o noktanın sarsıntısını gör.</p>`,
     );
@@ -74,19 +79,35 @@ export async function toggleTerrainClose(button) {
     3.2,
     groundY(quake.terrainView[0], quake.terrainView[1]) * 0.6,
   );
-  if (state.quake && !quake.isFollowUp) {
-    for (const rupture of quake.ruptures) rupture.uniforms.uE.value = -1;
-    state.quake.time = -state.quake.playbackSpeed * 2.4;
-    state.lossProgress = 0;
-    state.aftershockDay = 0;
-    state.waited = 0;
-    state.playing = false;
-    state.paused = false;
-    if (quake.aftershocks) quake.aftershocks.material.uniforms.uDay.value = 0;
-    if (quake.lights) quake.lights.material.uniforms.uL.value = 0;
-    updateLosses();
-  }
+  if (state.quake && !quake.isFollowUp) replayEarthquake();
 }
+
+/** Runs the animation of the selected earthquake again and leaves the camera alone. */
+export function replayEarthquake() {
+  const quake = EARTHQUAKES[state.selected];
+  for (const rupture of quake.ruptures) rupture.uniforms.uE.value = -1;
+  followStory(quake);
+  state.lossProgress = 0;
+  state.aftershockDay = 0;
+  state.waited = 0;
+  state.playing = false;
+  state.paused = false;
+  if (reducedMotion) showResult();
+  if (quake.aftershocks) quake.aftershocks.material.uniforms.uDay.value = 0;
+  if (quake.lights) quake.lights.material.uniforms.uL.value = 0;
+  updateLosses();
+  updateSpeedButton();
+}
+
+/** Without motion: the result at once. */
+function showResult() {
+  state.quake.time = state.quake.end;
+  state.lossProgress = 1;
+  state.aftershockDay = 30;
+}
+
+/** Seconds of the animation between the first earthquake of 6 February 2023 and the second one. */
+export const FOLLOW_UP_DELAY = 34;
 
 export function showEarthquake(index, playAll = false) {
   state.terrainClose = false;
@@ -114,7 +135,7 @@ export function showEarthquake(index, playAll = false) {
   renderEarthquakeCard(quake);
   flyTo(quake.view[0], quake.view[1], quake.view[2], 0.74, ((index % 3) - 1) * 0.2, 2.6);
   startQuake(quake.ruptures, quake.magnitude);
-  state.quake.time = -state.quake.playbackSpeed * 1.7;
+  followStory(quake);
   if (quake.isFollowUp) EARTHQUAKES[index - 1].ruptures.forEach((rupture) => (rupture.uniforms.uSelected.value = 1));
   quake.dust.visible = true;
   {
@@ -129,13 +150,46 @@ export function showEarthquake(index, playAll = false) {
     quake.aftershocks.visible = true;
     quake.aftershocks.material.uniforms.uDay.value = 0;
   }
-  if (reducedMotion) {
-    state.quake.time = state.quake.end;
-    state.lossProgress = 1;
-    state.aftershockDay = 30;
-  }
+  if (reducedMotion) showResult();
   setPlayButton('Duraklat');
   updateSpeedButton();
+}
+
+const READING_SPEED = 3.2; // words per second
+
+const BREATH = 0.6; // seconds between two steps of the narrator
+
+const readingTime = (text) => Math.max(2.6, text.split(' ').length / READING_SPEED);
+
+/** The animation takes as long as the text: one step before the rupture, one while it grows, one afterwards. */
+function followStory({ id, story, voice, hasFollowUp }) {
+  const [before, during, after] = soundOn ? voice.map(([, duration]) => duration + BREATH) : story.map(readingTime),
+    { quake } = state;
+  restartStoryVoice();
+  if (soundOn) {
+    loadStoryVoice(id);
+    const next = EARTHQUAKES[state.selected + 1];
+    if (next && (hasFollowUp || state.playing)) loadStoryVoice(next.id);
+  }
+  quake.speedAfter = hasFollowUp ? FOLLOW_UP_DELAY / after : quake.end / 8;
+  quake.playbackSpeed = quake.ruptureEnd / during;
+  quake.time = -quake.playbackSpeed * before;
+}
+
+/** Each step of the story appears with the part of the animation it tells. */
+export function updateStory() {
+  const { time, ruptureEnd } = state.quake,
+    step = state.lossProgress > 0 || time > ruptureEnd ? 2 : time > 0 ? 1 : 0;
+  state.storyStep = step;
+  if (step === 2 && state.quake.speedAfter) {
+    state.quake.playbackSpeed = state.quake.speedAfter;
+    state.quake.speedAfter = 0;
+    updateSpeedButton();
+  }
+  [...($('anlat')?.children ?? [])].forEach((paragraph, i) => {
+    paragraph.classList.toggle('var', i <= step);
+    paragraph.classList.toggle('son', i === step);
+  });
 }
 
 export function updateLosses() {

@@ -15,7 +15,7 @@ path: Türkiye | / | Tetikle
 card: M 7,0 | Büyüklük | Haritaya dokun. Varsayımsaldır, tahmin değil. | Kısalt | Bolu, kırık yaklaşık 40 km | En yakın fay sağ yanal atımlı.
 counter: 2. saniye
 detail: 11 km kırıldı
-station: Düzce, dalga 53 km ötede
+station: Düzce, dalga 49 km ötede
 play: Duraklat
 speed: 18×
 

@@ -17,6 +17,7 @@ export const state = {
   overviewTime: 0,
   lossProgress: 0,
   aftershockDay: 0,
+  storyStep: 0,
   place: null,
   sinceRedraw: 0,
   touched: false,

@@ -4,9 +4,17 @@ import { NARRATION_URL } from '../assets.js';
 import { $, clamp } from '../utils.js';
 import { state } from '../state.js';
 import { FILM_LENGTH, NARRATION_CUES } from '../content/film.js';
+import { connectStoryVoice, isStoryVoiceBusy, isStoryVoiceLoading, updateStoryVoice } from '../story-voice.js';
 import { filmFreeLook, filmTime } from './film.js';
 
 export let soundOn = false;
+
+export const listenLabel = () => (soundOn ? 'Sesi kapat' : 'Dinle');
+
+/** The animation of an earthquake waits for its narrator: before the first word and after the last one. */
+export const isStoryAboutToSpeak = () => soundOn && isStoryVoiceLoading();
+
+export const isStorySpeaking = () => soundOn && isStoryVoiceBusy();
 
 let sound = null;
 
@@ -19,6 +27,8 @@ export function setSound(on) {
   $('b-ses').setAttribute('aria-checked', on);
   $('f-ses').setAttribute('aria-pressed', on);
   $('f-ses').lastElementChild.textContent = on ? 'Ses açık' : 'Sesi aç';
+  const listenButton = document.querySelector('[data-listen]');
+  if (listenButton) listenButton.firstChild.textContent = listenLabel();
   if (on && !sound) {
     const Context = self.AudioContext || self.webkitAudioContext;
     if (!Context) return;
@@ -27,6 +37,7 @@ export function setSound(on) {
     gain.gain.value = 0;
     gain.connect(context.destination);
     sound = { context, gain, mixer: createSound(context, gain) };
+    connectStoryVoice(context, gain);
   }
   if (!sound) return;
   const context = sound.context;
@@ -122,7 +133,7 @@ export function updateSound(shaking, rupturing, quiet) {
   const now = performance.now();
   if (now - lastSoundUpdate < 45) return;
   lastSoundUpdate = now;
-  const narrating = updateNarration();
+  const narrating = updateNarration() || updateStoryVoice(state.mode === 'earthquake', state.storyStep);
   sound.mixer.update({
     shaking: shaking * (1 - 0.45 * narrating),
     rupturing: rupturing && !state.paused ? 1 - 0.6 * narrating : 0,
