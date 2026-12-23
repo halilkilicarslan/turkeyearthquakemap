@@ -1,0 +1,31 @@
+name: Veri düzeltme
+description: Bir sayı, tarih, yer adı ya da fay bilgisi yanlış
+title: 'data: '
+labels: [data]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Hangi bilgi?
+      placeholder: 1999 İzmit depremi, yaralı sayısı
+    validations:
+      required: true
+  - type: input
+    id: current
+    attributes:
+      label: Haritada ne yazıyor?
+    validations:
+      required: true
+  - type: input
+    id: correct
+    attributes:
+      label: Doğrusu ne olmalı?
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Kaynak
+      description: Bağlantı ver. AFAD, Kandilli, TBMM raporları ve hakemli makaleler önceliklidir.
+    validations:
+      required: true
