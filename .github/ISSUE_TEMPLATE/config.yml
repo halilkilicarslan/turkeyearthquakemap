@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Güvenlik açığı bildir
+    url: https://github.com/halilkilicarslan/turkiye-earthquake-atlas/security/advisories/new
+    about: Güvenlik açıklarını herkese açık issue olarak yazma, buradan özel bildir.
+  - name: Acil durum ve resmî deprem bilgisi
+    url: https://www.afad.gov.tr
+    about: Bu proje resmî bir kaynak değildir. Acil durumda 112'yi ara.

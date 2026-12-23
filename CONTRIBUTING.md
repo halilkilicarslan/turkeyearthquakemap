@@ -1,0 +1,86 @@
+# Katkı rehberi
+
+Katkın için teşekkürler. Bu proje gerçek insanların kaybını anlatıyor, bu yüzden iki şey özellikle önemli: **her sayının kaynağı olmalı** ve **anlatım saygılı olmalı**.
+
+## Akış
+
+1. Küçük düzeltmeler dışında önce bir issue aç. Boşa emek harcamamış olursun.
+2. Repoyu fork'la, `master` dalından yeni bir dal aç.
+3. Değişikliğini yap, `npm run check` ile kontrol et.
+4. `master` dalına pull request aç ve şablonu doldur.
+5. Kontroller geçip konuşmalar çözülünce PR tek commit olarak (squash) birleştirilir.
+
+`master` dalına kimse doğrudan push yapamaz, proje sahibi de buna dahildir.
+
+## Dal adları
+
+`tür/kısa-açıklama` biçiminde: `feat/district-scenario`, `fix/mobile-menu`, `data/1939-casualties`.
+
+## Commit ve PR başlığı
+
+[Conventional Commits](https://www.conventionalcommits.org) kullanıyoruz. PR başlığı birleşince commit mesajı olur, bu yüzden otomatik kontrol edilir.
+
+| Tür                         | Ne zaman                               |
+| --------------------------- | -------------------------------------- |
+| `feat`                      | Yeni özellik                           |
+| `fix`                       | Hata düzeltmesi                        |
+| `data`                      | Veri ekleme, düzeltme, kaynak değişimi |
+| `docs`                      | Yalnız belge                           |
+| `perf`                      | Hız ve bellek iyileştirmesi            |
+| `refactor`, `style`, `test` | Davranışı değiştirmeyen kod işleri     |
+| `build`, `ci`, `chore`      | Araçlar ve bakım                       |
+| `revert`                    | Geri alma                              |
+
+Örnek: `data(1999): AFAD yaralı sayısını kullan`
+
+## Veri kuralları
+
+- Her yeni ya da değişen sayı için PR'da kaynağın bağlantısını ver.
+- Büyüklüklerde öncelik AFAD'ındır. Başka bir kaynak kullanıyorsan nedenini yaz.
+- Kaynaklar çelişiyorsa birini sessizce seçme, aralığı ve kaynakları belirt.
+- **Büyüklük** ile **şiddet** ayrı şeylerdir. 7,7 bir büyüklüktür.
+- Yeni bir veri dosyası eklersen [DATA_LICENSES.md](DATA_LICENSES.md) dosyasına kaynağını ve lisansını yaz. Lisansı belirsiz veri kabul edilmez.
+
+## İçerik kuralları
+
+- Deprem tahmini ya da tarih veren içerik eklenmez.
+- Bir binanın, mahallenin ya da ilçenin "güvenli" olduğu söylenmez.
+- Temsilî ya da varsayımsal her görsel açıkça öyle etiketlenir.
+- Kayıplar eğlence unsuruna dönüştürülmez. Yıkılan binaları ve insanları canlandırmıyoruz.
+
+## Kod kuralları
+
+- Dosya, değişken ve fonksiyon adları ile kod yorumları İngilizce, arayüz metinleri Türkçe.
+- Biçim için Prettier: `npm run format`
+- 5 MB'den büyük dosya eklenmez.
+- Anahtar, parola, `.env` gibi gizli bilgiler repoya girmez.
+- Görsel değişikliklerde PR'a masaüstü ve telefon ekran görüntüsü ekle.
+- Yeni bağımlılık eklemeden önce issue'da konuşalım.
+
+## Yerelde çalıştırma
+
+Node.js 22 ya da üzeri gerekir.
+
+```sh
+npm ci
+npm run check
+```
+
+## Yapay zekâ ile yazılan katkılar
+
+Kabul edilir. Ne gönderdiğini anladığından ve verileri kaynağından doğruladığından emin ol, kullandığını PR'da belirt.
+
+## Lisans
+
+Gönderdiğin kod [MIT](LICENSE) lisansıyla yayımlanır. Göndermeye hakkın olmayan kod, veri, görsel ya da ses ekleme.
+
+## In English
+
+Issues and pull requests in English are welcome.
+
+- Never push to `master`. Fork, branch off `master`, open a pull request.
+- PR titles follow Conventional Commits, plus a `data` type for data changes.
+- Every number needs a linked source. AFAD magnitudes take priority. If sources disagree, say so.
+- No earthquake prediction, and no claim that a building or district is safe.
+- Identifiers and comments in English, user interface text in Turkish.
+- Run `npm run check` before you open the pull request.
