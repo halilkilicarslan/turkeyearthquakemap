@@ -35,7 +35,7 @@ Arazi dosyaları `scripts/data/terrain` altındaki betiklerle şu kaynaklardan �
 
 ## Anlatıcı sesi
 
-Filmin anlatıcısı Google Gemini ile üretildi. Yeniden dağıtım koşulları net olmadığı için ses dosyası bu repoda yer almaz ve MIT lisansına dahil değildir.
+Filmin ve deprem kartlarının anlatıcısı Google Gemini ile üretildi. Yeniden dağıtım koşulları net olmadığı için ses dosyaları (`public/narration.mp3` ve `public/narration/`) bu repoda yer almaz ve MIT lisansına dahil değildir.
 
 ## Yeni veri eklerken
 

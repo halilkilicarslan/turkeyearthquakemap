@@ -8,6 +8,7 @@ const SINGLE_POINT_NOTE = 'İl dağılımı bulunamadı, ışıklar tek noktada.
  *   view             [longitude, latitude, distance] of the camera
  *   terrainView      [longitude, latitude, distance, tilt, heading] of the terrain close-up
  *   story            three steps: before the rupture, while it grows, afterwards. The narrator reads the same words.
+ *   voice            start and duration of each step in the recording, seconds
  *   magnitudeText    as shown on the card, magnitude is derived from it below
  *   blind            the rupture did not break the surface
  *   topDepth, bottomDepth, dip   rupture plane: km, km, horizontal km per km of depth
@@ -28,6 +29,11 @@ export const EARTHQUAKES = [
       "Gece saat 01.57'ydi. Erzincan, karın ve soğuğun altında uykudaydı.",
       "Fay kentin yakınında kırılmaya başladı, kırık batıya, Amasya'ya doğru 360 kilometre ilerledi.",
       '7,9 büyüklüğündeki depremde kent o kadar ağır yıkıldı ki biraz daha kuzeyde yeniden kuruldu. 32.968 kişi hayatını kaybetti, yaklaşık 100 bin kişi yaralandı. Altmış yıl sürecek bir deprem zinciri burada başlamıştı.',
+    ],
+    voice: [
+      [0.1, 5.66],
+      [6.16, 7.02],
+      [13.58, 16.4],
     ],
     view: [37.6, 39.9, 6.4],
     losses: {
@@ -59,6 +65,11 @@ export const EARTHQUAKES = [
       "Öğleden sonra saat 16.03'te, 7,0 büyüklüğündeki depremle Niksar ve Erbaa çevresinde yaklaşık 50 kilometre kırıldı.",
       "Erbaa neredeyse bütünüyle yıkıldı, ardından çıkan yangınlar kasabayı sardı. AFAD'a göre 3.000 kişi hayatını kaybetti, 6.300 kişi yaralandı.",
     ],
+    voice: [
+      [0.1, 4.63],
+      [5.13, 7.94],
+      [13.47, 9.67],
+    ],
     view: [36.8, 40.4, 3.9],
     losses: {
       deaths: 3000,
@@ -80,6 +91,11 @@ export const EARTHQUAKES = [
       "Aradan bir yıl bile geçmemişti. Gece saat 01.20'de, 7,2 büyüklüğündeki depremle zincirin 1939'dan sonraki en uzun kırığı oluştu.",
       "Kırık batı ucunda başladı ve doğuya, 1942'de kırılan parçaya doğru 280 kilometre ilerledi.",
       '4.016 kişi hayatını kaybetti, 4.471 kişi yaralandı. En çok kaybı Samsun ve Kastamonu verdi.',
+    ],
+    voice: [
+      [0.1, 9.97],
+      [10.47, 6.75],
+      [17.62, 7.64],
     ],
     view: [34.7, 40.6, 5.6],
     losses: {
@@ -110,6 +126,11 @@ export const EARTHQUAKES = [
       '7,3 büyüklüğündeki depremde kırık, Gerede ve Bolu boyunca 180 kilometre ilerledi.',
       "3.959 kişi hayatını kaybetti, yaklaşık 7.000 kişi yaralandı. Kayıpların yarıdan fazlası Bolu'daydı. Zincir artık Marmara'ya yaklaşıyordu.",
     ],
+    voice: [
+      [0.1, 8.58],
+      [9.08, 5.61],
+      [15.09, 10.1],
+    ],
     view: [31.9, 40.4, 4.7],
     losses: {
       deaths: 3959,
@@ -134,8 +155,13 @@ export const EARTHQUAKES = [
     date: '26 Mayıs 1957',
     story: [
       'Zincir on üç yıl sessiz kaldı.',
-      "Sonra bir mayıs sabahı, saat 08.33'te, Abant Gölü çevresinde kısa bir parça kırıldı.",
+      "Sonra 26 Mayıs sabahı, saat 08.33'te, Abant Gölü çevresinde kısa bir parça kırıldı.",
       '7,1 büyüklüğündeki depremde 52 kişi hayatını kaybetti, 101 kişi yaralandı. Can kaybı öncekilerden çok daha azdı, ama 5 binden fazla bina hasar gördü.',
+    ],
+    voice: [
+      [0.1, 1.78],
+      [2.28, 6.02],
+      [8.7, 11.77],
     ],
     view: [30.9, 40.3, 3.7],
     losses: {
@@ -157,8 +183,13 @@ export const EARTHQUAKES = [
     date: '22 Temmuz 1967',
     story: [
       "On yıl sonra sıra Mudurnu Vadisi'ndeydi.",
-      "Bir temmuz akşamı, saat 18.57'de, fay vadi boyunca Sakarya yönünde kırıldı.",
+      "22 Temmuz akşamı, saat 18.57'de, fay vadi boyunca Sakarya yönünde kırıldı.",
       "7,1 büyüklüğündeki depremin yıkımı Adapazarı'na da ulaştı, 89 kişi hayatını kaybetti. Zincirin batısında artık İzmit vardı. Orası 32 yıl daha sessiz kalacaktı.",
+    ],
+    voice: [
+      [0.1, 2.52],
+      [3.02, 5.93],
+      [9.35, 12.06],
     ],
     view: [30.5, 40.3, 3.7],
     losses: {
@@ -184,8 +215,13 @@ export const EARTHQUAKES = [
     catalogDate: '1992-03-13',
     story: [
       'Erzincan, 53 yıl sonra aynı fayla yeniden sarsıldı.',
-      "Bir mart akşamı, saat 19.18'de, 1939 kırığının doğu ucu bir kez daha kaydı. Kırık derinde kaldı, yüzeyde belirgin bir iz bırakmadı.",
+      "13 Mart akşamı, saat 19.18'de, 1939 kırığının doğu ucu bir kez daha kaydı. Kırık derinde kaldı, yüzeyde belirgin bir iz bırakmadı.",
       "Ama depremin merkezi, 1939'dan sonra kurulan yeni kentin merkezine 8 kilometreden yakındı. 6,6 büyüklüğündeki depremde 653 kişi hayatını kaybetti, 3.850 kişi yaralandı.",
+    ],
+    voice: [
+      [0.1, 3.8],
+      [4.3, 10.28],
+      [14.98, 14.05],
     ],
     view: [39.4, 39.45, 3.6],
     losses: {
@@ -213,6 +249,11 @@ export const EARTHQUAKES = [
       "17 Ağustos gecesi, saat 03.02'de, İzmit Körfezi'nin çevresi uykudaydı.",
       "Fay iki yöne birden kırıldı. Kırık 145 kilometreyi buldu, batıda Hersek yakınında, Marmara'nın kıyısında durdu.",
       "7,6 büyüklüğündeki depremin yıkımı Kocaeli, Sakarya, Yalova ve İstanbul'a uzandı. 17.480 kişi hayatını kaybetti, yaklaşık 24 bin kişi yaralandı.",
+    ],
+    voice: [
+      [0.1, 5.53],
+      [6.03, 8.48],
+      [14.91, 13.49],
     ],
     view: [29.9, 40.3, 4.3],
     losses: {
@@ -249,6 +290,11 @@ export const EARTHQUAKES = [
       "12 Kasım akşamı, saat 18.57'de, fay İzmit kırığının bittiği yerden doğuya doğru yaklaşık 40 kilometre daha kırıldı.",
       "7,1 büyüklüğündeki depremde en ağır yıkım Düzce ve Kaynaşlı'daydı. 845 kişi hayatını kaybetti, 4.948 kişi yaralandı. 1939'da başlayan zincirin son büyük halkası bu oldu.",
     ],
+    voice: [
+      [0.1, 3.36],
+      [3.86, 8.71],
+      [12.97, 15.5],
+    ],
     view: [31, 40.4, 3.7],
     losses: {
       deaths: 845,
@@ -279,6 +325,11 @@ export const EARTHQUAKES = [
       "Bir pazar günü, saat 13.41'de, Van Gölü'nün doğusunda kuzeydeki blok güneydekinin üzerine bindi. Asıl kayma 8 kilometreden derinde kaldı, yüzeye çıkmadı.",
       "7,1 büyüklüğündeki depremde 604 kişi hayatını kaybetti, 4.152 kişi yaralandı. En ağır kayıp Erciş'teydi. On yedi gün sonra ikinci bir deprem 40 can daha aldı.",
     ],
+    voice: [
+      [0.1, 2.33],
+      [2.83, 11.59],
+      [14.82, 13.07],
+    ],
     view: [43.2, 38.6, 2.7],
     losses: {
       deaths: 604,
@@ -306,8 +357,13 @@ export const EARTHQUAKES = [
     catalogDate: '2020-01-24',
     story: [
       "Doğu Anadolu Fayı'nın bu parçası 1875'ten beri sessizdi.",
-      "Bir ocak akşamı, saat 20.55'te, Sivrice yakınında yaklaşık 40 kilometre kırıldı, ama yüzeyde sürekli bir kırık görülmedi.",
+      "24 Ocak akşamı, saat 20.55'te, Sivrice yakınında yaklaşık 40 kilometre kırıldı, ama yüzeyde sürekli bir kırık görülmedi.",
       '6,8 büyüklüğündeki depremde 41 kişi hayatını kaybetti, 1.631 kişi yaralandı. Üç yıl sonra aynı fayın güneybatısı kırılacaktı.',
+    ],
+    voice: [
+      [0.1, 4.07],
+      [4.57, 8.51],
+      [13.48, 10.22],
     ],
     view: [38.7, 38.05, 3.8],
     losses: {
@@ -345,6 +401,11 @@ export const EARTHQUAKES = [
       "30 Ekim günü, saat 14.51'de deniz tabanının bir bölümü çöktü. Oluşan küçük tsunami kıyıda tekneleri ve araçları sürükledi.",
       "En ağır yıkım ise 70 kilometre uzaktaki Bayraklı'da oldu, çünkü oradaki yumuşak zemin sarsıntıyı büyüttü. 6,6 büyüklüğündeki depremde Türkiye'de 117 kişi hayatını kaybetti, 1.034 kişi yaralandı.",
     ],
+    voice: [
+      [0.1, 6.08],
+      [6.58, 9.97],
+      [16.95, 15.78],
+    ],
     view: [26.75, 37.95, 3.8],
     losses: {
       deaths: 117,
@@ -371,6 +432,11 @@ export const EARTHQUAKES = [
       "7,7 büyüklüğündeki deprem küçük bir yan fayda başladı, sonra Doğu Anadolu Fayı'na geçti. Kırık iki yöne yayıldı, toplam uzunluğu 300 kilometreyi aştı.",
       'Dokuz saat sonra aynı bölge bir kez daha sarsılacaktı.',
     ],
+    voice: [
+      [0.1, 4.23],
+      [4.73, 11.33],
+      [16.46, 3.66],
+    ],
     view: [36.7, 36.9, 5.6],
   },
   {
@@ -387,6 +453,11 @@ export const EARTHQUAKES = [
       "Saat 13.24'te, enkazda arama sürerken yer yeniden sarsıldı.",
       "Bu kez kuzeydeki Çardak fayı kırıldı, büyüklüğü 7,6'ydı.",
       "İki deprem birlikte 11 ilde ağır yıkıma yol açtı. Türkiye'de 53.537 kişi hayatını kaybetti, 107 binden fazla kişi yaralandı.",
+    ],
+    voice: [
+      [0.1, 5.11],
+      [5.61, 4.67],
+      [10.68, 10.88],
     ],
     view: [36.7, 37.1, 5.8],
     losses: {

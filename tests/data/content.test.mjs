@@ -46,6 +46,17 @@ test('close-ups belong to an earthquake and have a name', () => {
   for (const id of Object.keys(CLOSEUPS)) assert.ok(EARTHQUAKES.some((quake) => quake.id === id));
 });
 
+test('the narrator reads every step of a story in one go', () => {
+  for (const { id, story, voice } of EARTHQUAKES) {
+    assert.equal(voice.length, story.length, id);
+    voice.forEach(([start, duration], i) => {
+      if (i) assert.ok(start >= voice[i - 1][0] + voice[i - 1][1], `${id}: step ${i} starts too early`);
+      const speed = story[i].split(' ').length / duration;
+      assert.ok(speed > 1 && speed < 3.5, `${id}: step ${i} has ${speed.toFixed(1)} words per second`);
+    });
+  }
+});
+
 test('film: camera keys and chapters move forward and end with the film', () => {
   for (const times of [CAMERA_KEYS.map((key) => key[0]), CHAPTERS])
     times.forEach((time, index) => index && assert.ok(time > times[index - 1], `${time} follows ${times[index - 1]}`));

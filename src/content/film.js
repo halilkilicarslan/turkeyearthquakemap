@@ -65,7 +65,7 @@ export const CAPTIONS = [
     '',
     'Ama faylar çoğu zaman kilitli kalıyor. Gerilim yüzyıllarca birikiyor, sonra saniyeler içinde boşalıyor.',
   ],
-  [20.4, 25, '1939', 'Bir aralık gecesi, Erzincan'],
+  [20.4, 25, '1939', '27 Aralık gecesi, Erzincan'],
   [25, 31, '1939', "7,9 büyüklüğünde. Fay, Erzincan'dan Amasya'ya 360 kilometre kırıldı."],
   [31, 36.9, '1939', "Sivas, Tokat ve Giresun'da da yıkım oldu."],
   [

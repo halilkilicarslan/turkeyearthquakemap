@@ -345,10 +345,6 @@ export function bindFilmControls() {
   };
   $('f-cik').onclick = () => crossfade(() => showOverview(false));
   $('f-oyn').onclick = () => pauseFilm();
-  $('f-ses').onclick = $('b-ses').onclick = () => {
-    setSound(!soundOn);
-    state.soundDeclined = !soundOn;
-  };
   $('f-sur').oninput = (event) => seekFilm(+event.target.value);
   const takeCamera = (event) => {
     if (state.mode !== 'film' || event.target !== $('sahne')) return;

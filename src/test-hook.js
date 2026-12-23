@@ -18,6 +18,7 @@ import { showCloseup } from './modes/closeup.js';
 import { showPlace } from './modes/place.js';
 import { setCleanView } from './ui/controls.js';
 import { setSound, narrationInfo } from './film/sound.js';
+import { storyVoiceInfo } from './story-voice.js';
 import { filmQuakes, filmTime, startFilm, seekFilm, pauseFilm } from './film/film.js';
 import { step } from './loop.js';
 
@@ -58,6 +59,7 @@ self.__test = {
   setCleanView,
   setSound,
   narrationInfo,
+  storyVoiceInfo,
   startFilm,
   seekFilm,
   pauseFilm,

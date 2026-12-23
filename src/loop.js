@@ -19,7 +19,7 @@ import { FOLLOW_UP_DELAY, showEarthquake, updateLosses, updateStory } from './mo
 import { setCatalogYear } from './modes/depth.js';
 import { allLabels, updateLabels } from './ui/labels.js';
 import { updateTimeline } from './ui/timeline.js';
-import { updateSound } from './film/sound.js';
+import { isStoryAboutToSpeak, isStorySpeaking, soundOn, updateSound } from './film/sound.js';
 import { filmFreeLook, filmTime, updateFilm } from './film/film.js';
 
 let patchCooldown = 0;
@@ -176,11 +176,15 @@ export function step(delta) {
     });
   }
   if (state.quake) {
-    if (state.mode !== 'film' && state.quake.time < state.quake.end && !state.paused && !state.scrubbing)
+    const isWaiting = state.mode === 'earthquake' && isStoryAboutToSpeak();
+    if (state.mode !== 'film' && state.quake.time < state.quake.end && !state.paused && !state.scrubbing && !isWaiting)
       state.quake.time +=
         delta * (state.speed === 0 && state.quake.time > 0 ? 1 : state.quake.playbackSpeed * (state.speed || 1));
     {
-      const finished = state.mode === 'earthquake' ? state.lossProgress >= 1 : state.quake.time >= state.quake.end,
+      const finished =
+          state.mode === 'earthquake'
+            ? state.lossProgress >= 1 && !isStorySpeaking()
+            : state.quake.time >= state.quake.end,
         label = finished ? 'Yeniden izle' : state.paused ? 'Sürdür' : 'Duraklat';
       if ($('oyn').firstChild.textContent !== label) setPlayButton(label);
       if (state.mode === 'earthquake') EARTHQUAKES[state.selected].dust.material.uniforms.uE.value = state.quake.time;
@@ -192,7 +196,7 @@ export function step(delta) {
       const quake = EARTHQUAKES[state.selected];
       updateStory();
       if (quake.hasFollowUp) {
-        if (state.quake.time >= state.quake.ruptureEnd + FOLLOW_UP_DELAY) {
+        if (state.quake.time >= state.quake.ruptureEnd + FOLLOW_UP_DELAY && !isStorySpeaking()) {
           const playAll = state.playing;
           showEarthquake(state.selected + 1, playAll);
         }
@@ -206,7 +210,12 @@ export function step(delta) {
         quake.lights.material.uniforms.uL.value = state.lossProgress;
         if (quake.aftershocks) quake.aftershocks.material.uniforms.uDay.value = state.aftershockDay;
         updateLosses();
-        if (state.playing && state.lossProgress >= 1 && (state.waited += delta) > 6) {
+        if (
+          state.playing &&
+          state.lossProgress >= 1 &&
+          !isStorySpeaking() &&
+          (state.waited += delta) > (soundOn ? 2.5 : 6)
+        ) {
           if (state.selected < EARTHQUAKES.length - 1) showEarthquake(state.selected + 1, true);
           else showOverview(false);
         }
