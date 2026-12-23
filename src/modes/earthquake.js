@@ -29,12 +29,13 @@ function renderEarthquakeCard(quake) {
       ? `<div id="kay" style="visibility:hidden"><div class="dev"><strong id="ko">0</strong><span>can kaybı</span></div>${losses.injured ? `<div class="yar"><span id="ky">0</span> yaralı</div>` : ''}<div class="bina">${losses.buildings.slice(0, 1).map(damageRow).join('')}</div></div>`
       : '') +
     detailsPanel(
-      (losses && losses.buildings.length > 1
-        ? `<div class="bina">${losses.buildings
-            .slice(1)
-            .map((item, i) => damageRow(item, i + 1))
-            .join('')}</div>`
-        : '') +
+      (quake.slip ? `<p>Yer, fay boyunca en çok ${formatNumber(quake.slip, 1)} metre kaydı.</p>` : '') +
+        (losses && losses.buildings.length > 1
+          ? `<div class="bina">${losses.buildings
+              .slice(1)
+              .map((item, i) => damageRow(item, i + 1))
+              .join('')}</div>`
+          : '') +
         (losses && losses.provinces.length > 1
           ? `<h3>Can kaybı, illere göre</h3><div class="lis">${[...losses.provinces]
               .sort((a, b) => b[3] - a[3])

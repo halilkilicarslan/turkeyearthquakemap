@@ -41,17 +41,9 @@ export const crossfade = (action) => {
 
 export const updateSpeedButton = () => {
   const button = $('hiz');
-  button.hidden = !(state.mode === 'earthquake' || state.mode === 'trigger' || state.mode === 'closeup');
+  button.hidden = !(state.mode === 'earthquake' || state.mode === 'trigger');
   button.firstChild.textContent =
-    state.mode === 'closeup'
-      ? state.closeupSpeed === 1
-        ? '1×'
-        : state.closeupSpeed === 0.5
-          ? '½×'
-          : '¼×'
-      : state.speed === 0
-        ? '1×'
-        : formatNumber(Math.round((state.quake?.playbackSpeed || 20) * state.speed)) + '×';
+    state.speed === 0 ? '1×' : formatNumber(Math.round((state.quake?.playbackSpeed || 20) * state.speed)) + '×';
   button.title = 'Oynatma hızı';
   button.setAttribute('aria-label', 'Oynatma hızı ' + button.firstChild.textContent);
 };

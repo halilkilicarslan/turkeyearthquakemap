@@ -8,7 +8,6 @@ import { stationMarker } from '../scene/station-marker.js';
 import { closeFilm } from '../film/film.js';
 
 export function resetView() {
-  if (state.mode === 'closeup' && state.closeup) state.closeup.close();
   if (document.body.classList.contains('film')) closeFilm();
   controls.enabled = true;
   state.paused = false;
@@ -16,9 +15,6 @@ export function resetView() {
   stationMarker.visible = false;
   $('sism').hidden = true;
   $('hiz').hidden = true;
-  $('b-yakin').setAttribute('aria-pressed', 'false');
-  $('kart').classList.remove('fu');
-  $('in').style.visibility = '';
   for (const quake of EARTHQUAKES) quake.dust.visible = false;
   state.quake = null;
   state.lossProgress = 0;

@@ -27,6 +27,7 @@ const DETAILED_EARTHQUAKES = [
     magnitudeText: '7,9',
     epicentre: [39.5, 39.8],
     date: '27 Aralık 1939',
+    slip: 7.5, // largest measured slip in m
     story: [
       "Gece saat 01.57'ydi. Erzincan, karın ve soğuğun altında uykudaydı.",
       "Fay kentin yakınında kırılmaya başladı, kırık batıya, Amasya'ya doğru 360 kilometre ilerledi.",
@@ -123,6 +124,7 @@ const DETAILED_EARTHQUAKES = [
     magnitudeText: '7,3',
     epicentre: [33.1, 40.93],
     date: '1 Şubat 1944',
+    slip: 3.5,
     story: [
       "Bu kez yalnız iki ay geçmişti. Sabah saat 06.21'de fay, 1943 kırığının başladığı yerden batıya doğru kırıldı.",
       '7,3 büyüklüğündeki depremde kırık, Gerede ve Bolu boyunca 180 kilometre ilerledi.',
@@ -246,6 +248,7 @@ const DETAILED_EARTHQUAKES = [
     magnitudeText: '7,6',
     epicentre: [29.86, 40.75],
     date: '17 Ağustos 1999',
+    slip: 5,
     catalogDate: '1999-08-17',
     story: [
       "17 Ağustos gecesi, saat 03.02'de, İzmit Körfezi'nin çevresi uykudaydı.",
@@ -428,6 +431,7 @@ const DETAILED_EARTHQUAKES = [
     magnitudeText: '7,7',
     epicentre: [36.99, 37.445],
     date: '6 Şubat 2023',
+    slip: 7.5,
     hasFollowUp: 1,
     story: [
       "6 Şubat gecesi, saat 04.17'de bölge uykudaydı.",
@@ -449,6 +453,7 @@ const DETAILED_EARTHQUAKES = [
     magnitudeText: '7,7 ve 7,6',
     epicentre: [37.196, 38],
     date: '6 Şubat 2023',
+    slip: 8.7,
     catalogDate: '2023-02-06',
     isFollowUp: 1,
     story: [
@@ -483,17 +488,6 @@ const DETAILED_EARTHQUAKES = [
     },
   },
 ];
-
-/* Close-up view. slip: largest measured slip (m), distance: to the hypocentre (km), direction: 1 right-lateral, -1 left-lateral */
-export const CLOSEUPS = {
-  1939: { slip: 7.5, distance: 60, direction: 1 },
-  1944: { slip: 3.5, distance: 50, direction: 1 },
-  '1999a': { slip: 5, distance: 42, direction: 1 },
-  '2023a': { slip: 7.5, distance: 35, direction: -1 },
-  '2023b': { slip: 8.7, distance: 24, direction: -1 },
-};
-
-export const CLOSEUP_NAMES = { 1939: '1939', 1944: '1944', '1999a': 'İzmit', '2023a': 'Pazarcık', '2023b': 'Elbistan' };
 
 const MONTHS = 'Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık'.split(' ');
 

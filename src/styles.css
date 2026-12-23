@@ -590,19 +590,6 @@ body:has(#son:not([hidden])) :is(#etiket, #ust, #cet, #b-menu, #arac, #kart, #in
   flex-wrap: wrap;
   gap: 0 16px;
 }
-.cip + .cip {
-  margin-top: -4px;
-}
-.cip:has(.bas) {
-  position: relative;
-  padding-left: 70px;
-}
-.cip .bas {
-  position: absolute;
-  left: 0;
-  top: 7px;
-  margin: 0 !important;
-}
 .bina {
   grid-template-columns: minmax(0, 1fr);
 }
@@ -614,11 +601,6 @@ body:has(#son:not([hidden])) :is(#etiket, #ust, #cet, #b-menu, #arac, #kart, #in
 }
 .cip button[aria-pressed='false'] span {
   color: var(--soft);
-}
-#kart .bas {
-  font-size: 14px;
-  color: var(--soft);
-  margin-top: 10px;
 }
 .cip button {
   min-height: 36px;
@@ -1431,23 +1413,6 @@ dialog button {
   #yak,
   #sol {
     display: none;
-  }
-  #kart.fu .bas {
-    display: none;
-  }
-  #kart.fu .cip {
-    padding-left: 0;
-  }
-  #kart.fu .cip {
-    gap: 0 14px;
-    flex-wrap: nowrap;
-  }
-  #kart.fu {
-    width: auto;
-    right: 16px;
-  }
-  #kart.fu h2 {
-    margin-bottom: 4px;
   }
   #an strong {
     font-size: 22px;

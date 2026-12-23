@@ -86,13 +86,7 @@ $('sahne').addEventListener('pointerup', (event) => {
     state.filmJustPaused = false;
     return;
   }
-  if (
-    !pressedAt ||
-    event.button ||
-    state.mode === 'closeup' ||
-    Math.hypot(event.clientX - pressedAt[0], event.clientY - pressedAt[1]) > 6
-  )
-    return;
+  if (!pressedAt || event.button || Math.hypot(event.clientX - pressedAt[0], event.clientY - pressedAt[1]) > 6) return;
   const box = $('sahne').getBoundingClientRect(),
     x = event.clientX - box.left,
     y = event.clientY - box.top;
@@ -175,14 +169,7 @@ $('sahne').addEventListener('pointerup', (event) => {
 let hoverQueued = 0;
 
 $('sahne').addEventListener('pointermove', (event) => {
-  if (
-    event.pointerType === 'touch' ||
-    event.buttons ||
-    state.mode === 'film' ||
-    state.mode === 'closeup' ||
-    state.depthView > 0.3 ||
-    hoverQueued
-  )
+  if (event.pointerType === 'touch' || event.buttons || state.mode === 'film' || state.depthView > 0.3 || hoverQueued)
     return;
   hoverQueued = 1;
   requestAnimationFrame(() => {

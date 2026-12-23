@@ -98,18 +98,6 @@ patchListeners.push((changed) => {
   labelledArea = null;
 });
 
-export const allLabels = [
-  ...cityLabels,
-  ...seaLabels,
-  ...waterLabels,
-  ...depthLabels,
-  ...lossLabels,
-  ...gapLabels,
-  ...faultLabels,
-  ...openingLabels,
-  ...districtLabels,
-];
-
 export const scratch = new THREE.Vector3();
 
 export function updateLabels() {
