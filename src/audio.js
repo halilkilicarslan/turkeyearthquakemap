@@ -1,5 +1,5 @@
 /* Bütün sesler burada üretilir, dosya indirilmez. c: ses bağlamı, hedef: çıkış */
-export function sesKur(c, hedef) {
+export function createSound(c, hedef) {
   const kaz = (v) => {
       const g = c.createGain();
       g.gain.value = v;

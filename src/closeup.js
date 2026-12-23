@@ -25,7 +25,7 @@ const yer = (x, z) =>
   0.8 * Math.sin(x * 0.061 + z * 0.043) +
   0.0016 * Math.max(0, -z - 20) ** 2;
 
-export function yakinKur(cz, etiketKap, tel, az) {
+export function createCloseup(cz, etiketKap, tel, az) {
   const sh = new THREE.Scene();
   sh.background = new THREE.Color(0x000000);
   sh.fog = new THREE.Fog(0x000000, 330, 760);

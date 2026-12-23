@@ -7,7 +7,7 @@ import { PNG } from 'pngjs';
 const STEP = 0.1; // grid spacing of the source, degrees
 const SAMPLE = 0.02; // spacing of the points averaged inside a boundary, degrees
 const MAP = { west: 25.2, east: 45.2, south: 35.3, north: 42.6 }; // extent of base/mask.png
-const COLOUR = { min: 0.03, max: 0.8 }; // g, logarithmic. The shader in src/main.js expects this scale.
+const COLOUR = { min: 0.03, max: 0.8 }; // g, logarithmic. The shader in src/scene/map.js expects this scale.
 
 const points = readFileSync('data/eshm20_pga_475.csv', 'utf8')
   .trim()

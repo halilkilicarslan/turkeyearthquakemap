@@ -15,7 +15,7 @@ Yayın için `npm run build`, çıktı `dist/` klasörüne yazılır ve her stat
 
 Filmin anlatıcı sesi repoda yoktur ([nedeni](DATA_LICENSES.md#anlatıcı-sesi)). `public/narration.mp3` dosyası eklenirse çalar, eklenmezse film sessiz anlatımla oynar.
 
-> **Durum:** Uygulama çalışan bir prototipten taşındı. `src/main.js` hâlâ tek büyük dosya ve adlandırmaları Türkçe. Modüllere ayırma ve İngilizce adlandırma sonraki pull request'lerde yapılacak.
+> **Durum:** Uygulama çalışan bir prototipten taşındı. Kod modüllere ayrıldı, modül ve dışa açılan adlar İngilizce. Dosyaların içindeki kısa Türkçe değişken ve veri alanı adları dosya dosya yenilenecek.
 
 ## Neler var
 

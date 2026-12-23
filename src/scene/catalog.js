@@ -1,0 +1,66 @@
+// Catalogue of the 14,000 earthquakes since 1990.
+import * as THREE from 'three';
+import { DEPTH_SCALE, latToZ, lonToX } from '../geo.js';
+import { earthquakesCsv } from '../data.js';
+import { floatAttribute, scene, uniforms } from './scene.js';
+
+export const catalogRows = earthquakesCsv
+  .trim()
+  .split('\n')
+  .slice(1)
+  .map((s) => s.split(','));
+
+export const catalogSize = catalogRows.length;
+
+export const catalogPositions = [];
+
+export const catalogMagnitudes = new Float32Array(catalogSize);
+
+export const catalogYears = new Float32Array(catalogSize);
+
+export const catalogFixedDepth = new Float32Array(catalogSize);
+
+export const catalogDays = new Float64Array(catalogSize);
+
+catalogRows.forEach((r, i) => {
+  const [b, e, d, m, t] = r,
+    q = +d;
+  catalogPositions.push(lonToX(+b), -q * DEPTH_SCALE, latToZ(+e));
+  catalogMagnitudes[i] = +m;
+  const g = Date.parse(t + 'T00:00Z'),
+    y = new Date(g).getUTCFullYear();
+  catalogDays[i] = g / 864e5;
+  catalogYears[i] = y + (g - Date.UTC(y, 0, 1)) / 3.156e10;
+  catalogFixedDepth[i] = [0, 5, 10, 33].includes(q) ? 1 : 0;
+});
+
+const catalogGeometry = new THREE.BufferGeometry();
+
+catalogGeometry.setAttribute('position', floatAttribute(catalogPositions, 3));
+
+catalogGeometry.setAttribute('aM', new THREE.BufferAttribute(catalogMagnitudes, 1));
+
+catalogGeometry.setAttribute('aT', new THREE.BufferAttribute(catalogYears, 1));
+
+catalogGeometry.setAttribute('aF', new THREE.BufferAttribute(catalogFixedDepth, 1));
+
+export const DOT_FRAGMENT = `varying vec3 vC;varying float vA;void main(){float r=length(gl_PointCoord-.5)*2.;if(r>1.)discard;gl_FragColor=vec4(vC,(smoothstep(1.,.75,r)*.45+exp(-r*r*7.)*.9)*vA);}`;
+
+export const catalogMaterial = new THREE.ShaderMaterial({
+  uniforms: { ...uniforms, uO: { value: 0 }, uK: { value: 1 } },
+  transparent: true,
+  depthWrite: false,
+  blending: THREE.AdditiveBlending,
+  vertexShader: `attribute float aM,aT,aF;uniform float uB,uYil,uU,uO,uK;varying vec3 vC;varying float vA;
+ void main(){vec4 p=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*p;float yas=uYil-aT,f=yas<0.?0.:exp(-yas*5.);
+  float d=-position.y/${DEPTH_SCALE};vec3 c=mix(vec3(1.,.86,.58),vec3(1.,.45,.22),smoothstep(3.,16.,d));c=mix(c,vec3(.95,.22,.42),smoothstep(16.,42.,d));c=mix(c,vec3(.50,.42,1.),smoothstep(42.,95.,d));c=mix(c,vec3(.32,.78,1.),smoothstep(95.,160.,d));
+  float s=pow(max(aM-2.2,.3),1.75)*.0075*(1.+2.2*f);gl_PointSize=clamp(s*uB/-p.z,1.7,90.);
+  float g=step(0.,yas)*(1.-uO*aF);vC=mix(c,vec3(1.,.95,.85),f*.6);vA=g*uU*uK*mix(.9,.32,aF)*(1.+1.5*f);if(g*uU<.01)gl_Position=vec4(9.,9.,9.,1.);}`,
+  fragmentShader: DOT_FRAGMENT,
+});
+
+export const catalogPoints = new THREE.Points(catalogGeometry, catalogMaterial);
+
+catalogPoints.frustumCulled = false;
+
+scene.add(catalogPoints);
