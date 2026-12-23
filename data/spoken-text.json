@@ -1,0 +1,409 @@
+{
+  "voice": "Gemini, Charon",
+  "style": "Calm, serious documentary narrator. Measured, even pace, clear diction, restrained emotion, native Istanbul Turkish. A clear pause of one second between paragraphs.",
+  "runs": [
+    [
+      [
+        "film-1",
+        "Ama depremler yalnız bu zincirde olmadı. Bin dokuz yüz altmış altıdan bin dokuz yüz seksen üçe kadar Varto, Gediz, Bingöl, Lice, Çaldıran ve Horasan'da yaklaşık on iki bin kişi hayatını kaybetti."
+      ],
+      [
+        "film-2",
+        "On üç Mart bin dokuz yüz doksan ikide zincirin başladığı yer, Erzincan, yeniden sarsıldı. Altı virgül altı büyüklüğündeki depremde altı yüz elli üç kişi hayatını kaybetti."
+      ],
+      [
+        "film-3",
+        "Batıda ise sıradaki halka İzmit'ti. Fay burada, bin dokuz yüz altmış yediden sonra otuz iki yıl sessiz kaldı."
+      ],
+      [
+        "film-4",
+        "Seksen yedi gün sonra kırık doğuya, Düzce'ye uzandı. Yedi virgül bir büyüklüğündeki depremde sekiz yüz kırk beş kişi daha hayatını kaybetti. Zincirin son büyük halkası buydu."
+      ],
+      [
+        "film-5",
+        "Yirmi üç Ekim iki bin on birde deprem bu kez iki büyük fayın dışında, Van Gölü'nün doğusunda oldu. Yedi virgül bir büyüklüğündeki depremde altı yüz dört kişi hayatını kaybetti."
+      ],
+      [
+        "film-6",
+        "Otuz Ekim iki bin yirmide Ege'de, Sisam Adası'nın kuzeyinde, denizin altındaki bir fay kırıldı. Altı virgül altı büyüklüğündeki deprem en ağır yıkımı yetmiş kilometre uzaktaki Bayraklı'da yaptı, yüz on yedi kişi hayatını kaybetti."
+      ],
+      [
+        "film-7",
+        "Aynı yılın ocak ayında Doğu Anadolu Fayı da kırılmıştı. Elazığ'ın Sivrice ilçesindeki altı virgül sekiz büyüklüğündeki depremde kırk bir kişi hayatını kaybetti."
+      ],
+      ["film-8", "Üç yıl sonra aynı fayın güneybatısı kırıldı."]
+    ],
+    [
+      [
+        "1900-07-12",
+        "On iki Temmuz bin dokuz yüzde Kars'ın Kağızman ilçesi çevresinde beş virgül dokuz büyüklüğünde bir deprem oldu. Yüz kırk kişi hayatını kaybetti."
+      ],
+      [
+        "1903-04-29",
+        "Yirmi dokuz Nisan bin dokuz yüz üç gecesi, saat bir kırk altıda, Muş'un Malazgirt ilçesinde altı virgül yedi büyüklüğünde bir deprem oldu. Altı yüz kişi hayatını kaybetti, dört yüz elli bina hasar gördü. Bu depremin can kaybı kaynaklarda altı yüz ile üç bin beş yüz altmış arasında değişiyor."
+      ],
+      [
+        "1903-05-28",
+        "Yirmi sekiz Mayıs bin dokuz yüz üçte Ardahan'ın Göle ilçesi çevresinde beş virgül sekiz büyüklüğünde bir deprem oldu. Bin kişi hayatını kaybetti. Malazgirt depreminin üzerinden yalnız bir ay geçmişti."
+      ],
+      [
+        "1912-08-09",
+        "Dokuz Ağustos bin dokuz yüz on iki gecesi, saat üç yirmi dokuzda, Tekirdağ'ın Mürefte beldesinde yedi virgül üç büyüklüğünde bir deprem oldu. İki yüz on altı kişi hayatını kaybetti, beş bin beş yüz kırk bina hasar gördü. Can kaybı kaynaklarda iki yüz on altı ile iki bin sekiz yüz arasında değişiyor."
+      ],
+      [
+        "1914-10-04",
+        "Dört Ekim bin dokuz yüz on dört gecesi, saat sıfır sıfır yedide, Burdur'da altı virgül dokuz büyüklüğünde bir deprem oldu. Üç yüz kişi hayatını kaybetti, altı bin bina hasar gördü. Can kaybı kaynaklarda üç yüz ile dört bin arasında değişiyor."
+      ],
+      [
+        "1924-05-13",
+        "On üç Mayıs bin dokuz yüz yirmi dörtte Erzurum'un doğusunda beş virgül üç büyüklüğünde bir deprem oldu. Elli kişi hayatını kaybetti."
+      ],
+      [
+        "1924-09-13",
+        "On üç Eylül bin dokuz yüz yirmi dört günü, saat on altı otuz dörtte, Erzurum'un Horasan ilçesinde altı virgül sekiz büyüklüğünde bir deprem oldu. Altmış kişi hayatını kaybetti, üç yüz seksen bina hasar gördü."
+      ],
+      [
+        "1925-01-09",
+        "Dokuz Ocak bin dokuz yüz yirmi beşte Ardahan'da beş virgül sekiz büyüklüğünde bir deprem oldu. İki yüz kişi hayatını kaybetti."
+      ],
+      [
+        "1925-08-07",
+        "Yedi Ağustos bin dokuz yüz yirmi beş sabahı, saat sekiz kırk altıda, Afyon'un Dinar ilçesinde beş virgül dokuz büyüklüğünde bir deprem oldu. Üç kişi hayatını kaybetti, iki bin kırk üç bina hasar gördü."
+      ],
+      [
+        "1926-10-22",
+        "Yirmi iki Ekim bin dokuz yüz yirmi altı akşamı, saat yirmi bir elli dokuzda, Kars'ın Ermenistan sınırında altı büyüklüğünde bir deprem oldu. Üç yüz elli beş kişi hayatını kaybetti."
+      ],
+      [
+        "1928-03-31",
+        "Otuz bir Mart bin dokuz yüz yirmi sekiz gecesi, saat iki yirmi dokuzda, İzmir'in Torbalı ilçesinde altı virgül beş büyüklüğünde bir deprem oldu. Elli kişi hayatını kaybetti, iki bin beş yüz bina hasar gördü."
+      ],
+      [
+        "1929-05-18",
+        "On sekiz Mayıs bin dokuz yüz yirmi dokuz sabahı, saat sekiz otuz yedide, Sivas'ın Suşehri ilçesinde altı virgül bir büyüklüğünde bir deprem oldu. Altmış dört kişi hayatını kaybetti, bin üç yüz elli yedi bina hasar gördü."
+      ],
+      [
+        "1930-05-07",
+        "Yedi Mayıs bin dokuz yüz otuz gecesi, saat sıfır otuz dörtte, Türkiye ile İran sınırında yedi virgül iki büyüklüğünde bir deprem oldu. İki bin beş yüz on dört kişi hayatını kaybetti. Merkez üssü sınırın öbür yanında, İran'ın Salmas bölgesindeydi."
+      ]
+    ],
+    [
+      [
+        "1933-07-19",
+        "On dokuz Temmuz bin dokuz yüz otuz üç gecesi, saat yirmi iki sıfır yedide, Denizli'nin Çivril ilçesinde beş virgül yedi büyüklüğünde bir deprem oldu. Yirmi kişi hayatını kaybetti, iki yüz bina hasar gördü."
+      ],
+      [
+        "1935-01-04",
+        "Dört Ocak bin dokuz yüz otuz beş günü, saat on altı kırk birde, Balıkesir'in Erdek ilçesi açıklarında altı virgül dört büyüklüğünde bir deprem oldu. Beş kişi hayatını kaybetti, otuz kişi yaralandı, altı yüz bina hasar gördü."
+      ],
+      [
+        "1935-05-01",
+        "Bir Mayıs bin dokuz yüz otuz beşte Kars'ın Digor ilçesi çevresinde altı virgül bir büyüklüğünde bir deprem oldu. Beş yüz kırk kişi hayatını kaybetti."
+      ],
+      [
+        "1938-04-19",
+        "On dokuz Nisan bin dokuz yüz otuz sekiz günü, saat on iki elli dokuzda, Kırşehir'de altı virgül altı büyüklüğünde bir deprem oldu. Yüz altmış kişi hayatını kaybetti, dört bin altmış altı bina hasar gördü."
+      ],
+      [
+        "1939-09-22",
+        "Yirmi iki Eylül bin dokuz yüz otuz dokuz gecesi, saat iki otuz altıda, İzmir'in Dikili ilçesinde altı virgül altı büyüklüğünde bir deprem oldu. Altmış kişi hayatını kaybetti, bin iki yüz otuz beş bina hasar gördü."
+      ],
+      [
+        "1939-11-21",
+        "Yirmi bir Kasım bin dokuz yüz otuz dokuz sabahı, saat on kırk sekizde, Erzincan'ın Tercan ilçesinde beş virgül dokuz büyüklüğünde bir deprem oldu. Kırk üç kişi hayatını kaybetti. Büyük Erzincan depremine beş hafta vardı."
+      ],
+      [
+        "1941-09-10",
+        "On Eylül bin dokuz yüz kırk bir gecesi, saat yirmi üç elli üçte, Van'ın Erciş ilçesinde beş virgül dokuz büyüklüğünde bir deprem oldu. Yüz doksan iki kişi hayatını kaybetti, altı yüz bina hasar gördü. Erciş, yetmiş yıl sonra bir kez daha yıkılacaktı."
+      ],
+      [
+        "1941-11-12",
+        "On iki Kasım bin dokuz yüz kırk bir günü, saat on iki sıfır dörtte, Erzincan'da beş virgül dokuz büyüklüğünde bir deprem oldu. On beş kişi hayatını kaybetti. Kent, bin dokuz yüz otuz dokuzun yıkımından iki yıl sonra yeniden sarsılmıştı."
+      ],
+      [
+        "1942-11-15",
+        "On beş Kasım bin dokuz yüz kırk iki akşamı, saat on dokuz sıfır birde, Balıkesir'in Bigadiç ilçesinde altı virgül bir büyüklüğünde bir deprem oldu. On altı kişi hayatını kaybetti, iki bin yüz seksen yedi bina hasar gördü."
+      ],
+      [
+        "1942-11-21",
+        "Yirmi bir Kasım bin dokuz yüz kırk iki günü, saat on altı sıfır birde, Çorum'un Osmancık ilçesinde beş virgül beş büyüklüğünde bir deprem oldu. İki kişi hayatını kaybetti, yüz elli bina hasar gördü."
+      ],
+      [
+        "1943-06-20",
+        "Yirmi Haziran bin dokuz yüz kırk üç akşamı, saat on yedi otuz ikide, Sakarya'nın Hendek ilçesinde altı virgül altı büyüklüğünde bir deprem oldu. Üç yüz otuz altı kişi hayatını kaybetti, iki bin iki yüz kırk bina hasar gördü."
+      ],
+      [
+        "1944-06-25",
+        "Yirmi beş Haziran bin dokuz yüz kırk dört sabahı, saat altı on altıda, Gediz ile Uşak arasında altı büyüklüğünde bir deprem oldu. Yirmi bir kişi hayatını kaybetti, üç bin dört yüz yetmiş altı bina hasar gördü."
+      ],
+      [
+        "1944-10-06",
+        "Altı Ekim bin dokuz yüz kırk dört gecesi, saat dört otuz dörtte, Balıkesir'in Ayvalık ilçesinde altı virgül sekiz büyüklüğünde bir deprem oldu. Otuz kişi hayatını kaybetti, beş bin beş yüz bina hasar gördü."
+      ]
+    ],
+    [
+      [
+        "1945-03-20",
+        "Yirmi Mart bin dokuz yüz kırk beş sabahı, saat dokuz elli sekizde, Adana'nın Ceyhan ilçesinde altı büyüklüğünde bir deprem oldu. On üç kişi hayatını kaybetti, iki bin beş yüz bina hasar gördü."
+      ],
+      [
+        "1946-02-21",
+        "Yirmi bir Şubat bin dokuz yüz kırk altı akşamı, saat on yedi kırk üçte, Konya'nın Ilgın ilçesinde beş virgül beş büyüklüğünde bir deprem oldu. On iki kişi hayatını kaybetti, üç bin üç yüz kırk dokuz bina hasar gördü."
+      ],
+      [
+        "1946-05-31",
+        "Otuz bir Mayıs bin dokuz yüz kırk altı sabahı, saat beş on ikide, Muş'un Varto ilçesinde beş virgül dokuz büyüklüğünde bir deprem oldu. Sekiz yüz otuz dokuz kişi hayatını kaybetti, üç yüz kırk dokuz kişi yaralandı, üç bin bina hasar gördü. Aynı yer yirmi yıl sonra daha ağır bir depremle yıkılacaktı."
+      ],
+      [
+        "1949-07-23",
+        "Yirmi üç Temmuz bin dokuz yüz kırk dokuz akşamı, saat on yedi sıfır üçte, İzmir'in Karaburun ilçesi açıklarında altı virgül altı büyüklüğünde bir deprem oldu. Yedi kişi hayatını kaybetti, sekiz yüz altmış beş bina hasar gördü."
+      ],
+      [
+        "1949-08-17",
+        "On yedi Ağustos bin dokuz yüz kırk dokuz akşamı, saat yirmi kırk dörtte, Bingöl'ün Karlıova ilçesinde altı virgül yedi büyüklüğünde bir deprem oldu. Dört yüz elli kişi hayatını kaybetti, üç yüz elli beş kişi yaralandı, üç bin beş yüz bina hasar gördü. Karlıova, Kuzey ve Doğu Anadolu faylarının buluştuğu yerdir."
+      ],
+      [
+        "1951-04-08",
+        "Sekiz Nisan bin dokuz yüz elli bir gecesi, saat yirmi üç otuz sekizde, Hatay'ın İskenderun ilçesinde beş virgül sekiz büyüklüğünde bir deprem oldu. Altı kişi hayatını kaybetti, on üç bina hasar gördü."
+      ],
+      [
+        "1951-08-13",
+        "On üç Ağustos bin dokuz yüz elli bir akşamı, saat yirmi otuz üçte, Çankırı'nın Kurşunlu ilçesinde altı virgül dokuz büyüklüğünde bir deprem oldu. Elli kişi hayatını kaybetti, yüz elli kişi yaralandı, üç bin üç yüz elli dört bina hasar gördü."
+      ],
+      [
+        "1952-01-03",
+        "Üç Ocak bin dokuz yüz elli iki sabahı, saat sekiz sıfır üçte, Erzurum'un Pasinler ilçesinde beş virgül sekiz büyüklüğünde bir deprem oldu. Kırk bir kişi hayatını kaybetti, yedi yüz bir bina hasar gördü."
+      ],
+      [
+        "1952-10-22",
+        "Yirmi iki Ekim bin dokuz yüz elli iki akşamı, saat on dokuzda, Adana'da, Ceyhan ile Misis arasında beş virgül altı büyüklüğünde bir deprem oldu. On kişi hayatını kaybetti, altı yüz on yedi bina hasar gördü."
+      ],
+      [
+        "1953-03-18",
+        "On sekiz Mart bin dokuz yüz elli üç akşamı, saat yirmi bir sıfır altıda, Çanakkale'nin Yenice ilçesinde yedi virgül iki büyüklüğünde bir deprem oldu. İki yüz altmış beş kişi hayatını kaybetti, altı bin yedi yüz elli bina hasar gördü. Can kaybı kaynaklarda iki yüz altmış beş ile bin yetmiş arasında değişiyor."
+      ],
+      [
+        "1953-09-07",
+        "Yedi Eylül bin dokuz yüz elli üç sabahı, saat beş elli sekizde, Çankırı'nın Kurşunlu ilçesinde altı büyüklüğünde bir deprem oldu. İki kişi hayatını kaybetti, iki yüz otuz bina hasar gördü."
+      ]
+    ],
+    [
+      [
+        "1955-07-16",
+        "On altı Temmuz bin dokuz yüz elli beş sabahı, saat dokuz sıfır yedide, Aydın'ın Söke ilçesinde altı virgül sekiz büyüklüğünde bir deprem oldu. Yirmi üç kişi hayatını kaybetti, dört yüz yetmiş bina hasar gördü."
+      ],
+      [
+        "1956-02-20",
+        "Yirmi Şubat bin dokuz yüz elli altı gecesi, saat yirmi iki otuz birde, Eskişehir'de altı virgül dört büyüklüğünde bir deprem oldu. Bir kişi hayatını kaybetti, iki bin sekiz yüz on dokuz bina hasar gördü."
+      ],
+      [
+        "1957-04-25",
+        "Yirmi beş Nisan bin dokuz yüz elli yedi gecesi, saat dört yirmi beşte, Muğla'nın Fethiye ilçesinde yedi virgül bir büyüklüğünde bir deprem oldu. Altmış yedi kişi hayatını kaybetti, üç bin iki yüz bina hasar gördü."
+      ],
+      [
+        "1959-10-25",
+        "Yirmi beş Ekim bin dokuz yüz elli dokuz akşamı, saat on yedi elli yedide, Erzurum'un Hınıs ilçesinde beş virgül üç büyüklüğünde bir deprem oldu. On iki kişi hayatını kaybetti, on kişi yaralandı, en az bin bina hasar gördü."
+      ],
+      [
+        "1963-09-18",
+        "On sekiz Eylül bin dokuz yüz altmış üç akşamı, saat on sekiz elli sekizde, Yalova'nın Çınarcık ilçesinde altı virgül üç büyüklüğünde bir deprem oldu. Bir kişi hayatını kaybetti, iki yüz otuz bina hasar gördü."
+      ],
+      [
+        "1964-06-14",
+        "On dört Haziran bin dokuz yüz altmış dört günü, saat on beş on beşte, Malatya'da altı büyüklüğünde bir deprem oldu. Sekiz kişi hayatını kaybetti, sekiz yüz kırk yedi bina hasar gördü."
+      ],
+      [
+        "1964-10-06",
+        "Altı Ekim bin dokuz yüz altmış dört günü, saat on altı otuz birde, Balıkesir'in Manyas ilçesinde yedi büyüklüğünde bir deprem oldu. Yirmi üç kişi hayatını kaybetti, beş bin üç yüz doksan sekiz bina hasar gördü."
+      ],
+      [
+        "1965-06-13",
+        "On üç Haziran bin dokuz yüz altmış beş gecesi, saat yirmi iki sıfır birde, Denizli'de beş virgül yedi büyüklüğünde bir deprem oldu. On dört kişi hayatını kaybetti, dört yüz seksen sekiz bina hasar gördü."
+      ],
+      [
+        "1966-03-07",
+        "Yedi Mart bin dokuz yüz altmış altı gecesi, saat üç on altıda, Muş'un Varto ilçesinde beş virgül altı büyüklüğünde bir deprem oldu. On dört kişi hayatını kaybetti, bin yüz bina hasar gördü. Asıl büyük deprem beş ay sonra gelecekti."
+      ],
+      [
+        "1966-07-12",
+        "On iki Temmuz bin dokuz yüz altmış altıda Muş'un Varto ilçesinin güneyinde dört virgül altı büyüklüğünde bir deprem oldu. On iki kişi hayatını kaybetti, yirmi kişi yaralandı."
+      ],
+      [
+        "1966-08-19",
+        "On dokuz Ağustos bin dokuz yüz altmış altı günü, saat on dört yirmi ikide, Muş'un Varto ilçesinde altı virgül dokuz büyüklüğünde bir deprem oldu. İki bin üç yüz doksan altı kişi hayatını kaybetti, yirmi bin yedi bina hasar gördü. Varto, aynı yılın mart ve temmuz aylarında da can kaybı yaşamıştı."
+      ],
+      [
+        "1967-07-26",
+        "Yirmi altı Temmuz bin dokuz yüz altmış yedi akşamı, saat yirmi elli üçte, Tunceli'nin Pülümür ilçesinde beş virgül dokuz büyüklüğünde bir deprem oldu. Doksan yedi kişi hayatını kaybetti, bin iki yüz seksen iki bina hasar gördü. Mudurnu depreminin üzerinden dört gün geçmişti."
+      ]
+    ],
+    [
+      [
+        "1968-09-03",
+        "Üç Eylül bin dokuz yüz altmış sekiz sabahı, saat on on dokuzda, Bartın'da altı virgül beş büyüklüğünde bir deprem oldu. Yirmi dokuz kişi hayatını kaybetti, iki bin dört yüz yetmiş sekiz bina hasar gördü."
+      ],
+      [
+        "1969-03-28",
+        "Yirmi sekiz Mart bin dokuz yüz altmış dokuz gecesi, saat üç kırk sekizde, Manisa'nın Alaşehir ilçesinde altı virgül beş büyüklüğünde bir deprem oldu. Elli üç kişi hayatını kaybetti, üç bin yetmiş iki bina hasar gördü."
+      ],
+      [
+        "1970-03-28",
+        "Yirmi sekiz Mart bin dokuz yüz yetmiş gecesi, saat yirmi üç sıfır ikide, Kütahya'nın Gediz ilçesinde yedi virgül iki büyüklüğünde bir deprem oldu. Bin seksen altı kişi hayatını kaybetti, bin yüz yetmiş dört kişi yaralandı, on dokuz bin iki yüz doksan bir bina hasar gördü."
+      ],
+      [
+        "1971-05-12",
+        "On iki Mayıs bin dokuz yüz yetmiş bir sabahı, saat sekiz yirmi beşte, Burdur'da beş virgül dokuz büyüklüğünde bir deprem oldu. Elli yedi kişi hayatını kaybetti, yüz elli kişi yaralandı, üç bin iki yüz yirmi yedi bina hasar gördü. Burdur, elli yedi yıl önce de yıkılmıştı."
+      ],
+      [
+        "1971-05-22",
+        "Yirmi iki Mayıs bin dokuz yüz yetmiş bir akşamı, saat on sekiz kırk üçte, Bingöl'de altı virgül sekiz büyüklüğünde bir deprem oldu. Sekiz yüz yetmiş sekiz kişi hayatını kaybetti, dokuz bin yüz on bir bina hasar gördü. Burdur depreminden yalnız on gün sonraydı."
+      ],
+      [
+        "1975-09-06",
+        "Altı Eylül bin dokuz yüz yetmiş beş günü, saat on iki yirmide, Diyarbakır'ın Lice ilçesinde altı virgül altı büyüklüğünde bir deprem oldu. İki bin üç yüz seksen beş kişi hayatını kaybetti, üç bin üç yüz yetmiş iki kişi yaralandı, sekiz bin yüz kırk dokuz bina hasar gördü."
+      ],
+      [
+        "1976-11-24",
+        "Yirmi dört Kasım bin dokuz yüz yetmiş altı günü, saat on dört yirmi ikide, Van'ın Çaldıran ve Muradiye ilçelerinde yedi virgül beş büyüklüğünde bir deprem oldu. Üç bin sekiz yüz kırk kişi hayatını kaybetti, dokuz bin iki yüz otuz iki bina hasar gördü. Çaldıran'daki evlerin yüzde doksan beşi yıkıldı."
+      ],
+      [
+        "1977-03-25",
+        "Yirmi beş Mart bin dokuz yüz yetmiş yedide Elazığ'ın Palu ilçesinde dört virgül dokuz büyüklüğünde bir deprem oldu. Otuz kişi hayatını kaybetti."
+      ],
+      [
+        "1983-07-05",
+        "Beş Temmuz bin dokuz yüz seksen üç günü, saat on beş sıfır birde, Çanakkale'nin Biga ilçesinde altı virgül bir büyüklüğünde bir deprem oldu. Üç kişi hayatını kaybetti, seksen beş bina hasar gördü."
+      ],
+      [
+        "1983-10-30",
+        "Otuz Ekim bin dokuz yüz seksen üç sabahı, saat yedi on ikide, Erzurum'un Horasan ve Narman ilçelerinde altı virgül dokuz büyüklüğünde bir deprem oldu. Bin yüz elli beş kişi hayatını kaybetti, üç bin iki yüz kırk bir bina hasar gördü."
+      ],
+      [
+        "1984-09-18",
+        "On sekiz Eylül bin dokuz yüz seksen dört günü, saat on beş yirmi altıda, Erzurum'un Olur ve Şenkaya ilçelerinde altı virgül dört büyüklüğünde bir deprem oldu. Üç kişi hayatını kaybetti, otuz sekiz kişi yaralandı, beş yüz yetmiş bina hasar gördü."
+      ]
+    ],
+    [
+      [
+        "1986-05-05",
+        "Beş Mayıs bin dokuz yüz seksen altı sabahı, saat altı otuz beşte, Malatya'nın Doğanşehir ilçesinde beş virgül dokuz büyüklüğünde bir deprem oldu. Yedi kişi hayatını kaybetti, sekiz yüz yirmi dört bina hasar gördü."
+      ],
+      [
+        "1986-06-06",
+        "Altı Haziran bin dokuz yüz seksen altı günü, saat on üç otuz dokuzda, Malatya'nın Doğanşehir ilçesinde beş virgül altı büyüklüğünde bir deprem oldu. Bir kişi hayatını kaybetti, bin yüz yetmiş dört bina hasar gördü. Aynı ilçe bir ay önce de sarsılmıştı."
+      ],
+      [
+        "1988-12-07",
+        "Yedi Aralık bin dokuz yüz seksen sekiz sabahı, saat dokuz kırk birde, Ermenistan'ın Spitak kentinde altı virgül dokuz büyüklüğünde bir deprem oldu. Asıl yıkım Ermenistan'daydı, orada yaklaşık yirmi beş bin kişi hayatını kaybetti. Kars tarafında dört kişi öldü, beş yüz kırk altı bina hasar gördü."
+      ],
+      [
+        "1995-10-01",
+        "Bir Ekim bin dokuz yüz doksan beş akşamı, saat on yedi elli yedide, Afyon'un Dinar ilçesinde altı virgül bir büyüklüğünde bir deprem oldu. Doksan kişi hayatını kaybetti, üç yüz kırk sekiz kişi yaralandı, on dört bin yüz elli altı bina hasar gördü."
+      ],
+      [
+        "1995-12-05",
+        "Beş Aralık bin dokuz yüz doksan beş akşamı, saat on sekiz kırk dokuzda, Bingöl'ün Kığı ilçesinde beş virgül yedi büyüklüğünde bir deprem oldu. Bir kişi hayatını kaybetti."
+      ],
+      [
+        "1996-08-14",
+        "On dört Ağustos bin dokuz yüz doksan altı gecesi, saat bir elli beşte, Çorum'un Mecitözü ilçesinde beş virgül altı büyüklüğünde bir deprem oldu. Bir kişi hayatını kaybetti, iki bin altı yüz altı bina hasar gördü."
+      ],
+      [
+        "1997-01-22",
+        "Yirmi iki Ocak bin dokuz yüz doksan yedi akşamı, saat on yedi elli yedide, Hatay'ın Antakya ilçesinde beş virgül dört büyüklüğünde bir deprem oldu. Bir kişi hayatını kaybetti, bin sekiz yüz kırk bir bina hasar gördü."
+      ],
+      [
+        "1998-06-27",
+        "Yirmi yedi Haziran bin dokuz yüz doksan sekiz günü, saat on altı elli beşte, Adana'nın Ceyhan ilçesinde altı virgül iki büyüklüğünde bir deprem oldu. Yüz kırk altı kişi hayatını kaybetti, bin beş yüz kişi yaralandı, otuz bir bin dört yüz altmış üç bina hasar gördü."
+      ],
+      [
+        "2000-06-06",
+        "Altı Haziran iki bin sabahı, saat beş kırk birde, Çankırı'nın Orta ilçesinde altı virgül bir büyüklüğünde bir deprem oldu. Bir kişi hayatını kaybetti, bin yedi yüz altmış altı bina hasar gördü."
+      ],
+      [
+        "2000-12-15",
+        "On beş Aralık iki bin akşamı, saat on sekiz kırk dörtte, Afyon'un Sultandağı ilçesinde beş virgül sekiz büyüklüğünde bir deprem oldu. Altı kişi hayatını kaybetti, kırk bir kişi yaralandı, beş yüz kırk yedi bina hasar gördü."
+      ],
+      [
+        "2002-02-03",
+        "Üç Şubat iki bin iki sabahı, saat dokuz on birde, Afyon'un Çay ve Sultandağı ilçelerinde altı virgül dört büyüklüğünde bir deprem oldu. Kırk dört kişi hayatını kaybetti, üç yüz on sekiz kişi yaralandı, altı yüz yirmi iki bina hasar gördü."
+      ],
+      [
+        "2003-01-27",
+        "Yirmi yedi Ocak iki bin üç sabahı, saat yedi yirmi altıda, Tunceli'nin Pülümür ilçesinde altı virgül iki büyüklüğünde bir deprem oldu. Bir kişi hayatını kaybetti, elli bina hasar gördü."
+      ]
+    ],
+    [
+      [
+        "2003-05-01",
+        "Bir Mayıs iki bin üç gecesi, saat üç yirmi yedide, Bingöl'de altı virgül dört büyüklüğünde bir deprem oldu. Yüz yetmiş altı kişi hayatını kaybetti, beş yüz yirmi bir kişi yaralandı, altı bin bina hasar gördü. Ölenlerden seksen dördü, Çeltiksuyu'ndaki yatılı okulun çöken yatakhanesindeydi."
+      ],
+      [
+        "2004-03-25",
+        "Yirmi beş Mart iki bin dört akşamı, saat yirmi bir otuzda, Erzurum'un Aşkale ilçesinde beş virgül altı büyüklüğünde bir deprem oldu. Dokuz kişi hayatını kaybetti, kırk altı kişi yaralandı, bin iki yüz seksen bina hasar gördü."
+      ],
+      [
+        "2004-07-02",
+        "İki Temmuz iki bin dört gecesi, saat bir otuzda, Ağrı'nın Doğubayazıt ilçesinde beş virgül bir büyüklüğünde bir deprem oldu. On yedi kişi hayatını kaybetti, yirmi bir kişi yaralandı, bin bina hasar gördü."
+      ],
+      [
+        "2004-08-11",
+        "On bir Ağustos iki bin dört akşamı, saat on sekiz kırk sekizde, Elazığ'ın Sivrice ilçesinde beş virgül dokuz büyüklüğünde bir deprem oldu. Bir kişi hayatını kaybetti, on bir kişi yaralandı."
+      ],
+      [
+        "2005-01-25",
+        "Yirmi beş Ocak iki bin beş akşamı, saat on sekiz kırk dörtte, Hakkâri'de beş virgül dokuz büyüklüğünde bir deprem oldu. İki kişi hayatını kaybetti, yirmi iki kişi yaralandı."
+      ],
+      [
+        "2005-10-21",
+        "Yirmi bir Ekim iki bin beş gecesi, saat sıfır kırkta, İzmir'in Sığacık Körfezi'nde beş virgül dokuz büyüklüğünde bir deprem oldu. Bir kişi hayatını kaybetti, on beş kişi yaralandı."
+      ],
+      [
+        "2010-03-08",
+        "Sekiz Mart iki bin on gecesi, saat dört otuz ikide, Elazığ'ın Karakoçan ilçesinde altı virgül bir büyüklüğünde bir deprem oldu. Kırk iki kişi hayatını kaybetti, yüz kişi yaralandı."
+      ],
+      [
+        "2011-05-19",
+        "On dokuz Mayıs iki bin on bir gecesi, saat yirmi üç on beşte, Kütahya'nın Simav ilçesinde beş virgül dokuz büyüklüğünde bir deprem oldu. Üç kişi hayatını kaybetti, yüz yirmi beş kişi yaralandı."
+      ],
+      [
+        "2011-11-09",
+        "Dokuz Kasım iki bin on bir akşamı, saat yirmi bir yirmi üçte, Van'ın Edremit ilçesinde beş virgül altı büyüklüğünde bir deprem oldu. Kırk kişi hayatını kaybetti. Yirmi üç Ekim'deki büyük depremin üzerinden on yedi gün geçmişti."
+      ],
+      [
+        "2019-09-26",
+        "Yirmi altı Eylül iki bin on dokuz günü, saat on üç elli dokuzda, İstanbul'un Silivri ilçesi açıklarında beş virgül yedi büyüklüğünde bir deprem oldu. Bir kişi hayatını kaybetti, otuz dört kişi yaralandı."
+      ],
+      [
+        "2020-02-23",
+        "Yirmi üç Şubat iki bin yirmi akşamı, saat on dokuzda, Van'ın Başkale ilçesinde, İran sınırında altı büyüklüğünde bir deprem oldu. On kişi hayatını kaybetti."
+      ],
+      [
+        "2020-06-14",
+        "On dört Haziran iki bin yirmi akşamı, saat on yedi yirmi dörtte, Bingöl'ün Karlıova ilçesinde beş virgül dokuz büyüklüğünde bir deprem oldu. Bir kişi hayatını kaybetti, otuz beş kişi yaralandı."
+      ],
+      [
+        "2022-11-23",
+        "Yirmi üç Kasım iki bin yirmi iki gecesi, saat dört sıfır sekizde, Düzce'nin Gölyaka ilçesinde altı virgül bir büyüklüğünde bir deprem oldu. İki kişi hayatını kaybetti, altmış üç kişi yaralandı. Düzce, bin dokuz yüz doksan dokuzdan yirmi üç yıl sonra yeniden sarsılmıştı."
+      ]
+    ],
+    [
+      [
+        "2023-02-20",
+        "Yirmi Şubat iki bin yirmi üç akşamı, saat yirmi sıfır dörtte, Hatay'da altı virgül üç büyüklüğünde bir deprem oldu. Altı kişi hayatını kaybetti, yedi yüz altmış dört kişi yaralandı. Altı Şubat depremlerinin üzerinden iki hafta geçmişti."
+      ],
+      [
+        "2023-02-27",
+        "Yirmi yedi Şubat iki bin yirmi üç günü, saat on iki sıfır dörtte, Malatya'nın Yeşilyurt ilçesinde beş virgül iki büyüklüğünde bir deprem oldu. İki kişi hayatını kaybetti, iki yüz altmış kişi yaralandı. Altı Şubat depremlerinin üzerinden üç hafta geçmişti."
+      ],
+      [
+        "2025-06-03",
+        "Üç Haziran iki bin yirmi beş gecesi, saat iki on yedide, Muğla'nın Marmaris ilçesi açıklarında beş virgül sekiz büyüklüğünde bir deprem oldu. Bir kişi hayatını kaybetti."
+      ],
+      [
+        "2025-08-10",
+        "On Ağustos iki bin yirmi beş akşamı, saat on dokuz elli üçte, Balıkesir'in Sındırgı ilçesinde altı virgül bir büyüklüğünde bir deprem oldu. Bir kişi hayatını kaybetti, elli iki kişi yaralandı."
+      ]
+    ]
+  ]
+}
