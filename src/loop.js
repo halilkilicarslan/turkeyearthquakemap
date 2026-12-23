@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { $, clamp, easeInOut, reducedMotion, smoothstep } from './utils.js';
 import { S_WAVE_SPEED, xToLon, zToLat } from './geo.js';
-import { state } from './state.js';
+import { isTour, state } from './state.js';
 import { EARTHQUAKES, isMajor } from './content/earthquakes.js';
 import { PATCHES, patchAt, tileAt } from './scene/height.js';
 import { camera, controls, renderer, scene, uniforms } from './scene/scene.js';
@@ -28,7 +28,10 @@ let patchCooldown = 0;
 
 export function step(delta) {
   $('izle').hidden = state.mode !== 'overview';
-  $('olcek').hidden = state.mode !== 'overview' && state.mode !== 'place';
+  const onTour = isTour();
+  $('olcek').hidden = (state.mode !== 'overview' && state.mode !== 'place') || (onTour && !state.hazardOn);
+  $('yillar').hidden = $('zaman').hidden = onTour;
+  $('duraklar').hidden = !onTour;
   uniforms.uZ.value += delta;
   state.fadeIn = Math.min(1, state.fadeIn + delta / 1.6);
   uniforms.uFade.value = smoothstep(state.fadeIn);

@@ -1,10 +1,10 @@
 // Text of every screen, compared with the files in snapshots/.
 // After an intended change run `npm run test:update` and review the difference in the pull request.
 import { expect, test } from '@playwright/test';
-import { expectNoErrors, openAtlas, press, settle, steps, visibleText } from './helpers.js';
+import { expectNoErrors, openMap, press, settle, steps, visibleText } from './helpers.js';
 
 test('earthquake cards', async ({ page }) => {
-  const errors = await openAtlas(page);
+  const errors = await openMap(page);
   await page.evaluate(() => (__test.state.detailsOpen = true));
   // The cards of the others follow the same pattern, a few of them are enough.
   const ids = await page.evaluate(() =>
@@ -27,7 +27,7 @@ test('earthquake cards', async ({ page }) => {
 });
 
 test('places', async ({ page }) => {
-  const errors = await openAtlas(page);
+  const errors = await openMap(page);
   const text = [];
   for (const name of ['İstanbul', 'Erzincan', 'Hatay', 'Konya', 'Tuzla', 'Antakya']) {
     await page.evaluate((query) => {
@@ -42,7 +42,7 @@ test('places', async ({ page }) => {
 });
 
 test('other views', async ({ page }) => {
-  const errors = await openAtlas(page);
+  const errors = await openMap(page);
   await page.evaluate(() => (__test.state.detailsOpen = true));
   const text = [];
   const add = async (title) => text.push(`## ${title}\n${await visibleText(page)}`);
@@ -73,7 +73,7 @@ test('other views', async ({ page }) => {
 });
 
 test('film captions and end card', async ({ page }) => {
-  await openAtlas(page);
+  await openMap(page);
   const length = await page.evaluate(() => __test.startFilm().then(() => +document.getElementById('f-sur').max));
   const lines = [];
   for (let second = 0.05; second < length; second += 0.5) {
@@ -100,7 +100,7 @@ test('film captions and end card', async ({ page }) => {
 });
 
 test('methods and sources', async ({ page }) => {
-  await openAtlas(page);
+  await openMap(page);
   await press(page, '#b-yontem');
   const text = await page.evaluate(() =>
     [...document.querySelectorAll('#yontem h2, #yontem h3, #yontem p')]

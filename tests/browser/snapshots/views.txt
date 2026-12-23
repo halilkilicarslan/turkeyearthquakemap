@@ -29,49 +29,73 @@ play: Yeniden izle
 speed: 18×
 
 ## Terrain 1
-path: Türkiye | / | Arazi | / | İstanbul
-card: İstanbul | Ana fay kentin güneyinde, Marmara'nın altından geçiyor. Bu parça 1766'dan beri sessiz. | İstanbul | İzmit | Maraş | Hatay | Erzincan | Elazığ | Van | İzmir | Gerede | Yedisu | Tuz Gölü | Denizli
+path: Türkiye | / | İstanbul
+card: İstanbul | Ana fay kentin güneyinde, Marmara'nın altından geçiyor. Bu parça 1766'dan beri sessiz. | Önceki | Sonraki durak
+counter: Kuzey Anadolu Fayı
+detail: 1. durak, toplam 12
 
 ## Terrain 2
-path: Türkiye | / | Arazi | / | İzmit
-card: İzmit | Körfez ile Sapanca Gölü fay boyunca diziliyor. | İstanbul | İzmit | Maraş | Hatay | Erzincan | Elazığ | Van | İzmir | Gerede | Yedisu | Tuz Gölü | Denizli
+path: Türkiye | / | İzmit
+card: İzmit | Körfez ile Sapanca Gölü fay boyunca diziliyor. | Önceki | Sonraki durak
+counter: Kuzey Anadolu Fayı
+detail: 2. durak, toplam 12
 
 ## Terrain 3
-path: Türkiye | / | Arazi | / | Maraş
-card: Maraş | 2023'teki ilk kırılma bu bölgede, Narlı yakınında başladı. | İstanbul | İzmit | Maraş | Hatay | Erzincan | Elazığ | Van | İzmir | Gerede | Yedisu | Tuz Gölü | Denizli
+path: Türkiye | / | Gerede
+card: Gerede | Fay, Bolu'dan Gerede'ye ve doğusuna uzanan vadileri izliyor. 1944'te burada 180 kilometrelik bir kırık oluştu. | Önceki | Sonraki durak
+counter: Kuzey Anadolu Fayı
+detail: 3. durak, toplam 12
 
 ## Terrain 4
-path: Türkiye | / | Arazi | / | Hatay
-card: Hatay | Amanos Dağları'nın eteğindeki uzun çukur fay boyunca uzanıyor. | İstanbul | İzmit | Maraş | Hatay | Erzincan | Elazığ | Van | İzmir | Gerede | Yedisu | Tuz Gölü | Denizli
+path: Türkiye | / | Erzincan
+card: Erzincan | Ova, fayın açtığı bir çöküntü. | Önceki | Sonraki durak
+counter: Kuzey Anadolu Fayı
+detail: 4. durak, toplam 12
 
 ## Terrain 5
-path: Türkiye | / | Arazi | / | Erzincan
-card: Erzincan | Ova, fayın açtığı bir çöküntü. | İstanbul | İzmit | Maraş | Hatay | Erzincan | Elazığ | Van | İzmir | Gerede | Yedisu | Tuz Gölü | Denizli
+path: Türkiye | / | Yedisu
+card: Yedisu | Erzincan ile Karlıova arasındaki bu bölüm 1784'ten beri kırılmadı. 1939'da başlayan zincirin dışında kaldı. | Önceki | Sonraki durak
+counter: Kuzey Anadolu Fayı
+detail: 5. durak, toplam 12
 
 ## Terrain 6
-path: Türkiye | / | Arazi | / | Elazığ
-card: Elazığ | Hazar Gölü fayın üstündeki bir çöküntüde. | İstanbul | İzmit | Maraş | Hatay | Erzincan | Elazığ | Van | İzmir | Gerede | Yedisu | Tuz Gölü | Denizli
+path: Türkiye | / | Elazığ
+card: Elazığ | Hazar Gölü fayın üstündeki bir çöküntüde. | Önceki | Sonraki durak
+counter: Doğu Anadolu Fayı
+detail: 6. durak, toplam 12
 
 ## Terrain 7
-path: Türkiye | / | Arazi | / | Van
-card: Van | 2011'de kırılan fay gölün doğusunda. Kayma yüzeye çıkmadı. | İstanbul | İzmit | Maraş | Hatay | Erzincan | Elazığ | Van | İzmir | Gerede | Yedisu | Tuz Gölü | Denizli
+path: Türkiye | / | Maraş
+card: Maraş | 2023'teki ilk kırılma bu bölgede, Narlı yakınında başladı. | Önceki | Sonraki durak
+counter: Doğu Anadolu Fayı
+detail: 7. durak, toplam 12
 
 ## Terrain 8
-path: Türkiye | / | Arazi | / | İzmir
-card: İzmir | Körfezin ucundaki yumuşak zemin, uzaktaki depremin sarsıntısını da büyütür. | İstanbul | İzmit | Maraş | Hatay | Erzincan | Elazığ | Van | İzmir | Gerede | Yedisu | Tuz Gölü | Denizli
+path: Türkiye | / | Hatay
+card: Hatay | Amanos Dağları'nın eteğindeki uzun çukur fay boyunca uzanıyor. | Önceki | Sonraki durak
+counter: Doğu Anadolu Fayı
+detail: 8. durak, toplam 12
 
 ## Terrain 9
-path: Türkiye | / | Arazi | / | Gerede
-card: Gerede | Fay, Bolu'dan Gerede'ye ve doğusuna uzanan vadileri izliyor. 1944'te burada 180 kilometrelik bir kırık oluştu. | İstanbul | İzmit | Maraş | Hatay | Erzincan | Elazığ | Van | İzmir | Gerede | Yedisu | Tuz Gölü | Denizli
+path: Türkiye | / | Van
+card: Van | 2011'de kırılan fay gölün doğusunda. Kayma yüzeye çıkmadı. | Önceki | Sonraki durak
+counter: Öteki faylar
+detail: 9. durak, toplam 12
 
 ## Terrain 10
-path: Türkiye | / | Arazi | / | Yedisu
-card: Yedisu | Erzincan ile Karlıova arasındaki bu bölüm 1784'ten beri kırılmadı. 1939'da başlayan zincirin dışında kaldı. | İstanbul | İzmit | Maraş | Hatay | Erzincan | Elazığ | Van | İzmir | Gerede | Yedisu | Tuz Gölü | Denizli
+path: Türkiye | / | Tuz Gölü
+card: Tuz Gölü | Gölün doğusunu düz bir fay sınırlıyor. İncelenen bir bölümünde büyük depremlerin arası on bin yılı buluyor. Bu, tehlike olmadığı anlamına gelmez. | Önceki | Sonraki durak
+counter: Öteki faylar
+detail: 10. durak, toplam 12
 
 ## Terrain 11
-path: Türkiye | / | Arazi | / | Tuz Gölü
-card: Tuz Gölü | Gölün doğusunu düz bir fay sınırlıyor. İncelenen bir bölümünde büyük depremlerin arası on bin yılı buluyor. Bu, tehlike olmadığı anlamına gelmez. | İstanbul | İzmit | Maraş | Hatay | Erzincan | Elazığ | Van | İzmir | Gerede | Yedisu | Tuz Gölü | Denizli
+path: Türkiye | / | Denizli
+card: Denizli | Pamukkale'nin travertenleri ve Hierapolis, ovanın kenarındaki fayın üzerinde. Antik kent MS 60'taki depremde ağır hasar gördü. | Önceki | Sonraki durak
+counter: Öteki faylar
+detail: 11. durak, toplam 12
 
 ## Terrain 12
-path: Türkiye | / | Arazi | / | Denizli
-card: Denizli | Pamukkale'nin travertenleri ve Hierapolis, ovanın kenarındaki fayın üzerinde. Antik kent MS 60'taki depremde ağır hasar gördü. | İstanbul | İzmit | Maraş | Hatay | Erzincan | Elazığ | Van | İzmir | Gerede | Yedisu | Tuz Gölü | Denizli
+path: Türkiye | / | İzmir
+card: İzmir | Körfezin ucundaki yumuşak zemin, uzaktaki depremin sarsıntısını da büyütür. | Önceki | Sonraki durak
+counter: Öteki faylar
+detail: 12. durak, toplam 12

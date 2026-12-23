@@ -11,6 +11,7 @@ export const state = {
   depthTarget: 0,
   hazardLevel: 0,
   hazardOn: true,
+  hazardBefore: null,
   customRuptures: null,
   flight: null,
   waited: 0,
@@ -35,3 +36,6 @@ export const state = {
   soundDeclined: false,
   filmJustPaused: false,
 };
+
+/** On the tour of the terrain, not at a place that was searched or clicked. */
+export const isTour = () => state.mode === 'place' && !state.place;

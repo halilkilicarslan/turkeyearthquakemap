@@ -1,7 +1,9 @@
 // Counter and chart at the bottom.
 import { $, clamp, formatNumber } from '../utils.js';
 import { S_WAVE_SPEED } from '../geo.js';
-import { state } from '../state.js';
+import { isTour, state } from '../state.js';
+import { TERRAIN_STOPS } from '../content/terrain-stops.js';
+import { terrainStop } from '../modes/terrain.js';
 import { EARTHQUAKES, TOTAL_DEATHS } from '../content/earthquakes.js';
 import { uniforms } from '../scene/scene.js';
 import { catalogMagnitudes, catalogYears } from '../scene/catalog.js';
@@ -123,6 +125,9 @@ export function updateTimeline() {
       context.fillStyle = quarter <= year ? '#ff8a45' : 'rgba(255,255,255,.28)';
       context.fillRect(x, height - 10 - barHeight, Math.max(1.4, (width - 18) / 147 - 1), barHeight);
     });
+  } else if (isTour()) {
+    title = TERRAIN_STOPS[terrainStop].fault;
+    subtitle = `${terrainStop + 1}. durak, toplam ${TERRAIN_STOPS.length}`;
   } else if (state.mode === 'place') {
     title = '';
     subtitle = '';

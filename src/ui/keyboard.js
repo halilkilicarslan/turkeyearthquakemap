@@ -1,8 +1,9 @@
 // Keyboard shortcuts.
 import { $, clamp } from '../utils.js';
-import { state } from '../state.js';
+import { isTour, state } from '../state.js';
 import { EARTHQUAKES } from '../content/earthquakes.js';
 import { showOverview } from '../modes/overview.js';
+import { showTerrainStop, terrainStop } from '../modes/terrain.js';
 import { showEarthquake } from '../modes/earthquake.js';
 import { setCleanView } from './controls.js';
 import { CHAPTERS } from '../content/film.js';
@@ -34,7 +35,10 @@ addEventListener('keydown', (event) => {
     }
     return;
   }
-  if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+  if (isTour() && (event.key === 'ArrowRight' || event.key === 'ArrowLeft')) {
+    showTerrainStop(terrainStop + (event.key === 'ArrowRight' ? 1 : -1));
+    event.preventDefault();
+  } else if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
     const shown = EARTHQUAKES.map((quake, i) => (quake.isFollowUp ? -1 : i)).filter((i) => i >= 0),
       current =
         state.mode === 'earthquake'

@@ -68,6 +68,7 @@ self.__test = {
     state.fadeIn = 1;
   },
   finishHazardFade() {
-    state.hazardLevel = state.hazardOn && state.mode === 'overview' ? 1 : state.mode === 'place' ? 0.55 : 0;
+    state.hazardLevel =
+      state.hazardOn && state.mode === 'overview' ? 1 : state.hazardOn && state.mode === 'place' ? 0.55 : 0;
   },
 };
