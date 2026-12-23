@@ -69,6 +69,18 @@ npm run build    # yayın derlemesi
 npm run data:hazard  # tehlike verisini kaynağından indirir ve haritaya işler
 ```
 
+## Kod düzeni
+
+| Klasör         | İçerik                                                                  |
+| -------------- | ----------------------------------------------------------------------- |
+| `src/content/` | Depremler, şehirler, film metni ve arazi durakları. Yazı burada değişir |
+| `src/scene/`   | three.js sahnesi: harita, faylar, kırıklar, ışıklar, artçılar           |
+| `src/modes/`   | Ekranlar: genel bakış, deprem, derinlik, tetikleme, fayın üstü, il      |
+| `src/ui/`      | Etiketler, grafik, düğmeler, arama, fare ve klavye                      |
+| `src/film/`    | Film ve ses                                                             |
+| `src/state.js` | Birden çok modülün değiştirdiği durum                                   |
+| `src/app.js`   | Başlangıç. Buradaki import sırası sahnenin kuruluş sırasıdır            |
+
 ## Yapay zekâ ile yazılan katkılar
 
 Kabul edilir. Ne gönderdiğini anladığından ve verileri kaynağından doğruladığından emin ol, kullandığını PR'da belirt.
