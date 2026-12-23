@@ -3,7 +3,16 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { CLOSEUPS, CLOSEUP_NAMES, EARTHQUAKES } from '../../src/content/earthquakes.js';
-import { CAMERA_KEYS, CAPTIONS, CHAPTERS, FILM_LENGTH, NARRATION_CUES } from '../../src/content/film.js';
+import {
+  CAMERA_KEYS,
+  CAPTIONS,
+  CHAPTERS,
+  FILM_LENGTH,
+  FILM_MARKS,
+  NARRATION_CUES,
+  OPENING_NAMES,
+  OPENING_PLATES,
+} from '../../src/content/film.js';
 import { distanceKm, insideMap } from './helpers.mjs';
 
 const ruptures = JSON.parse(readFileSync('public/data/ruptures.json', 'utf8'));
@@ -84,6 +93,11 @@ test('film: captions and narration do not overlap', () => {
     const next = NARRATION_CUES[index + 1]?.[0] ?? FILM_LENGTH;
     assert.ok(start + duration <= next, `narration at ${start} runs into the next one`);
   });
+});
+
+test('film: the names of the opening leave before the cities appear', () => {
+  for (const [name, , , start, end] of [...OPENING_NAMES, ...OPENING_PLATES])
+    assert.ok(start < end && end + 0.9 <= FILM_MARKS.opening + 1e-9, name);
 });
 
 test('film: numbers in the captions match the earthquake cards', () => {

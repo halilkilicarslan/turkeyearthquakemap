@@ -1236,6 +1236,25 @@ label.ck input {
   color: var(--sec);
   font-size: 15px;
 }
+#etiket .buyuk {
+  font-size: 25px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+@media (max-width: 700px) {
+  #etiket .buyuk {
+    font-size: 17px;
+  }
+}
+#etiket .deniz {
+  color: #a9dcf0;
+  font-style: italic;
+  font-weight: 500;
+}
+#etiket .levha {
+  color: #fff1dc;
+  font-weight: 700;
+}
 #ipucu {
   position: absolute;
   left: 0;

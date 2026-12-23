@@ -14,7 +14,8 @@ import { patchListeners } from '../scene/patches.js';
 import { DEPTH_MARKS } from '../scene/depth-frame.js';
 import { stationMarker } from '../scene/station-marker.js';
 import { OVERVIEW_END } from '../modes/overview.js';
-import { FILM_MARKS } from '../content/film.js';
+import { FILM_MARKS, OPENING_NAMES } from '../content/film.js';
+import { plates } from '../scene/plates.js';
 import { filmLosses, filmTime } from '../film/film.js';
 
 const labelLayer = $('etiket');
@@ -65,6 +66,18 @@ const faultLabels = [
   createLabel(name, 'n', new THREE.Vector3(lonToX(lon), groundY(lon, lat) + 0.03, latToZ(lat))),
 );
 
+/* Large names in the opening of the film: seas, continents, plates */
+const openingLabels = [
+  ...OPENING_NAMES.map(([name, lon, lat, start, end, style]) => ({
+    ...createLabel(name, 'buyuk ' + style, new THREE.Vector3(lonToX(lon), 0.05, latToZ(lat))),
+    opacity: () => clamp((filmTime - start) / 0.7) * clamp((end - filmTime) / 0.5),
+  })),
+  ...plates.map((plate) => ({
+    ...createLabel(plate.name, 'buyuk levha', plate.position),
+    opacity: () => plate.opacity,
+  })),
+];
+
 export const stationLabel = createLabel('', 'f', stationMarker.position);
 
 stationLabel.width = 0;
@@ -93,6 +106,7 @@ export const allLabels = [
   ...lossLabels,
   ...gapLabels,
   ...faultLabels,
+  ...openingLabels,
   ...districtLabels,
 ];
 
@@ -105,12 +119,13 @@ export function updateLabels() {
     const box = card.getBoundingClientRect();
     taken.push([box.left, box.top, box.right, box.bottom]);
   }
-  const placeLabel = (label, visible, width, centred = 1, offsetY = 0) => {
+  const placeLabel = (label, visible, width, centred = 1, offsetY = 0, keepInside = false) => {
     if (visible) {
       scratch.copy(label.position).project(camera);
       const screenX = ((scratch.x + 1) / 2) * state.width,
         y = ((1 - scratch.y) / 2) * state.height + offsetY,
-        x = centred ? screenX - width / 2 : screenX + 7;
+        wanted = centred ? screenX - width / 2 : screenX + 7,
+        x = keepInside ? clamp(wanted, 8, state.width - width - 8) : wanted;
       visible = scratch.z < 1 && x > 4 && x + width < state.width - 4 && y > 10 && y < state.height - 12;
       if (visible)
         for (const box of taken)
@@ -126,6 +141,12 @@ export function updateLabels() {
     const display = visible ? '' : 'none';
     if (label.element.style.display !== display) label.element.style.display = display;
   };
+  const isOpening = state.mode === 'film' && filmTime < FILM_MARKS.opening;
+  for (const label of openingLabels) {
+    const opacity = isOpening ? label.opacity() : 0;
+    placeLabel(label, opacity > 0, label.text.length * (state.width < 700 ? 9.5 : 15), 1, 0, true);
+    if (opacity > 0) label.element.style.opacity = opacity.toFixed(2);
+  }
   const losses =
     state.mode === 'film'
       ? filmLosses.filter(({ progress }) => progress > 0.15)
@@ -258,12 +279,15 @@ export function updateLabels() {
     placeLabel(
       label,
       (state.mode !== 'place' || !state.place) &&
+        !isOpening &&
         i < maxCities &&
         !losses.some(({ cluster }) => cluster.name === label.text),
       label.text.length * 7.5 + (badgeText ? 42 : 0),
     );
   });
-  seaLabels.forEach((label) => placeLabel(label, distance > 9 && state.depthView < 0.4, label.text.length * 7));
+  seaLabels.forEach((label) =>
+    placeLabel(label, distance > 9 && state.depthView < 0.4 && !isOpening, label.text.length * 7),
+  );
   waterLabels.forEach((label) =>
     placeLabel(
       label,

@@ -240,6 +240,25 @@ test('the method dialog opens at the top and closes with escape', async ({ page 
   await expect(dialog).toBeHidden();
 });
 
+test('the film opens with the three plates, without cities and faults', async ({ page }) => {
+  const errors = await openAtlas(page);
+  await page.evaluate(() => __test.startFilm());
+  await page.evaluate(() => __test.pauseFilm(true));
+  const shown = async (second) => {
+    await page.evaluate((time) => __test.seekFilm(time), second);
+    await steps(page, 3);
+    return page.evaluate(() =>
+      [...document.querySelectorAll('#etiket span')]
+        .filter((label) => label.style.display !== 'none' && label.textContent)
+        .map((label) => label.textContent),
+    );
+  };
+  expect(await shown(12)).toEqual(['Karadeniz', 'Ege Denizi', 'Akdeniz']);
+  expect((await shown(31.5)).sort()).toEqual(['Afrika levhası', 'Anadolu', 'Arabistan levhası', 'Avrasya levhası']);
+  expect(await shown(45)).toContain('Ankara');
+  expectNoErrors(errors);
+});
+
 test('the film can be paused, skipped and left', async ({ page }) => {
   const errors = await openAtlas(page);
   await page.evaluate(() => __test.startFilm());
@@ -251,7 +270,7 @@ test('the film can be paused, skipped and left', async ({ page }) => {
   await steps(page, 10);
   expect(await time()).toBe(stopped);
   await page.keyboard.press('ArrowRight');
-  expect(await time()).toBeCloseTo(20.2);
+  expect(await time()).toBeCloseTo(33.5);
   await page.keyboard.press('Escape');
   expect(await mode(page)).toBe('overview');
   expectNoErrors(errors);
@@ -292,6 +311,6 @@ test('production build: loads, plays the film and has no test access', async ({ 
   await expect(page.locator('#yuk')).toHaveCount(0, { timeout: 60_000 });
   expect(await page.evaluate(() => '__test' in self)).toBe(false);
   await page.locator('#izle').click();
-  await expect(page.locator('#fm')).toContainText('Arabistan levhası', { timeout: 60_000 });
+  await expect(page.locator('#fm')).toContainText('Türkiye, Asya', { timeout: 60_000 });
   expectNoErrors(errors);
 });

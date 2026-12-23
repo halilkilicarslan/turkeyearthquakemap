@@ -32,10 +32,11 @@ const SCENES = {
   'terrain-hatay': `await __test.showTerrainStop(3);`,
   'close-van': `__test.showOverview(false, 0); __test.flyTo(42.9, 38.6, 2.2, .9, .1, 0);`,
   'close-erciyes': `__test.showOverview(false, 0); __test.flyTo(35.3, 38.55, .9, 1.05, .2, 0);`,
-  'film-1939': film(41),
-  'film-1999': film(76),
-  'film-2023': film(107),
-  'film-marmara': film(145),
+  'film-opening': film(32),
+  'film-1939': film(73.5),
+  'film-1999': film(154.5),
+  'film-2023': film(245),
+  'film-marmara': film(271),
 };
 
 rmSync(OUT, { recursive: true, force: true });

@@ -1,4 +1,4 @@
-// The film: one camera, four minutes, cut to the narration. Everything depends on filmTime only, so it can be scrubbed.
+// The film: one camera, four and a half minutes, cut to the narration. Everything depends on filmTime only, so it can be scrubbed.
 import * as THREE from 'three';
 import { $, clamp, easeInOut, formatNumber, isPhone, reducedMotion, smoothstep } from '../utils.js';
 import { latToZ, lonToX } from '../geo.js';
@@ -9,6 +9,7 @@ import { groundY, patchAt } from '../scene/height.js';
 import { camera, controls, uniforms } from '../scene/scene.js';
 import { loadPatch } from '../scene/patches.js';
 import { faultUniforms } from '../scene/faults.js';
+import { hidePlates, updatePlates } from '../scene/plates.js';
 import { showOverview } from '../modes/overview.js';
 import { crossfade } from '../ui/panel.js';
 import { resetView } from '../modes/reset.js';
@@ -196,6 +197,7 @@ export function updateFilm(delta) {
         : from[1] + ((to[1] - from[1]) * (time - from[0])) / (to[0] - from[0]);
   }
   faultUniforms.uF.value = time > FILM_MARKS.marmara ? marmaraFault : -1;
+  updatePlates(time);
   /* captions */
   let index = CAPTIONS.findIndex((caption) => filmTime >= caption[0] && filmTime < caption[1]);
   if (filmTime >= FILM_LENGTH) index = CAPTIONS.length - 1;
@@ -293,6 +295,7 @@ export function closeFilm() {
   document.body.classList.remove('film');
   $('film').hidden = $('son').hidden = true;
   faultUniforms.uF.value = -1;
+  hidePlates();
   filmFreeLook = false;
   filmReturn = null;
   filmQuake = -1;
