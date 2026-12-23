@@ -20,12 +20,12 @@ import { settleOnGround, settledGeometries } from './patches.js';
 
 const RIBBON_VERTEX = `attribute vec2 aN;attribute float aS,aY;uniform float uW;varying float vS,vY;void main(){vS=aS;vY=aY;vec3 p=position;p.xz+=aN*aY*uW;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`;
 
-const RIBBON_FRAGMENT = `uniform float uE,uOf,uSec,uU,uZ,uW,uKor;varying float vS,vY;${NOISE_GLSL}void main(){float yas=uE-uOf-abs(vS)/${RUPTURE_SPEED}.;if(yas<0.)discard;
+const RIBBON_FRAGMENT = `uniform float uE,uDelay,uSelected,uU,uZ,uW,uBlind;varying float vS,vY;${NOISE_GLSL}void main(){float yas=uE-uDelay-abs(vS)/${RUPTURE_SPEED}.;if(yas<0.)discard;
  float w=uW*100.,s=vS/w,sc=exp(-yas/10.),yy=vY+(fb(vec2(s*1.3,3.))-.5)*.34+(gu(vec2(s*6.5,9.))-.5)*.09,y=abs(yy);
- if(uKor>.5){float yk=abs(vY),f=abs(fract(s/2.3)-.5),t=(1.-smoothstep(.28,.36,f))*(1.-smoothstep(.30,.38,yk)),n=.8+.2*sin(s*1.6-uZ*1.5),h=exp(-yk*yk*5.)*(.26+.75*sc);
-  vec3 c=mix(vec3(1.,.74,.42),vec3(1.,.95,.78),clamp(sc*1.2,0.,1.))*t*n*(1.+sc*.4)+vec3(1.,.27,.07)*h;float g=mix(.6,1.,uSec);gl_FragColor=vec4(c*g,clamp(t+h*.45,0.,1.)*g);return;}
+ if(uBlind>.5){float yk=abs(vY),f=abs(fract(s/2.3)-.5),t=(1.-smoothstep(.28,.36,f))*(1.-smoothstep(.30,.38,yk)),n=.8+.2*sin(s*1.6-uZ*1.5),h=exp(-yk*yk*5.)*(.26+.75*sc);
+  vec3 c=mix(vec3(1.,.74,.42),vec3(1.,.95,.78),clamp(sc*1.2,0.,1.))*t*n*(1.+sc*.4)+vec3(1.,.27,.07)*h;float g=mix(.6,1.,uSelected);gl_FragColor=vec4(c*g,clamp(t+h*.45,0.,1.)*g);return;}
  float en=(.075+.17*fb(vec2(s*1.9,21.)))*(1.+1.5*sc),ic=1.-smoothstep(en*.45,en*.75,y),ke=1.-smoothstep(en,en+.07,y);
- float ak=.72+.28*sin(s*2.6-uZ*1.7+fb(vec2(s*.8,uZ*.25))*6.),g=mix(.60,1.,uSec);
+ float ak=.72+.28*sin(s*2.6-uZ*1.7+fb(vec2(s*.8,uZ*.25))*6.),g=mix(.60,1.,uSelected);
  /* ana çatlaktan ayrılan ince kollar */
  float kol=fract(s*.62+yy*1.15+fb(vec2(s*.5,40.))*.9),kl_=(1.-smoothstep(.0,.055*(1.-y*.8),abs(kol-.5)))*smoothstep(.86,.18,y)*step(.42,gu(vec2(floor(s*.62+yy*1.15+fb(vec2(s*.5,40.))*.9),7.)))*smoothstep(0.,7.,yas);
  float ha=exp(-y*y*7.)*(.20+.9*sc)+exp(-y*y*2.2)*.28*sc;
@@ -35,93 +35,98 @@ const RIBBON_FRAGMENT = `uniform float uE,uOf,uSec,uU,uZ,uW,uKor;varying float v
 
 const CURTAIN_VERTEX = `attribute float aS,aY;varying float vS,vY;void main(){vS=aS;vY=aY;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
 
-const CURTAIN_FRAGMENT = `uniform float uE,uOf,uSec,uU,uZ;uniform vec2 uDer;varying float vS,vY;${NOISE_GLSL}float iz(float v,float a){float f=abs(fract(v/a-.5)-.5)/fwidth(v/a);return 1.-min(f,1.);}
- void main(){float r0=length(vec2(vS,(vY-mix(uDer.x,uDer.y,.61))*1.2)),yas=uE-uOf-r0/${RUPTURE_SPEED}.;if(yas<0.)discard;float s=exp(-yas/8.),d=fb(vec2(vS*.055+3.,vY*.16)),pa=smoothstep(.36,.72,d),al=(1.-smoothstep(uDer.y-5.,uDer.y,vY+d*3.-1.5))*(uDer.x>0.?smoothstep(uDer.x-1.5,uDer.x+1.5,vY+d*2.-1.):1.),cz=smoothstep(.55,.95,gu(vec2(vS*.05,vY*3.1)))*.16;
+const CURTAIN_FRAGMENT = `uniform float uE,uDelay,uSelected,uU,uZ;uniform vec2 uDepthRange;varying float vS,vY;${NOISE_GLSL}float iz(float v,float a){float f=abs(fract(v/a-.5)-.5)/fwidth(v/a);return 1.-min(f,1.);}
+ void main(){float r0=length(vec2(vS,(vY-mix(uDepthRange.x,uDepthRange.y,.61))*1.2)),yas=uE-uDelay-r0/${RUPTURE_SPEED}.;if(yas<0.)discard;float s=exp(-yas/8.),d=fb(vec2(vS*.055+3.,vY*.16)),pa=smoothstep(.36,.72,d),al=(1.-smoothstep(uDepthRange.y-5.,uDepthRange.y,vY+d*3.-1.5))*(uDepthRange.x>0.?smoothstep(uDepthRange.x-1.5,uDepthRange.x+1.5,vY+d*2.-1.):1.),cz=smoothstep(.55,.95,gu(vec2(vS*.05,vY*3.1)))*.16;
  float ha=exp(-pow((yas-1.2)/1.6,2.));vec3 k=mix(vec3(.50,.08,.03),vec3(1.,.55,.20),pa)+vec3(1.,.82,.5)*(s*.9+ha*.8)+cz;
- gl_FragColor=vec4(k,uU*al*(.20+.42*pa+.5*s+.4*ha+cz+iz(vY,6.)*.10)*mix(.5,1.,uSec));}`;
+ gl_FragColor=vec4(k,uU*al*(.20+.42*pa+.5*s+.4*ha+cz+iz(vY,6.)*.10)*mix(.5,1.,uSelected));}`;
 
-export function createRibbon(p) {
-  const n = p.length,
-    V = [],
-    N = [],
-    K = [],
-    I = [];
-  p.forEach((a, i) => {
-    const q = p[Math.max(0, i - 2)],
-      r = p[Math.min(n - 1, i + 2)],
-      dx = (r[0] - q[0]) * LON_SCALE,
-      dz = -(r[1] - q[1]) * LAT_SCALE,
-      l = Math.hypot(dx, dz) || 1;
-    for (const y of [-1, 1]) {
-      V.push(lonToX(a[0]), groundY(...a) + 0.018, latToZ(a[1]));
-      N.push(-dz / l, dx / l);
-      K.push(y);
+export function createRibbon(line) {
+  const count = line.length,
+    positions = [],
+    normals = [],
+    sides = [],
+    indices = [];
+  line.forEach((point, i) => {
+    const before = line[Math.max(0, i - 2)],
+      after = line[Math.min(count - 1, i + 2)],
+      dx = (after[0] - before[0]) * LON_SCALE,
+      dz = -(after[1] - before[1]) * LAT_SCALE,
+      length = Math.hypot(dx, dz) || 1;
+    for (const side of [-1, 1]) {
+      positions.push(lonToX(point[0]), groundY(...point) + 0.018, latToZ(point[1]));
+      normals.push(-dz / length, dx / length);
+      sides.push(side);
     }
-    if (i) I.push(2 * i - 2, 2 * i - 1, 2 * i, 2 * i - 1, 2 * i + 1, 2 * i);
+    if (i) indices.push(2 * i - 2, 2 * i - 1, 2 * i, 2 * i - 1, 2 * i + 1, 2 * i);
   });
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', floatAttribute(V, 3));
-  g.setAttribute('aN', floatAttribute(N, 2));
-  g.setAttribute('aY', floatAttribute(K, 1));
-  g.setIndex(I);
-  return g;
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', floatAttribute(positions, 3));
+  geometry.setAttribute('aN', floatAttribute(normals, 2));
+  geometry.setAttribute('aY', floatAttribute(sides, 1));
+  geometry.setIndex(indices);
+  return geometry;
 }
 
-export function createRupture(yol, bas, of = 0, sinir = 1e9, q = {}) {
-  const alt = q.alt || 18,
-    dal = q.dal || 0;
-  const p0 = densify(yol);
-  let [i0] = nearestPoint(p0, bas),
-    s = [0];
-  for (let i = 1; i < p0.length; i++) s.push(s[i - 1] + distanceKm(p0[i - 1], p0[i]));
-  const bi = [...p0.keys()].filter((i) => Math.abs(s[i] - s[i0]) <= sinir),
-    p = bi.map((i) => p0[i]),
-    S = bi.map((i) => s[i] - s[i0]);
-  const uni = {
+export function createRupture(path, start, delay = 0, maxDistance = 1e9, options = {}) {
+  const depth = options.bottomDepth || 18,
+    dip = options.dip || 0;
+  const allPoints = densify(path);
+  let [startIndex] = nearestPoint(allPoints, start),
+    distances = [0];
+  for (let i = 1; i < allPoints.length; i++)
+    distances.push(distances[i - 1] + distanceKm(allPoints[i - 1], allPoints[i]));
+  const kept = [...allPoints.keys()].filter((i) => Math.abs(distances[i] - distances[startIndex]) <= maxDistance),
+    points = kept.map((i) => allPoints[i]),
+    along = kept.map((i) => distances[i] - distances[startIndex]);
+  const ruptureUniforms = {
       ...uniforms,
       uE: { value: -1 },
-      uOf: { value: of },
-      uSec: { value: 0 },
-      uKor: { value: q.kor || 0 },
-      uDer: { value: new THREE.Vector2(q.ust || 0, alt) },
+      uDelay: { value: delay },
+      uSelected: { value: 0 },
+      uBlind: { value: options.blind || 0 },
+      uDepthRange: { value: new THREE.Vector2(options.topDepth || 0, depth) },
     },
-    gr = new THREE.Group(),
-    g = createRibbon(p),
-    h = new THREE.BufferGeometry(),
-    PV = [],
-    PA = [],
-    PK = [];
-  g.setAttribute(
+    group = new THREE.Group(),
+    ribbonGeometry = createRibbon(points),
+    curtainGeometry = new THREE.BufferGeometry(),
+    curtainPositions = [],
+    curtainAlong = [],
+    curtainDepths = [];
+  ribbonGeometry.setAttribute(
     'aS',
     floatAttribute(
-      S.flatMap((v) => [v, v]),
+      along.flatMap((value) => [value, value]),
       1,
     ),
   );
-  p.forEach((a, i) => {
-    for (const d of [0, alt]) {
-      PV.push(lonToX(a[0]), d ? -d * DEPTH_SCALE : groundY(...a), latToZ(a[1]) - (d * dal) / 100);
-      PA.push(S[i]);
-      PK.push(d);
+  points.forEach((point, i) => {
+    for (const level of [0, depth]) {
+      curtainPositions.push(
+        lonToX(point[0]),
+        level ? -level * DEPTH_SCALE : groundY(...point),
+        latToZ(point[1]) - (level * dip) / 100,
+      );
+      curtainAlong.push(along[i]);
+      curtainDepths.push(level);
     }
   });
-  h.setAttribute('position', floatAttribute(PV, 3));
-  h.setAttribute('aS', floatAttribute(PA, 1));
-  h.setAttribute('aY', floatAttribute(PK, 1));
-  h.setIndex(g.index.clone());
-  h.userData.perde = 1;
-  if (sinir > 1e8) settledGeometries.push([g, 0.002], [h, 0]);
+  curtainGeometry.setAttribute('position', floatAttribute(curtainPositions, 3));
+  curtainGeometry.setAttribute('aS', floatAttribute(curtainAlong, 1));
+  curtainGeometry.setAttribute('aY', floatAttribute(curtainDepths, 1));
+  curtainGeometry.setIndex(ribbonGeometry.index.clone());
+  curtainGeometry.userData.isCurtain = 1;
+  if (maxDistance > 1e8) settledGeometries.push([ribbonGeometry, 0.002], [curtainGeometry, 0]);
   else
     settleOnGround(
-      g,
+      ribbonGeometry,
       0.002,
-      PATCHES.filter((q) => q.H),
+      PATCHES.filter((patch) => patch.heights),
     );
-  const o = { uniforms: uni, transparent: true, depthWrite: false, side: THREE.DoubleSide };
-  const a = new THREE.Mesh(
-      g,
+  const materialOptions = { uniforms: ruptureUniforms, transparent: true, depthWrite: false, side: THREE.DoubleSide };
+  const ribbon = new THREE.Mesh(
+      ribbonGeometry,
       new THREE.ShaderMaterial({
-        ...o,
+        ...materialOptions,
         depthTest: false,
         blending: THREE.CustomBlending,
         blendSrc: THREE.OneFactor,
@@ -130,35 +135,48 @@ export function createRupture(yol, bas, of = 0, sinir = 1e9, q = {}) {
         fragmentShader: RIBBON_FRAGMENT,
       }),
     ),
-    b = new THREE.Mesh(
-      h,
-      new THREE.ShaderMaterial({ ...o, vertexShader: CURTAIN_VERTEX, fragmentShader: CURTAIN_FRAGMENT }),
+    curtain = new THREE.Mesh(
+      curtainGeometry,
+      new THREE.ShaderMaterial({ ...materialOptions, vertexShader: CURTAIN_VERTEX, fragmentShader: CURTAIN_FRAGMENT }),
     );
-  a.renderOrder = q.kor ? 7 : 5;
-  b.renderOrder = 2;
-  a.frustumCulled = b.frustumCulled = false;
-  gr.add(a, b);
-  scene.add(gr);
-  return { gr, uni, p, S, of, perde: b, son: of + Math.max(...S.map(Math.abs)) / RUPTURE_SPEED };
+  ribbon.renderOrder = options.blind ? 7 : 5;
+  curtain.renderOrder = 2;
+  ribbon.frustumCulled = curtain.frustumCulled = false;
+  group.add(ribbon, curtain);
+  scene.add(group);
+  return {
+    group,
+    uniforms: ruptureUniforms,
+    points,
+    along,
+    delay,
+    curtain,
+    end: delay + Math.max(...along.map(Math.abs)) / RUPTURE_SPEED,
+  };
 }
 
-for (const d of EARTHQUAKES) {
-  const [ana, yan] = ruptures[d.k];
-  d.g = [];
-  let of = 0;
-  if (yan) {
-    const a = createRupture(yan, yan[0]);
-    d.g.push(a);
-    of = a.son;
+for (const quake of EARTHQUAKES) {
+  const [main, branch] = ruptures[quake.id];
+  quake.ruptures = [];
+  let delay = 0;
+  if (branch) {
+    const branchRupture = createRupture(branch, branch[0]);
+    quake.ruptures.push(branchRupture);
+    delay = branchRupture.end;
   }
-  d.g.unshift(createRupture(ana, d.bas, of, 1e9, d));
+  quake.ruptures.unshift(createRupture(main, quake.epicentre, delay, 1e9, quake));
 }
 
-export function waveSources(gs) {
-  const t = [];
-  for (const g of gs)
-    g.p.forEach((a, i) => t.push([lonToX(a[0]), latToZ(a[1]), g.of + Math.abs(g.S[i]) / RUPTURE_SPEED]));
-  t.sort((a, b) => a[2] - b[2]);
-  const n = Math.min(MAX_SOURCES, t.length);
-  return Array.from({ length: n }, (_, i) => t[Math.round((i * (t.length - 1)) / Math.max(1, n - 1))]);
+export function waveSources(parts) {
+  const points = [];
+  for (const rupture of parts)
+    rupture.points.forEach((point, i) =>
+      points.push([lonToX(point[0]), latToZ(point[1]), rupture.delay + Math.abs(rupture.along[i]) / RUPTURE_SPEED]),
+    );
+  points.sort((a, b) => a[2] - b[2]);
+  const count = Math.min(MAX_SOURCES, points.length);
+  return Array.from(
+    { length: count },
+    (_, i) => points[Math.round((i * (points.length - 1)) / Math.max(1, count - 1))],
+  );
 }

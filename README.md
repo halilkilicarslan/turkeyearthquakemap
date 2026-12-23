@@ -15,7 +15,7 @@ Yayın için `npm run build`, çıktı `dist/` klasörüne yazılır ve her stat
 
 Filmin anlatıcı sesi repoda yoktur ([nedeni](DATA_LICENSES.md#anlatıcı-sesi)). `public/narration.mp3` dosyası eklenirse çalar, eklenmezse film sessiz anlatımla oynar.
 
-> **Durum:** Uygulama çalışan bir prototipten taşındı. Kod modüllere ayrıldı, modül ve dışa açılan adlar İngilizce. Dosyaların içindeki kısa Türkçe değişken ve veri alanı adları dosya dosya yenilenecek.
+> **Durum:** Uygulama çalışan bir prototipten taşındı. Kod modüllere ayrıldı, değişken ve veri alanı adları İngilizce. Gölgelendirici (GLSL) kodunun içindeki kısa adlar ile HTML kimlikleri ve CSS sınıfları hâlâ Türkçe.
 
 ## Neler var
 
@@ -41,4 +41,4 @@ Kod [MIT](LICENSE) lisanslıdır. **Veriler MIT değildir**, her veri kaynağın
 
 An open source, interactive 3D atlas of earthquakes in Türkiye: active faults, 14 major earthquakes since 1939, seismic hazard by province and district, and a short documentary film. Built with three.js.
 
-Run it with `npm ci && npm run dev`. The code was ported from a working prototype: `src/main.js` is still one large file with Turkish identifiers and will be split and renamed in upcoming pull requests. Issues and pull requests in English are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md#in-english). Code is MIT, data is not: see [DATA_LICENSES.md](DATA_LICENSES.md).
+Run it with `npm ci && npm run dev`. The code was ported from a working prototype. Names in the code and in the data files are English, short names inside the GLSL shaders, HTML ids and CSS classes are still Turkish. Issues and pull requests in English are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md#in-english). Code is MIT, data is not: see [DATA_LICENSES.md](DATA_LICENSES.md).

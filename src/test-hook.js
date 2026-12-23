@@ -61,7 +61,7 @@ self.__test = {
   step,
   /** Jumps to the end of the running camera flight and of the opening fade. */
   finishTransitions() {
-    if (state.flight) state.flight.t = 1;
+    if (state.flight) state.flight.progress = 1;
     state.fadeIn = 1;
   },
   finishHazardFade() {

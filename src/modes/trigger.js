@@ -23,7 +23,7 @@ export function showTrigger() {
     detailsButton() +
     detailsPanel('<p id="tb"></p><p class="s" id="tf"></p>');
   $('kart').hidden = false;
-  $('mag').oninput = (e) => ($('tm').textContent = 'M ' + formatNumber(+e.target.value, 1));
+  $('mag').oninput = (event) => ($('tm').textContent = 'M ' + formatNumber(+event.target.value, 1));
   triggerAt(31.9, 40.8);
   flyTo(32.6, 39.7, 8, 0.7);
   updateSpeedButton();
@@ -31,59 +31,60 @@ export function showTrigger() {
 
 export let lastTrigger = null;
 
-export function triggerAt(b, e) {
-  lastTrigger = [b, e];
+export function triggerAt(lon, lat) {
+  lastTrigger = [lon, lat];
   if (state.customRuptures) {
-    for (const g of state.customRuptures) {
-      scene.remove(g.gr);
-      g.gr.children.forEach((c) => {
-        c.geometry.dispose();
-        c.material.dispose();
+    for (const rupture of state.customRuptures) {
+      scene.remove(rupture.group);
+      rupture.group.children.forEach((mesh) => {
+        mesh.geometry.dispose();
+        mesh.material.dispose();
       });
     }
   }
-  const m = +$('mag').value,
-    U = 10 ** (-3.55 + 0.74 * m);
-  let q = null,
-    mn = 22;
-  for (const f of faults) {
-    const p = densify(f.p),
-      [i, d] = nearestPoint(p, [b, e]);
-    if (d < mn) {
-      mn = d;
-      q = { f, p, c: p[i] };
+  const magnitude = +$('mag').value,
+    length = 10 ** (-3.55 + 0.74 * magnitude);
+  let nearest = null,
+    shortest = 22;
+  for (const fault of faults) {
+    const line = densify(fault.path),
+      [index, distance] = nearestPoint(line, [lon, lat]);
+    if (distance < shortest) {
+      shortest = distance;
+      nearest = { fault, line, point: line[index] };
     }
   }
   state.customRuptures = [
     createRupture(
-      q
-        ? q.p
+      nearest
+        ? nearest.line
         : [
-            [b - U / 173, e],
-            [b + U / 173, e],
+            [lon - length / 173, lat],
+            [lon + length / 173, lat],
           ],
-      q ? q.c : [b, e],
+      nearest ? nearest.point : [lon, lat],
       0,
-      Math.max(U / 2, 2),
+      Math.max(length / 2, 2),
     ),
   ];
   state.station = null;
-  startQuake(state.customRuptures, m, 18);
+  startQuake(state.customRuptures, magnitude, 18);
   setPlayButton('Duraklat');
   {
-    const c = [...CITIES]
-      .map((q) => [distanceKm([q[1], q[2]], [b, e]), q])
-      .sort((x, y) => x[0] - y[0])
-      .find((q) => q[0] > 60)[1];
-    placeStation(c[1], c[2], c[0]);
+    const nearestCity = [...CITIES]
+      .map((city) => [distanceKm([city[1], city[2]], [lon, lat]), city])
+      .sort((a, b) => a[0] - b[0])
+      .find((entry) => entry[0] > 60)[1];
+    placeStation(nearestCity[1], nearestCity[2], nearestCity[0]);
   }
-  const il = findPlace(provinces, b, e);
-  $('tm').textContent = 'M ' + formatNumber(m, 1);
-  $('tb').textContent = `${il ? il.a + ', ' : ''}kırık yaklaşık ${formatNumber(Math.round(state.quake.uz))} km`;
-  $('tf').textContent = q
-    ? `En yakın fay ${q.f.t || 'bilinmeyen'} atımlı${q.f.v ? `, yılda yaklaşık ${formatNumber(q.f.v, 1)} mm kayıyor` : ''}.` +
-      (state.quake.uz < U * 0.8
-        ? ` Bu parça, bu büyüklüğün gerektirdiği ${formatNumber(Math.round(U))} km'den kısa.`
+  const province = findPlace(provinces, lon, lat);
+  $('tm').textContent = 'M ' + formatNumber(magnitude, 1);
+  $('tb').textContent =
+    `${province ? province.name + ', ' : ''}kırık yaklaşık ${formatNumber(Math.round(state.quake.length))} km`;
+  $('tf').textContent = nearest
+    ? `En yakın fay ${nearest.fault.type || 'bilinmeyen'} atımlı${nearest.fault.slipRate ? `, yılda yaklaşık ${formatNumber(nearest.fault.slipRate, 1)} mm kayıyor` : ''}.` +
+      (state.quake.length < length * 0.8
+        ? ` Bu parça, bu büyüklüğün gerektirdiği ${formatNumber(Math.round(length))} km'den kısa.`
         : '')
     : 'Yakında haritalanmış fay yok, kırık temsilîdir.';
 }

@@ -1,7 +1,7 @@
 // Map projection and distances.
 
 /* scale: 1 unit = 100 km */
-export const BOUNDS = { w: 25.2, e: 45.2, s: 35.3, n: 42.6 };
+export const BOUNDS = { west: 25.2, east: 45.2, south: 35.3, north: 42.6 };
 
 export const LON_SCALE = 0.86512;
 
@@ -17,9 +17,9 @@ export const S_WAVE_SPEED = 3.5;
 
 export const MAX_SOURCES = 12;
 
-export const lonToX = (b) => (b - 35.2) * LON_SCALE;
+export const lonToX = (lon) => (lon - 35.2) * LON_SCALE;
 
-export const latToZ = (e) => -(e - 38.95) * LAT_SCALE;
+export const latToZ = (lat) => -(lat - 38.95) * LAT_SCALE;
 
 export const xToLon = (x) => x / LON_SCALE + 35.2;
 
@@ -29,35 +29,43 @@ export function distanceKm(a, b) {
   return Math.hypot((a[0] - b[0]) * LON_SCALE, (a[1] - b[1]) * LAT_SCALE) * 100;
 }
 
-export function densify(p) {
-  const o = [p[0]];
-  for (let i = 1; i < p.length; i++) {
-    const n = Math.max(1, Math.ceil(distanceKm(p[i - 1], p[i]) / 2));
-    for (let j = 1; j <= n; j++)
-      o.push([p[i - 1][0] + ((p[i][0] - p[i - 1][0]) * j) / n, p[i - 1][1] + ((p[i][1] - p[i - 1][1]) * j) / n]);
+export function densify(line) {
+  const result = [line[0]];
+  for (let i = 1; i < line.length; i++) {
+    const steps = Math.max(1, Math.ceil(distanceKm(line[i - 1], line[i]) / 2));
+    for (let j = 1; j <= steps; j++)
+      result.push([
+        line[i - 1][0] + ((line[i][0] - line[i - 1][0]) * j) / steps,
+        line[i - 1][1] + ((line[i][1] - line[i - 1][1]) * j) / steps,
+      ]);
   }
-  return o;
+  return result;
 }
 
-export function nearestPoint(p, c) {
-  let q = 0,
-    m = 1e9;
-  p.forEach((a, i) => {
-    const d = distanceKm(a, c);
-    if (d < m) {
-      m = d;
-      q = i;
+export function nearestPoint(line, point) {
+  let nearest = 0,
+    shortest = 1e9;
+  line.forEach((vertex, i) => {
+    const distance = distanceKm(vertex, point);
+    if (distance < shortest) {
+      shortest = distance;
+      nearest = i;
     }
   });
-  return [q, m];
+  return [nearest, shortest];
 }
 
-const pointInRing = (r, x, y) => {
-  let k = false;
-  for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2) {
-    if (r[i + 1] > y !== r[j + 1] > y && x < ((r[j] - r[i]) * (y - r[i + 1])) / (r[j + 1] - r[i + 1]) + r[i]) k = !k;
+const pointInRing = (ring, x, y) => {
+  let inside = false;
+  for (let i = 0, j = ring.length - 2; i < ring.length; j = i, i += 2) {
+    if (
+      ring[i + 1] > y !== ring[j + 1] > y &&
+      x < ((ring[j] - ring[i]) * (y - ring[i + 1])) / (ring[j + 1] - ring[i + 1]) + ring[i]
+    )
+      inside = !inside;
   }
-  return k;
+  return inside;
 };
 
-export const findPlace = (L, x, y) => L.find((o) => o.p.some((r) => pointInRing(r, x, y)));
+export const findPlace = (places, x, y) =>
+  places.find((place) => place.outline.some((ring) => pointInRing(ring, x, y)));

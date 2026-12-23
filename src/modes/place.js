@@ -10,59 +10,66 @@ import { flyTo } from '../camera.js';
 import { setBreadcrumb, setPlayButton } from '../ui/panel.js';
 import { resetView } from './reset.js';
 
-export function showPlace(o, ucur = true) {
-  const ilce = !!o.i;
+export function showPlace(place, fly = true) {
+  const isDistrict = !!place.province;
   resetView();
   state.mode = 'place';
-  state.place = o;
-  const il = ilce ? provinces.find((q) => q.a === o.i) : o;
-  setBreadcrumb(...(ilce ? [[il.a, () => showPlace(il)], [o.a]] : [[o.a]]));
-  outlinePlace(o, il.a);
-  const mx = Math.max(1, ...o.b),
-    cb = (a, v) =>
-      `<div><span>${a}<b>${formatNumber(v, 2)} g</b></span><u><i style="width:${clamp(v / 0.8) * 100}%"></i></u></div>`;
+  state.place = place;
+  const province = isDistrict ? provinces.find((candidate) => candidate.name === place.province) : place;
+  setBreadcrumb(...(isDistrict ? [[province.name, () => showPlace(province)], [place.name]] : [[place.name]]));
+  outlinePlace(place, province.name);
+  const mostQuakes = Math.max(1, ...place.quakesByPeriod),
+    accelerationBar = (label, value) =>
+      `<div><span>${label}<b>${formatNumber(value, 2)} g</b></span><u><i style="width:${clamp(value / 0.8) * 100}%"></i></u></div>`;
   $('kart').innerHTML =
-    `<h2>${escapeHtml(o.a)}</h2><div class="pu"><strong>${formatNumber(o.g, 2)} g</strong><span>beklenen yer ivmesi,<br>${ilce ? '973 ilçe' : '81 il'} içinde ${o.s}. sırada</span></div>` +
-    (ilce
-      ? `<div class="lis" style="margin-top:14px"><div><span>En yakın fay</span><b>${o.f < 1 ? 'içinden geçiyor' : o.f + ' km'}</b></div></div>`
+    `<h2>${escapeHtml(place.name)}</h2><div class="pu"><strong>${formatNumber(place.hazard, 2)} g</strong><span>beklenen yer ivmesi,<br>${isDistrict ? '973 ilçe' : '81 il'} içinde ${place.rank}. sırada</span></div>` +
+    (isDistrict
+      ? `<div class="lis" style="margin-top:14px"><div><span>En yakın fay</span><b>${place.faultDistance < 1 ? 'içinden geçiyor' : place.faultDistance + ' km'}</b></div></div>`
       : '<div id="ilc"></div>') +
-    `<h3>Yer ivmesi</h3><div class="bina" style="margin-top:4px">${cb('Ortalama', o.g)}${cb('En yüksek yeri', o.x)}</div>` +
-    `<h3>1990'dan beri 4 ve üzeri ${formatNumber(o.n)} deprem</h3><div class="sut">${o.b.map((n, i) => `<div><b>${n}</b><i style="height:${Math.max(1, (n / mx) * 30)}px"></i><em>${1990 + i * 5}</em></div>`).join('')}</div>` +
-    (o.e
-      ? `<p class="s" style="font-size:13px">En büyüğü M ${formatNumber(o.e[0], 1)}, ${o.e[1].split('-').reverse().join('.')}. Sayım 30 km çevreyi de kapsar.</p>`
+    `<h3>Yer ivmesi</h3><div class="bina" style="margin-top:4px">${accelerationBar('Ortalama', place.hazard)}${accelerationBar('En yüksek yeri', place.highestHazard)}</div>` +
+    `<h3>1990'dan beri 4 ve üzeri ${formatNumber(place.quakeCount)} deprem</h3><div class="sut">${place.quakesByPeriod.map((count, i) => `<div><b>${count}</b><i style="height:${Math.max(1, (count / mostQuakes) * 30)}px"></i><em>${1990 + i * 5}</em></div>`).join('')}</div>` +
+    (place.strongestQuake
+      ? `<p class="s" style="font-size:13px">En büyüğü M ${formatNumber(place.strongestQuake[0], 1)}, ${place.strongestQuake[1].split('-').reverse().join('.')}. Sayım 30 km çevreyi de kapsar.</p>`
       : '');
   $('kart').hidden = false;
   $('kart').scrollTop = 0;
   setPlayButton('');
-  if (!ilce)
+  if (!isDistrict)
     districtsReady.then(() => {
-      const y = $('ilc');
-      if (state.place !== o || !y) return;
-      const l = districts
-        .filter((c) => c.i === o.a)
-        .sort((a, b) => b.g - a.g)
+      const districtList = $('ilc');
+      if (state.place !== place || !districtList) return;
+      const topDistricts = districts
+        .filter((district) => district.province === place.name)
+        .sort((a, b) => b.hazard - a.hazard)
         .slice(0, 5);
-      y.innerHTML = `<h3>Tehlikesi en yüksek ilçeler</h3><div class="lis">${l.map((c) => `<button data-ilce="${districts.indexOf(c)}"><span>${escapeHtml(c.a)}</span><b>${formatNumber(c.g, 2)}</b></button>`).join('')}</div>`;
+      districtList.innerHTML = `<h3>Tehlikesi en yüksek ilçeler</h3><div class="lis">${topDistricts.map((district) => `<button data-district="${districts.indexOf(district)}"><span>${escapeHtml(district.name)}</span><b>${formatNumber(district.hazard, 2)}</b></button>`).join('')}</div>`;
     });
-  if (ucur) {
-    let a = 1e9,
-      b = -1e9,
-      c = 1e9,
-      d = -1e9;
-    for (const r of o.p)
-      for (let i = 0; i < r.length; i += 2) {
-        a = Math.min(a, r[i]);
-        b = Math.max(b, r[i]);
-        c = Math.min(c, r[i + 1]);
-        d = Math.max(d, r[i + 1]);
+  if (fly) {
+    let west = 1e9,
+      east = -1e9,
+      south = 1e9,
+      north = -1e9;
+    for (const ring of place.outline)
+      for (let i = 0; i < ring.length; i += 2) {
+        west = Math.min(west, ring[i]);
+        east = Math.max(east, ring[i]);
+        south = Math.min(south, ring[i + 1]);
+        north = Math.max(north, ring[i + 1]);
       }
-    const uz = clamp(
-      Math.max((b - a) * LON_SCALE, (d - c) * LAT_SCALE * 1.5) * 2.1,
-      patchAt((a + b) / 2, (c + d) / 2) ? 0.6 : 1.7,
+    const distance = clamp(
+      Math.max((east - west) * LON_SCALE, (north - south) * LAT_SCALE * 1.5) * 2.1,
+      patchAt((west + east) / 2, (south + north) / 2) ? 0.6 : 1.7,
       8,
     );
-    flyTo((a + b) / 2 - (state.width > 1000 ? uz * 0.11 : 0), (c + d) / 2 - 0.05, uz, 0.8, 0.12, 2.2);
-    const ym = patchAt(...o.c);
-    if (ym && uz < 3.4) loadPatch(ym).catch(() => {});
+    flyTo(
+      (west + east) / 2 - (state.width > 1000 ? distance * 0.11 : 0),
+      (south + north) / 2 - 0.05,
+      distance,
+      0.8,
+      0.12,
+      2.2,
+    );
+    const patch = patchAt(...place.centre);
+    if (patch && distance < 3.4) loadPatch(patch).catch(() => {});
   }
 }

@@ -8,34 +8,34 @@ import { settledGeometries } from './patches.js';
 import { createRibbon } from './ruptures.js';
 
 {
-  const v = [];
-  for (const o of provinces)
-    for (const r of o.p)
-      for (let i = 2; i < r.length; i += 2)
-        v.push(
-          lonToX(r[i - 2]),
-          groundY(r[i - 2], r[i - 1]) + 0.014,
-          latToZ(r[i - 1]),
-          lonToX(r[i]),
-          groundY(r[i], r[i + 1]) + 0.014,
-          latToZ(r[i + 1]),
+  const vertices = [];
+  for (const province of provinces)
+    for (const ring of province.outline)
+      for (let i = 2; i < ring.length; i += 2)
+        vertices.push(
+          lonToX(ring[i - 2]),
+          groundY(ring[i - 2], ring[i - 1]) + 0.014,
+          latToZ(ring[i - 1]),
+          lonToX(ring[i]),
+          groundY(ring[i], ring[i + 1]) + 0.014,
+          latToZ(ring[i + 1]),
         );
-  const g = new THREE.BufferGeometry();
-  g.setAttribute('position', floatAttribute(v, 3));
-  settledGeometries.push([g, 0.001]);
-  const l = new THREE.LineSegments(
-    g,
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute('position', floatAttribute(vertices, 3));
+  settledGeometries.push([geometry, 0.001]);
+  const lines = new THREE.LineSegments(
+    geometry,
     new THREE.ShaderMaterial({
       uniforms: uniforms,
       transparent: true,
       depthTest: false,
       depthWrite: false,
       vertexShader: `void main(){gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
-      fragmentShader: `uniform float uU,uYak,uAc;void main(){gl_FragColor=vec4(1.,1.,1.,(.07+.30*smoothstep(0.,.35,uYak))*(1.-uU*.7)*uAc);}`,
+      fragmentShader: `uniform float uU,uCloseness,uFade;void main(){gl_FragColor=vec4(1.,1.,1.,(.07+.30*smoothstep(0.,.35,uCloseness))*(1.-uU*.7)*uFade);}`,
     }),
   );
-  l.renderOrder = 3;
-  scene.add(l);
+  lines.renderOrder = 3;
+  scene.add(lines);
 }
 
 const outlineGroup = new THREE.Group();
@@ -59,41 +59,41 @@ const innerLineMaterial = new THREE.LineBasicMaterial({
   depthTest: false,
 });
 
-export function outlinePlace(o, alt) {
-  for (const c of [...outlineGroup.children]) {
-    outlineGroup.remove(c);
-    c.geometry.dispose();
+export function outlinePlace(place, provinceName) {
+  for (const mesh of [...outlineGroup.children]) {
+    outlineGroup.remove(mesh);
+    mesh.geometry.dispose();
   }
-  if (!o) return;
-  const ik = (r) => {
-    const p = [];
-    for (let i = 0; i < r.length; i += 2) p.push([r[i], r[i + 1]]);
-    return p;
+  if (!place) return;
+  const toPoints = (ring) => {
+    const points = [];
+    for (let i = 0; i < ring.length; i += 2) points.push([ring[i], ring[i + 1]]);
+    return points;
   };
-  for (const r of o.p) {
-    const m = new THREE.Mesh(createRibbon(densify(ik(r))), outlineMaterial);
-    m.renderOrder = 6;
-    m.frustumCulled = false;
-    outlineGroup.add(m);
+  for (const ring of place.outline) {
+    const mesh = new THREE.Mesh(createRibbon(densify(toPoints(ring))), outlineMaterial);
+    mesh.renderOrder = 6;
+    mesh.frustumCulled = false;
+    outlineGroup.add(mesh);
   }
-  if (alt) {
-    const v = [];
-    for (const c of districts)
-      if (c.i === alt)
-        for (const r of c.p)
-          for (let i = 2; i < r.length; i += 2)
-            v.push(
-              lonToX(r[i - 2]),
-              groundY(r[i - 2], r[i - 1]) + 0.015,
-              latToZ(r[i - 1]),
-              lonToX(r[i]),
-              groundY(r[i], r[i + 1]) + 0.015,
-              latToZ(r[i + 1]),
+  if (provinceName) {
+    const vertices = [];
+    for (const district of districts)
+      if (district.province === provinceName)
+        for (const ring of district.outline)
+          for (let i = 2; i < ring.length; i += 2)
+            vertices.push(
+              lonToX(ring[i - 2]),
+              groundY(ring[i - 2], ring[i - 1]) + 0.015,
+              latToZ(ring[i - 1]),
+              lonToX(ring[i]),
+              groundY(ring[i], ring[i + 1]) + 0.015,
+              latToZ(ring[i + 1]),
             );
-    const g = new THREE.BufferGeometry();
-    g.setAttribute('position', floatAttribute(v, 3));
-    const l = new THREE.LineSegments(g, innerLineMaterial);
-    l.renderOrder = 4;
-    outlineGroup.add(l);
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', floatAttribute(vertices, 3));
+    const lines = new THREE.LineSegments(geometry, innerLineMaterial);
+    lines.renderOrder = 4;
+    outlineGroup.add(lines);
   }
 }

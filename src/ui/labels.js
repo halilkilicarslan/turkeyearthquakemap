@@ -16,30 +16,30 @@ import { filmTime } from '../film/film.js';
 
 const labelLayer = $('etiket');
 
-const createLabel = (a, c, v) => {
-  const s = document.createElement('span');
-  if (c) s.className = c;
-  s.textContent = a;
-  labelLayer.append(s);
-  return { s, v, a };
+const createLabel = (text, className, position) => {
+  const element = document.createElement('span');
+  if (className) element.className = className;
+  element.textContent = text;
+  labelLayer.append(element);
+  return { element, position, text };
 };
 
-const cityLabels = CITIES.map(([a, b, e]) => {
-  const l = createLabel(a, '', new THREE.Vector3(lonToX(b), groundY(b, e) + 0.02, latToZ(e))),
-    k = document.createElement('b');
-  l.s.append(k);
-  l.k = k;
-  return l;
+const cityLabels = CITIES.map(([name, lon, lat]) => {
+  const label = createLabel(name, '', new THREE.Vector3(lonToX(lon), groundY(lon, lat) + 0.02, latToZ(lat))),
+    badge = document.createElement('b');
+  label.element.append(badge);
+  label.badge = badge;
+  return label;
 });
 
 const seaLabels = [
   ['Karadeniz', 34.4, 42.32],
   ['Akdeniz', 31.4, 35.95],
   ['Ege Denizi', 25.75, 38.5],
-].map(([a, b, e]) => createLabel(a, 'd', new THREE.Vector3(lonToX(b), 0, latToZ(e))));
+].map(([name, lon, lat]) => createLabel(name, 'd', new THREE.Vector3(lonToX(lon), 0, latToZ(lat))));
 
-const depthLabels = DEPTH_MARKS.map((k) =>
-  createLabel(k + ' km', 'd', new THREE.Vector3(lonToX(26), -k * DEPTH_SCALE, latToZ(35.8))),
+const depthLabels = DEPTH_MARKS.map((depth) =>
+  createLabel(depth + ' km', 'd', new THREE.Vector3(lonToX(26), -depth * DEPTH_SCALE, latToZ(35.8))),
 );
 
 const lossLabels = Array.from({ length: 8 }, () => createLabel('', 'k', new THREE.Vector3()));
@@ -47,17 +47,19 @@ const lossLabels = Array.from({ length: 8 }, () => createLabel('', 'k', new THRE
 const gapLabels = [
   ["Marmara, 1766'dan beri sessiz", 28.2, 40.9],
   ["Yedisu, 1784'ten beri sessiz", 40.3, 39.55],
-].map(([a, b, e]) => createLabel(a, 'f', new THREE.Vector3(lonToX(b), 0.05, latToZ(e))));
+].map(([name, lon, lat]) => createLabel(name, 'f', new THREE.Vector3(lonToX(lon), 0.05, latToZ(lat))));
 
 const faultLabels = [
   ['Kuzey Anadolu Fayı', 34.6, 41.12],
   ['Doğu Anadolu Fayı', 39.2, 38.62],
   ['Kuzey Anadolu Fayı', 38.6, 40.08],
-].map(([a, b, e]) => createLabel(a, 'n', new THREE.Vector3(lonToX(b), groundY(b, e) + 0.03, latToZ(e))));
+].map(([name, lon, lat]) =>
+  createLabel(name, 'n', new THREE.Vector3(lonToX(lon), groundY(lon, lat) + 0.03, latToZ(lat))),
+);
 
 export const stationLabel = createLabel('', 'f', stationMarker.position);
 
-stationLabel.w = 0;
+stationLabel.width = 0;
 
 const districtLabels = Array.from({ length: 40 }, () => createLabel('', '', new THREE.Vector3()));
 
@@ -65,12 +67,12 @@ let labelledPlace = null;
 
 let labelledArea = null;
 
-patchListeners.push((l) => {
-  for (const e of [...cityLabels, ...faultLabels, ...districtLabels])
-    if (e.v) {
-      const b = xToLon(e.v.x),
-        n = zToLat(e.v.z);
-      if (l.includes(patchAt(b, n))) e.v.y = groundY(b, n) + 0.004;
+patchListeners.push((changed) => {
+  for (const label of [...cityLabels, ...faultLabels, ...districtLabels])
+    if (label.position) {
+      const lon = xToLon(label.position.x),
+        lat = zToLat(label.position.z);
+      if (changed.includes(patchAt(lon, lat))) label.position.y = groundY(lon, lat) + 0.004;
     }
   labelledArea = null;
 });
@@ -88,139 +90,165 @@ export const allLabels = [
 export const scratch = new THREE.Vector3();
 
 export function updateLabels() {
-  const dolu = [...state.blockedAreas];
-  const kt = $('kart');
-  if (!kt.hidden) {
-    const r = kt.getBoundingClientRect();
-    dolu.push([r.left, r.top, r.right, r.bottom]);
+  const taken = [...state.blockedAreas];
+  const card = $('kart');
+  if (!card.hidden) {
+    const box = card.getBoundingClientRect();
+    taken.push([box.left, box.top, box.right, box.bottom]);
   }
-  const koy = (l, g, w, orta = 1, dy = 0) => {
-    if (g) {
-      scratch.copy(l.v).project(camera);
-      const cx = ((scratch.x + 1) / 2) * state.width,
-        y = ((1 - scratch.y) / 2) * state.height + dy,
-        x = orta ? cx - w / 2 : cx + 7;
-      g = scratch.z < 1 && x > 4 && x + w < state.width - 4 && y > 10 && y < state.height - 12;
-      if (g)
-        for (const q of dolu)
-          if (x < q[2] && x + w > q[0] && y - 9 < q[3] && y + 9 > q[1]) {
-            g = false;
+  const placeLabel = (label, visible, width, centred = 1, offsetY = 0) => {
+    if (visible) {
+      scratch.copy(label.position).project(camera);
+      const screenX = ((scratch.x + 1) / 2) * state.width,
+        y = ((1 - scratch.y) / 2) * state.height + offsetY,
+        x = centred ? screenX - width / 2 : screenX + 7;
+      visible = scratch.z < 1 && x > 4 && x + width < state.width - 4 && y > 10 && y < state.height - 12;
+      if (visible)
+        for (const box of taken)
+          if (x < box[2] && x + width > box[0] && y - 9 < box[3] && y + 9 > box[1]) {
+            visible = false;
             break;
           }
-      if (g) {
-        dolu.push([x - 3, y - 10, x + w + 3, y + 10]);
-        l.s.style.transform = `translate(${x.toFixed(1)}px,${(y - 10).toFixed(1)}px)`;
+      if (visible) {
+        taken.push([x - 3, y - 10, x + width + 3, y + 10]);
+        label.element.style.transform = `translate(${x.toFixed(1)}px,${(y - 10).toFixed(1)}px)`;
       }
     }
-    const q = g ? '' : 'none';
-    if (l.s.style.display !== q) l.s.style.display = q;
+    const display = visible ? '' : 'none';
+    if (label.element.style.display !== display) label.element.style.display = display;
   };
-  const ku =
+  const clusters =
     (state.mode === 'earthquake' || state.mode === 'film') && state.lossProgress > 0.15
-      ? EARTHQUAKES[state.selected].kume
+      ? EARTHQUAKES[state.selected].clusters
       : [];
-  lossLabels.forEach((l, i) => {
-    const k = ku[i];
-    if (k) {
-      const t = k.ad + ' ' + formatNumber(Math.round(k.n * smoothstep(clamp(state.lossProgress))));
-      if (l.s.textContent !== t) l.s.textContent = t;
-      l.v.copy(k.v);
-      l.v.y = k.y + k.h * 0.96 * uniforms.uBy.value;
+  lossLabels.forEach((label, i) => {
+    const cluster = clusters[i];
+    if (cluster) {
+      const text =
+        cluster.name + ' ' + formatNumber(Math.round(cluster.deaths * smoothstep(clamp(state.lossProgress))));
+      if (label.element.textContent !== text) label.element.textContent = text;
+      label.position.copy(cluster.position);
+      label.position.y = cluster.y + cluster.height * 0.96 * uniforms.uBy.value;
     }
-    koy(l, !!k, k ? k.ad.length * 8.4 + 56 : 0, 1, -12);
+    placeLabel(label, !!cluster, cluster ? cluster.name.length * 8.4 + 56 : 0, 1, -12);
   });
-  koy(stationLabel, !!state.station && !CITIES.some((q) => q[0] === state.station.ad), stationLabel.w, 1, -24);
-  gapLabels.forEach((l) =>
-    koy(
-      l,
+  placeLabel(
+    stationLabel,
+    !!state.station && !CITIES.some((city) => city[0] === state.station.name),
+    stationLabel.width,
+    1,
+    -24,
+  );
+  gapLabels.forEach((label) =>
+    placeLabel(
+      label,
       ((state.mode === 'overview' && state.overviewTime >= OVERVIEW_END) ||
-        (state.mode === 'film' && filmTime > 141 && l === gapLabels[0])) &&
+        (state.mode === 'film' && filmTime > 141 && label === gapLabels[0])) &&
         state.depthView < 0.3,
-      l.a.length * 7.6,
+      label.text.length * 7.6,
     ),
   );
-  faultLabels.forEach((l, i) =>
-    koy(
-      l,
+  faultLabels.forEach((label, i) =>
+    placeLabel(
+      label,
       state.depthView < 0.3 &&
         ((state.mode === 'overview' && state.overviewTime >= OVERVIEW_END && i < 2) ||
           (state.mode === 'film' && filmTime > 5 && filmTime < 20 && i < 2) ||
           (state.mode === 'earthquake' &&
             !(state.lossProgress > 0.15) &&
-            (i === 1 ? /^(2020a|2023)/.test(EARTHQUAKES[state.selected].k) : EARTHQUAKES[state.selected].y < 2000))),
-      l.a.length * 7.4,
+            (i === 1
+              ? /^(2020a|2023)/.test(EARTHQUAKES[state.selected].id)
+              : EARTHQUAKES[state.selected].year < 2000))),
+      label.text.length * 7.4,
       1,
       i === 2 ? -22 : -20,
     ),
   );
-  depthLabels.forEach((l) => koy(l, state.depthView > 0.6, 50, 0));
+  depthLabels.forEach((label) => placeLabel(label, state.depthView > 0.6, 50, 0));
   if (labelledPlace !== state.place) {
     labelledPlace = state.place;
-    const L_ = state.place ? districts.filter((c) => c.i === (state.place.i || state.place.a)) : [];
-    districtLabels.forEach((l, i) => {
-      const c = L_[i];
-      l.on = !!c;
-      if (c) {
-        l.s.textContent = c.a;
-        l.w = c.a.length * 7.4;
-        l.v.set(lonToX(c.c[0]), groundY(...c.c) + 0.015, latToZ(c.c[1]));
+    const shown = state.place
+      ? districts.filter((district) => district.province === (state.place.province || state.place.name))
+      : [];
+    districtLabels.forEach((label, i) => {
+      const district = shown[i];
+      label.shown = !!district;
+      if (district) {
+        label.element.textContent = district.name;
+        label.width = district.name.length * 7.4;
+        label.position.set(lonToX(district.centre[0]), groundY(...district.centre) + 0.015, latToZ(district.centre[1]));
       }
     });
   }
   if (state.mode !== 'place' || !state.place) {
-    const yk =
+    const nearGround =
         camera.position.distanceTo(controls.target) < 1.5 &&
         state.depthView < 0.3 &&
         districts.length &&
-        PATCHES.some((q) => q.H),
-      a = yk ? Math.round(controls.target.x * 6) + ',' + Math.round(controls.target.z * 6) : null;
-    if (a !== labelledArea) {
-      labelledArea = a;
+        PATCHES.some((patch) => patch.heights),
+      area = nearGround ? Math.round(controls.target.x * 6) + ',' + Math.round(controls.target.z * 6) : null;
+    if (area !== labelledArea) {
+      labelledArea = area;
       labelledPlace = null;
-      const L_ = yk
+      const shown = nearGround
         ? districts
-            .map((c) => [distanceKm(c.c, [xToLon(controls.target.x), zToLat(controls.target.z)]), c])
-            .filter((c) => c[0] < 75 && !CITIES.some((q) => q[0] === c[1].a || q[0] + ' Merkez' === c[1].a))
+            .map((district) => [
+              distanceKm(district.centre, [xToLon(controls.target.x), zToLat(controls.target.z)]),
+              district,
+            ])
+            .filter(
+              (entry) =>
+                entry[0] < 75 &&
+                !CITIES.some((city) => city[0] === entry[1].name || city[0] + ' Merkez' === entry[1].name),
+            )
             .sort((a, b) => a[0] - b[0])
             .slice(0, state.width < 700 ? 7 : camera.position.distanceTo(controls.target) < 0.7 ? 20 : 14)
         : [];
-      districtLabels.forEach((l, i) => {
-        const c = L_[i]?.[1];
-        l.on = !!c;
-        if (c) {
-          const a = c.a.replace(/ Merkez$/, '').replace('Elâzığ', 'Elazığ');
-          l.s.textContent = a;
-          l.w = a.length * 7.4;
-          l.v.set(lonToX(c.c[0]), groundY(...c.c) + 0.004, latToZ(c.c[1]));
+      districtLabels.forEach((label, i) => {
+        const district = shown[i]?.[1];
+        label.shown = !!district;
+        if (district) {
+          const name = district.name.replace(/ Merkez$/, '').replace('Elâzığ', 'Elazığ');
+          label.element.textContent = name;
+          label.width = name.length * 7.4;
+          label.position.set(
+            lonToX(district.centre[0]),
+            groundY(...district.centre) + 0.004,
+            latToZ(district.centre[1]),
+          );
         }
       });
     }
   } else labelledArea = null;
-  districtLabels.forEach((l) => koy(l, ((state.mode === 'place' && state.place) || labelledArea) && l.on, l.w || 0));
-  const uz = camera.position.distanceTo(controls.target),
-    kac = state.width < 700 ? (uz > 14 ? 6 : 10) : uz > 11 ? 10 : uz > 6.5 ? 16 : 26;
-  cityLabels.forEach((l, i) => {
-    const v =
+  districtLabels.forEach((label) =>
+    placeLabel(label, ((state.mode === 'place' && state.place) || labelledArea) && label.shown, label.width || 0),
+  );
+  const distance = camera.position.distanceTo(controls.target),
+    maxCities = state.width < 700 ? (distance > 14 ? 6 : 10) : distance > 11 ? 10 : distance > 6.5 ? 16 : 26;
+  cityLabels.forEach((label, i) => {
+    const arrival =
         state.quake &&
         !(state.mode === 'film' && state.lossProgress > 0) &&
-        state.quake.t >= state.quake.var[i] &&
-        state.quake.t < state.quake.top &&
-        state.quake.var[i] < state.quake.son + 34
-          ? state.quake.var[i]
+        state.quake.time >= state.quake.cityArrivals[i] &&
+        state.quake.time < state.quake.end &&
+        state.quake.cityArrivals[i] < state.quake.ruptureEnd + 34
+          ? state.quake.cityArrivals[i]
           : 0,
-      m = v ? Math.max(1, Math.round(v)) + ' sn' : '';
-    if (l.k.textContent !== m) {
-      l.k.textContent = m;
-      if (m && !reducedMotion) {
-        l.s.classList.add('vur');
-        setTimeout(() => l.s.classList.remove('vur'), 1000);
+      badgeText = arrival ? Math.max(1, Math.round(arrival)) + ' sn' : '';
+    if (label.badge.textContent !== badgeText) {
+      label.badge.textContent = badgeText;
+      if (badgeText && !reducedMotion) {
+        label.element.classList.add('vur');
+        setTimeout(() => label.element.classList.remove('vur'), 1000);
       }
     }
-    koy(
-      l,
-      (state.mode !== 'place' || !state.place) && i < kac && !ku.some((k) => k.ad === l.a),
-      l.a.length * 7.5 + (m ? 42 : 0),
+    placeLabel(
+      label,
+      (state.mode !== 'place' || !state.place) &&
+        i < maxCities &&
+        !clusters.some((cluster) => cluster.name === label.text),
+      label.text.length * 7.5 + (badgeText ? 42 : 0),
     );
   });
-  seaLabels.forEach((l) => koy(l, uz > 9 && state.depthView < 0.4, l.a.length * 7));
+  seaLabels.forEach((label) => placeLabel(label, distance > 9 && state.depthView < 0.4, label.text.length * 7));
 }

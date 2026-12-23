@@ -1,140 +1,140 @@
-/* Bütün sesler burada üretilir, dosya indirilmez. c: ses bağlamı, hedef: çıkış */
-export function createSound(c, hedef) {
-  const kaz = (v) => {
-      const g = c.createGain();
-      g.gain.value = v;
-      return g;
+/* Every sound effect is synthesised here, nothing is downloaded. */
+export function createSound(context, output) {
+  const createGain = (value) => {
+      const gain = context.createGain();
+      gain.gain.value = value;
+      return gain;
     },
-    suz = (t, f, q = 0.7) => {
-      const s = c.createBiquadFilter();
-      s.type = t;
-      if (t === 'peaking') s.gain.value = 6;
-      s.frequency.value = f;
-      s.Q.value = q;
-      return s;
+    createFilter = (type, frequency, q = 0.7) => {
+      const filter = context.createBiquadFilter();
+      filter.type = type;
+      if (type === 'peaking') filter.gain.value = 6;
+      filter.frequency.value = frequency;
+      filter.Q.value = q;
+      return filter;
     };
-  const bagla = (...n) => {
-    n.reduce((a, b) => (a.connect(b), b));
-    return n[n.length - 1];
+  const chain = (...nodes) => {
+    nodes.reduce((a, b) => (a.connect(b), b));
+    return nodes[nodes.length - 1];
   };
-  const sik = c.createDynamicsCompressor();
-  sik.threshold.value = -16;
-  sik.knee.value = 12;
-  sik.ratio.value = 6;
-  sik.attack.value = 0.004;
-  sik.release.value = 0.3;
-  sik.connect(hedef);
-  const sr = c.sampleRate,
-    gur = (sn, kahve) => {
-      const n = Math.floor(sr * sn),
-        g = Math.floor(sr * 0.4),
-        h = new Float32Array(n + g);
-      let y = 0;
-      for (let i = 0; i < n + g; i++) {
-        const w = Math.random() * 2 - 1;
-        h[i] = kahve ? (y = (y + 0.02 * w) / 1.02) * 3.5 : w * 0.5;
+  const compressor = context.createDynamicsCompressor();
+  compressor.threshold.value = -16;
+  compressor.knee.value = 12;
+  compressor.ratio.value = 6;
+  compressor.attack.value = 0.004;
+  compressor.release.value = 0.3;
+  compressor.connect(output);
+  const sampleRate = context.sampleRate,
+    createNoise = (seconds, brown) => {
+      const length = Math.floor(sampleRate * seconds),
+        fade = Math.floor(sampleRate * 0.4),
+        noise = new Float32Array(length + fade);
+      let last = 0;
+      for (let i = 0; i < length + fade; i++) {
+        const white = Math.random() * 2 - 1;
+        noise[i] = brown ? (last = (last + 0.02 * white) / 1.02) * 3.5 : white * 0.5;
       }
-      const b = c.createBuffer(1, n, sr),
-        d = b.getChannelData(0);
-      for (let i = 0; i < n; i++) {
-        const k = i < g ? i / g : 1;
-        d[i] = h[i] * Math.sqrt(k) + (i < g ? h[n + i] * Math.sqrt(1 - k) : 0);
+      const buffer = context.createBuffer(1, length, sampleRate),
+        data = buffer.getChannelData(0);
+      for (let i = 0; i < length; i++) {
+        const mix = i < fade ? i / fade : 1;
+        data[i] = noise[i] * Math.sqrt(mix) + (i < fade ? noise[length + i] * Math.sqrt(1 - mix) : 0);
       }
-      const s = c.createBufferSource();
-      s.buffer = b;
-      s.loop = true;
-      s.start();
-      return s;
+      const source = context.createBufferSource();
+      source.buffer = buffer;
+      source.loop = true;
+      source.start();
+      return source;
     };
-  const kahve = gur(7, true),
-    beyaz = gur(5, false),
-    dal = (f, t = 'sine') => {
-      const o = c.createOscillator();
-      o.type = t;
-      o.frequency.value = f;
-      o.start();
-      return o;
+  const brownNoise = createNoise(7, true),
+    whiteNoise = createNoise(5, false),
+    createOscillator = (frequency, type = 'sine') => {
+      const oscillator = context.createOscillator();
+      oscillator.type = type;
+      oscillator.frequency.value = frequency;
+      oscillator.start();
+      return oscillator;
     };
-  /* derinden gelen sürekli uğultu */
-  const zem = kaz(0),
-    zs = suz('lowpass', 620);
-  for (const [f, g, t] of [
+  /* Constant low hum */
+  const humGain = createGain(0),
+    humFilter = createFilter('lowpass', 620);
+  for (const [frequency, level, type] of [
     [55, 0.16, 'sine'],
     [82.4, 0.2, 'sine'],
     [110.3, 0.2, 'triangle'],
     [164.6, 0.14, 'triangle'],
     [220.9, 0.05, 'triangle'],
   ]) {
-    const a = kaz(g),
-      l = dal(0.05 + f / 2300),
-      m = kaz(g * 0.35);
-    bagla(l, m);
-    m.connect(a.gain);
-    bagla(dal(f, t), a, zs);
+    const gain = createGain(level),
+      wobble = createOscillator(0.05 + frequency / 2300),
+      wobbleGain = createGain(level * 0.35);
+    chain(wobble, wobbleGain);
+    wobbleGain.connect(gain.gain);
+    chain(createOscillator(frequency, type), gain, humFilter);
   }
-  bagla(kahve, suz('bandpass', 360, 0.6), kaz(0.7), zs);
-  bagla(zs, zem, sik);
-  /* sarsıntı: alttan gürültü, üstte takırtı */
-  const bk = c.createWaveShaper(),
-    eg = new Float32Array(1025);
-  for (let i = 0; i < 1025; i++) eg[i] = Math.tanh((i / 512 - 1) * 5);
-  bk.curve = eg;
-  const gum = kaz(0);
-  bagla(
-    kahve,
-    suz('lowpass', 150),
-    suz('highpass', 38),
-    kaz(3.4),
-    bk,
-    suz('peaking', 190, 0.8),
-    suz('lowpass', 700),
-    gum,
-    sik,
+  chain(brownNoise, createFilter('bandpass', 360, 0.6), createGain(0.7), humFilter);
+  chain(humFilter, humGain, compressor);
+  /* Shaking: rumble below, rattle on top */
+  const shaper = context.createWaveShaper(),
+    curve = new Float32Array(1025);
+  for (let i = 0; i < 1025; i++) curve[i] = Math.tanh((i / 512 - 1) * 5);
+  shaper.curve = curve;
+  const rumbleGain = createGain(0);
+  chain(
+    brownNoise,
+    createFilter('lowpass', 150),
+    createFilter('highpass', 38),
+    createGain(3.4),
+    shaper,
+    createFilter('peaking', 190, 0.8),
+    createFilter('lowpass', 700),
+    rumbleGain,
+    compressor,
   );
-  const tak = kaz(0),
-    tm = kaz(0.5);
-  for (const [f, g] of [
+  const rattleGain = createGain(0),
+    rattleTremolo = createGain(0.5);
+  for (const [frequency, level] of [
     [6.3, 0.3],
     [9.7, 0.2],
   ])
-    bagla(dal(f), kaz(g)).connect(tm.gain);
-  bagla(beyaz, suz('bandpass', 330, 0.7), tm, tak, sik);
-  /* fay yırtılırken çatırtı */
-  const kir = kaz(0),
-    km = kaz(0.35);
-  bagla(kahve, suz('lowpass', 22), kaz(6)).connect(km.gain);
-  bagla(beyaz, suz('bandpass', 520, 1.1), km, kir, sik);
-  const git = (p, v, t, s) => p.setTargetAtTime(v, t, s);
+    chain(createOscillator(frequency), createGain(level)).connect(rattleTremolo.gain);
+  chain(whiteNoise, createFilter('bandpass', 330, 0.7), rattleTremolo, rattleGain, compressor);
+  /* Crackle while the fault ruptures */
+  const crackGain = createGain(0),
+    crackTremolo = createGain(0.35);
+  chain(brownNoise, createFilter('lowpass', 22), createGain(6)).connect(crackTremolo.gain);
+  chain(whiteNoise, createFilter('bandpass', 520, 1.1), crackTremolo, crackGain, compressor);
+  const moveTo = (param, value, time, smoothing) => param.setTargetAtTime(value, time, smoothing);
   return {
-    durum({ sars = 0, yir = 0, sus = 0, ac = 1 }, t = c.currentTime) {
-      git(zem.gain, 0.2 * ac * (1 - 0.88 * sus) * (1 - 0.35 * sars), t, sus ? 0.9 : 0.7);
-      git(gum.gain, 0.62 * sars * (1 - sus), t, 0.09);
-      git(tak.gain, 0.95 * sars * sars * (1 - sus), t, 0.07);
-      git(kir.gain, 0.75 * yir * (1 - sus), t, 0.1);
+    update({ shaking = 0, rupturing = 0, quiet = 0, volume = 1 }, time = context.currentTime) {
+      moveTo(humGain.gain, 0.2 * volume * (1 - 0.88 * quiet) * (1 - 0.35 * shaking), time, quiet ? 0.9 : 0.7);
+      moveTo(rumbleGain.gain, 0.62 * shaking * (1 - quiet), time, 0.09);
+      moveTo(rattleGain.gain, 0.95 * shaking * shaking * (1 - quiet), time, 0.07);
+      moveTo(crackGain.gain, 0.75 * rupturing * (1 - quiet), time, 0.1);
     },
-    vur(g = 1, t = c.currentTime) {
-      const o = c.createOscillator(),
-        a = kaz(0);
-      o.frequency.setValueAtTime(190, t);
-      o.frequency.exponentialRampToValueAtTime(48, t + 0.5);
-      a.gain.setValueAtTime(0.0001, t);
-      a.gain.exponentialRampToValueAtTime(0.85 * g, t + 0.012);
-      a.gain.exponentialRampToValueAtTime(0.0008, t + 1.7);
-      bagla(o, a, sik);
-      o.start(t);
-      o.stop(t + 1.8);
-      const b = kaz(0);
-      b.gain.setValueAtTime(1.1 * g, t);
-      b.gain.exponentialRampToValueAtTime(0.0008, t + 0.35);
-      const f = suz('lowpass', 600);
-      beyaz.connect(f);
-      bagla(f, b, sik);
-      o.onended = () => {
-        a.disconnect();
-        b.disconnect();
+    hit(strength = 1, time = context.currentTime) {
+      const oscillator = context.createOscillator(),
+        gain = createGain(0);
+      oscillator.frequency.setValueAtTime(190, time);
+      oscillator.frequency.exponentialRampToValueAtTime(48, time + 0.5);
+      gain.gain.setValueAtTime(0.0001, time);
+      gain.gain.exponentialRampToValueAtTime(0.85 * strength, time + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0008, time + 1.7);
+      chain(oscillator, gain, compressor);
+      oscillator.start(time);
+      oscillator.stop(time + 1.8);
+      const knockGain = createGain(0);
+      knockGain.gain.setValueAtTime(1.1 * strength, time);
+      knockGain.gain.exponentialRampToValueAtTime(0.0008, time + 0.35);
+      const filter = createFilter('lowpass', 600);
+      whiteNoise.connect(filter);
+      chain(filter, knockGain, compressor);
+      oscillator.onended = () => {
+        gain.disconnect();
+        knockGain.disconnect();
         try {
-          beyaz.disconnect(f);
-        } catch (e) {}
+          whiteNoise.disconnect(filter);
+        } catch (error) {}
       };
     },
   };

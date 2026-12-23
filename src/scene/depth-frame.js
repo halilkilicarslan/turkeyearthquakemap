@@ -11,22 +11,47 @@ export const depthFrame = new THREE.LineSegments(
 );
 
 {
-  const v = [],
-    a = lonToX(26),
-    b = lonToX(44.8),
-    c = latToZ(42.1),
-    d = latToZ(35.8);
-  for (const k of DEPTH_MARKS) {
-    const y = -k * DEPTH_SCALE;
-    v.push(a, y, c, b, y, c, b, y, c, b, y, d, b, y, d, a, y, d, a, y, d, a, y, c);
+  const vertices = [],
+    west = lonToX(26),
+    east = lonToX(44.8),
+    north = latToZ(42.1),
+    south = latToZ(35.8);
+  for (const depth of DEPTH_MARKS) {
+    const y = -depth * DEPTH_SCALE;
+    vertices.push(
+      west,
+      y,
+      north,
+      east,
+      y,
+      north,
+      east,
+      y,
+      north,
+      east,
+      y,
+      south,
+      east,
+      y,
+      south,
+      west,
+      y,
+      south,
+      west,
+      y,
+      south,
+      west,
+      y,
+      north,
+    );
   }
   for (const [x, z] of [
-    [a, c],
-    [b, c],
-    [b, d],
-    [a, d],
+    [west, north],
+    [east, north],
+    [east, south],
+    [west, south],
   ])
-    v.push(x, 0, z, x, -3, z);
-  depthFrame.geometry.setAttribute('position', floatAttribute(v, 3));
+    vertices.push(x, 0, z, x, -3, z);
+  depthFrame.geometry.setAttribute('position', floatAttribute(vertices, 3));
   scene.add(depthFrame);
 }

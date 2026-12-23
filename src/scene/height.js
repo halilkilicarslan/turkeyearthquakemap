@@ -19,17 +19,17 @@ const heights = new Float32Array(gridWidth * gridHeight);
 
 for (let i = 0; i < heights.length; i++) heights[i] = gridPixels[i * 4] * 256 + gridPixels[i * 4 + 1] - 5000;
 
-export const baseHeight = (b, e) => {
-  const u = clamp(((b - BOUNDS.w) / 20) * (gridWidth - 1), 0, gridWidth - 1.01),
-    v = clamp(((BOUNDS.n - e) / 7.3) * (gridHeight - 1), 0, gridHeight - 1.01),
-    i = u | 0,
-    j = v | 0,
-    f = u - i,
-    g = v - j,
-    q = j * gridWidth + i;
+export const baseHeight = (lon, lat) => {
+  const u = clamp(((lon - BOUNDS.west) / 20) * (gridWidth - 1), 0, gridWidth - 1.01),
+    v = clamp(((BOUNDS.north - lat) / 7.3) * (gridHeight - 1), 0, gridHeight - 1.01),
+    column = u | 0,
+    row = v | 0,
+    fx = u - column,
+    fy = v - row,
+    index = row * gridWidth + column;
   return (
-    (heights[q] * (1 - f) + heights[q + 1] * f) * (1 - g) +
-    (heights[q + gridWidth] * (1 - f) + heights[q + gridWidth + 1] * f) * g
+    (heights[index] * (1 - fx) + heights[index + 1] * fx) * (1 - fy) +
+    (heights[index + gridWidth] * (1 - fx) + heights[index + gridWidth + 1] * fx) * fy
   );
 };
 
@@ -44,30 +44,38 @@ export const PATCHES = [
   ['elazig', 'elazig', 38.1, 39.9, 38, 38.9, '1111'],
   ['van', 'van', 43, 44, 38.2, 39.3, '1111'],
   ['izmir', 'izmir', 26.2, 27.9, 37.5, 38.7, '1111'],
-].map(([k, g, a, b, c, d, i]) => ({
-  k,
-  g,
-  b: [a, b, c, d],
-  i: [...i].map(Number),
-  n: [Math.round((b - a) * 400), Math.round((d - c) * 400)],
+].map(([id, group, west, east, south, north, innerEdges]) => ({
+  id,
+  group,
+  bounds: [west, east, south, north],
+  innerEdges: [...innerEdges].map(Number),
+  size: [Math.round((east - west) * 400), Math.round((north - south) * 400)],
 }));
 
-export const patchAt = (b, e) => PATCHES.find((q) => b >= q.b[0] && b <= q.b[1] && e >= q.b[2] && e <= q.b[3]);
+export const patchAt = (lon, lat) =>
+  PATCHES.find(
+    (patch) => lon >= patch.bounds[0] && lon <= patch.bounds[1] && lat >= patch.bounds[2] && lat <= patch.bounds[3],
+  );
 
-export const patchHeight = (q, b, e) => {
-  const [w, h] = q.n,
-    u = clamp(((b - q.b[0]) / (q.b[1] - q.b[0])) * w, 0, w - 0.01),
-    v = clamp(((q.b[3] - e) / (q.b[3] - q.b[2])) * h, 0, h - 0.01),
-    i = u | 0,
-    j = v | 0,
-    f = u - i,
-    g = v - j,
-    o = j * (w + 1) + i,
-    H = q.H;
-  return (H[o] * (1 - f) + H[o + 1] * f) * (1 - g) + (H[o + w + 1] * (1 - f) + H[o + w + 2] * f) * g;
+export const patchHeight = (patch, lon, lat) => {
+  const [width, height] = patch.size,
+    u = clamp(((lon - patch.bounds[0]) / (patch.bounds[1] - patch.bounds[0])) * width, 0, width - 0.01),
+    v = clamp(((patch.bounds[3] - lat) / (patch.bounds[3] - patch.bounds[2])) * height, 0, height - 0.01),
+    column = u | 0,
+    row = v | 0,
+    fx = u - column,
+    fy = v - row,
+    index = row * (width + 1) + column,
+    patchHeights = patch.heights;
+  return (
+    (patchHeights[index] * (1 - fx) + patchHeights[index + 1] * fx) * (1 - fy) +
+    (patchHeights[index + width + 1] * (1 - fx) + patchHeights[index + width + 2] * fx) * fy
+  );
 };
 
-export const groundY = (b, e) => {
-  const q = patchAt(b, e);
-  return q?.H ? Math.max(patchHeight(q, b, e), -100) * HEIGHT_SCALE : Math.max(baseHeight(b, e), -300) * HEIGHT_SCALE;
+export const groundY = (lon, lat) => {
+  const patch = patchAt(lon, lat);
+  return patch?.heights
+    ? Math.max(patchHeight(patch, lon, lat), -100) * HEIGHT_SCALE
+    : Math.max(baseHeight(lon, lat), -300) * HEIGHT_SCALE;
 };

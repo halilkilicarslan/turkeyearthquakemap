@@ -16,15 +16,15 @@ import { lastTrigger, showTrigger, triggerAt } from '../modes/trigger.js';
 import { showCloseup } from '../modes/closeup.js';
 import { showPlace } from '../modes/place.js';
 
-$('yillar').innerHTML = EARTHQUAKES.map((d, i) =>
-  d.es
+$('yillar').innerHTML = EARTHQUAKES.map((quake, i) =>
+  quake.isFollowUp
     ? ''
-    : `<button id="d${i}" aria-current="false" aria-label="${d.y} ${escapeHtml(d.sonra ? 'Maraş' : d.kisa || d.ad)}"><span>${d.y}</span><small aria-hidden="true">${escapeHtml(d.sonra ? 'Maraş' : d.kisa || d.ad)}</small></button>`,
+    : `<button id="d${i}" aria-current="false" aria-label="${quake.year} ${escapeHtml(quake.hasFollowUp ? 'Maraş' : quake.shortName || quake.name)}"><span>${quake.year}</span><small aria-hidden="true">${escapeHtml(quake.hasFollowUp ? 'Maraş' : quake.shortName || quake.name)}</small></button>`,
 ).join('');
 
-$('yillar').onclick = (e) => {
-  const b = e.target.closest('button');
-  if (b) showEarthquake(+b.id.slice(1));
+$('yillar').onclick = (event) => {
+  const button = event.target.closest('button');
+  if (button) showEarthquake(+button.id.slice(1));
 };
 
 $('oyn').onclick = () => {
@@ -33,19 +33,20 @@ $('oyn').onclick = () => {
       ((state.overviewTime = OVERVIEW_END), (state.playing = false), setPlayButton('Sırayla izle'));
     else showEarthquake(0, true);
   } else if (state.mode === 'closeup') {
-    if (state.closeup.t >= state.closeup.SURE) {
-      state.closeup.t = 0;
+    if (state.closeup.time >= state.closeup.duration) {
+      state.closeup.time = 0;
       state.paused = false;
     } else state.paused = !state.paused;
   } else if (state.mode === 'earthquake') {
-    if (state.lossProgress >= 1) showEarthquake(EARTHQUAKES[state.selected].es ? state.selected - 1 : state.selected);
+    if (state.lossProgress >= 1)
+      showEarthquake(EARTHQUAKES[state.selected].isFollowUp ? state.selected - 1 : state.selected);
     else state.paused = !state.paused;
   } else if (state.mode === 'depth') {
     state.playing = !state.playing;
-    if (state.playing && uniforms.uYil.value >= 2026.6) setCatalogYear(1990);
+    if (state.playing && uniforms.uYear.value >= 2026.6) setCatalogYear(1990);
     setPlayButton(state.playing ? 'Durdur' : 'Oynat');
   } else if (state.mode === 'trigger' && lastTrigger) {
-    if (state.quake.t >= state.quake.top) triggerAt(...lastTrigger);
+    if (state.quake.time >= state.quake.end) triggerAt(...lastTrigger);
     else state.paused = !state.paused;
   }
 };
@@ -57,16 +58,16 @@ $('hiz').onclick = () => {
   updateSpeedButton();
 };
 
-$('yil').oninput = (e) => {
+$('yil').oninput = (event) => {
   state.playing = false;
-  uniforms.uYil.value = +e.target.value;
+  uniforms.uYear.value = +event.target.value;
   setPlayButton('Oynat');
 };
 
-$('olculu').onchange = (e) => (catalogMaterial.uniforms.uO.value = e.target.checked ? 1 : 0);
+$('olculu').onchange = (event) => (catalogMaterial.uniforms.uO.value = event.target.checked ? 1 : 0);
 
-$('derinlik').oninput = (e) => {
-  state.depthTarget = state.depthView = e.target.value / 100;
+$('derinlik').oninput = (event) => {
+  state.depthTarget = state.depthView = event.target.value / 100;
 };
 
 $('derinlik').onchange = () => {
@@ -75,14 +76,14 @@ $('derinlik').onchange = () => {
     !state.flight &&
     camera.position.y - controls.target.y > camera.position.distanceTo(controls.target) * 0.55
   ) {
-    const r = camera.position.distanceTo(controls.target);
+    const radius = camera.position.distanceTo(controls.target);
     state.flight = {
-      t: 0,
-      s: 1.4,
-      p0: camera.position.clone(),
-      h0: controls.target.clone(),
-      hd: controls.target.clone(),
-      hp: new THREE.Vector3(0, Math.cos(1.2), Math.sin(1.2)).multiplyScalar(r).add(controls.target),
+      progress: 0,
+      duration: 1.4,
+      fromPosition: camera.position.clone(),
+      fromTarget: controls.target.clone(),
+      toTarget: controls.target.clone(),
+      toPosition: new THREE.Vector3(0, Math.cos(1.2), Math.sin(1.2)).multiplyScalar(radius).add(controls.target),
     };
   }
 };
@@ -93,25 +94,25 @@ $('b-renk').onclick = () => {
   $('olcek').classList.toggle('so', !state.hazardOn);
 };
 
-const setShake = (a) => {
-  state.shakeOn = a;
-  state.closeup?.sars(a);
-  $('b-sars').setAttribute('aria-checked', a);
+const setShake = (on) => {
+  state.shakeOn = on;
+  state.closeup?.setShake(on);
+  $('b-sars').setAttribute('aria-checked', on);
 };
 
 $('b-sars').setAttribute('aria-checked', state.shakeOn);
 
 $('b-sars').onclick = () => setShake(!state.shakeOn);
 
-const toggleMenu = (a) => {
-  const m = $('menu'),
-    b = $('b-menu');
-  m.classList.toggle('ac', a);
-  m.inert = !a;
-  b.setAttribute('aria-expanded', a);
-  b.title = a ? 'Kapat' : 'Menü';
-  b.setAttribute('aria-label', b.title);
-  if (a) {
+const toggleMenu = (open) => {
+  const menu = $('menu'),
+    button = $('b-menu');
+  menu.classList.toggle('ac', open);
+  menu.inert = !open;
+  button.setAttribute('aria-expanded', open);
+  button.title = open ? 'Kapat' : 'Menü';
+  button.setAttribute('aria-label', button.title);
+  if (open) {
     $('b-ev').setAttribute('aria-pressed', state.mode === 'overview');
   }
 };
@@ -119,20 +120,20 @@ const toggleMenu = (a) => {
 $('b-menu').onclick = () => toggleMenu(!$('menu').classList.contains('ac'));
 
 $('b-ev').onclick = () => {
-  const f = () => showOverview(false);
-  state.mode === 'closeup' ? crossfade(f) : f();
+  const leave = () => showOverview(false);
+  state.mode === 'closeup' ? crossfade(leave) : leave();
 };
 
-$('menu').addEventListener('click', (e) => {
-  const b = e.target.closest('button[data-k]');
-  if (b) {
+$('menu').addEventListener('click', (event) => {
+  const button = event.target.closest('button[data-k]');
+  if (button) {
     toggleMenu(false);
     $('b-menu').focus({ preventScroll: true });
   }
 });
 
-addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && $('menu').classList.contains('ac')) {
+addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && $('menu').classList.contains('ac')) {
     toggleMenu(false);
     $('b-menu').focus();
   }
@@ -149,47 +150,49 @@ $('b-arazi').onclick = () => showTerrainStop(terrainStop);
 $('b-yakin').onclick = () =>
   crossfade(() =>
     showCloseup(
-      state.mode === 'earthquake' && CLOSEUPS[EARTHQUAKES[state.selected].k] ? EARTHQUAKES[state.selected].k : '1999a',
+      state.mode === 'earthquake' && CLOSEUPS[EARTHQUAKES[state.selected].id]
+        ? EARTHQUAKES[state.selected].id
+        : '1999a',
     ),
   );
 
-$('kart').addEventListener('click', (e) => {
-  const b = e.target.closest('button');
-  if (!b) return;
-  const q = b.dataset;
-  if ('arazi' in q) {
-    toggleTerrainClose(b);
+$('kart').addEventListener('click', (event) => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  const data = button.dataset;
+  if ('terrain' in data) {
+    toggleTerrainClose(button);
     return;
   }
-  if ('ayr' in q) {
+  if ('details' in data) {
     state.detailsOpen = !state.detailsOpen;
     $('kart').querySelector('.ayr').hidden = !state.detailsOpen;
-    b.setAttribute('aria-expanded', state.detailsOpen);
-    b.firstChild.textContent = state.detailsOpen ? 'Kısalt' : 'Ayrıntı';
+    button.setAttribute('aria-expanded', state.detailsOpen);
+    button.firstChild.textContent = state.detailsOpen ? 'Kısalt' : 'Ayrıntı';
     return;
   }
-  if ('ilce' in q) {
-    showPlace(districts[+q.ilce]);
+  if ('district' in data) {
+    showPlace(districts[+data.district]);
     return;
   }
-  if ('bol' in q) {
-    showTerrainStop(+q.bol);
+  if ('stop' in data) {
+    showTerrainStop(+data.stop);
     return;
   }
-  if (q.dep) crossfade(() => showCloseup(q.dep));
-  else if (q.zem) {
-    state.closeupGround = q.zem;
-    const t = state.closeup.t;
-    state.closeup.zemin(state.closeupGround);
-    state.closeup.t = Math.min(t, state.closeup.P.tP);
-    for (const x of $('kart').querySelectorAll('[data-zem]'))
-      x.setAttribute('aria-pressed', x.dataset.zem === state.closeupGround);
-  } else if (q.gor) state.closeup.bak(q.gor);
+  if (data.quake) crossfade(() => showCloseup(data.quake));
+  else if (data.soil) {
+    state.closeupGround = data.soil;
+    const time = state.closeup.time;
+    state.closeup.setSoil(state.closeupGround);
+    state.closeup.time = Math.min(time, state.closeup.params.pArrival);
+    for (const choice of $('kart').querySelectorAll('[data-soil]'))
+      choice.setAttribute('aria-pressed', choice.dataset.soil === state.closeupGround);
+  } else if (data.view) state.closeup.setView(data.view);
 });
 
-export const setCleanView = (a) => {
-  document.body.classList.toggle('sade', a);
-  $('goster').hidden = !a;
+export const setCleanView = (on) => {
+  document.body.classList.toggle('sade', on);
+  $('goster').hidden = !on;
 };
 
 $('gizle').onclick = () => setCleanView(true);
