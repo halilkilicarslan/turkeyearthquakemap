@@ -61,6 +61,7 @@ function buildPatch(patch, heightImage, colorImage) {
   material.uniforms = {
     ...mapMaterial.uniforms,
     uD: { value: createTexture(colorImage) },
+    uBase: mapMaterial.uniforms.uD,
     uPatch: {
       value: new THREE.Vector4(
         (patch.bounds[0] - BOUNDS.west) / 20,
@@ -76,17 +77,21 @@ function buildPatch(patch, heightImage, colorImage) {
   scene.add(patch.mesh);
 }
 
+// The coarse map continues a little below the edge of a patch, otherwise the seam shows black gaps.
+// Where two patches meet the strip is narrower, there it only has to close the gap between them.
+const overlap = (isOuterEdge, wide) => (isOuterEdge ? wide : 0.0012);
+
 function refreshPatches(changed) {
   let count = 0;
   for (const vector of uniforms.uHoles.value) vector.set(9, 9, 9, 9);
   for (const patch of PATCHES)
     if (patch.heights) {
-      const [westInner, eastInner, southInner, northInner] = patch.innerEdges;
+      const [west, east, south, north] = patch.outerEdges;
       uniforms.uHoles.value[count++].set(
-        (patch.bounds[0] + westInner * 0.008 - BOUNDS.west) / 20,
-        (BOUNDS.north - patch.bounds[3] + northInner * 0.006) / 7.3,
-        (patch.bounds[1] - eastInner * 0.008 - BOUNDS.west) / 20,
-        (BOUNDS.north - patch.bounds[2] - southInner * 0.006) / 7.3,
+        (patch.bounds[0] + overlap(west, 0.008) - BOUNDS.west) / 20,
+        (BOUNDS.north - patch.bounds[3] + overlap(north, 0.006)) / 7.3,
+        (patch.bounds[1] - overlap(east, 0.008) - BOUNDS.west) / 20,
+        (BOUNDS.north - patch.bounds[2] - overlap(south, 0.006)) / 7.3,
       );
     }
   for (const [geometry, offset] of settledGeometries) settleOnGround(geometry, offset, changed);

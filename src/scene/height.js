@@ -44,11 +44,11 @@ export const PATCHES = [
   ['elazig', 'elazig', 38.1, 39.9, 38, 38.9, '1111'],
   ['van', 'van', 43, 44, 38.2, 39.3, '1111'],
   ['izmir', 'izmir', 26.2, 27.9, 37.5, 38.7, '1111'],
-].map(([id, group, west, east, south, north, innerEdges]) => ({
+].map(([id, group, west, east, south, north, outerEdges]) => ({
   id,
   group,
   bounds: [west, east, south, north],
-  innerEdges: [...innerEdges].map(Number),
+  outerEdges: [...outerEdges].map(Number),
   size: [Math.round((east - west) * 400), Math.round((north - south) * 400)],
 }));
 

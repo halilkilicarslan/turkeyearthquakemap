@@ -39,13 +39,15 @@ export const mapMaterial = new THREE.ShaderMaterial({
   side: THREE.DoubleSide,
   vertexShader: `${WAVE_GLSL}uniform float uBy; varying vec2 vU,vP;varying float vH,vW,vD;
  void main(){vU=uv;vec3 p=position;vP=p.xz;vH=p.y/${HEIGHT_SCALE};vW=wave(p.xz);p.y+=vW*.05*uBy;vec4 q=modelViewMatrix*vec4(p,1.);vD=-q.z;gl_Position=projectionMatrix*q;}`,
-  fragmentShader: `${isPhone ? '' : WAVE_GLSL}uniform sampler2D uD,uM;uniform float uU,uHazard,uCloseness,uFade,uW;\n #ifdef PATCH\n uniform vec4 uPatch;\n #else\n uniform vec4 uHoles[8];\n #endif\n varying vec2 vU,vP;varying float vH,vW,vD;
+  fragmentShader: `${isPhone ? '' : WAVE_GLSL}uniform sampler2D uD,uM;uniform float uU,uHazard,uCloseness,uFade,uW;\n #ifdef PATCH\n uniform vec4 uPatch;uniform sampler2D uBase;\n #else\n uniform vec4 uHoles[8];\n #endif\n varying vec2 vU,vP;varying float vH,vW,vD;
  float ciz(float h,float a){float f=abs(fract(h/a-.5)-.5)/fwidth(h/a);return 1.-min(f,1.);}
  float hs(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
  float gr(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
  void main(){float w=${isPhone ? 'vW' : 'wave(vP)'};
   #ifdef PATCH
-  vec3 k=texture2D(uD,(vU-uPatch.xy)*uPatch.zw).rgb,m=texture2D(uM,vU).rgb;float kara=smoothstep(1.,6.,vH)*(1.-smoothstep(.07,.14,k.b-k.r)),tk=1.-smoothstep(.35,.65,m.g-m.b);k=mix(k,vec3(dot(k,vec3(.3,.5,.2)))*vec3(.27,.29,.36)+vec3(.035,.038,.05),(1.-tk)*kara);
+  vec2 pu=(vU-uPatch.xy)*uPatch.zw,pe=min(pu,1.-pu);vec3 k=texture2D(uD,pu).rgb,m=texture2D(uM,vU).rgb;float kara=smoothstep(1.,6.,vH)*(1.-smoothstep(.07,.14,k.b-k.r)),tk=1.-smoothstep(.35,.65,m.g-m.b);
+  /* neighbouring countries: colour of the coarse map, relief of the patch, no visible edge */
+  k=mix(k,texture2D(uBase,vU).rgb*mix(1.,clamp(dot(k,vec3(.3,.5,.2))/.45,.55,1.45),smoothstep(0.,.16,min(pe.x,pe.y))),(1.-tk)*kara);
   #else
   for(int i=0;i<8;i++)if(vU.x>uHoles[i].x&&vU.x<uHoles[i].z&&vU.y>uHoles[i].y&&vU.y<uHoles[i].w)discard;
   vec3 k=texture2D(uD,vU).rgb,m=texture2D(uM,vU).rgb;float kara=smoothstep(.42,.58,m.g),tk=smoothstep(.4,.6,m.b);
