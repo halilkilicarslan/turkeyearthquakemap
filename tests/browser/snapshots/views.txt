@@ -1,7 +1,7 @@
 ## Overview
-path: 1939'dan bugüne
-counter: 1939–2023
-detail: 14 deprem, 117.361 can kaybı
+path: 1900'den bugüne
+counter: 1900–2025
+detail: 103 deprem, 138.853 can kaybı
 play: Sırayla izle
 
 ## Depth

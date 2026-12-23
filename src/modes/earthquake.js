@@ -22,11 +22,11 @@ function renderEarthquakeCard(quake) {
     `<h2>${escapeHtml(quake.name)}</h2><p>${escapeHtml(quake.date)}, ${escapeHtml(quake.magnitudeText)} büyüklüğünde</p>` +
     `<div id="anlat">${quake.story.map((step) => `<p>${escapeHtml(step)}</p>`).join('')}</div>` +
     detailsButton(
-      `<button class="lk" data-listen><span>${listenLabel()}</span></button>` +
+      (quake.voice ? `<button class="lk" data-listen><span>${listenLabel()}</span></button>` : '') +
         (quake.terrainView ? `<button class="lk" data-terrain><span>Araziye yaklaş</span></button>` : ''),
     ) +
     (losses
-      ? `<div id="kay" style="visibility:hidden"><div class="dev"><strong id="ko">0</strong><span>can kaybı</span></div>${losses.injured ? `<div class="yar"><span id="ky">0</span> yaralı</div>` : ''}<div class="bina">${damageRow(losses.buildings[0], 0)}</div></div>`
+      ? `<div id="kay" style="visibility:hidden"><div class="dev"><strong id="ko">0</strong><span>can kaybı</span></div>${losses.injured ? `<div class="yar"><span id="ky">0</span> yaralı</div>` : ''}<div class="bina">${losses.buildings.slice(0, 1).map(damageRow).join('')}</div></div>`
       : '') +
     detailsPanel(
       (losses && losses.buildings.length > 1
@@ -109,7 +109,9 @@ function showResult() {
 /** Seconds of the animation between the first earthquake of 6 February 2023 and the second one. */
 export const FOLLOW_UP_DELAY = 34;
 
+/** index: position in EARTHQUAKES or the id of an earthquake */
 export function showEarthquake(index, playAll = false) {
+  if (typeof index === 'string') index = EARTHQUAKES.findIndex((quake) => quake.id === index);
   state.terrainClose = false;
   resetView();
   state.mode = 'earthquake';
@@ -162,8 +164,10 @@ const BREATH = 0.6; // seconds between two steps of the narrator
 const readingTime = (text) => Math.max(2.6, text.split(' ').length / READING_SPEED);
 
 /** The animation takes as long as the text: one step before the rupture, one while it grows, one afterwards. */
-function followStory({ id, story, voice, hasFollowUp }) {
-  const [before, during, after] = soundOn ? voice.map(([, duration]) => duration + BREATH) : story.map(readingTime),
+function followStory({ id, story, voice, hasFollowUp, pointOnly }) {
+  const times = soundOn && voice ? voice.map(([, duration]) => duration + BREATH) : story.map(readingTime),
+    // Without a rupture there is nothing to tell before it.
+    [before, during, after] = pointOnly ? [0.5, ...times] : times,
     { quake } = state;
   restartStoryVoice();
   if (soundOn) {
@@ -171,7 +175,11 @@ function followStory({ id, story, voice, hasFollowUp }) {
     const next = EARTHQUAKES[state.selected + 1];
     if (next && (hasFollowUp || state.playing)) loadStoryVoice(next.id);
   }
-  quake.speedAfter = hasFollowUp ? FOLLOW_UP_DELAY / after : quake.end / 8;
+  quake.speedAfter = hasFollowUp
+    ? FOLLOW_UP_DELAY / after
+    : pointOnly
+      ? (quake.end - quake.ruptureEnd) / 3
+      : quake.end / 8;
   quake.playbackSpeed = quake.ruptureEnd / during;
   quake.time = -quake.playbackSpeed * before;
 }
@@ -179,9 +187,10 @@ function followStory({ id, story, voice, hasFollowUp }) {
 /** Each step of the story appears with the part of the animation it tells. */
 export function updateStory() {
   const { time, ruptureEnd } = state.quake,
-    step = state.lossProgress > 0 || time > ruptureEnd ? 2 : time > 0 ? 1 : 0;
+    phase = state.lossProgress > 0 || time > ruptureEnd ? 2 : time > 0 ? 1 : 0,
+    step = EARTHQUAKES[state.selected].pointOnly ? Math.max(0, phase - 1) : phase;
   state.storyStep = step;
-  if (step === 2 && state.quake.speedAfter) {
+  if (phase === 2 && state.quake.speedAfter) {
     state.quake.playbackSpeed = state.quake.speedAfter;
     state.quake.speedAfter = 0;
     updateSpeedButton();

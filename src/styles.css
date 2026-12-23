@@ -1062,13 +1062,22 @@ input[type='range']::-moz-range-thumb {
   min-height: 20px;
 }
 #yillar {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(47px, 1fr));
-  gap: 0 2px;
+  display: flex;
+  gap: 0 12px;
   margin-top: 4px;
+  padding-right: 40px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.28) transparent;
+  -webkit-mask-image: linear-gradient(90deg, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, #000 90%, transparent);
+}
+#yillar .kucuk span {
+  color: var(--soft);
 }
 #yillar button {
-  min-width: 0;
+  flex: none;
+  min-width: 40px;
   min-height: 44px;
   padding: 4px 0;
   font-size: 14px;
@@ -1091,7 +1100,7 @@ input[type='range']::-moz-range-thumb {
   color: #ffd9b0;
 }
 #yillar button[aria-current='true'],
-#yillar button[aria-current='true'] small {
+#yillar button[aria-current='true'] :is(span, small) {
   color: var(--hot);
   font-weight: 700;
 }
@@ -1428,17 +1437,9 @@ dialog button {
     height: 30px;
   }
   #yillar {
-    display: flex;
-    gap: 4px;
-    overflow-x: auto;
     scrollbar-width: none;
-    padding-right: 26px;
-    -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent);
-    mask-image: linear-gradient(90deg, #000 88%, transparent);
   }
   #yillar button {
-    flex: none;
-    width: 56px;
     font-size: 14px;
   }
   #yillar small {

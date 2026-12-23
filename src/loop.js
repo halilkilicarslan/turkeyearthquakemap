@@ -3,24 +3,26 @@ import * as THREE from 'three';
 import { $, clamp, easeInOut, reducedMotion, smoothstep } from './utils.js';
 import { S_WAVE_SPEED, xToLon, zToLat } from './geo.js';
 import { state } from './state.js';
-import { EARTHQUAKES } from './content/earthquakes.js';
+import { EARTHQUAKES, isMajor } from './content/earthquakes.js';
 import { PATCHES, patchAt, tileAt } from './scene/height.js';
 import { camera, controls, renderer, scene, uniforms } from './scene/scene.js';
 import { mapMaterial } from './scene/map.js';
 import { loadPatch, patchGroups } from './scene/patches.js';
 import { updateTiles } from './scene/tiles.js';
 import { faultUniforms, updateFaults } from './scene/faults.js';
+import { epicentreUniforms, epicentres } from './scene/epicentres.js';
+import { FILM_MARKS } from './content/film.js';
 import { catalogMaterial, catalogPoints } from './scene/catalog.js';
 import { depthFrame } from './scene/depth-frame.js';
 import { stationMarker } from './scene/station-marker.js';
-import { OVERVIEW_END, OVERVIEW_STEP, showOverview } from './modes/overview.js';
+import { OVERVIEW_END, OVERVIEW_STEP, overviewStarts, showOverview } from './modes/overview.js';
 import { setPlayButton } from './ui/panel.js';
 import { FOLLOW_UP_DELAY, showEarthquake, updateLosses, updateStory } from './modes/earthquake.js';
 import { setCatalogYear } from './modes/depth.js';
 import { allLabels, updateLabels } from './ui/labels.js';
 import { updateTimeline } from './ui/timeline.js';
 import { isStoryAboutToSpeak, isStorySpeaking, soundOn, updateSound } from './film/sound.js';
-import { filmFreeLook, filmTime, updateFilm } from './film/film.js';
+import { filmEpicentres, filmFreeLook, filmTime, updateFilm } from './film/film.js';
 
 let patchCooldown = 0;
 
@@ -81,7 +83,7 @@ export function step(delta) {
   faultUniforms.uDimming.value +=
     ((state.mode === 'earthquake' ||
     state.mode === 'trigger' ||
-    (state.mode === 'film' && filmTime > 20 && filmTime < 139)
+    (state.mode === 'film' && filmTime > FILM_MARKS.dimmedFaults[0] && filmTime < FILM_MARKS.dimmedFaults[1])
       ? 0.3
       : 1) -
       faultUniforms.uDimming.value) *
@@ -136,6 +138,17 @@ export function step(delta) {
     EARTHQUAKES[state.selected].aftershocks.visible = state.depthView < 0.4;
   for (const quake of EARTHQUAKES)
     for (const rupture of quake.ruptures) rupture.curtain.visible = state.depthView > 0.05;
+  epicentres.visible = state.depthView < 0.3 && state.mode !== 'trigger';
+  epicentreUniforms.uSelected.value = state.mode === 'earthquake' ? state.selected : -1;
+  epicentreUniforms.uShown.value =
+    state.mode === 'overview' && state.overviewTime < OVERVIEW_END
+      ? overviewStarts.findLastIndex((start) => start <= state.overviewTime)
+      : state.mode === 'earthquake'
+        ? state.selected
+        : state.mode === 'film'
+          ? filmEpicentres
+          : EARTHQUAKES.length;
+  epicentreUniforms.uOpacity.value = (state.mode === 'place' ? 0.45 : 1) * uniforms.uFade.value;
   if (state.flight) {
     state.flight.progress += delta / state.flight.duration;
     const progress = easeInOut(clamp(state.flight.progress));
@@ -157,7 +170,7 @@ export function step(delta) {
       }
     }
     EARTHQUAKES.forEach((quake, i) => {
-      const progress = state.overviewTime / OVERVIEW_STEP - i;
+      const progress = (state.overviewTime - overviewStarts[i]) / OVERVIEW_STEP;
       for (const rupture of quake.ruptures)
         rupture.uniforms.uE.value =
           state.overviewTime >= OVERVIEW_END
@@ -216,7 +229,8 @@ export function step(delta) {
           !isStorySpeaking() &&
           (state.waited += delta) > (soundOn ? 2.5 : 6)
         ) {
-          if (state.selected < EARTHQUAKES.length - 1) showEarthquake(state.selected + 1, true);
+          const next = EARTHQUAKES.findIndex((other, i) => i > state.selected && isMajor(other));
+          if (next > 0) showEarthquake(next, true);
           else showOverview(false);
         }
       }

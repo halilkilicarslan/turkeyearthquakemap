@@ -23,6 +23,7 @@ for (const quake of EARTHQUAKES) {
     positions.push(lonToX(point[0]), groundY(...point) + 0.03, latToZ(point[1]));
     attributes.push(day + Math.random(), catalogMagnitudes[i]);
   }
+  if (!positions.length) continue;
   const geometry = new THREE.BufferGeometry();
   geometry.setAttribute('position', floatAttribute(positions, 3));
   geometry.setAttribute('aA', floatAttribute(attributes, 2));

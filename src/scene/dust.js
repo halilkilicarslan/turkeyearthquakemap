@@ -7,6 +7,10 @@ import { groundY } from './height.js';
 import { floatAttribute, scene, uniforms } from './scene.js';
 
 for (const quake of EARTHQUAKES) {
+  if (quake.pointOnly) {
+    quake.dust = Object.assign(new THREE.Group(), { material: { uniforms: { uE: { value: -1 } } } });
+    continue;
+  }
   const positions = [],
     attributes = [];
   for (const rupture of quake.ruptures) {

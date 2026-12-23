@@ -1,7 +1,9 @@
 // Place search.
 import { $, escapeHtml } from '../utils.js';
 import { districts, provinces } from '../data.js';
+import { EARTHQUAKES } from '../content/earthquakes.js';
 import { showPlace } from '../modes/place.js';
+import { showEarthquake } from '../modes/earthquake.js';
 
 const toggleSearch = (open) => {
   $('arak').classList.toggle('ac', open);
@@ -32,6 +34,16 @@ const foldText = (text) =>
 
 let matches = [];
 
+const quakeMatches = (query) =>
+  EARTHQUAKES.filter((quake) =>
+    foldText(`${quake.name} ${quake.year}`)
+      .split(/[ ,]+/)
+      .some((word) => word.startsWith(query)),
+  )
+    .sort((a, b) => b.losses?.deaths - a.losses?.deaths)
+    .slice(0, 4)
+    .map((quake) => ({ name: `${quake.year} ${quake.name}`, province: 'deprem', quake: quake.id }));
+
 $('ara').oninput = () => {
   const query = foldText($('ara').value.trim());
   matches = !query
@@ -44,7 +56,8 @@ $('ara').oninput = () => {
             !!a.province - !!b.province ||
             a.name.length - b.name.length,
         )
-        .slice(0, 6);
+        .slice(0, 6)
+        .concat(query.length > 2 ? quakeMatches(query) : []);
   $('sonuc').innerHTML =
     matches
       .map(
@@ -61,7 +74,8 @@ const selectMatch = (index) => {
   $('sonuc').innerHTML = '';
   toggleSearch(false);
   $('ara').blur();
-  showPlace(place);
+  if (place.quake) showEarthquake(place.quake);
+  else showPlace(place);
 };
 
 $('ara').onkeydown = (event) => {

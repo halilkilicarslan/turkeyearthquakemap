@@ -1,5 +1,7 @@
 // The earthquakes of the map: rupture, camera, text and losses. UI text is Turkish.
 
+import { POINT_EARTHQUAKES } from './point-earthquakes.js';
+
 const SINGLE_POINT_NOTE = 'İl dağılımı bulunamadı, ışıklar tek noktada.';
 
 /*
@@ -16,7 +18,7 @@ const SINGLE_POINT_NOTE = 'İl dağılımı bulunamadı, ışıklar tek noktada.
  *   hasFollowUp, isFollowUp      the two earthquakes of 6 February 2023
  *   losses.buildings [label, count], losses.provinces [name, longitude, latitude, deaths]
  */
-export const EARTHQUAKES = [
+const DETAILED_EARTHQUAKES = [
   {
     id: '1939',
     terrainView: [39.42, 39.85, 0.8, 0.74, 0.2],
@@ -492,6 +494,34 @@ export const CLOSEUPS = {
 };
 
 export const CLOSEUP_NAMES = { 1939: '1939', 1944: '1944', '1999a': 'İzmit', '2023a': 'Pazarcık', '2023b': 'Elbistan' };
+
+const MONTHS = 'Ocak Şubat Mart Nisan Mayıs Haziran Temmuz Ağustos Eylül Ekim Kasım Aralık'.split(' ');
+
+/** Year with the day as a fraction. */
+const timeOf = ({ date }) => {
+  const [day, month, year] = date.split(' ');
+  return +year + (MONTHS.indexOf(month) + (day - 1) / 31) / 12;
+};
+
+/** All earthquakes in order of time. pointOnly: no rupture data, only an epicentre. */
+export const EARTHQUAKES = [
+  ...DETAILED_EARTHQUAKES,
+  ...POINT_EARTHQUAKES.map((quake) => ({
+    ...quake,
+    pointOnly: true,
+    view: [...quake.epicentre, 3.6],
+    catalogDate: quake.year >= 1990 ? quake.id : null,
+    losses: {
+      ...quake.losses,
+      provinces: [[quake.shortName ?? quake.name, ...quake.epicentre, quake.losses.deaths]],
+    },
+  })),
+]
+  .map((quake) => ({ ...quake, time: timeOf(quake) }))
+  .sort((a, b) => a.time - b.time);
+
+/** Shown when all earthquakes are played in a row, the others would take half an hour. */
+export const isMajor = (quake) => !quake.pointOnly || quake.losses.deaths >= 500;
 
 for (const quake of EARTHQUAKES) quake.magnitude = +(quake.isFollowUp ? '7.6' : quake.magnitudeText.replace(',', '.'));
 

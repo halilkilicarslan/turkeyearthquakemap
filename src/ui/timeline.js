@@ -1,10 +1,11 @@
 // Counter and chart at the bottom.
 import { $, clamp, formatNumber } from '../utils.js';
+import { S_WAVE_SPEED } from '../geo.js';
 import { state } from '../state.js';
 import { EARTHQUAKES, TOTAL_DEATHS } from '../content/earthquakes.js';
 import { uniforms } from '../scene/scene.js';
 import { catalogMagnitudes, catalogYears } from '../scene/catalog.js';
-import { OVERVIEW_END, OVERVIEW_STEP } from '../modes/overview.js';
+import { OVERVIEW_END, overviewTimeAt, overviewYear } from '../modes/overview.js';
 import { setPlayButton } from './panel.js';
 import { stationMotion } from '../station.js';
 import { updateLosses } from '../modes/earthquake.js';
@@ -14,6 +15,11 @@ const quarterCounts = new Array(147).fill(0);
 catalogYears.forEach((year, i) => {
   if (catalogMagnitudes[i] >= 4) quarterCounts[Math.min(146, Math.floor((year - 1990) * 4))]++;
 });
+
+const CHART_START = 1900;
+
+const deathsUntil = (year) =>
+  EARTHQUAKES.reduce((sum, quake) => sum + (quake.time <= year ? (quake.losses?.deaths ?? 0) : 0), 0);
 
 export function updateTimeline() {
   if (state.mode === 'film') return;
@@ -64,33 +70,18 @@ export function updateTimeline() {
     }
   };
   if (state.mode === 'overview') {
-    const index = Math.floor(state.overviewTime / OVERVIEW_STEP),
-      finished = state.overviewTime >= OVERVIEW_END,
-      year = finished
-        ? 2026
-        : state.overviewTime < 0
-          ? 1939
-          : index >= EARTHQUAKES.length
-            ? 2023
-            : EARTHQUAKES[index].year +
-              ((EARTHQUAKES[index + 1]?.year || 2023) - EARTHQUAKES[index].year) *
-                clamp(state.overviewTime / OVERVIEW_STEP - index - 0.75, 0, 0.25) *
-                4;
-    const deathsUntil = (until) =>
-      EARTHQUAKES.reduce(
-        (sum, quake) =>
-          sum + (quake.losses && quake.year + (quake.id === '1999b' ? 0.3 : 0) <= until ? quake.losses.deaths : 0),
-        0,
-      );
-    title = finished ? '1939–2023' : String(Math.floor(year));
+    const finished = state.overviewTime >= OVERVIEW_END,
+      year = overviewYear(state.overviewTime);
+    title = finished ? `${EARTHQUAKES[0].year}–${EARTHQUAKES.at(-1).year}` : String(Math.floor(year));
     subtitle = finished
-      ? `14 deprem, ${formatNumber(TOTAL_DEATHS)} can kaybı`
-      : `${formatNumber(deathsUntil(Math.floor(year) + 0.9))} can kaybı`;
-    drawArea((year) => deathsUntil(year) / TOTAL_DEATHS, 1935, 2026, year, 'rgba(255,138,69,.62)');
-    startLabel = '1935';
+      ? `${EARTHQUAKES.length} deprem, ${formatNumber(TOTAL_DEATHS)} can kaybı`
+      : `${formatNumber(deathsUntil(year))} can kaybı`;
+    drawArea((year) => deathsUntil(year) / TOTAL_DEATHS, CHART_START, 2026, year, 'rgba(255,138,69,.62)');
+    startLabel = String(CHART_START);
     endLabel = '2026';
   } else if (state.quake) {
-    const time = clamp(state.quake.time, 0, state.quake.end);
+    const time = clamp(state.quake.time, 0, state.quake.end),
+      pointOnly = state.mode === 'earthquake' && EARTHQUAKES[state.selected].pointOnly;
     title =
       state.lossProgress > 0 || state.aftershockDay > 0
         ? state.aftershockDay > 0 && EARTHQUAKES[state.selected].aftershocks && state.mode === 'earthquake'
@@ -100,16 +91,19 @@ export function updateTimeline() {
     subtitle =
       state.mode === 'earthquake' && state.aftershockDay > 0 && EARTHQUAKES[state.selected].aftershocks
         ? `${formatNumber(EARTHQUAKES[state.selected].aftershockDays.filter((day) => day <= state.aftershockDay).length)} artçı`
-        : time < state.quake.ruptureEnd
-          ? `${formatNumber(Math.round(state.quake.brokenKm(time)))} km kırıldı`
-          : `${formatNumber(Math.round(state.quake.length))} km kırıldı`;
+        : pointOnly
+          ? `Yıkıcı dalga ${formatNumber(Math.round(time * S_WAVE_SPEED))} km'de`
+          : time < state.quake.ruptureEnd
+            ? `${formatNumber(Math.round(state.quake.brokenKm(time)))} km kırıldı`
+            : `${formatNumber(Math.round(state.quake.length))} km kırıldı`;
     if (
+      !pointOnly &&
       state.quake.time >= state.quake.end &&
       !(state.aftershockDay > 0 && EARTHQUAKES[state.selected].aftershocks && state.mode === 'earthquake')
     )
       subtitle = `${formatNumber(Math.round(state.quake.length))} km kırıldı`;
     drawArea(
-      (second) => state.quake.brokenKm(second) / state.quake.length,
+      (second) => (pointOnly ? second / state.quake.end : state.quake.brokenKm(second) / state.quake.length),
       0,
       state.quake.end,
       time,
@@ -235,25 +229,8 @@ export function updateTimeline() {
         fraction = clamp((event.clientX - box.left) / box.width);
       if (state.mode === 'closeup') state.closeup.time = fraction * state.closeup.duration;
       else if (state.mode === 'overview') {
-        const year = 1935 + fraction * 91;
-        let index = EARTHQUAKES.findIndex((quake, j) => year < (EARTHQUAKES[j + 1]?.year ?? 2025));
-        state.overviewTime =
-          year < 1939
-            ? 0
-            : year >= 2024
-              ? OVERVIEW_END
-              : clamp(
-                  (index +
-                    0.75 +
-                    0.25 *
-                      clamp(
-                        (year - EARTHQUAKES[index].year) /
-                          Math.max(1, (EARTHQUAKES[index + 1]?.year ?? 2025) - EARTHQUAKES[index].year),
-                      )) *
-                    OVERVIEW_STEP,
-                  0,
-                  OVERVIEW_END - 0.01,
-                );
+        const year = CHART_START + fraction * (2026 - CHART_START);
+        state.overviewTime = year >= 2025.9 ? OVERVIEW_END : overviewTimeAt(year);
       } else if (state.quake) {
         state.quake.time = fraction * state.quake.end;
         if (state.quake.time < state.quake.ruptureEnd + 40) {

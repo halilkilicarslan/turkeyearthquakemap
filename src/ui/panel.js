@@ -8,7 +8,7 @@ export function setBreadcrumb(...parts) {
   breadcrumb.replaceChildren();
   if (!parts.length) {
     const title = document.createElement('b');
-    title.textContent = "1939'dan bugüne";
+    title.textContent = "1900'den bugüne";
     breadcrumb.append(title);
     return;
   }

@@ -9,6 +9,7 @@ import './scene/tiles.js';
 import './scene/faults.js';
 import './scene/ruptures.js';
 import './scene/dust.js';
+import './scene/epicentres.js';
 import './scene/lights.js';
 import './scene/catalog.js';
 import './scene/aftershocks.js';
