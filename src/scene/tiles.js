@@ -44,8 +44,7 @@ const ready = [];
 
 let loading = 0;
 
-async function load(tile) {
-  tile.loading = true;
+async function download(tile) {
   loading++;
   try {
     const [heightImage, colorImage] = await Promise.all([
@@ -54,11 +53,13 @@ async function load(tile) {
     ]);
     ready.push({ tile, heightImage, colorImage });
   } catch {
-    tile.loading = false;
+    tile.loading = null;
     tile.retryAt = performance.now() + 15_000;
   }
   loading--;
 }
+
+const load = (tile) => (tile.loading ??= download(tile));
 
 function attach({ tile, heightImage, material }) {
   tile.heights = readHeights(heightImage);
@@ -69,10 +70,24 @@ function attach({ tile, heightImage, material }) {
   tile.material.uniforms.uReveal.value = reducedMotion ? 1 : 0;
   tile.mesh = new THREE.Mesh(createGroundGeometry(tile, columns, rows, 0), material);
   tile.mesh.renderOrder = 1;
-  tile.loading = false;
+  tile.loading = null;
   scene.add(tile.mesh);
   updateCoverage();
   groundChanged([tile]);
+}
+
+/** Loads one tile right away, ahead of the queue. Rejects when it cannot be downloaded. */
+export async function loadTile(tile) {
+  tile.usedAt = performance.now();
+  if (tile.mesh) return;
+  await load(tile);
+  const index = ready.findIndex((entry) => entry.tile === tile);
+  if (index >= 0) {
+    const [entry] = ready.splice(index, 1);
+    entry.material ??= createGroundMaterial(tile, entry.colorImage, 'TILE');
+    attach(entry);
+  }
+  if (!tile.mesh) throw new Error(`tile ${tile.id}`);
 }
 
 const distanceTo = ({ bounds: [west, east, south, north] }, point) =>

@@ -57,7 +57,7 @@ test('other views', async ({ page }) => {
   await steps(page, 100);
   await add('Trigger, no fault nearby');
 
-  for (let stop = 0; stop < 8; stop++) {
+  for (let stop = 0; stop < 12; stop++) {
     await page.evaluate((index) => __test.showTerrainStop(index), stop);
     await settle(page);
     await add(`Terrain ${stop + 1}`);

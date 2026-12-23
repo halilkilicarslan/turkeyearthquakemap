@@ -30,35 +30,51 @@ speed: 18×
 
 ## Terrain 1
 path: Türkiye | / | Arazi | / | İstanbul
-card: İstanbul | Ana fay kentin güneyinde, Marmara'nın altından geçiyor. Bu parça 1766'dan beri sessiz. | İstanbul | İzmit | Maraş | Hatay | Erzincan | Elazığ | Van | İzmir
+card: İstanbul | Ana fay kentin güneyinde, Marmara'nın altından geçiyor. Bu parça 1766'dan beri sessiz. | İstanbul | İzmit | Maraş | Hatay | Erzincan | Elazığ | Van | İzmir | Gerede | Yedisu | Tuz Gölü | Denizli
 
 ## Terrain 2
 path: Türkiye | / | Arazi | / | İzmit
-card: İzmit | Körfez ile Sapanca Gölü fay boyunca diziliyor. | İstanbul | İzmit | Maraş | Hatay | Erzincan | Elazığ | Van | İzmir
+card: İzmit | Körfez ile Sapanca Gölü fay boyunca diziliyor. | İstanbul | İzmit | Maraş | Hatay | Erzincan | Elazığ | Van | İzmir | Gerede | Yedisu | Tuz Gölü | Denizli
 
 ## Terrain 3
 path: Türkiye | / | Arazi | / | Maraş
-card: Maraş | 2023'teki ilk kırılma bu bölgede, Narlı yakınında başladı. | İstanbul | İzmit | Maraş | Hatay | Erzincan | Elazığ | Van | İzmir
+card: Maraş | 2023'teki ilk kırılma bu bölgede, Narlı yakınında başladı. | İstanbul | İzmit | Maraş | Hatay | Erzincan | Elazığ | Van | İzmir | Gerede | Yedisu | Tuz Gölü | Denizli
 
 ## Terrain 4
 path: Türkiye | / | Arazi | / | Hatay
-card: Hatay | Amanos Dağları'nın eteğindeki uzun çukur fay boyunca uzanıyor. | İstanbul | İzmit | Maraş | Hatay | Erzincan | Elazığ | Van | İzmir
+card: Hatay | Amanos Dağları'nın eteğindeki uzun çukur fay boyunca uzanıyor. | İstanbul | İzmit | Maraş | Hatay | Erzincan | Elazığ | Van | İzmir | Gerede | Yedisu | Tuz Gölü | Denizli
 
 ## Terrain 5
 path: Türkiye | / | Arazi | / | Erzincan
-card: Erzincan | Ova, fayın açtığı bir çöküntü. | İstanbul | İzmit | Maraş | Hatay | Erzincan | Elazığ | Van | İzmir
+card: Erzincan | Ova, fayın açtığı bir çöküntü. | İstanbul | İzmit | Maraş | Hatay | Erzincan | Elazığ | Van | İzmir | Gerede | Yedisu | Tuz Gölü | Denizli
 
 ## Terrain 6
 path: Türkiye | / | Arazi | / | Elazığ
-card: Elazığ | Hazar Gölü fayın üstündeki bir çöküntüde. | İstanbul | İzmit | Maraş | Hatay | Erzincan | Elazığ | Van | İzmir
+card: Elazığ | Hazar Gölü fayın üstündeki bir çöküntüde. | İstanbul | İzmit | Maraş | Hatay | Erzincan | Elazığ | Van | İzmir | Gerede | Yedisu | Tuz Gölü | Denizli
 
 ## Terrain 7
 path: Türkiye | / | Arazi | / | Van
-card: Van | 2011'de kırılan fay gölün doğusunda. Kayma yüzeye çıkmadı. | İstanbul | İzmit | Maraş | Hatay | Erzincan | Elazığ | Van | İzmir
+card: Van | 2011'de kırılan fay gölün doğusunda. Kayma yüzeye çıkmadı. | İstanbul | İzmit | Maraş | Hatay | Erzincan | Elazığ | Van | İzmir | Gerede | Yedisu | Tuz Gölü | Denizli
 
 ## Terrain 8
 path: Türkiye | / | Arazi | / | İzmir
-card: İzmir | Körfezin ucundaki yumuşak zemin, uzaktaki depremin sarsıntısını da büyütür. | İstanbul | İzmit | Maraş | Hatay | Erzincan | Elazığ | Van | İzmir
+card: İzmir | Körfezin ucundaki yumuşak zemin, uzaktaki depremin sarsıntısını da büyütür. | İstanbul | İzmit | Maraş | Hatay | Erzincan | Elazığ | Van | İzmir | Gerede | Yedisu | Tuz Gölü | Denizli
+
+## Terrain 9
+path: Türkiye | / | Arazi | / | Gerede
+card: Gerede | Fay, Bolu'dan Gerede'ye ve doğusuna uzanan vadileri izliyor. 1944'te burada 180 kilometrelik bir kırık oluştu. | İstanbul | İzmit | Maraş | Hatay | Erzincan | Elazığ | Van | İzmir | Gerede | Yedisu | Tuz Gölü | Denizli
+
+## Terrain 10
+path: Türkiye | / | Arazi | / | Yedisu
+card: Yedisu | Erzincan ile Karlıova arasındaki bu bölüm 1784'ten beri kırılmadı. 1939'da başlayan zincirin dışında kaldı. | İstanbul | İzmit | Maraş | Hatay | Erzincan | Elazığ | Van | İzmir | Gerede | Yedisu | Tuz Gölü | Denizli
+
+## Terrain 11
+path: Türkiye | / | Arazi | / | Tuz Gölü
+card: Tuz Gölü | Gölün doğusunu düz bir fay sınırlıyor. İncelenen bir bölümünde büyük depremlerin arası on bin yılı buluyor. Bu, tehlike olmadığı anlamına gelmez. | İstanbul | İzmit | Maraş | Hatay | Erzincan | Elazığ | Van | İzmir | Gerede | Yedisu | Tuz Gölü | Denizli
+
+## Terrain 12
+path: Türkiye | / | Arazi | / | Denizli
+card: Denizli | Pamukkale'nin travertenleri ve Hierapolis, ovanın kenarındaki fayın üzerinde. Antik kent MS 60'taki depremde ağır hasar gördü. | İstanbul | İzmit | Maraş | Hatay | Erzincan | Elazığ | Van | İzmir | Gerede | Yedisu | Tuz Gölü | Denizli
 
 ## On the fault, 1939, second 2
 path: Türkiye | / | 1939 Erzincan | / | Fayın üstü
