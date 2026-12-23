@@ -29,6 +29,25 @@ test('detailed terrain replaces the coarse height map', async ({ page }) => {
   expectNoErrors(errors);
 });
 
+test('the story of an earthquake follows the animation', async ({ page }) => {
+  const errors = await openAtlas(page);
+  const shown = () => page.locator('#anlat .var').count();
+  await page.evaluate(() => __test.showEarthquake(0));
+  await steps(page, 2);
+  expect(await shown(), 'before the rupture').toBe(1);
+  await page.evaluate(() => (__test.state.quake.time = 20));
+  await steps(page, 2);
+  expect(await shown(), 'while it grows').toBe(2);
+  await page.evaluate(() => (__test.state.quake.time = __test.state.quake.ruptureEnd + 1));
+  await steps(page, 2);
+  expect(await shown(), 'afterwards').toBe(3);
+  await page.setViewportSize({ width: 390, height: 800 });
+  await expect(page.locator('#anlat p:visible'), 'a phone shows the current step').toHaveCount(1);
+  await press(page, '#kart [data-details]');
+  await expect(page.locator('#anlat p:visible'), 'and all of them with the details').toHaveCount(3);
+  expectNoErrors(errors);
+});
+
 test('every stop of the terrain tour has detailed ground', async ({ page }) => {
   const errors = await openAtlas(page);
   const count = await page.evaluate(() => __test.TERRAIN_STOPS.length);

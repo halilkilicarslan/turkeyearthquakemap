@@ -9,13 +9,13 @@ import { camera, controls, renderer, scene, uniforms } from './scene/scene.js';
 import { mapMaterial } from './scene/map.js';
 import { loadPatch, patchGroups } from './scene/patches.js';
 import { updateTiles } from './scene/tiles.js';
-import { faultUniforms } from './scene/faults.js';
+import { faultUniforms, updateFaults } from './scene/faults.js';
 import { catalogMaterial, catalogPoints } from './scene/catalog.js';
 import { depthFrame } from './scene/depth-frame.js';
 import { stationMarker } from './scene/station-marker.js';
 import { OVERVIEW_END, OVERVIEW_STEP, showOverview } from './modes/overview.js';
 import { setPlayButton } from './ui/panel.js';
-import { showEarthquake, updateLosses } from './modes/earthquake.js';
+import { showEarthquake, updateLosses, updateStory } from './modes/earthquake.js';
 import { setCatalogYear } from './modes/depth.js';
 import { allLabels, updateLabels } from './ui/labels.js';
 import { updateTimeline } from './ui/timeline.js';
@@ -122,6 +122,7 @@ export function step(delta) {
     for (const patch of PATCHES) if (patch.material) patch.material.depthWrite = mapMaterial.depthWrite;
   }
   uniforms.uCloseness.value = clamp((7.5 - distance) / 5);
+  updateFaults();
   uniforms.uW.value = distance * 0.0092;
   mapMaterial.depthWrite = state.depthView < 0.15;
   updateTiles(delta);
@@ -189,6 +190,7 @@ export function step(delta) {
     if (state.mode !== 'film') for (const rupture of state.quake.ruptures) rupture.uniforms.uE.value = state.quake.time;
     if (state.mode === 'earthquake') {
       const quake = EARTHQUAKES[state.selected];
+      updateStory();
       if (quake.hasFollowUp) {
         if (state.quake.time >= state.quake.ruptureEnd + 34) {
           const playAll = state.playing;
@@ -204,7 +206,7 @@ export function step(delta) {
         quake.lights.material.uniforms.uL.value = state.lossProgress;
         if (quake.aftershocks) quake.aftershocks.material.uniforms.uDay.value = state.aftershockDay;
         updateLosses();
-        if (state.playing && state.lossProgress >= 1 && (state.waited += delta) > 3.2) {
+        if (state.playing && state.lossProgress >= 1 && (state.waited += delta) > 6) {
           if (state.selected < EARTHQUAKES.length - 1) showEarthquake(state.selected + 1, true);
           else showOverview(false);
         }

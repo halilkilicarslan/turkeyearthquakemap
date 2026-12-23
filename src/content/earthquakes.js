@@ -7,6 +7,7 @@ const SINGLE_POINT_NOTE = 'İl dağılımı bulunamadı, ışıklar tek noktada.
  *   epicentre        [longitude, latitude]
  *   view             [longitude, latitude, distance] of the camera
  *   terrainView      [longitude, latitude, distance, tilt, heading] of the terrain close-up
+ *   story            three steps: before the rupture, while it grows, afterwards
  *   magnitudeText    as shown on the card, magnitude is derived from it below
  *   blind            the rupture did not break the surface
  *   topDepth, bottomDepth, dip   rupture plane: km, km, horizontal km per km of depth
@@ -22,8 +23,12 @@ export const EARTHQUAKES = [
     name: 'Erzincan',
     magnitudeText: '7,9',
     epicentre: [39.5, 39.8],
-    date: 'Aralık 1939',
-    text: "Zincir burada başladı. Yaklaşık 360 km'lik kırık batıya ilerledi.",
+    date: '27 Aralık 1939',
+    story: [
+      'Gece saat 01.57. Erzincan karın ve soğuğun altında uykudaydı.',
+      "Fay kentin yakınında kırılmaya başladı. Kırık batıya, Amasya'ya doğru 360 kilometre ilerledi.",
+      'Kent o kadar ağır yıkıldı ki biraz daha kuzeyde yeniden kuruldu. Altmış yıl sürecek zincir burada başladı.',
+    ],
     view: [37.6, 39.9, 6.4],
     losses: {
       deaths: 32968,
@@ -48,8 +53,12 @@ export const EARTHQUAKES = [
     shortName: 'Niksar',
     magnitudeText: '7,0',
     epicentre: [37.2, 40.55],
-    date: 'Aralık 1942',
-    text: '1939 kırığının batı ucuna komşu kısa parça.',
+    date: '20 Aralık 1942',
+    story: [
+      'Öğleden sonra, saat 16.03. Üç yıl sonra sıra, 1939 kırığının batı ucuna komşu kısa parçaya geldi.',
+      'Bu kez yaklaşık 50 kilometre kırıldı.',
+      'Erbaa neredeyse bütünüyle yıkıldı. Ardından çıkan yangınlar kasabayı sardı.',
+    ],
     view: [36.8, 40.4, 3.9],
     losses: {
       deaths: 3000,
@@ -66,8 +75,12 @@ export const EARTHQUAKES = [
     shortName: 'Ladik',
     magnitudeText: '7,2',
     epicentre: [33.3, 40.95],
-    date: 'Kasım 1943',
-    text: 'Batı ucunda başladı, yaklaşık 280 km doğuya ilerledi.',
+    date: '27 Kasım 1943',
+    story: [
+      'Gece saat 01.20. Zincir, bir yıl geçmeden batıya doğru uzun bir adım attı.',
+      "Kırık batı ucunda başladı ve doğuya, 1942'nin kırdığı parçaya doğru 280 kilometre ilerledi.",
+      "1939'dan sonra zincirin en uzun kırığı buydu. En çok kaybı Samsun ve Kastamonu verdi.",
+    ],
     view: [34.7, 40.6, 5.6],
     losses: {
       deaths: 4016,
@@ -91,8 +104,12 @@ export const EARTHQUAKES = [
     shortName: 'Gerede',
     magnitudeText: '7,3',
     epicentre: [33.1, 40.93],
-    date: 'Şubat 1944',
-    text: "Üç ay sonra kırık, 1943'ün başladığı yerden batıya geçti.",
+    date: '1 Şubat 1944',
+    story: [
+      'Sabah saat 06.21. Önceki depremin üzerinden yalnız iki ay geçmişti.',
+      "Kırık, 1943'ün başladığı yerden batıya geçti. Gerede ve Bolu boyunca 180 kilometre ilerledi.",
+      "Can kaybının yarıdan fazlası Bolu'daydı. Zincir artık Marmara'ya yaklaşıyordu.",
+    ],
     view: [31.9, 40.4, 4.7],
     losses: {
       deaths: 3959,
@@ -114,8 +131,12 @@ export const EARTHQUAKES = [
     name: 'Abant',
     magnitudeText: '7,1',
     epicentre: [31.1, 40.57],
-    date: 'Mayıs 1957',
-    text: 'On üç yıllık sessizliğin ardından kısa bir parça.',
+    date: '26 Mayıs 1957',
+    story: [
+      'Sabah saat 08.33. On üç yıldır sessiz olan zincir yeniden hareket etti.',
+      'Abant Gölü çevresinde kısa bir parça kırıldı.',
+      'Can kaybı öncekilere göre çok daha azdı, ama 5 binden fazla bina hasar gördü.',
+    ],
     view: [30.9, 40.3, 3.7],
     losses: {
       deaths: 52,
@@ -133,8 +154,12 @@ export const EARTHQUAKES = [
     shortName: 'Mudurnu',
     magnitudeText: '7,1',
     epicentre: [30.7, 40.6],
-    date: 'Temmuz 1967',
-    text: "Zincir Sakarya'ya dayandı.",
+    date: '22 Temmuz 1967',
+    story: [
+      "Akşam saat 18.57. Sıra Mudurnu Vadisi'ndeydi.",
+      'Fay vadi boyunca, Sakarya yönünde kırıldı.',
+      "Yıkım Adapazarı'na da ulaştı. Zincirin batısında artık İzmit vardı, orası 32 yıl daha sessiz kalacaktı.",
+    ],
     view: [30.5, 40.3, 3.7],
     losses: {
       deaths: 89,
@@ -157,7 +182,11 @@ export const EARTHQUAKES = [
     epicentre: [39.6, 39.71],
     date: '13 Mart 1992',
     catalogDate: '1992-03-13',
-    text: '1939 kırığının doğu ucu 53 yıl sonra yeniden kaydı. Belirgin bir yüzey kırığı görülmedi.',
+    story: [
+      'Akşam saat 19.18. Erzincan, 53 yıl sonra aynı fayla yeniden sarsıldı.',
+      '1939 kırığının doğu ucu bir kez daha kaydı. Kırık derinde kaldı, yüzeyde belirgin bir iz bırakmadı.',
+      "1939'dan sonra kurulan yeni kent merkezi, depremin merkezine 8 kilometreden yakındı.",
+    ],
     view: [39.4, 39.45, 3.6],
     losses: {
       deaths: 653,
@@ -180,7 +209,11 @@ export const EARTHQUAKES = [
     epicentre: [29.86, 40.75],
     date: '17 Ağustos 1999',
     catalogDate: '1999-08-17',
-    text: "145 km'lik kırık iki yöne açıldı, batıda Hersek yakınında durdu.",
+    story: [
+      "Gece saat 03.02. İzmit Körfezi'nin çevresi uykudaydı.",
+      "Kırık iki yöne birden açıldı ve 145 kilometreyi buldu. Batıda Hersek yakınında, Marmara'nın kıyısında durdu.",
+      "Yıkım Kocaeli'den Sakarya'ya, Yalova'ya ve İstanbul'a uzandı.",
+    ],
     view: [29.9, 40.3, 4.3],
     losses: {
       deaths: 17480,
@@ -211,7 +244,11 @@ export const EARTHQUAKES = [
     epicentre: [31.2, 40.76],
     date: '12 Kasım 1999',
     catalogDate: '1999-11-12',
-    text: 'Üç ay sonra, İzmit kırığının doğu ucunda yaklaşık 40 km.',
+    story: [
+      'Akşam saat 18.57. Bölge, 87 gün önceki depremin yaralarını sarıyordu.',
+      'Kırık, İzmit kırığının doğu ucundan başladı ve yaklaşık 40 kilometre ilerledi.',
+      "En ağır yıkım Düzce ve Kaynaşlı'daydı. 1939'da başlayan zincirin son büyük halkası bu oldu.",
+    ],
     view: [31, 40.4, 3.7],
     losses: {
       deaths: 845,
@@ -237,7 +274,11 @@ export const EARTHQUAKES = [
     epicentre: [43.5, 38.7],
     date: '23 Ekim 2011',
     catalogDate: '2011-10-23',
-    text: "Ters fay: kuzey blok güneye doğru yukarı bindi. Asıl kayma 8 km'den derinde kaldı, yüzeye çıkmadı.",
+    story: [
+      'Pazar günü, saat 13.41. Bu deprem iki büyük fayın dışında oldu.',
+      'Kuzeydeki blok güneydekinin üzerine bindi. Asıl kayma 8 kilometreden derinde kaldı, yüzeye çıkmadı.',
+      "En ağır kayıp Erciş'teydi. On yedi gün sonra ikinci bir deprem 40 kişinin daha canını aldı.",
+    ],
     view: [43.2, 38.6, 2.7],
     losses: {
       deaths: 604,
@@ -263,7 +304,11 @@ export const EARTHQUAKES = [
     epicentre: [39.06, 38.36],
     date: '24 Ocak 2020',
     catalogDate: '2020-01-24',
-    text: "Doğu Anadolu Fayı'nda yaklaşık 40 km. Sürekli bir yüzey kırığı görülmedi. Üç yıl sonra aynı fayın güneybatısı kırılacaktı.",
+    story: [
+      "Akşam saat 20.55. Doğu Anadolu Fayı'nın bu parçası 1875'ten beri sessizdi.",
+      'Yaklaşık 40 kilometre kırıldı, ama yüzeyde sürekli bir kırık görülmedi.',
+      "En çok kayıp Elazığ'daydı. Üç yıl sonra aynı fayın güneybatısı kırılacaktı.",
+    ],
     view: [38.7, 38.05, 3.8],
     losses: {
       deaths: 41,
@@ -295,7 +340,11 @@ export const EARTHQUAKES = [
     epicentre: [26.79, 37.86],
     date: '30 Ekim 2020',
     catalogDate: '2020-10-30',
-    text: "Normal fay, Sisam'ın kuzeyinde denizin altında. En ağır yıkım kırığın üstünde değil, 70 km uzaktaki Bayraklı'da oldu.",
+    story: [
+      "Öğleden sonra, saat 14.51. Kırılan fay bu kez karada değil, Sisam Adası'nın kuzeyinde, denizin altındaydı.",
+      'Deniz tabanı çöktü. Oluşan küçük tsunami kıyıda tekneleri ve araçları sürükledi.',
+      "En ağır yıkım ise 70 kilometre uzaktaki Bayraklı'da oldu. Oradaki yumuşak zemin sarsıntıyı büyüttü.",
+    ],
     view: [26.75, 37.95, 3.8],
     losses: {
       deaths: 117,
@@ -315,9 +364,13 @@ export const EARTHQUAKES = [
     name: 'Pazarcık',
     magnitudeText: '7,7',
     epicentre: [36.99, 37.445],
-    date: '6 Şubat 2023, 04.17',
+    date: '6 Şubat 2023',
     hasFollowUp: 1,
-    text: "Doğu Anadolu Fayı. Kırık küçük bir yan fayda başladı, ana faya geçti ve iki yöne 300 km'den uzun yayıldı.",
+    story: [
+      'Gece saat 04.17. Bölge uykudaydı.',
+      "Kırık küçük bir yan fayda başladı, sonra Doğu Anadolu Fayı'na geçti. İki yöne toplam 300 kilometreden uzun yayıldı.",
+      'Dokuz saat sonra aynı bölge bir kez daha sarsılacaktı.',
+    ],
     view: [36.7, 36.9, 5.6],
   },
   {
@@ -330,7 +383,11 @@ export const EARTHQUAKES = [
     date: '6 Şubat 2023',
     catalogDate: '2023-02-06',
     isFollowUp: 1,
-    text: 'Dokuz saat sonra kuzeydeki Çardak fayı da kırıldı.',
+    story: [
+      'Aynı gün, saat 13.24. Enkazda arama sürerken yer yeniden sarsıldı.',
+      'Bu kez kuzeydeki Çardak fayı kırıldı.',
+      'İki deprem birlikte 11 ilde ağır yıkıma yol açtı.',
+    ],
     view: [36.7, 37.1, 5.8],
     losses: {
       deaths: 53537,

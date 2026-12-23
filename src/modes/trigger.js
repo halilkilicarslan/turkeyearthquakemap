@@ -1,6 +1,6 @@
 // Hypothetical earthquake on the nearest fault. Not a forecast.
 import { $, formatNumber } from '../utils.js';
-import { densify, distanceKm, findPlace, nearestPoint } from '../geo.js';
+import { distanceKm, findPlace, nearestPoint, smoothLine } from '../geo.js';
 import { state } from '../state.js';
 import { CITIES } from '../content/cities.js';
 import { faults, provinces } from '../data.js';
@@ -47,7 +47,7 @@ export function triggerAt(lon, lat) {
   let nearest = null,
     shortest = 22;
   for (const fault of faults) {
-    const line = densify(fault.path),
+    const line = smoothLine(fault.path, 2),
       [index, distance] = nearestPoint(line, [lon, lat]);
     if (distance < shortest) {
       shortest = distance;

@@ -18,6 +18,7 @@ function renderEarthquakeCard(quake) {
       `<div><span>${escapeHtml(label)}<b id="kb${i}">0</b></span><u><i id="kc${i}" style="width:0"></i></u></div>`;
   $('kart').innerHTML =
     `<h2>${escapeHtml(quake.name)}</h2><p>${escapeHtml(quake.date)}, ${escapeHtml(quake.magnitudeText)} büyüklüğünde</p>` +
+    `<div id="anlat">${quake.story.map((step) => `<p>${escapeHtml(step)}</p>`).join('')}</div>` +
     detailsButton(quake.terrainView ? `<button class="lk" data-terrain><span>Araziye yaklaş</span></button>` : '') +
     (losses
       ? `<div id="kay" style="visibility:hidden"><div class="dev"><strong id="ko">0</strong><span>can kaybı</span></div>${losses.injured ? `<div class="yar"><span id="ky">0</span> yaralı</div>` : ''}<div class="bina">${damageRow(losses.buildings[0], 0)}</div></div>`
@@ -36,7 +37,6 @@ function renderEarthquakeCard(quake) {
               .map((row) => `<div><span>${escapeHtml(row[0])}</span><b>${formatNumber(row[3])}</b></div>`)
               .join('')}</div>`
           : '') +
-        `<p style="margin-top:14px">${escapeHtml(quake.text)}</p>` +
         (losses ? `<p class="s">${escapeHtml(losses.note)} Her ışık on can.</p>` : '') +
         `<p class="s">Haritaya dokun, o noktanın sarsıntısını gör.</p>`,
     );
@@ -114,7 +114,7 @@ export function showEarthquake(index, playAll = false) {
   renderEarthquakeCard(quake);
   flyTo(quake.view[0], quake.view[1], quake.view[2], 0.74, ((index % 3) - 1) * 0.2, 2.6);
   startQuake(quake.ruptures, quake.magnitude);
-  state.quake.time = -state.quake.playbackSpeed * 1.7;
+  state.quake.time = -state.quake.playbackSpeed * 3; // seconds to read the first step
   if (quake.isFollowUp) EARTHQUAKES[index - 1].ruptures.forEach((rupture) => (rupture.uniforms.uSelected.value = 1));
   quake.dust.visible = true;
   {
@@ -136,6 +136,16 @@ export function showEarthquake(index, playAll = false) {
   }
   setPlayButton('Duraklat');
   updateSpeedButton();
+}
+
+/** Each step of the story appears with the part of the animation it tells. */
+export function updateStory() {
+  const { time, ruptureEnd } = state.quake,
+    step = state.lossProgress > 0 || time > ruptureEnd ? 2 : time > 0 ? 1 : 0;
+  [...($('anlat')?.children ?? [])].forEach((paragraph, i) => {
+    paragraph.classList.toggle('var', i <= step);
+    paragraph.classList.toggle('son', i === step);
+  });
 }
 
 export function updateLosses() {

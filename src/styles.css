@@ -724,6 +724,46 @@ h1 {
 #kart p {
   margin: 6px 0 0;
 }
+#anlat {
+  max-width: 34ch;
+}
+#anlat p {
+  margin-top: 8px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 0.7s,
+    transform 0.7s;
+}
+#anlat .var {
+  opacity: 1;
+  transform: none;
+}
+/* No room for all steps on a phone: the current one, all of them with the details. */
+@media (max-width: 700px) {
+  #kart:has(.ayr[hidden]) #anlat {
+    min-height: 100px;
+  }
+  #kart:has(.ayr[hidden]) #anlat p:not(.son) {
+    display: none;
+  }
+  #anlat .son {
+    animation: anlat 0.7s;
+  }
+}
+@keyframes anlat {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #anlat .son {
+    animation: none;
+  }
+  #anlat p {
+    transition: none;
+  }
+}
 #kart .s {
   color: var(--soft);
 }
