@@ -25,10 +25,22 @@ export async function openAtlas(page, { draw = false, path = '/test/index.html' 
   return errors;
 }
 
+// Not in the repository, the film plays without it. See DATA_LICENSES.md.
+const OPTIONAL_FILES = ['/narration.mp3'];
+
 export function collectErrors(page) {
   const errors = [];
   page.on('pageerror', (error) => errors.push(String(error)));
-  page.on('console', (message) => message.type() === 'error' && errors.push(message.text()));
+  page.on('response', (response) => {
+    const { pathname } = new URL(response.url());
+    if (response.status() >= 400 && !OPTIONAL_FILES.some((file) => pathname.endsWith(file)))
+      errors.push(`${response.status()} ${pathname}`);
+  });
+  page.on('console', (message) => {
+    // Chrome reports missing files without a name, the listener above does it with one.
+    if (message.type() === 'error' && !message.text().startsWith('Failed to load resource'))
+      errors.push(message.text());
+  });
   return errors;
 }
 
