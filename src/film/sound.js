@@ -4,7 +4,14 @@ import { NARRATION_URL } from '../assets.js';
 import { $, clamp } from '../utils.js';
 import { state } from '../state.js';
 import { FILM_LENGTH, NARRATION_CUES } from '../content/film.js';
-import { connectStoryVoice, isStoryVoiceBusy, isStoryVoiceLoading, updateStoryVoice } from '../story-voice.js';
+import {
+  connectStoryVoice,
+  isStoryVoiceBusy,
+  isStoryVoiceLoading,
+  storyVoiceStatus,
+  updateStoryVoice,
+} from '../story-voice.js';
+import { loadRecording } from '../recording.js';
 import { filmFreeLook, filmTime } from './film.js';
 
 export let soundOn = false;
@@ -43,7 +50,8 @@ export function setSound(on) {
   const context = sound.context;
   if (on) {
     context.resume();
-    loadNarration();
+    // On a card its own voice comes first, the film loads when it starts.
+    if (state.mode === 'film') loadNarration();
   }
   sound.gain.gain.setTargetAtTime(on ? 0.9 : 0, context.currentTime, 0.25);
   if (!on)
@@ -52,23 +60,28 @@ export function setSound(on) {
     }, 1200);
 }
 
-let narrationBuffer = null;
+let narration = null;
 
 let narrationPlaying = null;
 
-let narrationRequest = null;
+/** Resolves when the voice of the film is there, or when it is clear that it will not come. */
+export function loadNarration() {
+  if (!sound) return Promise.resolve();
+  if (!narration || narration.status === 'failed') narration = loadRecording(sound.context, NARRATION_URL);
+  return narration.done;
+}
 
-export const loadNarration = () =>
-  narrationRequest ||
-  (narrationRequest = fetch(NARRATION_URL)
-    .then((response) => response.arrayBuffer())
-    .then((data) => sound.context.decodeAudioData(data))
-    .then((buffer) => {
-      narrationBuffer = buffer;
-    })
-    .catch(() => {
-      narrationRequest = null;
-    }));
+const STATUS_TEXT = { loading: 'Ses yükleniyor', failed: 'Ses yüklenemedi' };
+
+/** Says on the sound buttons when a voice is still on its way or did not arrive. */
+function updateSoundLabels() {
+  const set = (element, text) => {
+    if (element && element.textContent !== text) element.textContent = text;
+  };
+  if (state.mode === 'film') set($('f-ses').lastElementChild, STATUS_TEXT[narration?.status] ?? 'Ses açık');
+  if (state.mode === 'earthquake')
+    set(document.querySelector('[data-listen]')?.firstChild, STATUS_TEXT[storyVoiceStatus()] ?? listenLabel());
+}
 
 function stopNarration() {
   if (!narrationPlaying) return;
@@ -80,7 +93,7 @@ function stopNarration() {
 }
 
 function updateNarration() {
-  if (!sound || !narrationBuffer) return 0;
+  if (!sound || !narration?.buffer) return 0;
   const index =
     soundOn && state.mode === 'film' && !(state.paused && filmTime < FILM_LENGTH) && !filmFreeLook
       ? NARRATION_CUES.findIndex(
@@ -109,7 +122,7 @@ function updateNarration() {
   if (cue[2] - offset < 0.3) return 0;
   const source = context.createBufferSource(),
     gain = context.createGain();
-  source.buffer = narrationBuffer;
+  source.buffer = narration.buffer;
   gain.gain.setValueAtTime(0, context.currentTime);
   gain.gain.linearRampToValueAtTime(1, context.currentTime + (offset > 0.2 ? 0.12 : 0.02));
   source.connect(gain).connect(sound.gain);
@@ -133,6 +146,7 @@ export function updateSound(shaking, rupturing, quiet) {
   const now = performance.now();
   if (now - lastSoundUpdate < 45) return;
   lastSoundUpdate = now;
+  updateSoundLabels();
   const narrating = updateNarration() || updateStoryVoice(state.mode === 'earthquake', state.storyStep);
   sound.mixer.update({
     shaking: shaking * (1 - 0.45 * narrating),
@@ -144,7 +158,8 @@ export function updateSound(shaking, rupturing, quiet) {
 
 export const narrationInfo = () => ({
   cue: narrationPlaying?.index,
-  duration: narrationBuffer?.duration,
+  duration: narration?.buffer?.duration,
+  status: narration?.status,
   soundOn,
   context: sound?.context.state,
 });

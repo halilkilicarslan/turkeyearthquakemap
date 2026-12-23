@@ -49,8 +49,8 @@ test('the story of an earthquake follows the animation', async ({ page }) => {
   expectNoErrors(errors);
 });
 
-test('the narrator follows the animation of an earthquake', async ({ page }) => {
-  // One minute of silence stands in for the recordings.
+/** One minute of silence stands in for the recordings. */
+function silence() {
   const samples = 60 * 8000,
     wav = Buffer.alloc(44 + samples, 128);
   wav.write('RIFF', 0);
@@ -68,7 +68,29 @@ test('the narrator follows the animation of an earthquake', async ({ page }) => 
   wav.writeUInt32LE(8000, 28);
   wav.write('data', 36);
   wav.writeUInt32LE(samples, 40);
-  await page.route('**/narration/*.mp3', (route) => route.fulfill({ body: wav, contentType: 'audio/wav' }));
+  return { body: wav, contentType: 'audio/wav' };
+}
+
+test('a voice that fails or comes late is not lost', async ({ page }) => {
+  let requests = 0;
+  await page.route('**/narration/*.mp3', (route) => (++requests === 1 ? route.abort() : route.fulfill(silence())));
+  await openMap(page);
+  await page.evaluate(() => __test.showEarthquake('1939'));
+  await steps(page, 2);
+  const listen = page.locator('#kart [data-listen]');
+  await listen.click();
+  const update = async () => {
+    await page.waitForTimeout(60);
+    await steps(page, 1, 0);
+    return { label: await listen.textContent(), ...(await page.evaluate(() => __test.storyVoiceInfo())) };
+  };
+  expect(await update()).toMatchObject({ label: 'Ses yükleniyor', loading: true });
+  await expect.poll(update, 'after the second attempt').toMatchObject({ label: 'Sesi kapat', playing: 0 });
+  expect(requests).toBe(2);
+});
+
+test('the narrator follows the animation of an earthquake', async ({ page }) => {
+  await page.route('**/narration/*.mp3', (route) => route.fulfill(silence()));
 
   const errors = await openMap(page);
   // The sound follows the clock, not the steps of the test.
