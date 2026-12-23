@@ -210,6 +210,8 @@ test.describe('phone', () => {
 test('production build: loads, plays the film and has no test access', async ({ page }) => {
   const errors = collectErrors(page);
   await blockExternal(page);
+  // The only test with the real frame loop. Without a graphics card a large window takes seconds per frame.
+  await page.setViewportSize({ width: 800, height: 450 });
   await page.goto('/site/index.html');
   await expect(page.locator('#yuk')).toHaveCount(0, { timeout: 60_000 });
   expect(await page.evaluate(() => '__test' in self)).toBe(false);

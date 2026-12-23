@@ -23,7 +23,7 @@ const faultMeshes = [];
 
 /** From far away a simpler mesh is enough, and no mountain is large enough to cover a fault. */
 export function updateFaults() {
-  const showFar = uniforms.uCloseness.value < 0.12;
+  const showFar = uniforms.uCloseness.value < 0.35;
   for (const { mesh, isFar } of faultMeshes) mesh.visible = isFar === showFar;
 }
 
