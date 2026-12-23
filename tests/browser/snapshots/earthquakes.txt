@@ -1,6 +1,6 @@
 ## 1900-07-12, before the waves
 path: Türkiye | / | 1900 Kağızman
-card: Kağızman | 12 Temmuz 1900, 5,9 büyüklüğünde | 12 Temmuz 1900'de Kars'ın Kağızman ilçesi çevresinde 5,9 büyüklüğünde bir deprem oldu. | 140 kişi hayatını kaybetti. | Kısalt | 0 | can kaybı | Sayılar NOAA veritabanından, Kandilli tablosunda can kaybı yok. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Kağızman | 12 Temmuz 1900, 5,9 büyüklüğünde | 12 Temmuz 1900'de Kars'ın Kağızman ilçesi çevresinde 5,9 büyüklüğünde bir deprem oldu. | 140 kişi hayatını kaybetti. | Dinle | Kısalt | 0 | can kaybı | Sayılar NOAA veritabanından, Kandilli tablosunda can kaybı yok. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 0. saniye
 detail: Yıkıcı dalga 0 km'de
 station: Erzurum, dalga 163 km ötede
@@ -9,7 +9,7 @@ speed: 5×
 
 ## 1900-07-12, losses
 path: Türkiye | / | 1900 Kağızman
-card: Kağızman | 12 Temmuz 1900, 5,9 büyüklüğünde | 12 Temmuz 1900'de Kars'ın Kağızman ilçesi çevresinde 5,9 büyüklüğünde bir deprem oldu. | 140 kişi hayatını kaybetti. | Kısalt | 140 | can kaybı | Sayılar NOAA veritabanından, Kandilli tablosunda can kaybı yok. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Kağızman | 12 Temmuz 1900, 5,9 büyüklüğünde | 12 Temmuz 1900'de Kars'ın Kağızman ilçesi çevresinde 5,9 büyüklüğünde bir deprem oldu. | 140 kişi hayatını kaybetti. | Dinle | Kısalt | 140 | can kaybı | Sayılar NOAA veritabanından, Kandilli tablosunda can kaybı yok. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 82. saniye
 detail: Yıkıcı dalga 287 km'de
 station: Erzurum, 47. saniyede sarsıldı
@@ -18,7 +18,7 @@ speed: 21×
 
 ## 1933-07-19, before the waves
 path: Türkiye | / | 1933 Çivril
-card: Çivril | 19 Temmuz 1933, 5,7 büyüklüğünde | 19 Temmuz 1933 gecesi, saat 22.07'de, Denizli'nin Çivril ilçesinde 5,7 büyüklüğünde bir deprem oldu. | 20 kişi hayatını kaybetti, 200 bina hasar gördü. | Kısalt | 0 | can kaybı | Hasarlı bina | 0 | Can kaybı ve hasar Kandilli Rasathanesi'nin tablosundan. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Merkez üssü kesin değil, ilçe merkezine konuldu. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Çivril | 19 Temmuz 1933, 5,7 büyüklüğünde | 19 Temmuz 1933 gecesi, saat 22.07'de, Denizli'nin Çivril ilçesinde 5,7 büyüklüğünde bir deprem oldu. | 20 kişi hayatını kaybetti, 200 bina hasar gördü. | Dinle | Kısalt | 0 | can kaybı | Hasarlı bina | 0 | Can kaybı ve hasar Kandilli Rasathanesi'nin tablosundan. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Merkez üssü kesin değil, ilçe merkezine konuldu. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 0. saniye
 detail: Yıkıcı dalga 0 km'de
 station: Denizli, dalga 83 km ötede
@@ -27,7 +27,7 @@ speed: 5×
 
 ## 1933-07-19, losses
 path: Türkiye | / | 1933 Çivril
-card: Çivril | 19 Temmuz 1933, 5,7 büyüklüğünde | 19 Temmuz 1933 gecesi, saat 22.07'de, Denizli'nin Çivril ilçesinde 5,7 büyüklüğünde bir deprem oldu. | 20 kişi hayatını kaybetti, 200 bina hasar gördü. | Kısalt | 20 | can kaybı | Hasarlı bina | 200 | Can kaybı ve hasar Kandilli Rasathanesi'nin tablosundan. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Merkez üssü kesin değil, ilçe merkezine konuldu. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Çivril | 19 Temmuz 1933, 5,7 büyüklüğünde | 19 Temmuz 1933 gecesi, saat 22.07'de, Denizli'nin Çivril ilçesinde 5,7 büyüklüğünde bir deprem oldu. | 20 kişi hayatını kaybetti, 200 bina hasar gördü. | Dinle | Kısalt | 20 | can kaybı | Hasarlı bina | 200 | Can kaybı ve hasar Kandilli Rasathanesi'nin tablosundan. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Merkez üssü kesin değil, ilçe merkezine konuldu. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 82. saniye
 detail: Yıkıcı dalga 287 km'de
 station: Denizli, 24. saniyede sarsıldı
@@ -144,7 +144,7 @@ speed: 9×
 
 ## 1976-11-24, before the waves
 path: Türkiye | / | 1976 Çaldıran
-card: Çaldıran ve Muradiye | 24 Kasım 1976, 7,5 büyüklüğünde | 24 Kasım 1976 günü, saat 14.22'de, Van'ın Çaldıran ve Muradiye ilçelerinde 7,5 büyüklüğünde bir deprem oldu. | 3.840 kişi hayatını kaybetti, 9.232 bina hasar gördü. Çaldıran'daki evlerin yüzde 95'i yıkıldı. | Kısalt | 0 | can kaybı | Hasarlı bina | 0 | Can kaybı ve hasar Kandilli Rasathanesi'nin tablosundan. NOAA can kaybını 5.000 veriyor. Çaldıran'daki yıkım oranı basın derlemelerinden. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Çaldıran ve Muradiye | 24 Kasım 1976, 7,5 büyüklüğünde | 24 Kasım 1976 günü, saat 14.22'de, Van'ın Çaldıran ve Muradiye ilçelerinde 7,5 büyüklüğünde bir deprem oldu. | 3.840 kişi hayatını kaybetti, 9.232 bina hasar gördü. Çaldıran'daki evlerin yüzde 95'i yıkıldı. | Dinle | Kısalt | 0 | can kaybı | Hasarlı bina | 0 | Can kaybı ve hasar Kandilli Rasathanesi'nin tablosundan. NOAA can kaybını 5.000 veriyor. Çaldıran'daki yıkım oranı basın derlemelerinden. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 0. saniye
 detail: Yıkıcı dalga 0 km'de
 station: Van, dalga 85 km ötede
@@ -153,7 +153,7 @@ speed: 4×
 
 ## 1976-11-24, losses
 path: Türkiye | / | 1976 Çaldıran
-card: Çaldıran ve Muradiye | 24 Kasım 1976, 7,5 büyüklüğünde | 24 Kasım 1976 günü, saat 14.22'de, Van'ın Çaldıran ve Muradiye ilçelerinde 7,5 büyüklüğünde bir deprem oldu. | 3.840 kişi hayatını kaybetti, 9.232 bina hasar gördü. Çaldıran'daki evlerin yüzde 95'i yıkıldı. | Kısalt | 3.840 | can kaybı | Hasarlı bina | 9.232 | Can kaybı ve hasar Kandilli Rasathanesi'nin tablosundan. NOAA can kaybını 5.000 veriyor. Çaldıran'daki yıkım oranı basın derlemelerinden. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Çaldıran ve Muradiye | 24 Kasım 1976, 7,5 büyüklüğünde | 24 Kasım 1976 günü, saat 14.22'de, Van'ın Çaldıran ve Muradiye ilçelerinde 7,5 büyüklüğünde bir deprem oldu. | 3.840 kişi hayatını kaybetti, 9.232 bina hasar gördü. Çaldıran'daki evlerin yüzde 95'i yıkıldı. | Dinle | Kısalt | 3.840 | can kaybı | Hasarlı bina | 9.232 | Can kaybı ve hasar Kandilli Rasathanesi'nin tablosundan. NOAA can kaybını 5.000 veriyor. Çaldıran'daki yıkım oranı basın derlemelerinden. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 82. saniye
 detail: Yıkıcı dalga 287 km'de
 station: Van, 24. saniyede sarsıldı
@@ -162,7 +162,7 @@ speed: 21×
 
 ## 1988-12-07, before the waves
 path: Türkiye | / | 1988 Kars
-card: Kars, Ermenistan sınırı | 7 Aralık 1988, 6,9 büyüklüğünde | 7 Aralık 1988 sabahı, saat 09.41'de, Ermenistan'ın Spitak kentinde 6,9 büyüklüğünde bir deprem oldu. | Asıl yıkım Ermenistan'daydı, orada yaklaşık 25 bin kişi hayatını kaybetti. Kars tarafında 4 kişi öldü, 546 bina hasar gördü. | Kısalt | 0 | can kaybı | Hasarlı bina | 0 | Can kaybı ve hasar Kandilli Rasathanesi'nin tablosundan. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Kars, Ermenistan sınırı | 7 Aralık 1988, 6,9 büyüklüğünde | 7 Aralık 1988 sabahı, saat 09.41'de, Ermenistan'ın Spitak kentinde 6,9 büyüklüğünde bir deprem oldu. | Asıl yıkım Ermenistan'daydı, orada yaklaşık 25 bin kişi hayatını kaybetti. Kars tarafında 4 kişi öldü, 546 bina hasar gördü. | Dinle | Kısalt | 0 | can kaybı | Hasarlı bina | 0 | Can kaybı ve hasar Kandilli Rasathanesi'nin tablosundan. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 0. saniye
 detail: Yıkıcı dalga 0 km'de
 station: Kars, dalga 104 km ötede
@@ -171,7 +171,7 @@ speed: 5×
 
 ## 1988-12-07, losses
 path: Türkiye | / | 1988 Kars
-card: Kars, Ermenistan sınırı | 7 Aralık 1988, 6,9 büyüklüğünde | 7 Aralık 1988 sabahı, saat 09.41'de, Ermenistan'ın Spitak kentinde 6,9 büyüklüğünde bir deprem oldu. | Asıl yıkım Ermenistan'daydı, orada yaklaşık 25 bin kişi hayatını kaybetti. Kars tarafında 4 kişi öldü, 546 bina hasar gördü. | Kısalt | 4 | can kaybı | Hasarlı bina | 546 | Can kaybı ve hasar Kandilli Rasathanesi'nin tablosundan. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Kars, Ermenistan sınırı | 7 Aralık 1988, 6,9 büyüklüğünde | 7 Aralık 1988 sabahı, saat 09.41'de, Ermenistan'ın Spitak kentinde 6,9 büyüklüğünde bir deprem oldu. | Asıl yıkım Ermenistan'daydı, orada yaklaşık 25 bin kişi hayatını kaybetti. Kars tarafında 4 kişi öldü, 546 bina hasar gördü. | Dinle | Kısalt | 4 | can kaybı | Hasarlı bina | 546 | Can kaybı ve hasar Kandilli Rasathanesi'nin tablosundan. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 82. saniye
 detail: Yıkıcı dalga 287 km'de
 station: Kars, 30. saniyede sarsıldı
@@ -234,7 +234,7 @@ speed: 9×
 
 ## 2003-01-27, before the waves
 path: Türkiye | / | 2003 Pülümür
-card: Pülümür | 27 Ocak 2003, 6,2 büyüklüğünde | 27 Ocak 2003 sabahı, saat 07.26'da, Tunceli'nin Pülümür ilçesinde 6,2 büyüklüğünde bir deprem oldu. | 1 kişi hayatını kaybetti, 50 bina hasar gördü. | Kısalt | 0 | can kaybı | Hasarlı bina | 0 | Can kaybı ve hasar Kandilli Rasathanesi'nin tablosundan. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Pülümür | 27 Ocak 2003, 6,2 büyüklüğünde | 27 Ocak 2003 sabahı, saat 07.26'da, Tunceli'nin Pülümür ilçesinde 6,2 büyüklüğünde bir deprem oldu. | 1 kişi hayatını kaybetti, 50 bina hasar gördü. | Dinle | Kısalt | 0 | can kaybı | Hasarlı bina | 0 | Can kaybı ve hasar Kandilli Rasathanesi'nin tablosundan. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 0. saniye
 detail: Yıkıcı dalga 0 km'de
 station: Bingöl, dalga 87 km ötede
@@ -243,7 +243,7 @@ speed: 5×
 
 ## 2003-01-27, losses
 path: Türkiye | / | 2003 Pülümür
-card: Pülümür | 27 Ocak 2003, 6,2 büyüklüğünde | 27 Ocak 2003 sabahı, saat 07.26'da, Tunceli'nin Pülümür ilçesinde 6,2 büyüklüğünde bir deprem oldu. | 1 kişi hayatını kaybetti, 50 bina hasar gördü. | Kısalt | 1 | can kaybı | Hasarlı bina | 50 | Can kaybı ve hasar Kandilli Rasathanesi'nin tablosundan. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Pülümür | 27 Ocak 2003, 6,2 büyüklüğünde | 27 Ocak 2003 sabahı, saat 07.26'da, Tunceli'nin Pülümür ilçesinde 6,2 büyüklüğünde bir deprem oldu. | 1 kişi hayatını kaybetti, 50 bina hasar gördü. | Dinle | Kısalt | 1 | can kaybı | Hasarlı bina | 50 | Can kaybı ve hasar Kandilli Rasathanesi'nin tablosundan. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 82. saniye
 detail: Yıkıcı dalga 287 km'de
 station: Bingöl, 25. saniyede sarsıldı
@@ -252,7 +252,7 @@ speed: 21×
 
 ## 2003-05-01, before the waves
 path: Türkiye | / | 2003 Bingöl
-card: Bingöl | 1 Mayıs 2003, 6,4 büyüklüğünde | 1 Mayıs 2003 gecesi, saat 03.27'de, Bingöl'de 6,4 büyüklüğünde bir deprem oldu. | 176 kişi hayatını kaybetti, 521 kişi yaralandı, 6.000 bina hasar gördü. Ölenlerden 84'ü, Çeltiksuyu'ndaki yatılı okulun çöken yatakhanesindeydi. | Kısalt | 0 | can kaybı | 0 | yaralı | Hasarlı bina | 0 | Can kaybı ve hasar Kandilli Rasathanesi'nin tablosundan. Okuldaki can kaybı basın derlemelerinden. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Bingöl | 1 Mayıs 2003, 6,4 büyüklüğünde | 1 Mayıs 2003 gecesi, saat 03.27'de, Bingöl'de 6,4 büyüklüğünde bir deprem oldu. | 176 kişi hayatını kaybetti, 521 kişi yaralandı, 6.000 bina hasar gördü. Ölenlerden 84'ü, Çeltiksuyu'ndaki yatılı okulun çöken yatakhanesindeydi. | Dinle | Kısalt | 0 | can kaybı | 0 | yaralı | Hasarlı bina | 0 | Can kaybı ve hasar Kandilli Rasathanesi'nin tablosundan. Okuldaki can kaybı basın derlemelerinden. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 0. saniye
 detail: Yıkıcı dalga 0 km'de
 station: Elazığ, dalga 114 km ötede
@@ -261,7 +261,7 @@ speed: 5×
 
 ## 2003-05-01, losses
 path: Türkiye | / | 2003 Bingöl
-card: Bingöl | 1 Mayıs 2003, 6,4 büyüklüğünde | 1 Mayıs 2003 gecesi, saat 03.27'de, Bingöl'de 6,4 büyüklüğünde bir deprem oldu. | 176 kişi hayatını kaybetti, 521 kişi yaralandı, 6.000 bina hasar gördü. Ölenlerden 84'ü, Çeltiksuyu'ndaki yatılı okulun çöken yatakhanesindeydi. | Kısalt | 176 | can kaybı | 521 | yaralı | Hasarlı bina | 6.000 | Can kaybı ve hasar Kandilli Rasathanesi'nin tablosundan. Okuldaki can kaybı basın derlemelerinden. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Bingöl | 1 Mayıs 2003, 6,4 büyüklüğünde | 1 Mayıs 2003 gecesi, saat 03.27'de, Bingöl'de 6,4 büyüklüğünde bir deprem oldu. | 176 kişi hayatını kaybetti, 521 kişi yaralandı, 6.000 bina hasar gördü. Ölenlerden 84'ü, Çeltiksuyu'ndaki yatılı okulun çöken yatakhanesindeydi. | Dinle | Kısalt | 176 | can kaybı | 521 | yaralı | Hasarlı bina | 6.000 | Can kaybı ve hasar Kandilli Rasathanesi'nin tablosundan. Okuldaki can kaybı basın derlemelerinden. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 30. gün
 detail: 12 artçı
 station: Elazığ, 33. saniyede sarsıldı

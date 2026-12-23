@@ -19,6 +19,10 @@ export const POINT_EARTHQUAKES = [
       "12 Temmuz 1900'de Kars'ın Kağızman ilçesi çevresinde 5,9 büyüklüğünde bir deprem oldu.",
       '140 kişi hayatını kaybetti.',
     ],
+    voice: [
+      [0.1, 7.03],
+      [7.53, 1.76],
+    ],
     losses: { deaths: 140, injured: 0, buildings: [], note: `${NOAA} ${NO_RUPTURE}` },
   },
   {
@@ -31,6 +35,10 @@ export const POINT_EARTHQUAKES = [
     story: [
       "29 Nisan 1903 gecesi, saat 01.46'da, Muş'un Malazgirt ilçesinde 6,7 büyüklüğünde bir deprem oldu.",
       '600 kişi hayatını kaybetti, 450 bina hasar gördü. Bu depremin can kaybı kaynaklarda 600 ile 3.560 arasında değişiyor.',
+    ],
+    voice: [
+      [0.1, 8.47],
+      [8.97, 10.08],
     ],
     losses: {
       deaths: 600,
@@ -50,6 +58,10 @@ export const POINT_EARTHQUAKES = [
       "28 Mayıs 1903'te Ardahan'ın Göle ilçesi çevresinde 5,8 büyüklüğünde bir deprem oldu.",
       '1.000 kişi hayatını kaybetti. Malazgirt depreminin üzerinden yalnız bir ay geçmişti.',
     ],
+    voice: [
+      [0.1, 7.01],
+      [7.51, 5.78],
+    ],
     losses: { deaths: 1000, injured: 0, buildings: [], note: `${NOAA} ${NO_RUPTURE}` },
   },
   {
@@ -62,6 +74,10 @@ export const POINT_EARTHQUAKES = [
     story: [
       "9 Ağustos 1912 gecesi, saat 03.29'da, Tekirdağ'ın Mürefte beldesinde 7,3 büyüklüğünde bir deprem oldu.",
       '216 kişi hayatını kaybetti, 5.540 bina hasar gördü. Can kaybı kaynaklarda 216 ile 2.800 arasında değişiyor.',
+    ],
+    voice: [
+      [0.1, 8.85],
+      [9.35, 10.44],
     ],
     losses: {
       deaths: 216,
@@ -81,6 +97,10 @@ export const POINT_EARTHQUAKES = [
       "4 Ekim 1914 gecesi, saat 00.07'de, Burdur'da 6,9 büyüklüğünde bir deprem oldu.",
       '300 kişi hayatını kaybetti, 6.000 bina hasar gördü. Can kaybı kaynaklarda 300 ile 4.000 arasında değişiyor.',
     ],
+    voice: [
+      [0.1, 7.33],
+      [7.83, 8.08],
+    ],
     losses: {
       deaths: 300,
       injured: 0,
@@ -96,6 +116,10 @@ export const POINT_EARTHQUAKES = [
     magnitudeText: '5,3',
     epicentre: [42.8, 39.7],
     story: ["13 Mayıs 1924'te Erzurum'un doğusunda 5,3 büyüklüğünde bir deprem oldu.", '50 kişi hayatını kaybetti.'],
+    voice: [
+      [0.1, 6.0],
+      [6.5, 1.66],
+    ],
     losses: { deaths: 50, injured: 0, buildings: [], note: `${NOAA} ${NO_RUPTURE}` },
   },
   {
@@ -109,6 +133,10 @@ export const POINT_EARTHQUAKES = [
       "13 Eylül 1924 günü, saat 16.34'te, Erzurum'un Horasan ilçesinde 6,8 büyüklüğünde bir deprem oldu.",
       '60 kişi hayatını kaybetti, 380 bina hasar gördü.',
     ],
+    voice: [
+      [0.1, 8.53],
+      [9.03, 3.91],
+    ],
     losses: { deaths: 60, injured: 0, buildings: [['Hasarlı bina', 380]], note: `${KANDILLI} ${NO_RUPTURE}` },
   },
   {
@@ -119,6 +147,10 @@ export const POINT_EARTHQUAKES = [
     magnitudeText: '5,8',
     epicentre: [42.8, 41.2],
     story: ["9 Ocak 1925'te Ardahan'da 5,8 büyüklüğünde bir deprem oldu.", '200 kişi hayatını kaybetti.'],
+    voice: [
+      [0.1, 5.35],
+      [5.85, 1.76],
+    ],
     losses: { deaths: 200, injured: 0, buildings: [], note: `${NOAA} ${NO_RUPTURE}` },
   },
   {
@@ -131,6 +163,10 @@ export const POINT_EARTHQUAKES = [
     story: [
       "7 Ağustos 1925 sabahı, saat 08.46'da, Afyon'un Dinar ilçesinde 5,9 büyüklüğünde bir deprem oldu.",
       '3 kişi hayatını kaybetti, 2.043 bina hasar gördü.',
+    ],
+    voice: [
+      [0.1, 8.95],
+      [9.45, 3.81],
     ],
     losses: { deaths: 3, injured: 0, buildings: [['Hasarlı bina', 2043]], note: `${KANDILLI} ${NO_RUPTURE}` },
   },
@@ -145,6 +181,10 @@ export const POINT_EARTHQUAKES = [
       "22 Ekim 1926 akşamı, saat 21.59'da, Kars'ın Ermenistan sınırında 6,0 büyüklüğünde bir deprem oldu.",
       '355 kişi hayatını kaybetti.',
     ],
+    voice: [
+      [0.1, 8.19],
+      [8.69, 2.07],
+    ],
     losses: { deaths: 355, injured: 0, buildings: [], note: `${KANDILLI} NOAA can kaybını 400 veriyor. ${NO_RUPTURE}` },
   },
   {
@@ -157,6 +197,10 @@ export const POINT_EARTHQUAKES = [
     story: [
       "31 Mart 1928 gecesi, saat 02.29'da, İzmir'in Torbalı ilçesinde 6,5 büyüklüğünde bir deprem oldu.",
       '50 kişi hayatını kaybetti, 2.500 bina hasar gördü.',
+    ],
+    voice: [
+      [0.1, 8.67],
+      [9.17, 3.8],
     ],
     losses: {
       deaths: 50,
@@ -176,6 +220,10 @@ export const POINT_EARTHQUAKES = [
       "18 Mayıs 1929 sabahı, saat 08.37'de, Sivas'ın Suşehri ilçesinde 6,1 büyüklüğünde bir deprem oldu.",
       '64 kişi hayatını kaybetti, 1.357 bina hasar gördü.',
     ],
+    voice: [
+      [0.1, 8.33],
+      [8.83, 4.15],
+    ],
     losses: { deaths: 64, injured: 0, buildings: [['Hasarlı bina', 1357]], note: `${KANDILLI} ${NO_RUPTURE}` },
   },
   {
@@ -189,6 +237,10 @@ export const POINT_EARTHQUAKES = [
     story: [
       "7 Mayıs 1930 gecesi, saat 00.34'te, Türkiye ile İran sınırında 7,2 büyüklüğünde bir deprem oldu.",
       "2.514 kişi hayatını kaybetti. Merkez üssü sınırın öbür yanında, İran'ın Salmas bölgesindeydi.",
+    ],
+    voice: [
+      [0.1, 7.94],
+      [8.44, 7.17],
     ],
     losses: {
       deaths: 2514,
@@ -208,6 +260,10 @@ export const POINT_EARTHQUAKES = [
       "19 Temmuz 1933 gecesi, saat 22.07'de, Denizli'nin Çivril ilçesinde 5,7 büyüklüğünde bir deprem oldu.",
       '20 kişi hayatını kaybetti, 200 bina hasar gördü.',
     ],
+    voice: [
+      [0.1, 8.9],
+      [9.4, 4.4],
+    ],
     losses: { deaths: 20, injured: 0, buildings: [['Hasarlı bina', 200]], note: `${KANDILLI} ${NO_RUPTURE} ${TOWN}` },
   },
   {
@@ -220,6 +276,10 @@ export const POINT_EARTHQUAKES = [
     story: [
       "4 Ocak 1935 günü, saat 16.41'de, Balıkesir'in Erdek ilçesi açıklarında 6,4 büyüklüğünde bir deprem oldu.",
       '5 kişi hayatını kaybetti, 30 kişi yaralandı, 600 bina hasar gördü.',
+    ],
+    voice: [
+      [0.1, 9.07],
+      [9.57, 5.1],
     ],
     losses: { deaths: 5, injured: 30, buildings: [['Hasarlı bina', 600]], note: `${KANDILLI} ${NO_RUPTURE}` },
   },
@@ -234,6 +294,10 @@ export const POINT_EARTHQUAKES = [
       "1 Mayıs 1935'te Kars'ın Digor ilçesi çevresinde 6,1 büyüklüğünde bir deprem oldu.",
       '540 kişi hayatını kaybetti.',
     ],
+    voice: [
+      [0.1, 6.49],
+      [6.99, 2.01],
+    ],
     losses: { deaths: 540, injured: 0, buildings: [], note: `${NOAA} ${NO_RUPTURE}` },
   },
   {
@@ -246,6 +310,10 @@ export const POINT_EARTHQUAKES = [
     story: [
       "19 Nisan 1938 günü, saat 12.59'da, Kırşehir'de 6,6 büyüklüğünde bir deprem oldu.",
       '160 kişi hayatını kaybetti, 4.066 bina hasar gördü.',
+    ],
+    voice: [
+      [0.1, 7.65],
+      [8.15, 4.6],
     ],
     losses: {
       deaths: 160,
@@ -265,6 +333,10 @@ export const POINT_EARTHQUAKES = [
       "22 Eylül 1939 gecesi, saat 02.36'da, İzmir'in Dikili ilçesinde 6,6 büyüklüğünde bir deprem oldu.",
       '60 kişi hayatını kaybetti, 1.235 bina hasar gördü.',
     ],
+    voice: [
+      [0.1, 8.63],
+      [9.13, 4.38],
+    ],
     losses: {
       deaths: 60,
       injured: 0,
@@ -283,6 +355,10 @@ export const POINT_EARTHQUAKES = [
       "21 Kasım 1939 sabahı, saat 10.48'de, Erzincan'ın Tercan ilçesinde 5,9 büyüklüğünde bir deprem oldu.",
       '43 kişi hayatını kaybetti. Büyük Erzincan depremine beş hafta vardı.',
     ],
+    voice: [
+      [0.1, 8.67],
+      [9.17, 5.04],
+    ],
     losses: { deaths: 43, injured: 0, buildings: [], note: `${KANDILLI} NOAA can kaybını 13 veriyor. ${NO_RUPTURE}` },
   },
   {
@@ -295,6 +371,10 @@ export const POINT_EARTHQUAKES = [
     story: [
       "10 Eylül 1941 gecesi, saat 23.53'te, Van'ın Erciş ilçesinde 5,9 büyüklüğünde bir deprem oldu.",
       '192 kişi hayatını kaybetti, 600 bina hasar gördü. Erciş, 70 yıl sonra bir kez daha yıkılacaktı.',
+    ],
+    voice: [
+      [0.1, 8.17],
+      [8.67, 8.01],
     ],
     losses: {
       deaths: 192,
@@ -314,6 +394,10 @@ export const POINT_EARTHQUAKES = [
       "12 Kasım 1941 günü, saat 12.04'te, Erzincan'da 5,9 büyüklüğünde bir deprem oldu.",
       "15 kişi hayatını kaybetti. Kent, 1939'un yıkımından iki yıl sonra yeniden sarsılmıştı.",
     ],
+    voice: [
+      [0.1, 7.72],
+      [8.22, 7.39],
+    ],
     losses: { deaths: 15, injured: 0, buildings: [], note: `${KANDILLI} ${NO_RUPTURE}` },
   },
   {
@@ -327,6 +411,10 @@ export const POINT_EARTHQUAKES = [
       "15 Kasım 1942 akşamı, saat 19.01'de, Balıkesir'in Bigadiç ilçesinde 6,1 büyüklüğünde bir deprem oldu.",
       '16 kişi hayatını kaybetti, 2.187 bina hasar gördü.',
     ],
+    voice: [
+      [0.1, 9.85],
+      [10.35, 4.66],
+    ],
     losses: { deaths: 16, injured: 0, buildings: [['Hasarlı bina', 2187]], note: `${KANDILLI} ${NO_RUPTURE}` },
   },
   {
@@ -339,6 +427,10 @@ export const POINT_EARTHQUAKES = [
     story: [
       "21 Kasım 1942 günü, saat 16.01'de, Çorum'un Osmancık ilçesinde 5,5 büyüklüğünde bir deprem oldu.",
       '2 kişi hayatını kaybetti, 150 bina hasar gördü.',
+    ],
+    voice: [
+      [0.1, 8.43],
+      [8.93, 3.42],
     ],
     losses: {
       deaths: 2,
@@ -357,6 +449,10 @@ export const POINT_EARTHQUAKES = [
     story: [
       "20 Haziran 1943 akşamı, saat 17.32'de, Sakarya'nın Hendek ilçesinde 6,6 büyüklüğünde bir deprem oldu.",
       '336 kişi hayatını kaybetti, 2.240 bina hasar gördü.',
+    ],
+    voice: [
+      [0.1, 9.07],
+      [9.57, 4.99],
     ],
     losses: {
       deaths: 336,
@@ -377,6 +473,10 @@ export const POINT_EARTHQUAKES = [
       "25 Haziran 1944 sabahı, saat 06.16'da, Gediz ile Uşak arasında 6,0 büyüklüğünde bir deprem oldu.",
       '21 kişi hayatını kaybetti, 3.476 bina hasar gördü.',
     ],
+    voice: [
+      [0.1, 7.96],
+      [8.46, 4.81],
+    ],
     losses: { deaths: 21, injured: 0, buildings: [['Hasarlı bina', 3476]], note: `${KANDILLI} ${NO_RUPTURE}` },
   },
   {
@@ -390,6 +490,10 @@ export const POINT_EARTHQUAKES = [
       "6 Ekim 1944 gecesi, saat 04.34'te, Balıkesir'in Ayvalık ilçesinde 6,8 büyüklüğünde bir deprem oldu.",
       '30 kişi hayatını kaybetti, 5.500 bina hasar gördü.',
     ],
+    voice: [
+      [0.1, 8.86],
+      [9.36, 3.91],
+    ],
     losses: { deaths: 30, injured: 0, buildings: [['Hasarlı bina', 5500]], note: `${KANDILLI} ${NO_RUPTURE}` },
   },
   {
@@ -402,6 +506,10 @@ export const POINT_EARTHQUAKES = [
     story: [
       "20 Mart 1945 sabahı, saat 09.58'de, Adana'nın Ceyhan ilçesinde 6,0 büyüklüğünde bir deprem oldu.",
       '13 kişi hayatını kaybetti, 2.500 bina hasar gördü.',
+    ],
+    voice: [
+      [0.1, 7.88],
+      [8.38, 4.03],
     ],
     losses: {
       deaths: 13,
@@ -421,6 +529,10 @@ export const POINT_EARTHQUAKES = [
       "21 Şubat 1946 akşamı, saat 17.43'te, Konya'nın Ilgın ilçesinde 5,5 büyüklüğünde bir deprem oldu.",
       '12 kişi hayatını kaybetti, 3.349 bina hasar gördü.',
     ],
+    voice: [
+      [0.1, 8.35],
+      [8.85, 4.35],
+    ],
     losses: { deaths: 12, injured: 0, buildings: [['Hasarlı bina', 3349]], note: `${KANDILLI} ${NO_RUPTURE}` },
   },
   {
@@ -435,6 +547,10 @@ export const POINT_EARTHQUAKES = [
       "31 Mayıs 1946 sabahı, saat 05.12'de, Muş'un Varto ilçesinde 5,9 büyüklüğünde bir deprem oldu.",
       '839 kişi hayatını kaybetti, 349 kişi yaralandı, 3.000 bina hasar gördü. Aynı yer 20 yıl sonra daha ağır bir depremle yıkılacaktı.',
     ],
+    voice: [
+      [0.1, 8.45],
+      [8.95, 10.59],
+    ],
     losses: { deaths: 839, injured: 349, buildings: [['Hasarlı bina', 3000]], note: `${KANDILLI} ${NO_RUPTURE}` },
   },
   {
@@ -448,6 +564,10 @@ export const POINT_EARTHQUAKES = [
       "23 Temmuz 1949 akşamı, saat 17.03'te, İzmir'in Karaburun ilçesi açıklarında 6,6 büyüklüğünde bir deprem oldu.",
       '7 kişi hayatını kaybetti, 865 bina hasar gördü.',
     ],
+    voice: [
+      [0.1, 8.74],
+      [9.24, 4.27],
+    ],
     losses: { deaths: 7, injured: 0, buildings: [['Hasarlı bina', 865]], note: `${KANDILLI} ${NO_RUPTURE}` },
   },
   {
@@ -460,6 +580,10 @@ export const POINT_EARTHQUAKES = [
     story: [
       "17 Ağustos 1949 akşamı, saat 20.44'te, Bingöl'ün Karlıova ilçesinde 6,7 büyüklüğünde bir deprem oldu.",
       '450 kişi hayatını kaybetti, 355 kişi yaralandı, 3.500 bina hasar gördü. Karlıova, Kuzey ve Doğu Anadolu faylarının buluştuğu yerdir.',
+    ],
+    voice: [
+      [0.1, 8.59],
+      [9.09, 10.51],
     ],
     losses: {
       deaths: 450,
@@ -479,6 +603,10 @@ export const POINT_EARTHQUAKES = [
       "8 Nisan 1951 gecesi, saat 23.38'de, Hatay'ın İskenderun ilçesinde 5,8 büyüklüğünde bir deprem oldu.",
       '6 kişi hayatını kaybetti, 13 bina hasar gördü.',
     ],
+    voice: [
+      [0.1, 8.65],
+      [9.15, 3.45],
+    ],
     losses: { deaths: 6, injured: 0, buildings: [['Hasarlı bina', 13]], note: `${KANDILLI} ${NO_RUPTURE} ${TOWN}` },
   },
   {
@@ -491,6 +619,10 @@ export const POINT_EARTHQUAKES = [
     story: [
       "13 Ağustos 1951 akşamı, saat 20.33'te, Çankırı'nın Kurşunlu ilçesinde 6,9 büyüklüğünde bir deprem oldu.",
       '50 kişi hayatını kaybetti, 150 kişi yaralandı, 3.354 bina hasar gördü.',
+    ],
+    voice: [
+      [0.1, 8.1],
+      [8.6, 6.03],
     ],
     losses: {
       deaths: 50,
@@ -509,6 +641,10 @@ export const POINT_EARTHQUAKES = [
     story: [
       "3 Ocak 1952 sabahı, saat 08.03'te, Erzurum'un Pasinler ilçesinde 5,8 büyüklüğünde bir deprem oldu.",
       '41 kişi hayatını kaybetti, 701 bina hasar gördü.',
+    ],
+    voice: [
+      [0.1, 9.45],
+      [9.95, 4.15],
     ],
     losses: {
       deaths: 41,
@@ -529,6 +665,10 @@ export const POINT_EARTHQUAKES = [
       "22 Ekim 1952 akşamı, saat 19.00'da, Adana'da, Ceyhan ile Misis arasında 5,6 büyüklüğünde bir deprem oldu.",
       '10 kişi hayatını kaybetti, 617 bina hasar gördü.',
     ],
+    voice: [
+      [0.1, 10.13],
+      [10.63, 4.24],
+    ],
     losses: {
       deaths: 10,
       injured: 0,
@@ -546,6 +686,10 @@ export const POINT_EARTHQUAKES = [
     story: [
       "18 Mart 1953 akşamı, saat 21.06'da, Çanakkale'nin Yenice ilçesinde 7,2 büyüklüğünde bir deprem oldu.",
       '265 kişi hayatını kaybetti, 6.750 bina hasar gördü. Can kaybı kaynaklarda 265 ile 1.070 arasında değişiyor.',
+    ],
+    voice: [
+      [0.1, 9.71],
+      [10.21, 10.73],
     ],
     losses: {
       deaths: 265,
@@ -565,6 +709,10 @@ export const POINT_EARTHQUAKES = [
       "7 Eylül 1953 sabahı, saat 05.58'de, Çankırı'nın Kurşunlu ilçesinde 6,0 büyüklüğünde bir deprem oldu.",
       '2 kişi hayatını kaybetti, 230 bina hasar gördü.',
     ],
+    voice: [
+      [0.1, 8.46],
+      [8.96, 3.94],
+    ],
     losses: { deaths: 2, injured: 0, buildings: [['Hasarlı bina', 230]], note: `${KANDILLI} ${NO_RUPTURE} ${TOWN}` },
   },
   {
@@ -578,6 +726,10 @@ export const POINT_EARTHQUAKES = [
       "16 Temmuz 1955 sabahı, saat 09.07'de, Aydın'ın Söke ilçesinde 6,8 büyüklüğünde bir deprem oldu.",
       '23 kişi hayatını kaybetti, 470 bina hasar gördü.',
     ],
+    voice: [
+      [0.1, 9.29],
+      [9.79, 4.07],
+    ],
     losses: { deaths: 23, injured: 0, buildings: [['Hasarlı bina', 470]], note: `${KANDILLI} ${NO_RUPTURE}` },
   },
   {
@@ -590,6 +742,10 @@ export const POINT_EARTHQUAKES = [
     story: [
       "20 Şubat 1956 gecesi, saat 22.31'de, Eskişehir'de 6,4 büyüklüğünde bir deprem oldu.",
       '1 kişi hayatını kaybetti, 2.819 bina hasar gördü.',
+    ],
+    voice: [
+      [0.1, 7.83],
+      [8.33, 4.5],
     ],
     losses: {
       deaths: 1,
@@ -609,6 +765,10 @@ export const POINT_EARTHQUAKES = [
       "25 Nisan 1957 gecesi, saat 04.25'te, Muğla'nın Fethiye ilçesinde 7,1 büyüklüğünde bir deprem oldu.",
       '67 kişi hayatını kaybetti, 3.200 bina hasar gördü.',
     ],
+    voice: [
+      [0.1, 8.65],
+      [9.15, 4.32],
+    ],
     losses: {
       deaths: 67,
       injured: 0,
@@ -626,6 +786,10 @@ export const POINT_EARTHQUAKES = [
     story: [
       "25 Ekim 1959 akşamı, saat 17.57'de, Erzurum'un Hınıs ilçesinde 5,3 büyüklüğünde bir deprem oldu.",
       '12 kişi hayatını kaybetti, 10 kişi yaralandı, en az 1.000 bina hasar gördü.',
+    ],
+    voice: [
+      [0.1, 8.06],
+      [8.56, 5.48],
     ],
     losses: {
       deaths: 12,
@@ -645,6 +809,10 @@ export const POINT_EARTHQUAKES = [
       "18 Eylül 1963 akşamı, saat 18.58'de, Yalova'nın Çınarcık ilçesinde 6,3 büyüklüğünde bir deprem oldu.",
       '1 kişi hayatını kaybetti, 230 bina hasar gördü.',
     ],
+    voice: [
+      [0.1, 8.43],
+      [8.93, 3.82],
+    ],
     losses: { deaths: 1, injured: 0, buildings: [['Hasarlı bina', 230]], note: `${KANDILLI} ${NO_RUPTURE}` },
   },
   {
@@ -658,6 +826,10 @@ export const POINT_EARTHQUAKES = [
       "14 Haziran 1964 günü, saat 15.15'te, Malatya'da 6,0 büyüklüğünde bir deprem oldu.",
       '8 kişi hayatını kaybetti, 847 bina hasar gördü.',
     ],
+    voice: [
+      [0.1, 6.96],
+      [7.46, 4.1],
+    ],
     losses: { deaths: 8, injured: 0, buildings: [['Hasarlı bina', 847]], note: `${KANDILLI} ${NO_RUPTURE}` },
   },
   {
@@ -670,6 +842,10 @@ export const POINT_EARTHQUAKES = [
     story: [
       "6 Ekim 1964 günü, saat 16.31'de, Balıkesir'in Manyas ilçesinde 7,0 büyüklüğünde bir deprem oldu.",
       '23 kişi hayatını kaybetti, 5.398 bina hasar gördü.',
+    ],
+    voice: [
+      [0.1, 7.76],
+      [8.26, 4.62],
     ],
     losses: {
       deaths: 23,
@@ -689,6 +865,10 @@ export const POINT_EARTHQUAKES = [
       "13 Haziran 1965 gecesi, saat 22.01'de, Denizli'de 5,7 büyüklüğünde bir deprem oldu.",
       '14 kişi hayatını kaybetti, 488 bina hasar gördü.',
     ],
+    voice: [
+      [0.1, 7.53],
+      [8.03, 4.28],
+    ],
     losses: { deaths: 14, injured: 0, buildings: [['Hasarlı bina', 488]], note: `${KANDILLI} ${NO_RUPTURE} ${TOWN}` },
   },
   {
@@ -702,6 +882,10 @@ export const POINT_EARTHQUAKES = [
     story: [
       "7 Mart 1966 gecesi, saat 03.16'da, Muş'un Varto ilçesinde 5,6 büyüklüğünde bir deprem oldu.",
       '14 kişi hayatını kaybetti, 1.100 bina hasar gördü. Asıl büyük deprem beş ay sonra gelecekti.',
+    ],
+    voice: [
+      [0.1, 9.06],
+      [9.56, 7.51],
     ],
     losses: {
       deaths: 14,
@@ -721,6 +905,10 @@ export const POINT_EARTHQUAKES = [
       "12 Temmuz 1966'da Muş'un Varto ilçesinin güneyinde 4,6 büyüklüğünde bir deprem oldu.",
       '12 kişi hayatını kaybetti, 20 kişi yaralandı.',
     ],
+    voice: [
+      [0.1, 7.1],
+      [7.6, 3.16],
+    ],
     losses: { deaths: 12, injured: 20, buildings: [], note: `${NOAA} ${NO_RUPTURE}` },
   },
   {
@@ -733,6 +921,10 @@ export const POINT_EARTHQUAKES = [
     story: [
       "19 Ağustos 1966 günü, saat 14.22'de, Muş'un Varto ilçesinde 6,9 büyüklüğünde bir deprem oldu.",
       '2.396 kişi hayatını kaybetti, 20.007 bina hasar gördü. Varto, aynı yılın mart ve temmuz aylarında da can kaybı yaşamıştı.',
+    ],
+    voice: [
+      [0.1, 8.95],
+      [9.45, 10.68],
     ],
     losses: { deaths: 2396, injured: 0, buildings: [['Hasarlı bina', 20007]], note: `${KANDILLI} ${NO_RUPTURE}` },
   },
@@ -747,6 +939,10 @@ export const POINT_EARTHQUAKES = [
       "26 Temmuz 1967 akşamı, saat 20.53'te, Tunceli'nin Pülümür ilçesinde 5,9 büyüklüğünde bir deprem oldu.",
       '97 kişi hayatını kaybetti, 1.282 bina hasar gördü. Mudurnu depreminin üzerinden dört gün geçmişti.',
     ],
+    voice: [
+      [0.1, 9.2],
+      [9.7, 7.85],
+    ],
     losses: { deaths: 97, injured: 0, buildings: [['Hasarlı bina', 1282]], note: `${KANDILLI} ${NO_RUPTURE}` },
   },
   {
@@ -759,6 +955,10 @@ export const POINT_EARTHQUAKES = [
     story: [
       "3 Eylül 1968 sabahı, saat 10.19'da, Bartın'da 6,5 büyüklüğünde bir deprem oldu.",
       '29 kişi hayatını kaybetti, 2.478 bina hasar gördü.',
+    ],
+    voice: [
+      [0.1, 8.31],
+      [8.81, 5.3],
     ],
     losses: {
       deaths: 29,
@@ -778,6 +978,10 @@ export const POINT_EARTHQUAKES = [
       "28 Mart 1969 gecesi, saat 03.48'de, Manisa'nın Alaşehir ilçesinde 6,5 büyüklüğünde bir deprem oldu.",
       '53 kişi hayatını kaybetti, 3.072 bina hasar gördü.',
     ],
+    voice: [
+      [0.1, 9.86],
+      [10.36, 4.6],
+    ],
     losses: {
       deaths: 53,
       injured: 0,
@@ -796,6 +1000,10 @@ export const POINT_EARTHQUAKES = [
       "28 Mart 1970 gecesi, saat 23.02'de, Kütahya'nın Gediz ilçesinde 7,2 büyüklüğünde bir deprem oldu.",
       '1.086 kişi hayatını kaybetti, 1.174 kişi yaralandı, 19.291 bina hasar gördü.',
     ],
+    voice: [
+      [0.1, 9.28],
+      [9.78, 8.03],
+    ],
     losses: { deaths: 1086, injured: 1174, buildings: [['Hasarlı bina', 19291]], note: `${KANDILLI} ${NO_RUPTURE}` },
   },
   {
@@ -809,6 +1017,10 @@ export const POINT_EARTHQUAKES = [
       "12 Mayıs 1971 sabahı, saat 08.25'te, Burdur'da 5,9 büyüklüğünde bir deprem oldu.",
       '57 kişi hayatını kaybetti, 150 kişi yaralandı, 3.227 bina hasar gördü. Burdur, 57 yıl önce de yıkılmıştı.',
     ],
+    voice: [
+      [0.1, 8.0],
+      [8.5, 9.64],
+    ],
     losses: { deaths: 57, injured: 150, buildings: [['Hasarlı bina', 3227]], note: `${KANDILLI} ${NO_RUPTURE}` },
   },
   {
@@ -821,6 +1033,10 @@ export const POINT_EARTHQUAKES = [
     story: [
       "22 Mayıs 1971 akşamı, saat 18.43'te, Bingöl'de 6,8 büyüklüğünde bir deprem oldu.",
       '878 kişi hayatını kaybetti, 9.111 bina hasar gördü. Burdur depreminden yalnız on gün sonraydı.',
+    ],
+    voice: [
+      [0.1, 8.25],
+      [8.75, 8.7],
     ],
     losses: {
       deaths: 878,
@@ -840,6 +1056,10 @@ export const POINT_EARTHQUAKES = [
       "6 Eylül 1975 günü, saat 12.20'de, Diyarbakır'ın Lice ilçesinde 6,6 büyüklüğünde bir deprem oldu.",
       '2.385 kişi hayatını kaybetti, 3.372 kişi yaralandı, 8.149 bina hasar gördü.',
     ],
+    voice: [
+      [0.1, 8.93],
+      [9.43, 7.98],
+    ],
     losses: { deaths: 2385, injured: 3372, buildings: [['Hasarlı bina', 8149]], note: `${KANDILLI} ${NO_RUPTURE}` },
   },
   {
@@ -853,6 +1073,10 @@ export const POINT_EARTHQUAKES = [
     story: [
       "24 Kasım 1976 günü, saat 14.22'de, Van'ın Çaldıran ve Muradiye ilçelerinde 7,5 büyüklüğünde bir deprem oldu.",
       "3.840 kişi hayatını kaybetti, 9.232 bina hasar gördü. Çaldıran'daki evlerin yüzde 95'i yıkıldı.",
+    ],
+    voice: [
+      [0.1, 9.76],
+      [10.26, 9.19],
     ],
     losses: {
       deaths: 3840,
@@ -869,6 +1093,10 @@ export const POINT_EARTHQUAKES = [
     magnitudeText: '4,9',
     epicentre: [40.02, 38.56],
     story: ["25 Mart 1977'de Elazığ'ın Palu ilçesinde 4,9 büyüklüğünde bir deprem oldu.", '30 kişi hayatını kaybetti.'],
+    voice: [
+      [0.1, 6.31],
+      [6.81, 1.58],
+    ],
     losses: { deaths: 30, injured: 0, buildings: [], note: `${NOAA} ${NO_RUPTURE}` },
   },
   {
@@ -881,6 +1109,10 @@ export const POINT_EARTHQUAKES = [
     story: [
       "5 Temmuz 1983 günü, saat 15.01'de, Çanakkale'nin Biga ilçesinde 6,1 büyüklüğünde bir deprem oldu.",
       '3 kişi hayatını kaybetti, 85 bina hasar gördü.',
+    ],
+    voice: [
+      [0.1, 8.59],
+      [9.09, 3.53],
     ],
     losses: {
       deaths: 3,
@@ -901,6 +1133,10 @@ export const POINT_EARTHQUAKES = [
       "30 Ekim 1983 sabahı, saat 07.12'de, Erzurum'un Horasan ve Narman ilçelerinde 6,9 büyüklüğünde bir deprem oldu.",
       '1.155 kişi hayatını kaybetti, 3.241 bina hasar gördü.',
     ],
+    voice: [
+      [0.1, 9.14],
+      [9.64, 4.58],
+    ],
     losses: {
       deaths: 1155,
       injured: 0,
@@ -920,6 +1156,10 @@ export const POINT_EARTHQUAKES = [
       "18 Eylül 1984 günü, saat 15.26'da, Erzurum'un Olur ve Şenkaya ilçelerinde 6,4 büyüklüğünde bir deprem oldu.",
       '3 kişi hayatını kaybetti, 38 kişi yaralandı, 570 bina hasar gördü.',
     ],
+    voice: [
+      [0.1, 9.56],
+      [10.06, 5.54],
+    ],
     losses: { deaths: 3, injured: 38, buildings: [['Hasarlı bina', 570]], note: `${KANDILLI} ${NO_RUPTURE}` },
   },
   {
@@ -932,6 +1172,10 @@ export const POINT_EARTHQUAKES = [
     story: [
       "5 Mayıs 1986 sabahı, saat 06.35'te, Malatya'nın Doğanşehir ilçesinde 5,9 büyüklüğünde bir deprem oldu.",
       '7 kişi hayatını kaybetti, 824 bina hasar gördü.',
+    ],
+    voice: [
+      [0.1, 9.14],
+      [9.64, 4.38],
     ],
     losses: {
       deaths: 7,
@@ -951,6 +1195,10 @@ export const POINT_EARTHQUAKES = [
       "6 Haziran 1986 günü, saat 13.39'da, Malatya'nın Doğanşehir ilçesinde 5,6 büyüklüğünde bir deprem oldu.",
       '1 kişi hayatını kaybetti, 1.174 bina hasar gördü. Aynı ilçe bir ay önce de sarsılmıştı.',
     ],
+    voice: [
+      [0.1, 8.91],
+      [9.41, 7.29],
+    ],
     losses: { deaths: 1, injured: 0, buildings: [['Hasarlı bina', 1174]], note: `${KANDILLI} ${NO_RUPTURE} ${TOWN}` },
   },
   {
@@ -965,6 +1213,10 @@ export const POINT_EARTHQUAKES = [
       "7 Aralık 1988 sabahı, saat 09.41'de, Ermenistan'ın Spitak kentinde 6,9 büyüklüğünde bir deprem oldu.",
       "Asıl yıkım Ermenistan'daydı, orada yaklaşık 25 bin kişi hayatını kaybetti. Kars tarafında 4 kişi öldü, 546 bina hasar gördü.",
     ],
+    voice: [
+      [0.1, 9.1],
+      [9.6, 9.66],
+    ],
     losses: { deaths: 4, injured: 0, buildings: [['Hasarlı bina', 546]], note: `${KANDILLI} ${NO_RUPTURE}` },
   },
   {
@@ -977,6 +1229,10 @@ export const POINT_EARTHQUAKES = [
     story: [
       "1 Ekim 1995 akşamı, saat 17.57'de, Afyon'un Dinar ilçesinde 6,1 büyüklüğünde bir deprem oldu.",
       '90 kişi hayatını kaybetti, 348 kişi yaralandı, 14.156 bina hasar gördü.',
+    ],
+    voice: [
+      [0.1, 8.21],
+      [8.71, 6.8],
     ],
     losses: {
       deaths: 90,
@@ -996,6 +1252,10 @@ export const POINT_EARTHQUAKES = [
       "5 Aralık 1995 akşamı, saat 18.49'da, Bingöl'ün Kığı ilçesinde 5,7 büyüklüğünde bir deprem oldu.",
       '1 kişi hayatını kaybetti.',
     ],
+    voice: [
+      [0.1, 8.41],
+      [8.91, 1.53],
+    ],
     losses: { deaths: 1, injured: 0, buildings: [], note: `${KANDILLI} ${NO_RUPTURE} ${TOWN}` },
   },
   {
@@ -1008,6 +1268,10 @@ export const POINT_EARTHQUAKES = [
     story: [
       "14 Ağustos 1996 gecesi, saat 01.55'te, Çorum'un Mecitözü ilçesinde 5,6 büyüklüğünde bir deprem oldu.",
       '1 kişi hayatını kaybetti, 2.606 bina hasar gördü.',
+    ],
+    voice: [
+      [0.1, 8.45],
+      [8.95, 4.04],
     ],
     losses: { deaths: 1, injured: 0, buildings: [['Hasarlı bina', 2606]], note: `${KANDILLI} ${NO_RUPTURE} ${TOWN}` },
   },
@@ -1022,6 +1286,10 @@ export const POINT_EARTHQUAKES = [
       "22 Ocak 1997 akşamı, saat 17.57'de, Hatay'ın Antakya ilçesinde 5,4 büyüklüğünde bir deprem oldu.",
       '1 kişi hayatını kaybetti, 1.841 bina hasar gördü.',
     ],
+    voice: [
+      [0.1, 8.61],
+      [9.11, 4.09],
+    ],
     losses: { deaths: 1, injured: 0, buildings: [['Hasarlı bina', 1841]], note: `${KANDILLI} ${NO_RUPTURE} ${TOWN}` },
   },
   {
@@ -1035,6 +1303,10 @@ export const POINT_EARTHQUAKES = [
       "27 Haziran 1998 günü, saat 16.55'te, Adana'nın Ceyhan ilçesinde 6,2 büyüklüğünde bir deprem oldu.",
       '146 kişi hayatını kaybetti, 1.500 kişi yaralandı, 31.463 bina hasar gördü.',
     ],
+    voice: [
+      [0.1, 9.56],
+      [10.06, 7.76],
+    ],
     losses: { deaths: 146, injured: 1500, buildings: [['Hasarlı bina', 31463]], note: `${KANDILLI} ${NO_RUPTURE}` },
   },
   {
@@ -1047,6 +1319,10 @@ export const POINT_EARTHQUAKES = [
     story: [
       "6 Haziran 2000 sabahı, saat 05.41'de, Çankırı'nın Orta ilçesinde 6,1 büyüklüğünde bir deprem oldu.",
       '1 kişi hayatını kaybetti, 1.766 bina hasar gördü.',
+    ],
+    voice: [
+      [0.1, 7.99],
+      [8.49, 4.29],
     ],
     losses: {
       deaths: 1,
@@ -1066,6 +1342,10 @@ export const POINT_EARTHQUAKES = [
       "15 Aralık 2000 akşamı, saat 18.44'te, Afyon'un Sultandağı ilçesinde 5,8 büyüklüğünde bir deprem oldu.",
       '6 kişi hayatını kaybetti, 41 kişi yaralandı, 547 bina hasar gördü.',
     ],
+    voice: [
+      [0.1, 8.39],
+      [8.89, 5.79],
+    ],
     losses: { deaths: 6, injured: 41, buildings: [['Hasarlı bina', 547]], note: `${KANDILLI} ${NO_RUPTURE}` },
   },
   {
@@ -1080,6 +1360,10 @@ export const POINT_EARTHQUAKES = [
       "3 Şubat 2002 sabahı, saat 09.11'de, Afyon'un Çay ve Sultandağı ilçelerinde 6,4 büyüklüğünde bir deprem oldu.",
       '44 kişi hayatını kaybetti, 318 kişi yaralandı, 622 bina hasar gördü.',
     ],
+    voice: [
+      [0.1, 8.46],
+      [8.96, 6.44],
+    ],
     losses: { deaths: 44, injured: 318, buildings: [['Hasarlı bina', 622]], note: `${KANDILLI} ${NO_RUPTURE}` },
   },
   {
@@ -1093,6 +1377,10 @@ export const POINT_EARTHQUAKES = [
       "27 Ocak 2003 sabahı, saat 07.26'da, Tunceli'nin Pülümür ilçesinde 6,2 büyüklüğünde bir deprem oldu.",
       '1 kişi hayatını kaybetti, 50 bina hasar gördü.',
     ],
+    voice: [
+      [0.1, 8.07],
+      [8.57, 3.49],
+    ],
     losses: { deaths: 1, injured: 0, buildings: [['Hasarlı bina', 50]], note: `${KANDILLI} ${NO_RUPTURE}` },
   },
   {
@@ -1105,6 +1393,10 @@ export const POINT_EARTHQUAKES = [
     story: [
       "1 Mayıs 2003 gecesi, saat 03.27'de, Bingöl'de 6,4 büyüklüğünde bir deprem oldu.",
       "176 kişi hayatını kaybetti, 521 kişi yaralandı, 6.000 bina hasar gördü. Ölenlerden 84'ü, Çeltiksuyu'ndaki yatılı okulun çöken yatakhanesindeydi.",
+    ],
+    voice: [
+      [0.1, 6.24],
+      [6.74, 11.41],
     ],
     losses: {
       deaths: 176,
@@ -1124,6 +1416,10 @@ export const POINT_EARTHQUAKES = [
       "25 Mart 2004 akşamı, saat 21.30'da, Erzurum'un Aşkale ilçesinde 5,6 büyüklüğünde bir deprem oldu.",
       '9 kişi hayatını kaybetti, 46 kişi yaralandı, 1.280 bina hasar gördü.',
     ],
+    voice: [
+      [0.1, 7.36],
+      [7.86, 5.36],
+    ],
     losses: {
       deaths: 9,
       injured: 46,
@@ -1141,6 +1437,10 @@ export const POINT_EARTHQUAKES = [
     story: [
       "2 Temmuz 2004 gecesi, saat 01.30'da, Ağrı'nın Doğubayazıt ilçesinde 5,1 büyüklüğünde bir deprem oldu.",
       '17 kişi hayatını kaybetti, 21 kişi yaralandı, 1.000 bina hasar gördü.',
+    ],
+    voice: [
+      [0.1, 7.01],
+      [7.51, 4.8],
     ],
     losses: {
       deaths: 17,
@@ -1160,6 +1460,10 @@ export const POINT_EARTHQUAKES = [
       "11 Ağustos 2004 akşamı, saat 18.48'de, Elazığ'ın Sivrice ilçesinde 5,9 büyüklüğünde bir deprem oldu.",
       '1 kişi hayatını kaybetti, 11 kişi yaralandı.',
     ],
+    voice: [
+      [0.1, 7.57],
+      [8.07, 2.87],
+    ],
     losses: { deaths: 1, injured: 11, buildings: [], note: `${NOAA} ${NO_RUPTURE}` },
   },
   {
@@ -1172,6 +1476,10 @@ export const POINT_EARTHQUAKES = [
     story: [
       "25 Ocak 2005 akşamı, saat 18.44'te, Hakkâri'de 5,9 büyüklüğünde bir deprem oldu.",
       '2 kişi hayatını kaybetti, 22 kişi yaralandı.',
+    ],
+    voice: [
+      [0.1, 6.38],
+      [6.88, 3.04],
     ],
     losses: { deaths: 2, injured: 22, buildings: [], note: `${NOAA} ${NO_RUPTURE}` },
   },
@@ -1186,6 +1494,10 @@ export const POINT_EARTHQUAKES = [
       "21 Ekim 2005 gecesi, saat 00.40'ta, İzmir'in Sığacık Körfezi'nde 5,9 büyüklüğünde bir deprem oldu.",
       '1 kişi hayatını kaybetti, 15 kişi yaralandı.',
     ],
+    voice: [
+      [0.1, 8.33],
+      [8.83, 2.94],
+    ],
     losses: { deaths: 1, injured: 15, buildings: [], note: `${NOAA} ${NO_RUPTURE}` },
   },
   {
@@ -1199,6 +1511,10 @@ export const POINT_EARTHQUAKES = [
       "8 Mart 2010 gecesi, saat 04.32'de, Elazığ'ın Karakoçan ilçesinde 6,1 büyüklüğünde bir deprem oldu.",
       '42 kişi hayatını kaybetti, 100 kişi yaralandı.',
     ],
+    voice: [
+      [0.1, 7.2],
+      [7.7, 3.07],
+    ],
     losses: { deaths: 42, injured: 100, buildings: [], note: `${KANDILLI} NOAA can kaybını 51 veriyor. ${NO_RUPTURE}` },
   },
   {
@@ -1211,6 +1527,10 @@ export const POINT_EARTHQUAKES = [
     story: [
       "19 Mayıs 2011 gecesi, saat 23.15'te, Kütahya'nın Simav ilçesinde 5,9 büyüklüğünde bir deprem oldu.",
       '3 kişi hayatını kaybetti, 125 kişi yaralandı.',
+    ],
+    voice: [
+      [0.1, 8.02],
+      [8.52, 3.15],
     ],
     losses: { deaths: 3, injured: 125, buildings: [], note: `${KANDILLI} NOAA can kaybını 2 veriyor. ${NO_RUPTURE}` },
   },
@@ -1226,6 +1546,10 @@ export const POINT_EARTHQUAKES = [
       "9 Kasım 2011 akşamı, saat 21.23'te, Van'ın Edremit ilçesinde 5,6 büyüklüğünde bir deprem oldu.",
       "40 kişi hayatını kaybetti. 23 Ekim'deki büyük depremin üzerinden on yedi gün geçmişti.",
     ],
+    voice: [
+      [0.1, 9.03],
+      [9.53, 6.21],
+    ],
     losses: { deaths: 40, injured: 0, buildings: [], note: `${KANDILLI} ${NO_RUPTURE}` },
   },
   {
@@ -1238,6 +1562,10 @@ export const POINT_EARTHQUAKES = [
     story: [
       "26 Eylül 2019 günü, saat 13.59'da, İstanbul'un Silivri ilçesi açıklarında 5,7 büyüklüğünde bir deprem oldu.",
       '1 kişi hayatını kaybetti, 34 kişi yaralandı.',
+    ],
+    voice: [
+      [0.1, 9.63],
+      [10.13, 3.43],
     ],
     losses: { deaths: 1, injured: 34, buildings: [], note: `${NOAA} ${NO_RUPTURE}` },
   },
@@ -1252,6 +1580,10 @@ export const POINT_EARTHQUAKES = [
       "23 Şubat 2020 akşamı, saat 19.00'da, Van'ın Başkale ilçesinde, İran sınırında 6,0 büyüklüğünde bir deprem oldu.",
       '10 kişi hayatını kaybetti.',
     ],
+    voice: [
+      [0.1, 9.12],
+      [9.62, 1.59],
+    ],
     losses: { deaths: 10, injured: 0, buildings: [], note: `${NOAA} ${NO_RUPTURE}` },
   },
   {
@@ -1265,6 +1597,10 @@ export const POINT_EARTHQUAKES = [
       "14 Haziran 2020 akşamı, saat 17.24'te, Bingöl'ün Karlıova ilçesinde 5,9 büyüklüğünde bir deprem oldu.",
       '1 kişi hayatını kaybetti, 35 kişi yaralandı.',
     ],
+    voice: [
+      [0.1, 9.08],
+      [9.58, 3.39],
+    ],
     losses: { deaths: 1, injured: 35, buildings: [], note: `${NOAA} ${NO_RUPTURE}` },
   },
   {
@@ -1277,6 +1613,10 @@ export const POINT_EARTHQUAKES = [
     story: [
       "23 Kasım 2022 gecesi, saat 04.08'de, Düzce'nin Gölyaka ilçesinde 6,1 büyüklüğünde bir deprem oldu.",
       "2 kişi hayatını kaybetti, 63 kişi yaralandı. Düzce, 1999'dan 23 yıl sonra yeniden sarsılmıştı.",
+    ],
+    voice: [
+      [0.1, 9.41],
+      [9.91, 8.97],
     ],
     losses: { deaths: 2, injured: 63, buildings: [], note: `${NOAA} ${NO_RUPTURE}` },
   },
