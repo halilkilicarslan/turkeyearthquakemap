@@ -66,6 +66,7 @@ npm ci
 npm run dev      # geliştirme sunucusu
 npm run check    # biçim, veri ve lisans kontrolü
 npm run build    # yayın derlemesi
+npm run data:hazard  # tehlike verisini kaynağından indirir ve haritaya işler
 ```
 
 ## Yapay zekâ ile yazılan katkılar
