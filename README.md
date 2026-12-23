@@ -2,7 +2,20 @@
 
 Türkiye'nin faylarını, 1939'dan bugüne büyük depremlerini ve deprem tehlikesini üç boyutlu bir harita üzerinde anlatan açık kaynak bir proje. [three.js](https://threejs.org) ile yazıldı, tarayıcıda çalışır.
 
-> **Durum:** Repo yeni kuruldu. Önce katkı kuralları yerleşiyor, uygulamanın kodu ayrı pull request'lerle taşınacak.
+## Çalıştırma
+
+Node.js 22.12 ya da üzeri gerekir.
+
+```sh
+npm ci
+npm run dev
+```
+
+Yayın için `npm run build`, çıktı `dist/` klasörüne yazılır ve her statik sunucuda, alt klasörde de çalışır.
+
+Filmin anlatıcı sesi repoda yoktur ([nedeni](DATA_LICENSES.md#anlatıcı-sesi)). `public/narration.mp3` dosyası eklenirse çalar, eklenmezse film sessiz anlatımla oynar.
+
+> **Durum:** Uygulama çalışan bir prototipten taşındı. `src/main.js` hâlâ tek büyük dosya ve adlandırmaları Türkçe. Modüllere ayırma ve İngilizce adlandırma sonraki pull request'lerde yapılacak.
 
 ## Neler var
 
@@ -28,4 +41,4 @@ Kod [MIT](LICENSE) lisanslıdır. **Veriler MIT değildir**, her veri kaynağın
 
 An open source, interactive 3D atlas of earthquakes in Türkiye: active faults, 14 major earthquakes since 1939, seismic hazard by province and district, and a short documentary film. Built with three.js.
 
-The code is being moved here in separate pull requests. Issues and pull requests in English are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md#in-english). Code is MIT, data is not: see [DATA_LICENSES.md](DATA_LICENSES.md).
+Run it with `npm ci && npm run dev`. The code was ported from a working prototype: `src/main.js` is still one large file with Turkish identifiers and will be split and renamed in upcoming pull requests. Issues and pull requests in English are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md#in-english). Code is MIT, data is not: see [DATA_LICENSES.md](DATA_LICENSES.md).
