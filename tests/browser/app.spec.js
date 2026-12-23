@@ -29,6 +29,23 @@ test('detailed terrain replaces the coarse height map', async ({ page }) => {
   expectNoErrors(errors);
 });
 
+test('every stop of the terrain tour has detailed ground', async ({ page }) => {
+  const errors = await openAtlas(page);
+  const count = await page.evaluate(() => __test.TERRAIN_STOPS.length);
+  for (let index = 0; index < count; index++) {
+    const { name, detailed } = await page.evaluate(async (i) => {
+      const [name, lon, lat] = __test.TERRAIN_STOPS[i];
+      await __test.showTerrainStop(i);
+      const isLoaded = ({ heights, bounds: [west, east, south, north] }) =>
+        heights && lon > west && lon < east && lat > south && lat < north;
+      return { name, detailed: [...__test.PATCHES, ...__test.TILES].some(isLoaded) };
+    }, index);
+    expect(detailed, name).toBe(true);
+    await expect(page.locator('#kart h2')).toHaveText(name);
+  }
+  expectNoErrors(errors);
+});
+
 test('tiles load where the visitor looks and give way underground', async ({ page }) => {
   const errors = await openAtlas(page);
   const loaded = () => page.evaluate(() => __test.TILES.filter((tile) => tile.mesh?.visible).map((tile) => tile.id));

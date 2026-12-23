@@ -23,6 +23,7 @@ Filmin anlatıcı sesi repoda yoktur ([nedeni](DATA_LICENSES.md#anlatıcı-sesi)
 - 14 büyük depremin kırılma canlandırması, can kaybı ve hasar bilgisi
 - Yerin altındaki 14 binden fazla deprem
 - Bütün ülkede 90 metre, sekiz bölgede 30 metre çözünürlüklü gerçek arazi, göller ve deniz tabanı
+- Faylar üzerinde on iki duraklı arazi turu
 - 1939'dan Marmara'ya uzanan kısa belgesel film
 
 ## Bu harita ne değildir
