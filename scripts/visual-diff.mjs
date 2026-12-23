@@ -28,6 +28,8 @@ const SCENES = {
   'on-the-fault': `__test.showCloseup('2023b', 'section'); __test.finishTransitions(); __test.state.closeup.time = 16;`,
   'terrain-izmit': `await __test.showTerrainStop(1);`,
   'terrain-hatay': `await __test.showTerrainStop(3);`,
+  'close-van': `__test.showOverview(false, 0); __test.flyTo(42.9, 38.6, 2.2, .9, .1, 0);`,
+  'close-erciyes': `__test.showOverview(false, 0); __test.flyTo(35.3, 38.55, .9, 1.05, .2, 0);`,
   'film-1939': film(41),
   'film-1999': film(76),
   'film-2023': film(107),
@@ -82,6 +84,8 @@ async function capture(build, viewport) {
         ${code}
         __test.finishTransitions();
         for (let i = 0; i < 3; i++) __test.step(.05);
+        await __test.tilesLoaded?.();
+        __test.step(1);
         await new Promise((resolve) => setTimeout(resolve, 300));
       })()`);
       images[name] = PNG.sync.read(await page.screenshot());

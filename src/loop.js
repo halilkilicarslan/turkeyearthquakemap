@@ -4,10 +4,11 @@ import { $, clamp, easeInOut, reducedMotion, smoothstep } from './utils.js';
 import { S_WAVE_SPEED, xToLon, zToLat } from './geo.js';
 import { state } from './state.js';
 import { EARTHQUAKES } from './content/earthquakes.js';
-import { PATCHES, patchAt } from './scene/height.js';
+import { PATCHES, patchAt, tileAt } from './scene/height.js';
 import { camera, controls, renderer, scene, uniforms } from './scene/scene.js';
 import { mapMaterial } from './scene/map.js';
 import { loadPatch, patchGroups } from './scene/patches.js';
+import { updateTiles } from './scene/tiles.js';
 import { faultUniforms } from './scene/faults.js';
 import { catalogMaterial, catalogPoints } from './scene/catalog.js';
 import { depthFrame } from './scene/depth-frame.js';
@@ -115,12 +116,15 @@ export function step(delta) {
           patchDistance,
           Math.max(0, patch.bounds[0] - lon, lon - patch.bounds[1], patch.bounds[2] - lat, lat - patch.bounds[3]),
         );
-    controls.minDistance = state.flight ? 0.1 : 0.17 + 0.93 * clamp(patchDistance / 0.6);
+    // How close the visitor may come depends on the detail of the ground.
+    const closest = tileAt(lon, lat)?.heights ? 0.5 : 1.1;
+    controls.minDistance = state.flight ? 0.1 : 0.17 + (closest - 0.17) * clamp(patchDistance / 0.6);
     for (const patch of PATCHES) if (patch.material) patch.material.depthWrite = mapMaterial.depthWrite;
   }
   uniforms.uCloseness.value = clamp((7.5 - distance) / 5);
   uniforms.uW.value = distance * 0.0092;
   mapMaterial.depthWrite = state.depthView < 0.15;
+  updateTiles(delta);
   depthFrame.material.opacity = clamp(state.depthView * 1.4 - 0.4) * 0.3;
   depthFrame.visible = state.depthView > 0.3;
   controls.maxPolarAngle = 1.22 + state.depthView * 0.5;

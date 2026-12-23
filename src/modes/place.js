@@ -58,7 +58,7 @@ export function showPlace(place, fly = true) {
       }
     const distance = clamp(
       Math.max((east - west) * LON_SCALE, (north - south) * LAT_SCALE * 1.5) * 2.1,
-      patchAt((west + east) / 2, (south + north) / 2) ? 0.6 : 1.7,
+      patchAt((west + east) / 2, (south + north) / 2) ? 0.6 : 0.95,
       8,
     );
     flyTo(

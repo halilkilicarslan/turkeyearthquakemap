@@ -2,7 +2,7 @@
 import { preload, dataUrl } from './assets.js';
 import { $, formatNumber } from './utils.js';
 
-const FIRST_LOAD_BYTES = 3.1e6;
+const FIRST_LOAD_BYTES = 3.2e6;
 
 let loadedBytes = 0;
 

@@ -22,7 +22,7 @@ Filmin anlatıcı sesi repoda yoktur ([nedeni](DATA_LICENSES.md#anlatıcı-sesi)
 - 81 il ve ilçeler için beklenen yer ivmesi
 - 14 büyük depremin kırılma canlandırması, can kaybı ve hasar bilgisi
 - Yerin altındaki 14 binden fazla deprem
-- Sekiz bölgede 30 metre çözünürlüklü gerçek arazi
+- Bütün ülkede 90 metre, sekiz bölgede 30 metre çözünürlüklü gerçek arazi, göller ve deniz tabanı
 - 1939'dan Marmara'ya uzanan kısa belgesel film
 
 ## Bu harita ne değildir

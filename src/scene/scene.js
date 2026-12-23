@@ -45,6 +45,7 @@ export const uniforms = {
   uFade: { value: 0 },
   uBy: { value: 1 },
   uHoles: { value: Array.from({ length: 8 }, () => new THREE.Vector4(9, 9, 9, 9)) },
+  uTileHoles: { value: Array.from({ length: 8 }, () => new THREE.Vector4(9, 9, 9, 9)) },
 };
 
 export const floatAttribute = (values, itemSize) => new THREE.Float32BufferAttribute(values, itemSize);

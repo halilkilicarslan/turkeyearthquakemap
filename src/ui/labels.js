@@ -5,8 +5,10 @@ import { DEPTH_SCALE, distanceKm, latToZ, lonToX, xToLon, zToLat } from '../geo.
 import { state } from '../state.js';
 import { EARTHQUAKES } from '../content/earthquakes.js';
 import { CITIES } from '../content/cities.js';
+import { WATERS } from '../content/waters.js';
 import { districts } from '../data.js';
-import { PATCHES, groundY, patchAt } from '../scene/height.js';
+import { detailAt, groundY } from '../scene/height.js';
+import { covers } from '../scene/ground.js';
 import { camera, controls, uniforms } from '../scene/scene.js';
 import { patchListeners } from '../scene/patches.js';
 import { DEPTH_MARKS } from '../scene/depth-frame.js';
@@ -38,6 +40,11 @@ const seaLabels = [
   ['Ege Denizi', 25.75, 38.5],
 ].map(([name, lon, lat]) => createLabel(name, 'd', new THREE.Vector3(lonToX(lon), 0, latToZ(lat))));
 
+const waterLabels = WATERS.map(([name, lon, lat, farthest]) => ({
+  ...createLabel(name, 'w', new THREE.Vector3(lonToX(lon), groundY(lon, lat) + 0.002, latToZ(lat))),
+  farthest,
+}));
+
 const depthLabels = DEPTH_MARKS.map((depth) =>
   createLabel(depth + ' km', 'd', new THREE.Vector3(lonToX(26), -depth * DEPTH_SCALE, latToZ(35.8))),
 );
@@ -68,11 +75,11 @@ let labelledPlace = null;
 let labelledArea = null;
 
 patchListeners.push((changed) => {
-  for (const label of [...cityLabels, ...faultLabels, ...districtLabels])
+  for (const label of [...cityLabels, ...waterLabels, ...faultLabels, ...districtLabels])
     if (label.position) {
       const lon = xToLon(label.position.x),
         lat = zToLat(label.position.z);
-      if (changed.includes(patchAt(lon, lat))) label.position.y = groundY(lon, lat) + 0.004;
+      if (changed.some((piece) => covers(piece, lon, lat))) label.position.y = groundY(lon, lat) + 0.004;
     }
   labelledArea = null;
 });
@@ -80,6 +87,7 @@ patchListeners.push((changed) => {
 export const allLabels = [
   ...cityLabels,
   ...seaLabels,
+  ...waterLabels,
   ...depthLabels,
   ...lossLabels,
   ...gapLabels,
@@ -185,7 +193,7 @@ export function updateLabels() {
         camera.position.distanceTo(controls.target) < 1.5 &&
         state.depthView < 0.3 &&
         districts.length &&
-        PATCHES.some((patch) => patch.heights),
+        detailAt(xToLon(controls.target.x), zToLat(controls.target.z)),
       area = nearGround ? Math.round(controls.target.x * 6) + ',' + Math.round(controls.target.z * 6) : null;
     if (area !== labelledArea) {
       labelledArea = area;
@@ -251,4 +259,11 @@ export function updateLabels() {
     );
   });
   seaLabels.forEach((label) => placeLabel(label, distance > 9 && state.depthView < 0.4, label.text.length * 7));
+  waterLabels.forEach((label) =>
+    placeLabel(
+      label,
+      distance < label.farthest && state.mode !== 'film' && state.depthView < 0.3,
+      label.text.length * 7,
+    ),
+  );
 }

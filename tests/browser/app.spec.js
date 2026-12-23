@@ -29,6 +29,48 @@ test('detailed terrain replaces the coarse height map', async ({ page }) => {
   expectNoErrors(errors);
 });
 
+test('tiles load where the visitor looks and give way underground', async ({ page }) => {
+  const errors = await openAtlas(page);
+  const loaded = () => page.evaluate(() => __test.TILES.filter((tile) => tile.mesh?.visible).map((tile) => tile.id));
+  const summit = () => page.evaluate(() => __test.groundY(35.447, 38.531) / 5e-5);
+  await page.evaluate(() => __test.showOverview(false, 0));
+  await settle(page);
+  expect(await loaded(), 'nothing extra for the whole country').toEqual([]);
+  const coarse = await summit();
+  await page.evaluate(async () => {
+    __test.flyTo(35.4, 38.5, 1, 1, 0, 0);
+    await __test.tilesLoaded();
+  });
+  expect(await loaded()).toContain('6-2');
+  expect(await summit(), `Erciyes was ${coarse} m on the coarse map`).toBeGreaterThan(3500);
+  await page.evaluate(() => __test.showDepth());
+  await steps(page, 60);
+  expect(await loaded(), 'the coarse map is used underground').toEqual([]);
+  expectNoErrors(errors);
+});
+
+test('far away tiles are released again', async ({ page }) => {
+  const errors = await openAtlas(page);
+  await page.evaluate(() => __test.showOverview(false, 0));
+  await settle(page);
+  for (const [longitude, latitude] of [
+    [28, 39],
+    [33, 39],
+    [38, 39],
+    [42, 39],
+    [35, 41],
+  ])
+    await page.evaluate(
+      async ([lon, lat]) => {
+        __test.flyTo(lon, lat, 4, 0.8, 0, 0);
+        await __test.tilesLoaded();
+      },
+      [longitude, latitude],
+    );
+  expect(await page.evaluate(() => __test.TILES.filter((tile) => tile.mesh).length)).toBeLessThanOrEqual(14);
+  expectNoErrors(errors);
+});
+
 test('search finds a district without Turkish letters', async ({ page }) => {
   const errors = await openAtlas(page);
   await page.locator('#b-ara').click();
