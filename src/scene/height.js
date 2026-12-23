@@ -5,23 +5,23 @@ import { heightImage } from '../data.js';
 
 const gridWidth = heightImage.width;
 
-const gridHeight = heightImage.height;
+const gridRows = heightImage.height;
 
-const gridCanvas = new OffscreenCanvas(gridWidth, gridHeight);
+const gridCanvas = new OffscreenCanvas(gridWidth, gridRows);
 
 const gridContext = gridCanvas.getContext('2d', { willReadFrequently: true });
 
 gridContext.drawImage(heightImage, 0, 0);
 
-const gridPixels = gridContext.getImageData(0, 0, gridWidth, gridHeight).data;
+const gridPixels = gridContext.getImageData(0, 0, gridWidth, gridRows).data;
 
-const heights = new Float32Array(gridWidth * gridHeight);
+const heights = new Float32Array(gridWidth * gridRows);
 
 for (let i = 0; i < heights.length; i++) heights[i] = gridPixels[i * 4] * 256 + gridPixels[i * 4 + 1] - 5000;
 
 export const baseHeight = (lon, lat) => {
   const u = clamp(((lon - BOUNDS.west) / 20) * (gridWidth - 1), 0, gridWidth - 1.01),
-    v = clamp(((BOUNDS.north - lat) / 7.3) * (gridHeight - 1), 0, gridHeight - 1.01),
+    v = clamp(((BOUNDS.north - lat) / 7.3) * (gridRows - 1), 0, gridRows - 1.01),
     column = u | 0,
     row = v | 0,
     fx = u - column,
@@ -32,6 +32,25 @@ export const baseHeight = (lon, lat) => {
     (heights[index + gridWidth] * (1 - fx) + heights[index + gridWidth + 1] * fx) * fy
   );
 };
+
+/* 90 m terrain for the whole country in tiles, see tiles.js. Must match scripts/data/terrain/common.py. */
+export const TILE_GRID = { west: 25.45, north: 42.25, width: 1.625, height: 1.3, columns: 12, rows: 5 };
+
+const TILES_WITHOUT_LAND = ['0-4', '10-4'];
+
+export const TILES = Array.from({ length: TILE_GRID.columns * TILE_GRID.rows }, (_, index) => {
+  const column = index % TILE_GRID.columns,
+    row = Math.floor(index / TILE_GRID.columns),
+    west = TILE_GRID.west + column * TILE_GRID.width,
+    north = TILE_GRID.north - row * TILE_GRID.height;
+  return {
+    id: `${column}-${row}`,
+    column,
+    row,
+    bounds: [west, west + TILE_GRID.width, north - TILE_GRID.height, north],
+    size: [325, 260],
+  };
+}).filter((tile) => !TILES_WITHOUT_LAND.includes(tile.id));
 
 /* 30 m terrain patches: loaded on demand and fitted into the map */
 export const PATCHES = [
@@ -57,7 +76,14 @@ export const patchAt = (lon, lat) =>
     (patch) => lon >= patch.bounds[0] && lon <= patch.bounds[1] && lat >= patch.bounds[2] && lat <= patch.bounds[3],
   );
 
-export const patchHeight = (patch, lon, lat) => {
+export const tileAt = (lon, lat) => {
+  const column = Math.floor((lon - TILE_GRID.west) / TILE_GRID.width),
+    row = Math.floor((TILE_GRID.north - lat) / TILE_GRID.height);
+  return TILES.find((tile) => tile.column === column && tile.row === row);
+};
+
+/** Height in metres inside a patch or a tile. */
+export const gridHeight = (patch, lon, lat) => {
   const [width, height] = patch.size,
     u = clamp(((lon - patch.bounds[0]) / (patch.bounds[1] - patch.bounds[0])) * width, 0, width - 0.01),
     v = clamp(((patch.bounds[3] - lat) / (patch.bounds[3] - patch.bounds[2])) * height, 0, height - 0.01),
@@ -73,9 +99,12 @@ export const patchHeight = (patch, lon, lat) => {
   );
 };
 
+/** The most detailed ground that is loaded at this point. */
+export const detailAt = (lon, lat) => [patchAt(lon, lat), tileAt(lon, lat)].find((piece) => piece?.heights);
+
 export const groundY = (lon, lat) => {
-  const patch = patchAt(lon, lat);
-  return patch?.heights
-    ? Math.max(patchHeight(patch, lon, lat), -100) * HEIGHT_SCALE
+  const piece = detailAt(lon, lat);
+  return piece
+    ? Math.max(gridHeight(piece, lon, lat), -100) * HEIGHT_SCALE
     : Math.max(baseHeight(lon, lat), -300) * HEIGHT_SCALE;
 };

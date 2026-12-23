@@ -2,8 +2,9 @@
 import { provinces, districts, districtsReady } from './data.js';
 import { EARTHQUAKES } from './content/earthquakes.js';
 import { TERRAIN_STOPS } from './content/terrain-stops.js';
-import { PATCHES, groundY } from './scene/height.js';
+import { PATCHES, TILES, groundY } from './scene/height.js';
 import { patchGroups, groupOrder, loadPatch } from './scene/patches.js';
+import { tilesLoaded } from './scene/tiles.js';
 import { camera, controls } from './scene/scene.js';
 import { flyTo } from './camera.js';
 import { placeStation } from './station.js';
@@ -29,6 +30,8 @@ self.__test = {
   EARTHQUAKES,
   TERRAIN_STOPS,
   PATCHES,
+  TILES,
+  tilesLoaded,
   patchGroups,
   groupOrder,
   filmQuakes,

@@ -4,7 +4,7 @@ import { densify, latToZ, lonToX } from '../geo.js';
 import { districts, provinces } from '../data.js';
 import { groundY } from './height.js';
 import { floatAttribute, scene, uniforms } from './scene.js';
-import { settledGeometries } from './patches.js';
+import { patchListeners, settleOnGround, settledGeometries } from './patches.js';
 import { createRibbon } from './ruptures.js';
 
 {
@@ -41,6 +41,10 @@ import { createRibbon } from './ruptures.js';
 const outlineGroup = new THREE.Group();
 
 scene.add(outlineGroup);
+
+patchListeners.push((changed) => {
+  for (const { geometry } of outlineGroup.children) settleOnGround(geometry, 0.002, changed);
+});
 
 const outlineMaterial = new THREE.ShaderMaterial({
   uniforms: uniforms,

@@ -1168,6 +1168,11 @@ label.ck input {
   font-weight: 500;
   color: var(--soft);
 }
+#etiket .w {
+  color: rgb(158 214 234 / 0.88);
+  font-size: 12px;
+  font-style: italic;
+}
 #etiket .k {
   font-size: 15px;
   font-weight: 650;

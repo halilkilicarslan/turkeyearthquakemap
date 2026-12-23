@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { isPhone } from '../utils.js';
 import { BOUNDS, HEIGHT_SCALE, latToZ, lonToX } from '../geo.js';
 import { colorImage, maskImage } from '../data.js';
-import { baseHeight } from './height.js';
+import { TILE_GRID, baseHeight } from './height.js';
 import { WAVE_GLSL, createTexture, scene, uniforms } from './scene.js';
 
 const segmentsX = isPhone ? 520 : 900;
@@ -33,28 +33,75 @@ for (let i = 0; i < mapPositions.count; i++) {
 
 mapGeometry.computeBoundingSphere();
 
+/* One pixel per tile: 0 not loaded, else per side (west, east, north, south) 1 with and 2 without a loaded neighbour. */
+export const tileCoverage = new THREE.DataTexture(
+  new Uint8Array(TILE_GRID.columns * TILE_GRID.rows * 4),
+  TILE_GRID.columns,
+  TILE_GRID.rows,
+);
+
+tileCoverage.needsUpdate = true;
+
+const float = (value) => value.toFixed(6);
+
+const TILE_GLSL = `uniform sampler2D uCoverage;
+ bool isCovered(vec2 u){vec2 n=vec2(${float(TILE_GRID.columns)},${float(TILE_GRID.rows)}),p=(u-vec2(${float((TILE_GRID.west - BOUNDS.west) / 20)},${float((BOUNDS.north - TILE_GRID.north) / 7.3)}))*vec2(${float(20 / TILE_GRID.width)},${float(7.3 / TILE_GRID.height)});
+  if(p.x<0.||p.y<0.||p.x>=n.x||p.y>=n.y)return false;
+  vec4 c=texture2D(uCoverage,(floor(p)+.5)/n)*255.;vec2 f=fract(p);if(c.x<.5)return false;
+  vec4 o=step(1.5,c)*.004;return f.x>=o.x&&f.x<=1.-o.y&&f.y>=o.z&&f.y<=1.-o.w;}`;
+
 export const mapMaterial = new THREE.ShaderMaterial({
-  uniforms: { ...uniforms, uD: { value: createTexture(colorImage) }, uM: { value: createTexture(maskImage) } },
+  uniforms: {
+    ...uniforms,
+    uD: { value: createTexture(colorImage) },
+    uM: { value: createTexture(maskImage) },
+    uCoverage: { value: tileCoverage },
+  },
   transparent: true,
   side: THREE.DoubleSide,
   vertexShader: `${WAVE_GLSL}uniform float uBy; varying vec2 vU,vP;varying float vH,vW,vD;
- void main(){vU=uv;vec3 p=position;vP=p.xz;vH=p.y/${HEIGHT_SCALE};vW=wave(p.xz);p.y+=vW*.05*uBy;vec4 q=modelViewMatrix*vec4(p,1.);vD=-q.z;gl_Position=projectionMatrix*q;}`,
-  fragmentShader: `${isPhone ? '' : WAVE_GLSL}uniform sampler2D uD,uM;uniform float uU,uHazard,uCloseness,uFade,uW;\n #ifdef PATCH\n uniform vec4 uPatch;uniform sampler2D uBase;\n #else\n uniform vec4 uHoles[8];\n #endif\n varying vec2 vU,vP;varying float vH,vW,vD;
+ #ifdef DETAIL
+ attribute float aSkirt;varying float vS;
+ #endif
+ void main(){vU=uv;vec3 p=position;vP=p.xz;vH=p.y/${HEIGHT_SCALE};vW=wave(p.xz);p.y+=vW*.05*uBy;
+ #ifdef DETAIL
+ vS=aSkirt;p.y-=aSkirt*.02;
+ #endif
+ vec4 q=modelViewMatrix*vec4(p,1.);vD=-q.z;gl_Position=projectionMatrix*q;}`,
+  fragmentShader: `${isPhone ? '' : WAVE_GLSL}uniform sampler2D uD,uM;uniform float uU,uHazard,uCloseness,uFade,uW;
+ #ifdef DETAIL
+ uniform vec4 uPatch;uniform sampler2D uBase;uniform float uReveal;varying float vS;
+ #else
+ ${TILE_GLSL}
+ #endif
+ #ifdef TILE
+ uniform vec4 uTileHoles[8];
+ #define HOLES uTileHoles
+ #else
+ uniform vec4 uHoles[8];
+ #define HOLES uHoles
+ #endif
+ varying vec2 vU,vP;varying float vH,vW,vD;
  float ciz(float h,float a){float f=abs(fract(h/a-.5)-.5)/fwidth(h/a);return 1.-min(f,1.);}
  float hs(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
  float gr(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
  void main(){float w=${isPhone ? 'vW' : 'wave(vP)'};
-  #ifdef PATCH
-  vec2 pu=(vU-uPatch.xy)*uPatch.zw,pe=min(pu,1.-pu);vec3 k=texture2D(uD,pu).rgb,m=texture2D(uM,vU).rgb;float kara=smoothstep(1.,6.,vH)*(1.-smoothstep(.07,.14,k.b-k.r)),tk=1.-smoothstep(.35,.65,m.g-m.b);
-  /* neighbouring countries: colour of the coarse map, relief of the patch, no visible edge */
-  k=mix(k,texture2D(uBase,vU).rgb*mix(1.,clamp(dot(k,vec3(.3,.5,.2))/.45,.55,1.45),smoothstep(0.,.16,min(pe.x,pe.y))),(1.-tk)*kara);
-  #else
-  for(int i=0;i<8;i++)if(vU.x>uHoles[i].x&&vU.x<uHoles[i].z&&vU.y>uHoles[i].y&&vU.y<uHoles[i].w)discard;
-  vec3 k=texture2D(uD,vU).rgb,m=texture2D(uM,vU).rgb;float kara=smoothstep(.42,.58,m.g),tk=smoothstep(.4,.6,m.b);
+  #ifndef PATCH
+  for(int i=0;i<8;i++)if(vU.x>HOLES[i].x&&vU.x<HOLES[i].z&&vU.y>HOLES[i].y&&vU.y<HOLES[i].w)discard;
   #endif
+  vec3 m=texture2D(uM,vU).rgb;float tk=1.-smoothstep(.35,.65,m.g-m.b);
+  #ifdef DETAIL
+  if(vS>.001&&uU>.02)discard;
+  vec3 k=texture2D(uD,(vU-uPatch.xy)*uPatch.zw).rgb;float kara=smoothstep(1.,6.,vH);
+  k=mix(texture2D(uBase,vU).rgb,k,uReveal);
+  #else
+  if(isCovered(vU))discard;
+  vec3 k=texture2D(uD,vU).rgb;float kara=smoothstep(.42,.58,m.g);
+  #endif
+  /* lakes are water at any height */
+  kara*=1.-smoothstep(.07,.14,k.b-k.r);
 
-  
-  #ifdef PATCH
+  #ifdef DETAIL
   {vec2 q=vP*620.;float n=gr(q)*.5+gr(q*2.3+7.)*.3+gr(q*5.1+19.)*.2;k*=mix(1.,.86+n*.28,smoothstep(.006,.0012,fwidth(vP.x))*kara);}
   #else
   if(uCloseness>.01){vec2 q=vU*vec2(3100.,1130.);float n=gr(q)*.45+gr(q*2.17+7.)*.33+gr(q*4.7+19.)*.22;k*=mix(1.,.68+n*.66,uCloseness*kara);}
