@@ -1,0 +1,181 @@
+## Overview
+path: 1939'dan bugüne
+counter: 1939–2023
+detail: 14 deprem, 117.361 can kaybı
+play: Sırayla izle
+
+## Depth
+path: Türkiye | / | Derinlik
+card: Derinlik | 14.220 deprem. Açık renk sığ, mor derin. | Kısalt | Noktalar depremin kaydedildiği derinlikte. Güneybatıda, Ege ve Akdeniz'in altına dalan levhayla aşağı iner. Bir noktaya dokun.
+counter: 1990
+play: Durdur
+
+## Trigger, default
+path: Türkiye | / | Tetikle
+card: M 7,0 | Büyüklük | Haritaya dokun. Varsayımsaldır, tahmin değil. | Kısalt | Bolu, kırık yaklaşık 40 km | En yakın fay sağ yanal atımlı.
+counter: 2. saniye
+detail: 11 km kırıldı
+station: Düzce, dalga 53 km ötede
+play: Duraklat
+speed: 18×
+
+## Trigger, no fault nearby
+path: Türkiye | / | Tetikle
+card: M 7,0 | Büyüklük | Haritaya dokun. Varsayımsaldır, tahmin değil. | Kısalt | Aksaray, kırık yaklaşık 39 km | Yakında haritalanmış fay yok, kırık temsilîdir.
+counter: 68. saniye
+detail: 39 km kırıldı
+station: Konya, 32. saniyede sarsıldı
+play: Yeniden izle
+speed: 18×
+
+## Terrain 1
+path: Türkiye | / | Arazi | / | İstanbul
+card: İstanbul | Ana fay kentin güneyinde, Marmara'nın altından geçiyor. Bu parça 1766'dan beri sessiz. | İstanbul | İzmit | Maraş | Hatay | Erzincan | Elazığ | Van | İzmir
+
+## Terrain 2
+path: Türkiye | / | Arazi | / | İzmit
+card: İzmit | Körfez ile Sapanca Gölü fay boyunca diziliyor. | İstanbul | İzmit | Maraş | Hatay | Erzincan | Elazığ | Van | İzmir
+
+## Terrain 3
+path: Türkiye | / | Arazi | / | Maraş
+card: Maraş | 2023'teki ilk kırılma bu bölgede, Narlı yakınında başladı. | İstanbul | İzmit | Maraş | Hatay | Erzincan | Elazığ | Van | İzmir
+
+## Terrain 4
+path: Türkiye | / | Arazi | / | Hatay
+card: Hatay | Amanos Dağları'nın eteğindeki uzun çukur fay boyunca uzanıyor. | İstanbul | İzmit | Maraş | Hatay | Erzincan | Elazığ | Van | İzmir
+
+## Terrain 5
+path: Türkiye | / | Arazi | / | Erzincan
+card: Erzincan | Ova, fayın açtığı bir çöküntü. | İstanbul | İzmit | Maraş | Hatay | Erzincan | Elazığ | Van | İzmir
+
+## Terrain 6
+path: Türkiye | / | Arazi | / | Elazığ
+card: Elazığ | Hazar Gölü fayın üstündeki bir çöküntüde. | İstanbul | İzmit | Maraş | Hatay | Erzincan | Elazığ | Van | İzmir
+
+## Terrain 7
+path: Türkiye | / | Arazi | / | Van
+card: Van | 2011'de kırılan fay gölün doğusunda. Kayma yüzeye çıkmadı. | İstanbul | İzmit | Maraş | Hatay | Erzincan | Elazığ | Van | İzmir
+
+## Terrain 8
+path: Türkiye | / | Arazi | / | İzmir
+card: İzmir | Körfezin ucundaki yumuşak zemin, uzaktaki depremin sarsıntısını da büyütür. | İstanbul | İzmit | Maraş | Hatay | Erzincan | Elazığ | Van | İzmir
+
+## On the fault, 1939, second 2
+path: Türkiye | / | 1939 Erzincan | / | Fayın üstü
+card: Fayın üstü | En çok 7,5 m kayma | Deprem | 1939 | 1944 | İzmit | Pazarcık | Elbistan | Zemin | Kaya | Yumuşak | Kamera | Genel | Yol | Binalar | Kesit | Kısalt | Yer temsilî, kayma ölçülmüş değer.
+counter: 2,1. saniye
+detail: Kırılma 60 km ötede başladı
+play: Duraklat
+speed: 1×
+
+## On the fault, 1939, second 14
+path: Türkiye | / | 1939 Erzincan | / | Fayın üstü
+card: Fayın üstü | En çok 7,5 m kayma | Deprem | 1939 | 1944 | İzmit | Pazarcık | Elbistan | Zemin | Kaya | Yumuşak | Kamera | Genel | Yol | Binalar | Kesit | Kısalt | Yer temsilî, kayma ölçülmüş değer.
+counter: 14,1. saniye
+detail: Yıkıcı dalgaya 4 saniye
+play: Duraklat
+speed: 1×
+
+## On the fault, 1939, second 47
+path: Türkiye | / | 1939 Erzincan | / | Fayın üstü
+card: Fayın üstü | En çok 7,5 m kayma | Deprem | 1939 | 1944 | İzmit | Pazarcık | Elbistan | Zemin | Kaya | Yumuşak | Kamera | Genel | Yol | Binalar | Kesit | Kısalt | Yer temsilî, kayma ölçülmüş değer.
+counter: 47,1. saniye
+detail: Zemin 7,5 m kaydı
+play: Duraklat
+speed: 1×
+
+## On the fault, 1944, second 2
+path: Türkiye | / | 1944 Gerede | / | Fayın üstü
+card: Fayın üstü | En çok 3,5 m kayma | Deprem | 1939 | 1944 | İzmit | Pazarcık | Elbistan | Zemin | Kaya | Yumuşak | Kamera | Genel | Yol | Binalar | Kesit | Kısalt | Yer temsilî, kayma ölçülmüş değer.
+counter: 2,1. saniye
+detail: Kırılma 50 km ötede başladı
+play: Duraklat
+speed: 1×
+
+## On the fault, 1944, second 14
+path: Türkiye | / | 1944 Gerede | / | Fayın üstü
+card: Fayın üstü | En çok 3,5 m kayma | Deprem | 1939 | 1944 | İzmit | Pazarcık | Elbistan | Zemin | Kaya | Yumuşak | Kamera | Genel | Yol | Binalar | Kesit | Kısalt | Yer temsilî, kayma ölçülmüş değer.
+counter: 14,1. saniye
+detail: Yıkıcı dalgaya 1 saniye
+play: Duraklat
+speed: 1×
+
+## On the fault, 1944, second 47
+path: Türkiye | / | 1944 Gerede | / | Fayın üstü
+card: Fayın üstü | En çok 3,5 m kayma | Deprem | 1939 | 1944 | İzmit | Pazarcık | Elbistan | Zemin | Kaya | Yumuşak | Kamera | Genel | Yol | Binalar | Kesit | Kısalt | Yer temsilî, kayma ölçülmüş değer.
+counter: 47,1. saniye
+detail: Zemin 3,5 m kaydı
+play: Duraklat
+speed: 1×
+
+## On the fault, 1999a, second 2
+path: Türkiye | / | 1999 İzmit | / | Fayın üstü
+card: Fayın üstü | En çok 5,0 m kayma | Deprem | 1939 | 1944 | İzmit | Pazarcık | Elbistan | Zemin | Kaya | Yumuşak | Kamera | Genel | Yol | Binalar | Kesit | Kısalt | Yer temsilî, kayma ölçülmüş değer.
+counter: 2,1. saniye
+detail: Kırılma 42 km ötede başladı
+play: Duraklat
+speed: 1×
+
+## On the fault, 1999a, second 14
+path: Türkiye | / | 1999 İzmit | / | Fayın üstü
+card: Fayın üstü | En çok 5,0 m kayma | Deprem | 1939 | 1944 | İzmit | Pazarcık | Elbistan | Zemin | Kaya | Yumuşak | Kamera | Genel | Yol | Binalar | Kesit | Kısalt | Yer temsilî, kayma ölçülmüş değer.
+counter: 14,1. saniye
+detail: Fay kırılıyor: 0,0 m
+play: Duraklat
+speed: 1×
+
+## On the fault, 1999a, second 47
+path: Türkiye | / | 1999 İzmit | / | Fayın üstü
+card: Fayın üstü | En çok 5,0 m kayma | Deprem | 1939 | 1944 | İzmit | Pazarcık | Elbistan | Zemin | Kaya | Yumuşak | Kamera | Genel | Yol | Binalar | Kesit | Kısalt | Yer temsilî, kayma ölçülmüş değer.
+counter: 47,1. saniye
+detail: Zemin 5,0 m kaydı
+play: Duraklat
+speed: 1×
+
+## On the fault, 2023a, second 2
+path: Türkiye | / | 2023 Pazarcık | / | Fayın üstü
+card: Fayın üstü | En çok 7,5 m kayma | Deprem | 1939 | 1944 | İzmit | Pazarcık | Elbistan | Zemin | Kaya | Yumuşak | Kamera | Genel | Yol | Binalar | Kesit | Kısalt | Yer temsilî, kayma ölçülmüş değer.
+counter: 2,1. saniye
+detail: Kırılma 35 km ötede başladı
+play: Duraklat
+speed: 1×
+
+## On the fault, 2023a, second 14
+path: Türkiye | / | 2023 Pazarcık | / | Fayın üstü
+card: Fayın üstü | En çok 7,5 m kayma | Deprem | 1939 | 1944 | İzmit | Pazarcık | Elbistan | Zemin | Kaya | Yumuşak | Kamera | Genel | Yol | Binalar | Kesit | Kısalt | Yer temsilî, kayma ölçülmüş değer.
+counter: 14,1. saniye
+detail: Fay kırılıyor: 3,4 m
+play: Duraklat
+speed: 1×
+
+## On the fault, 2023a, second 47
+path: Türkiye | / | 2023 Pazarcık | / | Fayın üstü
+card: Fayın üstü | En çok 7,5 m kayma | Deprem | 1939 | 1944 | İzmit | Pazarcık | Elbistan | Zemin | Kaya | Yumuşak | Kamera | Genel | Yol | Binalar | Kesit | Kısalt | Yer temsilî, kayma ölçülmüş değer.
+counter: 47,1. saniye
+detail: Zemin 7,5 m kaydı
+play: Duraklat
+speed: 1×
+
+## On the fault, 2023b, second 2
+path: Türkiye | / | 2023 Elbistan | / | Fayın üstü
+card: Fayın üstü | En çok 8,7 m kayma | Deprem | 1939 | 1944 | İzmit | Pazarcık | Elbistan | Zemin | Kaya | Yumuşak | Kamera | Genel | Yol | Binalar | Kesit | Kısalt | Yer temsilî, kayma ölçülmüş değer.
+counter: 2,1. saniye
+detail: Kırılma 24 km ötede başladı
+play: Duraklat
+speed: 1×
+
+## On the fault, 2023b, second 14
+path: Türkiye | / | 2023 Elbistan | / | Fayın üstü
+card: Fayın üstü | En çok 8,7 m kayma | Deprem | 1939 | 1944 | İzmit | Pazarcık | Elbistan | Zemin | Kaya | Yumuşak | Kamera | Genel | Yol | Binalar | Kesit | Kısalt | Yer temsilî, kayma ölçülmüş değer.
+counter: 14,1. saniye
+detail: Zemin 8,7 m kaydı
+play: Duraklat
+speed: 1×
+
+## On the fault, 2023b, second 47
+path: Türkiye | / | 2023 Elbistan | / | Fayın üstü
+card: Fayın üstü | En çok 8,7 m kayma | Deprem | 1939 | 1944 | İzmit | Pazarcık | Elbistan | Zemin | Kaya | Yumuşak | Kamera | Genel | Yol | Binalar | Kesit | Kısalt | Yer temsilî, kayma ölçülmüş değer.
+counter: 47,1. saniye
+detail: Zemin 8,7 m kaydı
+play: Duraklat
+speed: 1×
