@@ -111,56 +111,6 @@ export function updateTimeline() {
     );
     startLabel = '0 sn';
     endLabel = Math.round(state.quake.end) + ' sn';
-  } else if (state.mode === 'closeup') {
-    const time = state.closeup.time,
-      params = state.closeup.params,
-      slip = state.closeup.slip(),
-      seconds = (value) => formatNumber(Math.max(0, value), 0);
-    title = `${formatNumber(time, 1)}. saniye`;
-    subtitle =
-      time < params.pArrival
-        ? `Kırılma ${params.distance} km ötede başladı`
-        : time < params.sArrival
-          ? `Yıkıcı dalgaya ${seconds(Math.ceil(params.sArrival - time))} saniye`
-          : time < params.ruptureArrival
-            ? 'Güçlü sarsıntı'
-            : slip < params.slip - 0.02
-              ? `Fay kırılıyor: ${formatNumber(slip, 1)} m`
-              : `Zemin ${formatNumber(params.slip, 1)} m kaydı`;
-    const toX = (second) => (second / state.closeup.duration) * width,
-      middle = height / 2;
-    context.fillStyle = 'rgba(255,255,255,.16)';
-    context.fillRect(0, middle - 0.5, width, 1);
-    let m = 1e-6;
-    for (let i = 0; i < state.closeup.motion.length; i += 9) m = Math.max(m, Math.abs(state.closeup.motion[i]));
-    for (const [until, color] of [
-      [state.closeup.duration, 'rgba(255,255,255,.26)'],
-      [time, '#ffb27a'],
-    ]) {
-      context.beginPath();
-      for (let x = 0; x <= toX(until); x += 0.5) {
-        const index = Math.min(state.closeup.motion.length - 1, Math.floor((x / width) * state.closeup.motion.length));
-        const y = middle - (state.closeup.motion[index] / m) * (middle - 3);
-        x ? context.lineTo(x, y) : context.moveTo(x, y);
-      }
-      context.strokeStyle = color;
-      context.lineWidth = 1.1;
-      context.stroke();
-    }
-    context.font = '600 12px "Plus Jakarta Sans",sans-serif';
-    for (const [second, label] of [
-      [params.pArrival, 'P'],
-      [params.sArrival, 'S'],
-      [params.ruptureArrival, 'Fay'],
-    ]) {
-      context.fillStyle = '#9fe3f5';
-      context.fillRect(toX(second) - 0.5, 0, 1, height);
-      context.fillText(label, toX(second) + (label === 'S' ? -11 : 4), 10);
-    }
-    context.fillStyle = '#fff';
-    context.fillRect(toX(time) - 0.75, 0, 1.5, height);
-    startLabel = '0 sn';
-    endLabel = state.closeup.duration + ' sn';
   } else if (state.mode === 'depth') {
     const year = uniforms.uYear.value,
       largest = Math.max(...quarterCounts);
@@ -182,10 +132,7 @@ export function updateTimeline() {
   const axisLabels = $('eks').children;
   axisLabels[0].textContent = startLabel;
   axisLabels[1].textContent = endLabel;
-  canvas.classList.toggle(
-    'sar',
-    state.mode === 'earthquake' || state.mode === 'trigger' || state.mode === 'closeup' || state.mode === 'overview',
-  );
+  canvas.classList.toggle('sar', state.mode === 'earthquake' || state.mode === 'trigger' || state.mode === 'overview');
   if (state.station && state.quake && !$('sism').hidden) {
     const canvas = $('sis'),
       width = canvas.clientWidth,
@@ -227,8 +174,7 @@ export function updateTimeline() {
     scrubTo = (event) => {
       const box = canvas.getBoundingClientRect(),
         fraction = clamp((event.clientX - box.left) / box.width);
-      if (state.mode === 'closeup') state.closeup.time = fraction * state.closeup.duration;
-      else if (state.mode === 'overview') {
+      if (state.mode === 'overview') {
         const year = CHART_START + fraction * (2026 - CHART_START);
         state.overviewTime = year >= 2025.9 ? OVERVIEW_END : overviewTimeAt(year);
       } else if (state.quake) {

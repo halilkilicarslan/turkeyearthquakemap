@@ -38,10 +38,6 @@ export function flyTo(lon, lat, distance, tilt, heading = 0, duration = 2.4, tar
 export const flyHome = (duration = 2.4) => flyTo(35.15, 38.45, 13.6, 0.6, 0, duration);
 
 export const zoomBy = (factor) => {
-  if (state.mode === 'closeup') {
-    state.closeup.zoomBy(factor);
-    return;
-  }
   state.flight = {
     progress: 0,
     duration: 0.5,

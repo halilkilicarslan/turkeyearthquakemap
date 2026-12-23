@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { CLOSEUPS, CLOSEUP_NAMES, EARTHQUAKES } from '../../src/content/earthquakes.js';
+import { EARTHQUAKES } from '../../src/content/earthquakes.js';
 import {
   CAMERA_KEYS,
   CAPTIONS,
@@ -50,11 +50,6 @@ for (const quake of EARTHQUAKES)
     assert.ok(Math.abs(sum / deaths - 1) < 0.1, `provinces add up to ${sum}, total is ${deaths}`);
     assert.ok(note, 'the note that explains the sources is missing');
   });
-
-test('close-ups belong to an earthquake and have a name', () => {
-  assert.deepEqual(Object.keys(CLOSEUPS).sort(), Object.keys(CLOSEUP_NAMES).sort());
-  for (const id of Object.keys(CLOSEUPS)) assert.ok(EARTHQUAKES.some((quake) => quake.id === id));
-});
 
 test('the narrator reads every step of a story in one go', () => {
   for (const { id, story, voice } of EARTHQUAKES) {

@@ -19,7 +19,7 @@ import { OVERVIEW_END, OVERVIEW_STEP, overviewStarts, showOverview } from './mod
 import { setPlayButton } from './ui/panel.js';
 import { FOLLOW_UP_DELAY, showEarthquake, updateLosses, updateStory } from './modes/earthquake.js';
 import { setCatalogYear } from './modes/depth.js';
-import { allLabels, updateLabels } from './ui/labels.js';
+import { updateLabels } from './ui/labels.js';
 import { updateTimeline } from './ui/timeline.js';
 import { isStoryAboutToSpeak, isStorySpeaking, soundOn, updateSound } from './film/sound.js';
 import { filmEpicentres, filmFreeLook, filmTime, updateFilm } from './film/film.js';
@@ -29,38 +29,6 @@ let patchCooldown = 0;
 export function step(delta) {
   $('izle').hidden = state.mode !== 'overview';
   $('olcek').hidden = state.mode !== 'overview' && state.mode !== 'place';
-  $('perde').style.opacity = state.mode === 'closeup' ? 0.6 : 1;
-  if (state.mode === 'closeup') {
-    uniforms.uZ.value += delta;
-    if (!state.paused && !state.scrubbing) state.closeup.time = state.closeup.time + delta * state.closeupSpeed;
-    const finished = state.closeup.time >= state.closeup.duration,
-      label = finished ? 'Yeniden izle' : state.paused ? 'Sürdür' : 'Duraklat';
-    if ($('oyn').firstChild.textContent !== label) setPlayButton(label);
-    state.closeup.render(delta);
-    {
-      const motion = state.closeup.motion,
-        count = motion.length,
-        index = Math.floor((state.closeup.time / state.closeup.duration) * count),
-        halfWindow = Math.round((0.25 / state.closeup.duration) * count);
-      let largest = 0;
-      for (let j = Math.max(0, index - halfWindow); j < Math.min(count, index + halfWindow); j += 5)
-        largest = Math.max(largest, Math.abs(motion[j]));
-      const slip = state.closeup.slip();
-      updateSound(
-        finished ? 0 : largest * 0.9,
-        !finished &&
-          state.closeup.time >= state.closeup.params.ruptureArrival &&
-          slip < state.closeup.params.slip - 0.02,
-        false,
-      );
-    }
-    for (const label of allLabels) if (label.element.style.display !== 'none') label.element.style.display = 'none';
-    if ((state.sinceRedraw += delta) > 0.04 || !delta) {
-      state.sinceRedraw = 0;
-      updateTimeline();
-    }
-    return;
-  }
   uniforms.uZ.value += delta;
   state.fadeIn = Math.min(1, state.fadeIn + delta / 1.6);
   uniforms.uFade.value = smoothstep(state.fadeIn);
@@ -340,7 +308,6 @@ export const loop = (time) => {
           state.composer.setPixelRatio(renderer.getPixelRatio());
           state.composer.setSize(state.width, state.height);
         }
-        state.closeup?.resize(state.width, state.height);
         uniforms.uB.value = (state.height * renderer.getPixelRatio()) / (2 * Math.tan((camera.fov * Math.PI) / 360));
       }
     }

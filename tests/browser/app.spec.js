@@ -8,7 +8,6 @@ test('every menu entry opens its view', async ({ page }) => {
     ['#b-derin', 'depth'],
     ['#b-tetik', 'trigger'],
     ['#b-arazi', 'place'],
-    ['#b-yakin', 'closeup'],
     ['#b-ev', 'overview'],
     ['#d0', 'earthquake'],
   ]) {
@@ -287,7 +286,6 @@ test.describe('phone', () => {
       'showEarthquake("1976-11-24")',
       'showDepth()',
       'showTrigger()',
-      'showCloseup("1999a")',
     ]) {
       await page.evaluate(`__test.${show}`);
       await settle(page);

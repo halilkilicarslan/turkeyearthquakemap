@@ -27,7 +27,6 @@ const resizeObserver = new ResizeObserver(() => {
     state.composer.setPixelRatio(renderer.getPixelRatio());
     state.composer.setSize(state.width, state.height);
   }
-  state.closeup?.resize(state.width, state.height);
   uniforms.uB.value = (state.height * renderer.getPixelRatio()) / (2 * Math.tan((camera.fov * Math.PI) / 360));
   measurePanels();
 });

@@ -68,14 +68,6 @@ test('other views', async ({ page }) => {
     await add(`Terrain ${stop + 1}`);
   }
 
-  for (const id of ['1939', '1944', '1999a', '2023a', '2023b']) {
-    await page.evaluate((quake) => __test.showCloseup(quake), id);
-    for (const time of [2, 14, 47]) {
-      await page.evaluate((seconds) => (__test.state.closeup.time = seconds), time);
-      await steps(page, 1);
-      await add(`On the fault, ${id}, second ${time}`);
-    }
-  }
   expect(text.join('\n\n') + '\n').toMatchSnapshot('views.txt');
   expectNoErrors(errors);
 });

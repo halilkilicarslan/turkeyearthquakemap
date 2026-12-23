@@ -14,7 +14,6 @@ import { showEarthquake, toggleTerrainClose } from './modes/earthquake.js';
 import { showTerrainStop } from './modes/terrain.js';
 import { showDepth, setCatalogYear } from './modes/depth.js';
 import { showTrigger, triggerAt } from './modes/trigger.js';
-import { showCloseup } from './modes/closeup.js';
 import { showPlace } from './modes/place.js';
 import { setCleanView } from './ui/controls.js';
 import { setSound, narrationInfo } from './film/sound.js';
@@ -54,7 +53,6 @@ self.__test = {
   setCatalogYear,
   showTrigger,
   triggerAt,
-  showCloseup,
   showPlace,
   setCleanView,
   setSound,

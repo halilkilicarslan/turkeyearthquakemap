@@ -3,7 +3,6 @@ import { $, clamp } from '../utils.js';
 import { state } from '../state.js';
 import { EARTHQUAKES } from '../content/earthquakes.js';
 import { showOverview } from '../modes/overview.js';
-import { crossfade } from './panel.js';
 import { showEarthquake } from '../modes/earthquake.js';
 import { setCleanView } from './controls.js';
 import { CHAPTERS } from '../content/film.js';
@@ -46,7 +45,6 @@ addEventListener('keydown', (event) => {
   }
   if (event.key === 'Escape') {
     if (document.body.classList.contains('sade')) setCleanView(false);
-    else if (state.mode === 'closeup') crossfade(() => showOverview(false));
     else if (state.mode !== 'overview') showOverview(false);
   }
   if (event.key === ' ' && event.target.tagName !== 'BUTTON') {
