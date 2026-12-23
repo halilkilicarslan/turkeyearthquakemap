@@ -56,7 +56,7 @@ export const EARTHQUAKES = [
       injured: 6300,
       buildings: [['Hasarlı bina', 32000]],
       provinces: [['Erbaa', 36.57, 40.67, 3000]],
-      note: SINGLE_POINT_NOTE,
+      note: 'AFAD sayısı. 25 Aralık 1942 tarihli arşiv belgesinde 493 ölü ve 773 yaralı yazıyor. ' + SINGLE_POINT_NOTE,
     },
   },
   {
@@ -70,11 +70,18 @@ export const EARTHQUAKES = [
     text: 'Batı ucunda başladı, yaklaşık 280 km doğuya ilerledi.',
     view: [34.7, 40.6, 5.6],
     losses: {
-      deaths: 4000,
-      injured: 5000,
-      buildings: [['Hasarlı bina', 40000]],
-      provinces: [['Ladik', 35.89, 40.91, 4000]],
-      note: 'Can kaybı kaynaklarda 2.824 ile 5.000 arasında. ' + SINGLE_POINT_NOTE,
+      deaths: 4016,
+      injured: 4471,
+      buildings: [['Yıkılan ev', 23785]],
+      provinces: [
+        ['Samsun', 36.33, 41.29, 1276],
+        ['Kastamonu', 33.78, 41.38, 1071],
+        ['Çorum', 34.95, 40.55, 650],
+        ['Tokat', 36.55, 40.31, 507],
+        ['Amasya', 35.83, 40.65, 331],
+        ['Çankırı', 33.62, 40.6, 181],
+      ],
+      note: "13 Aralık 1943'te Meclis'te açıklanan sayılar. AFAD tablosunda can kaybı 2.824.",
     },
   },
   {
@@ -82,7 +89,7 @@ export const EARTHQUAKES = [
     year: 1944,
     name: 'Bolu ve Gerede',
     shortName: 'Gerede',
-    magnitudeText: '7,2',
+    magnitudeText: '7,3',
     epicentre: [33.1, 40.93],
     date: 'Şubat 1944',
     text: "Üç ay sonra kırık, 1943'ün başladığı yerden batıya geçti.",
@@ -90,9 +97,14 @@ export const EARTHQUAKES = [
     losses: {
       deaths: 3959,
       injured: 7000,
-      buildings: [['Yıkılan ev', 20865]],
-      provinces: [['Gerede', 32.2, 40.8, 3959]],
-      note: 'Can kaybı kaynaklarda 2.381 ile 5.000 arasında. ' + SINGLE_POINT_NOTE,
+      buildings: [['Yıkık veya ağır hasarlı bina', 20865]],
+      provinces: [
+        ['Bolu', 31.61, 40.74, 2501],
+        ['Çankırı', 33.62, 40.6, 1314],
+        ['Zonguldak', 31.79, 41.45, 330],
+        ['Ankara', 32.85, 39.92, 125],
+      ],
+      note: "Toplam AFAD'ın. İl dağılımı 4.270 kişilik bir dökümden, aynı dökümde 2.725 yaralı var.",
     },
   },
   {
@@ -129,7 +141,9 @@ export const EARTHQUAKES = [
       injured: 0,
       buildings: [['Hasarlı bina', 7116]],
       provinces: [['Mudurnu', 30.8, 40.62, 89]],
-      note: 'Bazı kaynaklarda 86. Yaralı sayısı bulunamadı. ' + SINGLE_POINT_NOTE,
+      note:
+        'Bazı kaynaklarda 86. Yaralı sayısı kaynaklarda 332 ile 400 üstü arasında. Büyüklüğü 6,8 veren kaynaklar da var. ' +
+        SINGLE_POINT_NOTE,
     },
   },
   {

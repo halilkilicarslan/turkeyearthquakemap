@@ -74,7 +74,7 @@ export const CAPTIONS = [
   [48, 52, '', 'Kırılan bölüm rahatlarken, batısındaki bölümün yükü arttı.'],
   [52, 54, '1942', 'Niksar, 7,0'],
   [54, 55.4, '1943', 'Ladik, 7,2'],
-  [55.4, 56.6, '1944', 'Gerede, 7,2'],
+  [55.4, 56.6, '1944', 'Gerede, 7,3'],
   [56.6, 57.5, '1957', 'Abant, 7,1'],
   [57.5, 58.9, '1967', 'Mudurnu, 7,1'],
   [58.9, 63.2, '', 'Beş depremde yaklaşık 11 bin kişi daha hayatını kaybetti.'],
