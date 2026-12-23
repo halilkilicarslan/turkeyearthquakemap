@@ -1214,7 +1214,9 @@ dialog {
 dialog::backdrop {
   background: rgba(0, 0, 0, 0.6);
 }
+/* The heading takes the focus when the dialog opens, otherwise the first link scrolls it to the end. */
 dialog h2 {
+  outline: none;
   margin: 0 0 10px;
   font-size: 26px;
   letter-spacing: -0.02em;
