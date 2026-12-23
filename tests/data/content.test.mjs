@@ -22,7 +22,7 @@ for (const quake of EARTHQUAKES)
   test(`${quake.id} ${quake.name}: record is complete`, () => {
     for (const field of ['name', 'magnitudeText', 'date']) assert.ok(quake[field], `${field} is missing`);
     assert.equal(quake.story.length, 3, 'the story has three steps');
-    for (const step of quake.story) assert.ok(step.length < 130 && /[.]$/.test(step), `"${step}"`);
+    for (const step of quake.story) assert.ok(step.length < 230 && /[.]$/.test(step), `"${step}"`);
     assert.ok(quake.magnitude > 6 && quake.magnitude < 8, `magnitude ${quake.magnitude}`);
     assert.ok(insideMap(...quake.epicentre), 'epicentre is outside the map');
 

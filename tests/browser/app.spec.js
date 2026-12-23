@@ -41,6 +41,8 @@ test('the story of an earthquake follows the animation', async ({ page }) => {
   await page.evaluate(() => (__test.state.quake.time = __test.state.quake.ruptureEnd + 1));
   await steps(page, 2);
   expect(await shown(), 'afterwards').toBe(3);
+  await page.setViewportSize({ width: 1400, height: 1000 });
+  await expect(page.locator('#anlat p:visible'), 'room for all steps').toHaveCount(3);
   await page.setViewportSize({ width: 390, height: 800 });
   await expect(page.locator('#anlat p:visible'), 'a phone shows the current step').toHaveCount(1);
   await press(page, '#kart [data-details]');

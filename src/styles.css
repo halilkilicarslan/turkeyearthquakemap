@@ -739,10 +739,10 @@ h1 {
   opacity: 1;
   transform: none;
 }
-/* No room for all steps on a phone: the current one, all of them with the details. */
-@media (max-width: 700px) {
+/* No room for all steps on a phone or in a low window: the current one, all of them with the details. */
+@media (max-width: 700px), (max-height: 820px) {
   #kart:has(.ayr[hidden]) #anlat {
-    min-height: 100px;
+    min-height: 130px;
   }
   #kart:has(.ayr[hidden]) #anlat p:not(.son) {
     display: none;

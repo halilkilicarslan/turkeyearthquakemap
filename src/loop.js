@@ -15,7 +15,7 @@ import { depthFrame } from './scene/depth-frame.js';
 import { stationMarker } from './scene/station-marker.js';
 import { OVERVIEW_END, OVERVIEW_STEP, showOverview } from './modes/overview.js';
 import { setPlayButton } from './ui/panel.js';
-import { showEarthquake, updateLosses, updateStory } from './modes/earthquake.js';
+import { FOLLOW_UP_DELAY, showEarthquake, updateLosses, updateStory } from './modes/earthquake.js';
 import { setCatalogYear } from './modes/depth.js';
 import { allLabels, updateLabels } from './ui/labels.js';
 import { updateTimeline } from './ui/timeline.js';
@@ -192,7 +192,7 @@ export function step(delta) {
       const quake = EARTHQUAKES[state.selected];
       updateStory();
       if (quake.hasFollowUp) {
-        if (state.quake.time >= state.quake.ruptureEnd + 34) {
+        if (state.quake.time >= state.quake.ruptureEnd + FOLLOW_UP_DELAY) {
           const playAll = state.playing;
           showEarthquake(state.selected + 1, playAll);
         }

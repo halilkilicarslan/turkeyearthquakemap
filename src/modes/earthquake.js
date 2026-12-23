@@ -76,7 +76,7 @@ export async function toggleTerrainClose(button) {
   );
   if (state.quake && !quake.isFollowUp) {
     for (const rupture of quake.ruptures) rupture.uniforms.uE.value = -1;
-    state.quake.time = -state.quake.playbackSpeed * 2.4;
+    followStory(quake);
     state.lossProgress = 0;
     state.aftershockDay = 0;
     state.waited = 0;
@@ -87,6 +87,9 @@ export async function toggleTerrainClose(button) {
     updateLosses();
   }
 }
+
+/** Seconds of the animation between the first earthquake of 6 February 2023 and the second one. */
+export const FOLLOW_UP_DELAY = 34;
 
 export function showEarthquake(index, playAll = false) {
   state.terrainClose = false;
@@ -114,7 +117,7 @@ export function showEarthquake(index, playAll = false) {
   renderEarthquakeCard(quake);
   flyTo(quake.view[0], quake.view[1], quake.view[2], 0.74, ((index % 3) - 1) * 0.2, 2.6);
   startQuake(quake.ruptures, quake.magnitude);
-  state.quake.time = -state.quake.playbackSpeed * 3; // seconds to read the first step
+  followStory(quake);
   if (quake.isFollowUp) EARTHQUAKES[index - 1].ruptures.forEach((rupture) => (rupture.uniforms.uSelected.value = 1));
   quake.dust.visible = true;
   {
@@ -138,10 +141,28 @@ export function showEarthquake(index, playAll = false) {
   updateSpeedButton();
 }
 
+const READING_SPEED = 3.2; // words per second
+
+const readingTime = (text) => Math.max(2.6, text.split(' ').length / READING_SPEED);
+
+/** The animation takes as long as the text: one step before the rupture, one while it grows, one afterwards. */
+function followStory({ story, hasFollowUp }) {
+  const [before, during, after] = story.map(readingTime),
+    { quake } = state;
+  quake.speedAfter = hasFollowUp ? FOLLOW_UP_DELAY / after : quake.end / 8;
+  quake.playbackSpeed = quake.ruptureEnd / during;
+  quake.time = -quake.playbackSpeed * before;
+}
+
 /** Each step of the story appears with the part of the animation it tells. */
 export function updateStory() {
   const { time, ruptureEnd } = state.quake,
     step = state.lossProgress > 0 || time > ruptureEnd ? 2 : time > 0 ? 1 : 0;
+  if (step === 2 && state.quake.speedAfter) {
+    state.quake.playbackSpeed = state.quake.speedAfter;
+    state.quake.speedAfter = 0;
+    updateSpeedButton();
+  }
   [...($('anlat')?.children ?? [])].forEach((paragraph, i) => {
     paragraph.classList.toggle('var', i <= step);
     paragraph.classList.toggle('son', i === step);
