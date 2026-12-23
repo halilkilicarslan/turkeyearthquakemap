@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Türkiye Deprem Atlası</title>
+    <meta
+      name="description"
+      content="Türkiye Deprem Atlası, 3D deprem haritası ve sesli film. Uydu renkli maket üzerinde tehlike katmanı, 1939'dan 2023'e büyük kırıkların canlandırması, can kaybı ve bina hasarı, 81 il ve ilçe araması, yerin altındaki depremler ve deprem tetikleme. Siyah zeminde sinematik, animasyonlu fay hattı haritası."
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <canvas
+      id="sahne"
+      tabindex="0"
+      aria-label="Türkiye'nin üç boyutlu deprem haritası. Sürükle, tekerlekle yakınlaş, sağ tuşla döndür, il veya ilçeye dokun."
+    ></canvas>
+    <div id="perde"></div>
+    <div id="etiket" aria-hidden="true"></div>
+    <div id="cet" aria-hidden="true"><i></i></div>
+    <button class="ik" id="b-menu" aria-label="Menü" title="Menü" aria-expanded="false" aria-controls="menu"
+      ><svg viewBox="0 0 24 24" aria-hidden="true">
+        <path class="m1" d="M4 7h16" />
+        <path class="m2" d="M4 12h16" />
+        <path class="m3" d="M4 17h16" /></svg
+    ></button>
+    <nav id="menu" aria-label="Menü" inert>
+      <button data-k id="b-film"><b>Filmi izle</b><small>2 dk 40 sn</small></button>
+      <button data-k id="b-ev"><b>Türkiye haritası</b><small>1939'dan bugüne büyük depremler</small></button>
+      <button data-k id="b-arazi"><b>Gerçek arazi</b><small>Sekiz bölge, yakından</small></button>
+      <button data-k id="b-yakin"><b>Fayın üstü</b><small>Fay kırılırken yolun kenarındasın</small></button>
+      <button data-k id="b-derin"><b>Derinlik</b><small>14.220 deprem yerin altında</small></button>
+      <button data-k id="b-tetik"><b>Deprem tetikle</b><small>Yeri ve büyüklüğü sen seç</small></button>
+      <hr />
+      <button class="an" id="b-renk" role="switch" aria-checked="true">Tehlike renkleri<i></i></button>
+      <button class="an" id="b-ses" role="switch" aria-checked="false">Ses<i></i></button>
+      <button class="an" id="b-sars" role="switch" aria-checked="true">Kamera sarsıntısı<i></i></button>
+      <hr />
+      <button data-k class="kc" id="b-hazir">Ne yapabilirsin?</button>
+      <button data-k class="kc" id="b-yontem">Yöntem ve kaynaklar</button>
+      <button data-k class="kc" id="tam">Tam ekran</button>
+      <button data-k class="kc" id="gizle">Arayüzü gizle</button>
+    </nav>
+    <div id="ust"
+      ><h1>Türkiye Deprem Atlası</h1><div id="yol"><b>1939'dan bugüne</b></div></div
+    >
+    <button id="izle" hidden
+      ><svg viewBox="0 0 48 48" aria-hidden="true">
+        <circle cx="24" cy="24" r="22.500" />
+        <path d="M19.500 15.500v17L33 24z" /></svg
+      ><span><b>Filmi izle</b><small>2 dk 40 sn</small></span></button
+    >
+    <div id="kart" hidden></div>
+    <div id="arac"
+      ><div id="arak"
+        ><button class="ik" id="b-ara" aria-label="İl veya ilçe ara" title="Ara" aria-expanded="false"
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13M15.3 15.3 20 20" /></svg></button
+        ><input
+          id="ara"
+          type="text"
+          placeholder="İl veya ilçe"
+          autocomplete="off"
+          aria-label="İl veya ilçe ara"
+          tabindex="-1" /><ul id="sonuc"></ul></div
+    ></div>
+    <div id="yak"
+      ><button id="z1" aria-label="Yakınlaş" title="Yakınlaş">+</button
+      ><button id="z2" aria-label="Uzaklaş" title="Uzaklaş">−</button></div
+    >
+    <div id="in"
+      ><span>Yüzey</span
+      ><input id="derinlik" type="range" min="0" max="100" value="0" aria-label="Yerin altına in" /><span
+        >Yerin altı</span
+      ></div
+    >
+    <div id="sol">
+      <div id="olcek"
+        ><div><span>Düşük tehlike</span><span>Yüksek tehlike</span></div
+        ><u></u><p>475 yıllık yer ivmesi, tahmin değildir</p></div
+      >
+    </div>
+    <div id="sag">
+      <div id="gosterge">
+        <div id="an"
+          ><strong id="buyuk"></strong
+          ><span id="oynat"
+            ><button id="hiz" hidden><span></span></button
+            ><button class="ik" id="oyn"
+              ><span class="giz">Durdur</span><svg viewBox="0 0 24 24" aria-hidden="true"><path /></svg></button></span
+        ></div>
+        <p id="alt1"></p>
+        <div id="zaman"
+          ><canvas id="cizim"></canvas
+          ><input
+            class="yatay"
+            id="yil"
+            type="range"
+            min="1990"
+            max="2026.7"
+            step="0.02"
+            value="2026.7"
+            aria-label="Yıl"
+            hidden
+        /></div>
+        <div id="eks" hidden><span></span><span></span></div>
+        <div id="sism" hidden><p id="siset" title="Sismogram temsilîdir"></p><canvas id="sis"></canvas></div>
+        <label class="ck" id="olcl" hidden><input type="checkbox" id="olculu" />Yalnız ölçülmüş derinlikler</label>
+      </div>
+      <div id="yillar"></div>
+    </div>
+    <div id="ipucu" hidden></div>
+    <div id="kara"></div>
+    <div id="film" hidden>
+      <div id="fkara"><strong></strong><p></p></div>
+      <div id="fyaz" aria-live="polite"><strong id="fh"></strong><p id="fm"></p><small id="fn"></small></div>
+      <div id="fkont"
+        ><button class="ik" id="f-oyn" aria-label="Duraklat" title="Duraklat"
+          ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13M16 5.5v13" /></svg></button
+        ><input
+          class="yatay"
+          id="f-sur"
+          type="range"
+          min="0"
+          max="162"
+          step="0.1"
+          value="0"
+          aria-label="Filmin neresi"
+        /><button id="f-ses" class="fses" aria-pressed="false"
+          ><svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.5z" />
+            <path class="sa" d="M15.500 9.200a4 4 0 0 1 0 5.600M18 6.700a7.500 7.500 0 0 1 0 10.600" />
+            <path class="sk" d="M16 9.500l5 5M21 9.500l-5 5" /></svg
+          ><span>Sesi aç</span></button
+        ><button id="f-cik" class="lk"><span>Haritaya geç</span></button></div
+      >
+    </div>
+    <section id="son" aria-labelledby="sonb" hidden>
+      <div>
+        <h2 id="sonb" tabindex="-1">Bugün ne yapabilirsin?</h2>
+        <a
+          href="https://www.turkiye.gov.tr/afet-ve-acil-durum-yonetimi-acil-toplanma-alani-sorgulama"
+          target="_blank"
+          rel="noopener"
+          ><b>Toplanma alanını öğren</b><small>Haritadan evine en yakın olanı seç. AFAD, e‑Devlet</small></a
+        >
+        <a href="https://www.turkiye.gov.tr/csb-riskli-yapi-tespiti-4609" target="_blank" rel="noopener"
+          ><b>Binanı kontrol ettir</b
+          ><small>Malikler riskli yapı tespiti için başvurabilir. Çevre ve Şehircilik Bakanlığı, e‑Devlet</small></a
+        >
+        <a
+          href="https://www.afad.gov.tr/afet-ve-acil-durum-cantasi-hazirlayin-basin-bulteni"
+          target="_blank"
+          rel="noopener"
+          ><b>Afet çantanı hazırla</b><small>İlk 72 saat için su, gıda, ilaç, fener, düdük. AFAD</small></a
+        >
+        <p
+          ><button class="lk" id="son-ev"><span>Haritayı keşfet</span></button
+          ><button class="lk" id="son-yen"><span>Filmi yeniden izle</span></button></p
+        >
+      </div>
+    </section>
+    <button class="lk" id="goster" hidden><span>Arayüzü göster</span></button>
+    <div id="yuk" role="status">Harita yükleniyor</div>
+    <dialog id="yontem">
+      <h2>Yöntem ve kaynaklar</h2>
+      <p
+        >Bu harita olmuş depremleri ve bilimsel tehlike hesabını gösterir. Ne zaman, nerede deprem olacağını söylemez;
+        bunu bugün kimse söyleyemez.</p
+      >
+      <h3>Kırmızı katman</h3>
+      <p
+        >2020 Avrupa Sismik Tehlike Modeli'nin (ESHM20) kaya zemin için hesapladığı en büyük yer ivmesi. 50 yılda
+        yaklaşık yüzde 10 olasılıkla aşılan değerdir; "475 yıllık" diye anılır. Tehlikeyi anlatır, riski değil: binanın
+        sağlamlığı, zemin ve nüfus hesapta yoktur. Resmî değer AFAD'ın Türkiye Deprem Tehlike Haritası'ndadır. İl ve
+        ilçe değeri, sınırın içindeki ortalamadır; geniş illerde ortalama yanıltabilir, bu yüzden en yüksek yeri de
+        yazar.</p
+      >
+      <h3>Kırılmalar</h3>
+      <p
+        >Kırık izleri GEM fay çizgilerinden, yayımlanmış kırık uçlarına göre kesildi. Başlangıç noktaları yaklaşıktır.
+        Kırık saniyede 3 km, S dalgası 3,5 km, P dalgası 6 km sabit hızla ilerler; gerçekte hız değişir. Kesikli çizgi,
+        belirgin bir yüzey kırığı bırakmayan depremi gösterir: 1992, 2011 ve 2020'dekiler. O çizgi yerin altındaki
+        kırığın haritadaki yeridir. Van ve İzmir'de fay düzlemi, yayımlanmış eğimine göre kuzeye yatık çizildi. Yer
+        hareketi görünsün diye çok büyütüldü. Şehirlerin yanındaki süre S dalgasının varışıdır, hasarı göstermez. 1992
+        ve sonrasında kırığın çevresindeki noktalar, sonraki 30 günün gerçek artçılarıdır (USGS, 3 ve üzeri).</p
+      >
+      <h3>Film ve ses</h3>
+      <p
+        >Filmde süreler kısaltıldı, her deprem ayrı hızda oynar. 1943 ve 1944'ün can kaybı kaynaklara göre değiştiği
+        için beş depremin toplamı yuvarlandı. Kırılmanın batıya ilerlemesi, bir depremin komşu bölümdeki gerilimi
+        artırmasıyla açıklanıyor; bu her depremin sebebini tek başına anlatmaz. Yıllık 2 santimetre, GPS ölçümlerinden
+        gelen yaklaşık bir hızdır. Sesler deprem kaydı değildir: uğultu ve sarsıntı, ekrandaki dalgaya göre tarayıcıda
+        üretilir. Anlatıcı gerçek bir kişi değildir; ses Google Gemini ile, yapay zekâyla üretildi.</p
+      >
+      <p>Sismograf çizgisi kayıt değildir: seçtiğin noktanın uzaklığından ve dalga hızlarından üretilir.</p>
+      <h3>Fay çizgileri</h3>
+      <p
+        >Sağ alttaki sismogram ve dalganın şehirlere varış anı temsilîdir. Artçılar 3 ve üzeri büyüklüktedir. Derinlik
+        grafiği 4 ve üzeri depremleri üç aylık dönemlerle sayar.</p
+      >
+      <p
+        >Çizgi kalınlığı yıllık kayma hızından gelir. Oklar hareketin türünü gösterir: yanal faylarda iki yaka ters
+        yöne, normal faylarda birbirinden uzağa, ters faylarda birbirine doğru gider. Okların hızı temsilîdir.
+        Kırıkların pürüzlü kenarı, ince kolları ve yerin altındaki parlak lekeler de görsel bir tercihtir, ölçülmüş
+        kayma dağılımı değildir.</p
+      >
+      <h3>Fayın üstü</h3>
+      <p
+        >Gerçek ölçekli, temsilî bir arazi: köy, yol ve binalar belirli bir yeri göstermez. Kayma miktarı ise ölçülmüş
+        en büyük değerdir: 1939 için 7,5 m, 1944 için 3,5 m, İzmit için 5 m, Pazarcık için 7,5 m, Elbistan için 8,7 m.
+        Fayın her yeri bu kadar kaymadı. Uzak yaka 1939, 1944 ve İzmit'te sağa, 2023'te sola gider.</p
+      >
+      <p
+        >Zemin hareketi yapay bir kayıttır ve gözle görünsün diye büyütülür. Bina salınımı tek serbestlik dereceli,
+        esnek bir hesaptır (periyot, kat başına 0,1 saniye); etiketteki santimetre bu hesabın sonucudur, ekranda 2,4 kat
+        büyütülür. Gerçek binalar hasar alır ve farklı davranır. Yıkılmayı canlandırmadım.</p
+      >
+      <h3>Büyüklükler</h3>
+      <p
+        >Büyüklükler AFAD'ın değerleridir. Uluslararası kataloglar biraz farklı verir: USGS 2023 için 7,8 ve 7,5, İzmir
+        için 7,0 yazar. 1999 İzmit için Kandilli'nin ilk ölçümü 7,4'tü. Büyüklük depremin gücünü, şiddet ise bir yerde
+        ne kadar hissedildiğini anlatır.</p
+      >
+      <h3>Kayıplar</h3>
+      <p
+        >Her ışık on candır. 1939, 1999 İzmit, 2020 Elazığ ve 2023'te ışıklar illere göre dağılır ve il merkezinde
+        durur; can kaybının tamamı o noktada olmadı. 1939'un dökümü 32.741 kişidir, resmî toplam 32.968. Diğerlerinde il
+        dağılımını bulamadım, ışıklar en ağır etkilenen yerde toplandı. Bina sayıları aynı şeyi ölçmez: eski kayıtlar
+        bina, 1992 ve 1999 konut ve işyeri, 2011 ve sonrası bina sayar. Van'da çöken binalar, oturulamaz sayısının
+        içinde olabilir. Van'ın yaralı sayısı AFAD'ın ilk günlerdeki açıklamasıdır; USGS 2.608 yazar. Depremleri bu
+        sayılarla birbirine kıyaslama. Kaynaklar ayrışıyorsa aralığı kartta yazıyor. 2023'ün il dağılımı 53.537
+        toplamından eski bir sayımdır ve Şanlıurfa ile Kilis eksiktir.</p
+      >
+      <h3>Yerin altı</h3>
+      <p
+        >USGS kataloğundan 1990 ile 3 Eylül 2026 arası, büyüklüğü 3 ve üzeri 14.220 deprem. Yüzde 54'ünün derinliği 0,
+        5, 10 ya da 33 km yazar; çoğu ölçüm değil varsayılan değerdir ve soluk gösterilir. Katalog 2009'dan sonra küçük
+        depremleri daha az içerir, bu yüzden sütunlar 4 ve üzerini sayar.</p
+      >
+      <h3>Görüntü</h3>
+      <p
+        >Kabartma gerçek yükseklik verisidir, yaklaşık 1 km çözünürlükte ve 5 kat abartılı; derinlik 2 kat abartılıdır.
+        Renkler gerçek uydu fotoğrafı değildir: arazi örtüsü verisinden üretildi. Yamaçlardaki ince pürüz temsilîdir.
+        Işık ve gölge araziden hesaplandı.</p
+      >
+      <p
+        >"Araziye yaklaş" görünümü 30 m çözünürlüklü gerçek yükseklik verisidir: İstanbul'dan Bolu'ya, Maraş ve Hatay,
+        Erzincan, Elazığ, Van ve İzmir çevresi. Yükseklik orada da 5 kat abartılı. Orman, ova ve kayalık renkleri eğim,
+        yükseklik ve arazi örtüsünden türetildi, fotoğraf değildir. Fay çizgisi genel bir haritadan geldiği için bu
+        yakınlıkta gerçek izden sapabilir.</p
+      >
+      <h3>Kaynaklar</h3>
+      <p
+        >Tehlike:
+        <a href="https://hazard.efehr.org/en/Documentation/specific-hazard-models/europe/eshm2020-overview">ESHM20</a>,
+        Danciu ve diğ. 2021, CC BY 4.0.<br />
+        Faylar: <a href="https://github.com/GEMScienceTools/gem-global-active-faults">GEM GAF-DB</a>, Styron ve Pagani
+        2020, CC BY-SA 4.0. MTA'nın 2026 haritası değildir.<br />
+        Depremler: USGS ComCat,
+        <a href="https://github.com/Ayberkrk/turkiye-deprem-verisi">turkiye-deprem-verisi</a> derlemesinden.<br />
+        Sınırlar: © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> katkıcıları, Overture Maps,
+        ODbL. Resmî sınır değildir.<br />
+        Arazi: NASA Visible Earth, NOAA ETOPO1, Natural Earth. Yakın arazi: Copernicus GLO-30,
+        <a href="https://opentopography.org">OpenTopography</a> üzerinden. © DLR e.V. 2010-2014, © Airbus Defence and
+        Space GmbH 2014-2018, COPERNICUS kapsamında AB ve ESA tarafından sağlanmıştır.<br />
+        Kırıklar: <a href="https://pubs.usgs.gov/publication/70025089">Barka ve diğ. 2002</a>, Barka 1996,
+        <a href="https://meetingorganizer.copernicus.org/EGU2009/EGU2009-6815.pdf">EGU2009-6815</a>,
+        <a href="https://link.springer.com/article/10.1038/s41598-024-55009-5">2023 depremleri</a>.<br />
+        Kayma miktarları: Barka 1996,
+        <a href="https://web.itu.edu.tr/~cakirz/papers/hartlebetal2002.pdf">Hartleb ve diğ. 2002</a>,
+        <a
+          href="https://webarchive.library.unt.edu/eot2008/20090827115717/http:/earthquake.usgs.gov/learning/today/his_02_01.php"
+          >USGS, 1944</a
+        >, 2023 makalesi.<br />
+        Büyüklükler:
+        <a href="https://www.sbb.gov.tr/wp-content/uploads/2023/03/2023-Kahramanmaras-ve-Hatay-Depremleri-Raporu.pdf"
+          >AFAD tablosu</a
+        >.<br />
+        1939, illere göre: <a href="http://www.mustafaarmagan.com.tr/genel/tarihi-deprem-gercegi/">döküm</a>,
+        <a href="https://dergipark.org.tr/en/download/article-file/1826090">Geçer 2021</a>. 1999, yaralı:
+        <a href="https://sakarya.afad.gov.tr/17-agustos-">AFAD Sakarya</a>.<br />
+        Kayıplar, 1939 ile 1967: <a href="https://iisee.kenken.go.jp/net/hara/turkey.htm">IISEE kataloğu</a>,
+        <a href="https://www.timeturk.com/tr/2014/05/24/110-yilda-56-buyuk-deprem.html">110 yılda 56 büyük deprem</a>,
+        <a href="https://en.wikipedia.org/wiki/1957_Abant_earthquake">1957 Abant</a>.<br />
+        1999:
+        <a
+          href="https://www.cumhuriyet.com.tr/haber/17-agustos-depremi-1999-ve-sonrasinda-neler-yasandi-kac-kisi-hayatini-kaybetti-1758895"
+          >TBMM raporu verileri</a
+        >,
+        <a
+          href="https://milliyet.com.tr/galeri/17-agustos-1999-golcuk-depremi-kac-siddetindeydi-17-agustos-golcuk-depreminde-kac-kisi-oldu-6991930"
+          >il dağılımı</a
+        >, <a href="https://www.cumhuriyet.com.tr/haber/12-kasim-1999-duzce-depremi-21612">Düzce</a>.<br />
+        1992: <a href="https://jmo.org.tr/resimler/ekler/430142689f1e300_ek.pdf">resmî can kaybı ve yaralı</a>,
+        <a href="https://hazards.colorado.edu/uploads/basicpage/QR57.pdf">Mitchell 1993, hasar</a>,
+        <a href="https://polen.itu.edu.tr/entities/publication/ab7104fe-4150-4ee2-aa54-7711b091fd04">kırık</a>.<br />
+        2011: <a href="https://en.wikipedia.org/wiki/2011_Van_earthquakes">AFAD açıklamaları</a>,
+        <a href="https://web.itu.edu.tr/~eedmi/Van2011Eq/">İTÜ, çöken bina</a>,
+        <a href="https://pubs.usgs.gov/publication/70047707">Elliott ve diğ. 2013, kırık</a>.<br />
+        2020 Elazığ: <a href="https://www.afad.gov.tr/elazig-depremi-sonrasi-yapilan-yardimlar-merkezicerik">AFAD</a>,
+        <a
+          href="https://www.hurriyet.com.tr/gundem/icisleri-bakanligi-elazig-depremi-sonrasi-yapilan-yardimlari-video-ile-anlatti-41451107"
+          >Malatya tespiti</a
+        >, <a href="https://www.earth-prints.org/bitstream/2122/14103/1/ggaa350.pdf">kırık</a>.<br />
+        2020 İzmir:
+        <a href="https://www.ensonhaber.com/gundem/izmir-depreminin-ustunden-1-yil-gecti">can kaybı ve hasar</a>,
+        <a href="https://en.wikipedia.org/wiki/2020_Aegean_Sea_earthquake">Sisam</a>,
+        <a href="https://hal-insu.archives-ouvertes.fr/insu-03251257">kırık</a>.<br />
+        2023:
+        <a href="https://halktv.com.tr/turkiye/6-subat-depremlerini-yasayan-6-ilin-nufusu-307-bin-814-azaldi-805466h"
+          >can kaybı ve yaralı</a
+        >,
+        <a
+          href="https://www.milliyet.com.tr/galeri/6-subat-depremlerinde-kac-bina-hasar-aldi-yikildi-6-subat-2023-kahramanmaras-depremlerinde-hafif-orta-ve-agir-hasarli-bina-sayisi-7074924"
+          >bina hasarı</a
+        >,
+        <a href="https://www.tokathaber.com.tr/turkiyenin-en-kara-gunu-6-subat-depreminde-kac-kiyi-oldu">il dağılımı</a
+        >.</p
+      >
+      <button id="kapat">Kapat</button>
+    </dialog>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

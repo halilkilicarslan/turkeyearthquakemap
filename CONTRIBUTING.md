@@ -59,11 +59,13 @@ Katkın için teşekkürler. Bu proje gerçek insanların kaybını anlatıyor, 
 
 ## Yerelde çalıştırma
 
-Node.js 22 ya da üzeri gerekir.
+Node.js 22.12 ya da üzeri gerekir.
 
 ```sh
 npm ci
-npm run check
+npm run dev      # geliştirme sunucusu
+npm run check    # biçim, veri ve lisans kontrolü
+npm run build    # yayın derlemesi
 ```
 
 ## Yapay zekâ ile yazılan katkılar
