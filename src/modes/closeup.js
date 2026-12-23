@@ -8,65 +8,65 @@ import { detailsButton, detailsPanel, setBreadcrumb, setPlayButton, updateSpeedB
 import { resetView } from './reset.js';
 import { showEarthquake } from './earthquake.js';
 
-export function showCloseup(k, gor) {
-  const gir = state.mode !== 'closeup';
-  if (gir) {
+export function showCloseup(quakeId, view) {
+  const entering = state.mode !== 'closeup';
+  if (entering) {
     resetView();
     state.mode = 'closeup';
   }
   if (!state.closeup) {
     state.closeup = createCloseup(renderer, $('etiket'), isPhone, reducedMotion);
-    state.closeup.boyut(state.width, state.height);
+    state.closeup.resize(state.width, state.height);
   }
-  state.closeupQuake = k || state.closeupQuake;
-  const d = EARTHQUAKES.find((q) => q.k === state.closeupQuake);
+  state.closeupQuake = quakeId || state.closeupQuake;
+  const quake = EARTHQUAKES.find((candidate) => candidate.id === state.closeupQuake);
   controls.enabled = false;
-  state.closeup.ac(CLOSEUPS[state.closeupQuake], state.closeupGround);
-  state.closeup.sars(state.shakeOn);
+  state.closeup.open(CLOSEUPS[state.closeupQuake], state.closeupGround);
+  state.closeup.setShake(state.shakeOn);
   state.paused = false;
   $('b-yakin').setAttribute('aria-pressed', 'true');
   $('kart').classList.add('fu');
   $('in').style.visibility = 'hidden';
   setBreadcrumb(
     [
-      `${d.y} ${CLOSEUP_NAMES[state.closeupQuake] === String(d.y) ? d.kisa || d.ad : CLOSEUP_NAMES[state.closeupQuake]}`,
-      () => showEarthquake(EARTHQUAKES.indexOf(d)),
+      `${quake.year} ${CLOSEUP_NAMES[state.closeupQuake] === String(quake.year) ? quake.shortName || quake.name : CLOSEUP_NAMES[state.closeupQuake]}`,
+      () => showEarthquake(EARTHQUAKES.indexOf(quake)),
     ],
     ['Fayın üstü'],
   );
-  for (const b of $('yillar').children) b.setAttribute('aria-current', 'false');
-  const c = (ad, l, s) =>
-    `<div class="cip"><span class="bas">${ad}</span>${l.map(([a, v]) => `<button class="lk" data-${s}="${v}" aria-pressed="${v === (s === 'dep' ? state.closeupQuake : s === 'zem' ? state.closeupGround : '')}"><span>${a}</span></button>`).join('')}</div>`;
+  for (const button of $('yillar').children) button.setAttribute('aria-current', 'false');
+  const choices = (title, options, dataKey) =>
+    `<div class="cip"><span class="bas">${title}</span>${options.map(([label, value]) => `<button class="lk" data-${dataKey}="${value}" aria-pressed="${value === (dataKey === 'quake' ? state.closeupQuake : dataKey === 'soil' ? state.closeupGround : '')}"><span>${label}</span></button>`).join('')}</div>`;
   $('kart').innerHTML =
-    `<h2>Fayın üstü</h2><p class="s">En çok ${formatNumber(CLOSEUPS[state.closeupQuake].D, 1)} m kayma</p>` +
-    c(
+    `<h2>Fayın üstü</h2><p class="s">En çok ${formatNumber(CLOSEUPS[state.closeupQuake].slip, 1)} m kayma</p>` +
+    choices(
       'Deprem',
-      Object.entries(CLOSEUP_NAMES).map(([a, b]) => [b, a]),
-      'dep',
+      Object.entries(CLOSEUP_NAMES).map(([id, name]) => [name, id]),
+      'quake',
     ) +
-    c(
+    choices(
       'Zemin',
       [
-        ['Kaya', 'kaya'],
-        ['Yumuşak', 'yumusak'],
+        ['Kaya', 'rock'],
+        ['Yumuşak', 'soft'],
       ],
-      'zem',
+      'soil',
     ) +
-    c(
+    choices(
       'Kamera',
       [
-        ['Genel', 'genel'],
-        ['Yol', 'iz'],
-        ['Binalar', 'bina'],
-        ['Kesit', 'kesit'],
+        ['Genel', 'overview'],
+        ['Yol', 'road'],
+        ['Binalar', 'buildings'],
+        ['Kesit', 'section'],
       ],
-      'gor',
+      'view',
     ) +
     detailsButton() +
     detailsPanel(`<p class="s">Yer temsilî, kayma ölçülmüş değer.</p>`);
   $('kart').hidden = false;
-  state.closeup.bak(gor || 'genel', gir ? 0 : 1.6);
-  if (reducedMotion) state.closeup.t = state.closeup.SURE;
+  state.closeup.setView(view || 'overview', entering ? 0 : 1.6);
+  if (reducedMotion) state.closeup.time = state.closeup.duration;
   setPlayButton('Duraklat');
   updateSpeedButton();
 }

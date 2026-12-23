@@ -3,18 +3,18 @@ import { $, escapeHtml } from '../utils.js';
 import { districts, provinces } from '../data.js';
 import { showPlace } from '../modes/place.js';
 
-const toggleSearch = (a) => {
-  $('arak').classList.toggle('ac', a);
-  $('b-ara').setAttribute('aria-expanded', a);
-  $('ara').tabIndex = a ? 0 : -1;
-  if (a) $('ara').focus();
+const toggleSearch = (open) => {
+  $('arak').classList.toggle('ac', open);
+  $('b-ara').setAttribute('aria-expanded', open);
+  $('ara').tabIndex = open ? 0 : -1;
+  if (open) $('ara').focus();
   else {
     $('ara').value = '';
     $('sonuc').innerHTML = '';
   }
 };
 
-$('b-ara').onpointerdown = (e) => e.preventDefault();
+$('b-ara').onpointerdown = (event) => event.preventDefault();
 
 $('b-ara').onclick = () => toggleSearch(!$('arak').classList.contains('ac'));
 
@@ -23,8 +23,8 @@ $('ara').onblur = () =>
     if (!$('arak').contains(document.activeElement) && !$('ara').value) toggleSearch(false);
   }, 120);
 
-const foldText = (s) =>
-  s
+const foldText = (text) =>
+  text
     .toLocaleLowerCase('tr')
     .replace(/[ıİ]/g, 'i')
     .normalize('NFD')
@@ -33,41 +33,46 @@ const foldText = (s) =>
 let matches = [];
 
 $('ara').oninput = () => {
-  const q = foldText($('ara').value.trim());
-  matches = !q
+  const query = foldText($('ara').value.trim());
+  matches = !query
     ? []
     : [...provinces, ...districts]
-        .filter((o) => foldText(o.a).includes(q))
+        .filter((place) => foldText(place.name).includes(query))
         .sort(
           (a, b) =>
-            foldText(b.a).startsWith(q) - foldText(a.a).startsWith(q) || !!a.i - !!b.i || a.a.length - b.a.length,
+            foldText(b.name).startsWith(query) - foldText(a.name).startsWith(query) ||
+            !!a.province - !!b.province ||
+            a.name.length - b.name.length,
         )
         .slice(0, 6);
   $('sonuc').innerHTML =
     matches
-      .map((o, i) => `<li><button data-i="${i}">${escapeHtml(o.a)}<i>${escapeHtml(o.i || 'il')}</i></button></li>`)
-      .join('') || (q ? '<li style="padding:10px">Böyle bir yer yok</li>' : '');
+      .map(
+        (place, i) =>
+          `<li><button data-i="${i}">${escapeHtml(place.name)}<i>${escapeHtml(place.province || 'il')}</i></button></li>`,
+      )
+      .join('') || (query ? '<li style="padding:10px">Böyle bir yer yok</li>' : '');
 };
 
-const selectMatch = (i) => {
-  const o = matches[i];
-  if (!o) return;
+const selectMatch = (index) => {
+  const place = matches[index];
+  if (!place) return;
   $('ara').value = '';
   $('sonuc').innerHTML = '';
   toggleSearch(false);
   $('ara').blur();
-  showPlace(o);
+  showPlace(place);
 };
 
-$('ara').onkeydown = (e) => {
-  if (e.key === 'Enter') selectMatch(0);
-  if (e.key === 'Escape') {
+$('ara').onkeydown = (event) => {
+  if (event.key === 'Enter') selectMatch(0);
+  if (event.key === 'Escape') {
     toggleSearch(false);
     $('b-ara').focus();
   }
 };
 
-$('sonuc').onclick = (e) => {
-  const b = e.target.closest('button');
-  if (b) selectMatch(+b.dataset.i);
+$('sonuc').onclick = (event) => {
+  const button = event.target.closest('button');
+  if (button) selectMatch(+button.dataset.i);
 };

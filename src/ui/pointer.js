@@ -32,26 +32,26 @@ $('sahne').addEventListener(
 
 let pressedAt = null;
 
-$('sahne').addEventListener('pointerdown', (e) => {
-  pressedAt = [e.clientX, e.clientY];
+$('sahne').addEventListener('pointerdown', (event) => {
+  pressedAt = [event.clientX, event.clientY];
   $('ipucu').hidden = true;
   $('sonuc').innerHTML = '';
 });
 
-$('sahne').addEventListener('pointermove', (e) => {
-  if (pressedAt && e.buttons && Math.hypot(e.clientX - pressedAt[0], e.clientY - pressedAt[1]) > 6) {
+$('sahne').addEventListener('pointermove', (event) => {
+  if (pressedAt && event.buttons && Math.hypot(event.clientX - pressedAt[0], event.clientY - pressedAt[1]) > 6) {
     state.flight = null;
     state.touched = true;
   }
 });
 
-$('sahne').addEventListener('pointerup', (e) => {
+$('sahne').addEventListener('pointerup', (event) => {
   if (state.mode === 'film') {
     if (
       !state.filmJustPaused &&
       pressedAt &&
-      !e.button &&
-      Math.hypot(e.clientX - pressedAt[0], e.clientY - pressedAt[1]) < 6
+      !event.button &&
+      Math.hypot(event.clientX - pressedAt[0], event.clientY - pressedAt[1]) < 6
     )
       pauseFilm(false);
     state.filmJustPaused = false;
@@ -59,34 +59,34 @@ $('sahne').addEventListener('pointerup', (e) => {
   }
   if (
     !pressedAt ||
-    e.button ||
+    event.button ||
     state.mode === 'closeup' ||
-    Math.hypot(e.clientX - pressedAt[0], e.clientY - pressedAt[1]) > 6
+    Math.hypot(event.clientX - pressedAt[0], event.clientY - pressedAt[1]) > 6
   )
     return;
-  const r = $('sahne').getBoundingClientRect(),
-    x = e.clientX - r.left,
-    y = e.clientY - r.top;
+  const box = $('sahne').getBoundingClientRect(),
+    x = event.clientX - box.left,
+    y = event.clientY - box.top;
   if (state.depthView > 0.4) {
-    let q = -1,
-      m = 18;
+    let nearest = -1,
+      shortest = 18;
     for (let i = 0; i < catalogSize; i++) {
-      if (catalogYears[i] > uniforms.uYil.value || (catalogFixedDepth[i] && $('olculu').checked)) continue;
+      if (catalogYears[i] > uniforms.uYear.value || (catalogFixedDepth[i] && $('olculu').checked)) continue;
       scratch.fromArray(catalogPositions, i * 3).project(camera);
-      const d =
+      const distance =
         Math.hypot(((scratch.x + 1) / 2) * state.width - x, ((1 - scratch.y) / 2) * state.height - y) -
         (catalogMagnitudes[i] - 3) * 3;
-      if (d < m) {
-        m = d;
-        q = i;
+      if (distance < shortest) {
+        shortest = distance;
+        nearest = i;
       }
     }
-    if (q >= 0) {
-      const s = catalogRows[q],
-        p = $('ipucu');
-      p.textContent = `M ${formatNumber(+s[3], 1)}, ${formatNumber(+s[2], 1)} km derinde${catalogFixedDepth[q] ? ' (varsayılan)' : ''}, ${s[4].split('-').reverse().join('.')}`;
-      p.hidden = false;
-      p.style.transform = `translate(${clamp(x + 12, 8, state.width - p.offsetWidth - 8)}px,${Math.max(8, y - 48)}px)`;
+    if (nearest >= 0) {
+      const row = catalogRows[nearest],
+        hint = $('ipucu');
+      hint.textContent = `M ${formatNumber(+row[3], 1)}, ${formatNumber(+row[2], 1)} km derinde${catalogFixedDepth[nearest] ? ' (varsayılan)' : ''}, ${row[4].split('-').reverse().join('.')}`;
+      hint.hidden = false;
+      hint.style.transform = `translate(${clamp(x + 12, 8, state.width - hint.offsetWidth - 8)}px,${Math.max(8, y - 48)}px)`;
     }
     return;
   }
@@ -94,49 +94,56 @@ $('sahne').addEventListener('pointerup', (e) => {
     .set((x / state.width) * 2 - 1, 1 - (y / state.height) * 2, 0.5)
     .unproject(camera)
     .sub(camera.position);
-  let t = (0.05 - camera.position.y) / scratch.y;
-  if (t < 0) return;
-  const yon = scratch.clone();
+  let rayLength = (0.05 - camera.position.y) / scratch.y;
+  if (rayLength < 0) return;
+  const direction = scratch.clone();
   for (let i = 0; i < 4; i++) {
-    const q = yon.clone().multiplyScalar(t).add(camera.position);
-    t = (Math.max(0, groundY(xToLon(q.x), zToLat(q.z))) - camera.position.y) / yon.y;
+    const point = direction.clone().multiplyScalar(rayLength).add(camera.position);
+    rayLength = (Math.max(0, groundY(xToLon(point.x), zToLat(point.z))) - camera.position.y) / direction.y;
   }
-  const q = yon.multiplyScalar(t).add(camera.position),
-    b = xToLon(q.x),
-    n = zToLat(q.z);
+  const point = direction.multiplyScalar(rayLength).add(camera.position),
+    lon = xToLon(point.x),
+    lat = zToLat(point.z);
   if (state.mode === 'trigger') {
-    if (b > BOUNDS.w + 0.3 && b < BOUNDS.e - 0.3 && n > BOUNDS.s + 0.2 && n < BOUNDS.n - 0.2) triggerAt(b, n);
+    if (lon > BOUNDS.west + 0.3 && lon < BOUNDS.east - 0.3 && lat > BOUNDS.south + 0.2 && lat < BOUNDS.north - 0.2)
+      triggerAt(lon, lat);
     return;
   }
   if (state.mode === 'earthquake') {
-    if (state.quake && b > BOUNDS.w + 0.3 && b < BOUNDS.e - 0.3 && n > BOUNDS.s + 0.2 && n < BOUNDS.n - 0.2) {
-      placeStation(b, n);
+    if (
+      state.quake &&
+      lon > BOUNDS.west + 0.3 &&
+      lon < BOUNDS.east - 0.3 &&
+      lat > BOUNDS.south + 0.2 &&
+      lat < BOUNDS.north - 0.2
+    ) {
+      placeStation(lon, lat);
       updateTimeline();
     }
     return;
   }
-  const il = findPlace(provinces, b, n);
-  if (!il) return;
-  if (state.mode === 'place' && (state.place.i || state.place.a) === il.a) {
-    const c = findPlace(
-      districts.filter((o) => o.i === il.a),
-      b,
-      n,
+  const province = findPlace(provinces, lon, lat);
+  if (!province) return;
+  if (state.mode === 'place' && (state.place.province || state.place.name) === province.name) {
+    const district = findPlace(
+      districts.filter((candidate) => candidate.province === province.name),
+      lon,
+      lat,
     );
-    if (c && c !== state.place) {
-      showPlace(c);
+    if (district && district !== state.place) {
+      showPlace(district);
       return;
     }
   }
-  showPlace(il);
+  showPlace(province);
 });
 
 let hoverQueued = 0;
 
-$('sahne').addEventListener('pointermove', (e) => {
+$('sahne').addEventListener('pointermove', (event) => {
   if (
-    e.pointerType === 'touch' ||
-    e.buttons ||
+    event.pointerType === 'touch' ||
+    event.buttons ||
     state.mode === 'film' ||
     state.mode === 'closeup' ||
     state.depthView > 0.3 ||
@@ -146,38 +153,38 @@ $('sahne').addEventListener('pointermove', (e) => {
   hoverQueued = 1;
   requestAnimationFrame(() => {
     hoverQueued = 0;
-    const r = $('sahne').getBoundingClientRect(),
-      x = e.clientX - r.left,
-      y = e.clientY - r.top;
+    const box = $('sahne').getBoundingClientRect(),
+      x = event.clientX - box.left,
+      y = event.clientY - box.top;
     scratch
       .set((x / state.width) * 2 - 1, 1 - (y / state.height) * 2, 0.5)
       .unproject(camera)
       .sub(camera.position);
-    const t = (0.05 - camera.position.y) / scratch.y,
-      p = $('ipucu');
-    let id = -1;
-    if (t > 0) {
-      const q = scratch.multiplyScalar(t).add(camera.position),
-        b = xToLon(q.x),
-        n = zToLat(q.z);
-      let m = uniforms.uW.value * 100 * 2.4;
-      for (const f of faultPoints) {
-        const d = distanceKm(f, [b, n]);
-        if (d < m) {
-          m = d;
-          id = f[2];
+    const rayLength = (0.05 - camera.position.y) / scratch.y,
+      hint = $('ipucu');
+    let faultId = -1;
+    if (rayLength > 0) {
+      const point = scratch.multiplyScalar(rayLength).add(camera.position),
+        lon = xToLon(point.x),
+        lat = zToLat(point.z);
+      let shortest = uniforms.uW.value * 100 * 2.4;
+      for (const sample of faultPoints) {
+        const distance = distanceKm(sample, [lon, lat]);
+        if (distance < shortest) {
+          shortest = distance;
+          faultId = sample[2];
         }
       }
     }
-    faultUniforms.uF.value = id;
-    if (id < 0) {
-      p.hidden = true;
+    faultUniforms.uF.value = faultId;
+    if (faultId < 0) {
+      hint.hidden = true;
       return;
     }
-    const f = faults[id];
-    p.textContent = `${f.t ? f.t[0].toLocaleUpperCase('tr') + f.t.slice(1) + (f.t.includes('yanal') ? ' atımlı' : '') + ' fay' : 'Fay'}, ${formatNumber(Math.round(f.uz))} km${f.v ? `, yılda ${formatNumber(f.v, 1)} mm` : ''}`;
-    p.hidden = false;
-    p.style.transform = `translate(${clamp(x + 16, 8, state.width - p.offsetWidth - 8)}px,${Math.max(8, y - 44)}px)`;
+    const fault = faults[faultId];
+    hint.textContent = `${fault.type ? fault.type[0].toLocaleUpperCase('tr') + fault.type.slice(1) + (fault.type.includes('yanal') ? ' atımlı' : '') + ' fay' : 'Fay'}, ${formatNumber(Math.round(fault.length))} km${fault.slipRate ? `, yılda ${formatNumber(fault.slipRate, 1)} mm` : ''}`;
+    hint.hidden = false;
+    hint.style.transform = `translate(${clamp(x + 16, 8, state.width - hint.offsetWidth - 8)}px,${Math.max(8, y - 44)}px)`;
   });
 });
 

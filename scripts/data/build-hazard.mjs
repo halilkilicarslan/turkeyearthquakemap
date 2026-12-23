@@ -1,5 +1,5 @@
 // Writes the ESHM20 hazard values into the files the map uses:
-//   - provinces.json, districts.json: mean (g), highest (x) and rank (s)
+//   - provinces.json, districts.json: mean (hazard), highest (highestHazard) and rank
 //   - base/mask.png: red channel, the hazard colour layer
 import { readFileSync, writeFileSync } from 'node:fs';
 import { PNG } from 'pngjs';
@@ -79,7 +79,7 @@ function inside(ring, x, y) {
   return result;
 }
 
-function hazardInside({ p: rings, c: centre }) {
+function hazardInside({ outline: rings, centre }) {
   let sum = 0;
   let count = 0;
   let highest = 0;
@@ -107,11 +107,13 @@ for (const name of ['provinces', 'districts']) {
   const places = JSON.parse(readFileSync(file, 'utf8'));
   const hazard = new Map(places.map((place) => [place, hazardInside(place)]));
   for (const place of places) {
-    place.g = Number(hazard.get(place).mean.toFixed(3));
-    place.x = Number(hazard.get(place).highest.toFixed(2));
+    place.hazard = Number(hazard.get(place).mean.toFixed(3));
+    place.highestHazard = Number(hazard.get(place).highest.toFixed(2));
   }
   // Rank on the unrounded mean, so that equal looking values keep a stable order.
-  [...places].sort((a, b) => hazard.get(b).mean - hazard.get(a).mean).forEach((place, index) => (place.s = index + 1));
+  [...places]
+    .sort((a, b) => hazard.get(b).mean - hazard.get(a).mean)
+    .forEach((place, index) => (place.rank = index + 1));
   writeFileSync(file, `[\n${places.map((place) => JSON.stringify(place)).join(',\n')}\n]\n`);
   console.log(`✓ ${file}: ${places.length} places`);
 }

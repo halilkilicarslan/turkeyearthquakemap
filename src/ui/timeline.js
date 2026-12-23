@@ -11,261 +11,274 @@ import { updateLosses } from '../modes/earthquake.js';
 
 const quarterCounts = new Array(147).fill(0);
 
-catalogYears.forEach((t, i) => {
-  if (catalogMagnitudes[i] >= 4) quarterCounts[Math.min(146, Math.floor((t - 1990) * 4))]++;
+catalogYears.forEach((year, i) => {
+  if (catalogMagnitudes[i] >= 4) quarterCounts[Math.min(146, Math.floor((year - 1990) * 4))]++;
 });
 
 export function updateTimeline() {
   if (state.mode === 'film') return;
   $('zaman').hidden = state.mode === 'place';
-  const c = $('cizim'),
-    d = Math.min(devicePixelRatio || 1, 2),
-    w = c.clientWidth,
-    h = c.clientHeight;
-  if (w && c.width !== Math.round(w * d)) {
-    c.width = Math.round(w * d);
-    c.height = Math.round(h * d);
+  const canvas = $('cizim'),
+    pixelRatio = Math.min(devicePixelRatio || 1, 2),
+    width = canvas.clientWidth,
+    height = canvas.clientHeight;
+  if (width && canvas.width !== Math.round(width * pixelRatio)) {
+    canvas.width = Math.round(width * pixelRatio);
+    canvas.height = Math.round(height * pixelRatio);
   }
-  const g = c.getContext('2d');
-  g.setTransform(d, 0, 0, d, 0, 0);
-  g.clearRect(0, 0, w, h);
-  let a = '',
-    b = '',
-    e1 = '',
-    e2 = '';
-  const alan = (f, x1, x2, im, rk) => {
-    const pt = new Path2D();
-    pt.moveTo(0, h - 1);
-    for (let x = 0; x <= w; x += 2) pt.lineTo(x, h - 1 - f(x1 + (x / w) * (x2 - x1)) * (h - 7));
-    pt.lineTo(w, h - 1);
-    pt.closePath();
-    g.fillStyle = 'rgba(255,255,255,.17)';
-    g.fill(pt);
-    const X_ = clamp((im - x1) / (x2 - x1)) * w;
-    g.save();
-    g.beginPath();
-    g.rect(0, 0, X_, h);
-    g.clip();
-    g.fillStyle = rk;
-    g.fill(pt);
-    g.restore();
-    g.beginPath();
-    for (let x = 0; x <= w; x += 2) {
-      const y = h - 1 - f(x1 + (x / w) * (x2 - x1)) * (h - 7);
-      x ? g.lineTo(x, y) : g.moveTo(x, y);
+  const context = canvas.getContext('2d');
+  context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+  context.clearRect(0, 0, width, height);
+  let title = '',
+    subtitle = '',
+    startLabel = '',
+    endLabel = '';
+  const drawArea = (valueAt, from, to, current, color) => {
+    const path = new Path2D();
+    path.moveTo(0, height - 1);
+    for (let x = 0; x <= width; x += 2)
+      path.lineTo(x, height - 1 - valueAt(from + (x / width) * (to - from)) * (height - 7));
+    path.lineTo(width, height - 1);
+    path.closePath();
+    context.fillStyle = 'rgba(255,255,255,.17)';
+    context.fill(path);
+    const currentX = clamp((current - from) / (to - from)) * width;
+    context.save();
+    context.beginPath();
+    context.rect(0, 0, currentX, height);
+    context.clip();
+    context.fillStyle = color;
+    context.fill(path);
+    context.restore();
+    context.beginPath();
+    for (let x = 0; x <= width; x += 2) {
+      const y = height - 1 - valueAt(from + (x / width) * (to - from)) * (height - 7);
+      x ? context.lineTo(x, y) : context.moveTo(x, y);
     }
-    g.strokeStyle = 'rgba(255,255,255,.65)';
-    g.lineWidth = 1.2;
-    g.stroke();
-    if (X_ > 0 && X_ < w) {
-      g.fillStyle = '#fff';
-      g.fillRect(X_ - 0.75, 0, 1.5, h);
+    context.strokeStyle = 'rgba(255,255,255,.65)';
+    context.lineWidth = 1.2;
+    context.stroke();
+    if (currentX > 0 && currentX < width) {
+      context.fillStyle = '#fff';
+      context.fillRect(currentX - 0.75, 0, 1.5, height);
     }
   };
   if (state.mode === 'overview') {
-    const i = Math.floor(state.overviewTime / OVERVIEW_STEP),
-      bit = state.overviewTime >= OVERVIEW_END,
-      y = bit
+    const index = Math.floor(state.overviewTime / OVERVIEW_STEP),
+      finished = state.overviewTime >= OVERVIEW_END,
+      year = finished
         ? 2026
         : state.overviewTime < 0
           ? 1939
-          : i >= EARTHQUAKES.length
+          : index >= EARTHQUAKES.length
             ? 2023
-            : EARTHQUAKES[i].y +
-              ((EARTHQUAKES[i + 1]?.y || 2023) - EARTHQUAKES[i].y) *
-                clamp(state.overviewTime / OVERVIEW_STEP - i - 0.75, 0, 0.25) *
+            : EARTHQUAKES[index].year +
+              ((EARTHQUAKES[index + 1]?.year || 2023) - EARTHQUAKES[index].year) *
+                clamp(state.overviewTime / OVERVIEW_STEP - index - 0.75, 0, 0.25) *
                 4;
-    const top = (t) =>
-      EARTHQUAKES.reduce((s, q) => s + (q.k_ && q.y + (q.k === '1999b' ? 0.3 : 0) <= t ? q.k_.o : 0), 0);
-    a = bit ? '1939–2023' : String(Math.floor(y));
-    b = bit
+    const deathsUntil = (until) =>
+      EARTHQUAKES.reduce(
+        (sum, quake) =>
+          sum + (quake.losses && quake.year + (quake.id === '1999b' ? 0.3 : 0) <= until ? quake.losses.deaths : 0),
+        0,
+      );
+    title = finished ? '1939–2023' : String(Math.floor(year));
+    subtitle = finished
       ? `14 deprem, ${formatNumber(TOTAL_DEATHS)} can kaybı`
-      : `${formatNumber(top(Math.floor(y) + 0.9))} can kaybı`;
-    alan((t) => top(t) / TOTAL_DEATHS, 1935, 2026, y, 'rgba(255,138,69,.62)');
-    e1 = '1935';
-    e2 = '2026';
+      : `${formatNumber(deathsUntil(Math.floor(year) + 0.9))} can kaybı`;
+    drawArea((year) => deathsUntil(year) / TOTAL_DEATHS, 1935, 2026, year, 'rgba(255,138,69,.62)');
+    startLabel = '1935';
+    endLabel = '2026';
   } else if (state.quake) {
-    const s = clamp(state.quake.t, 0, state.quake.top);
-    a =
+    const time = clamp(state.quake.time, 0, state.quake.end);
+    title =
       state.lossProgress > 0 || state.aftershockDay > 0
-        ? state.aftershockDay > 0 && EARTHQUAKES[state.selected].art && state.mode === 'earthquake'
+        ? state.aftershockDay > 0 && EARTHQUAKES[state.selected].aftershocks && state.mode === 'earthquake'
           ? `${Math.min(30, Math.ceil(state.aftershockDay))}. gün`
-          : `${Math.round(state.quake.top)}. saniye`
-        : `${Math.round(s)}. saniye`;
-    b =
-      state.mode === 'earthquake' && state.aftershockDay > 0 && EARTHQUAKES[state.selected].art
-        ? `${formatNumber(EARTHQUAKES[state.selected].arG.filter((q) => q <= state.aftershockDay).length)} artçı`
-        : s < state.quake.son
-          ? `${formatNumber(Math.round(state.quake.km(s)))} km kırıldı`
-          : `${formatNumber(Math.round(state.quake.uz))} km kırıldı`;
+          : `${Math.round(state.quake.end)}. saniye`
+        : `${Math.round(time)}. saniye`;
+    subtitle =
+      state.mode === 'earthquake' && state.aftershockDay > 0 && EARTHQUAKES[state.selected].aftershocks
+        ? `${formatNumber(EARTHQUAKES[state.selected].aftershockDays.filter((day) => day <= state.aftershockDay).length)} artçı`
+        : time < state.quake.ruptureEnd
+          ? `${formatNumber(Math.round(state.quake.brokenKm(time)))} km kırıldı`
+          : `${formatNumber(Math.round(state.quake.length))} km kırıldı`;
     if (
-      state.quake.t >= state.quake.top &&
-      !(state.aftershockDay > 0 && EARTHQUAKES[state.selected].art && state.mode === 'earthquake')
+      state.quake.time >= state.quake.end &&
+      !(state.aftershockDay > 0 && EARTHQUAKES[state.selected].aftershocks && state.mode === 'earthquake')
     )
-      b = `${formatNumber(Math.round(state.quake.uz))} km kırıldı`;
-    alan((t) => state.quake.km(t) / state.quake.uz, 0, state.quake.top, s, 'rgba(255,138,69,.62)');
-    e1 = '0 sn';
-    e2 = Math.round(state.quake.top) + ' sn';
+      subtitle = `${formatNumber(Math.round(state.quake.length))} km kırıldı`;
+    drawArea(
+      (second) => state.quake.brokenKm(second) / state.quake.length,
+      0,
+      state.quake.end,
+      time,
+      'rgba(255,138,69,.62)',
+    );
+    startLabel = '0 sn';
+    endLabel = Math.round(state.quake.end) + ' sn';
   } else if (state.mode === 'closeup') {
-    const t = state.closeup.t,
-      p = state.closeup.P,
-      k = state.closeup.kayma(),
-      sn = (x) => formatNumber(Math.max(0, x), 0);
-    a = `${formatNumber(t, 1)}. saniye`;
-    b =
-      t < p.tP
-        ? `Kırılma ${p.d} km ötede başladı`
-        : t < p.tS
-          ? `Yıkıcı dalgaya ${sn(Math.ceil(p.tS - t))} saniye`
-          : t < p.tF
+    const time = state.closeup.time,
+      params = state.closeup.params,
+      slip = state.closeup.slip(),
+      seconds = (value) => formatNumber(Math.max(0, value), 0);
+    title = `${formatNumber(time, 1)}. saniye`;
+    subtitle =
+      time < params.pArrival
+        ? `Kırılma ${params.distance} km ötede başladı`
+        : time < params.sArrival
+          ? `Yıkıcı dalgaya ${seconds(Math.ceil(params.sArrival - time))} saniye`
+          : time < params.ruptureArrival
             ? 'Güçlü sarsıntı'
-            : k < p.D - 0.02
-              ? `Fay kırılıyor: ${formatNumber(k, 1)} m`
-              : `Zemin ${formatNumber(p.D, 1)} m kaydı`;
-    const X_ = (v) => (v / state.closeup.SURE) * w,
-      o = h / 2,
-      mx = state.closeup.mx || (state.closeup.mx = 1);
-    g.fillStyle = 'rgba(255,255,255,.16)';
-    g.fillRect(0, o - 0.5, w, 1);
+            : slip < params.slip - 0.02
+              ? `Fay kırılıyor: ${formatNumber(slip, 1)} m`
+              : `Zemin ${formatNumber(params.slip, 1)} m kaydı`;
+    const toX = (second) => (second / state.closeup.duration) * width,
+      middle = height / 2;
+    context.fillStyle = 'rgba(255,255,255,.16)';
+    context.fillRect(0, middle - 0.5, width, 1);
     let m = 1e-6;
-    for (let i = 0; i < state.closeup.iv.length; i += 9) m = Math.max(m, Math.abs(state.closeup.iv[i]));
-    for (const [v, rk] of [
-      [state.closeup.SURE, 'rgba(255,255,255,.26)'],
-      [t, '#ffb27a'],
+    for (let i = 0; i < state.closeup.motion.length; i += 9) m = Math.max(m, Math.abs(state.closeup.motion[i]));
+    for (const [until, color] of [
+      [state.closeup.duration, 'rgba(255,255,255,.26)'],
+      [time, '#ffb27a'],
     ]) {
-      g.beginPath();
-      for (let x = 0; x <= X_(v); x += 0.5) {
-        const i = Math.min(state.closeup.iv.length - 1, Math.floor((x / w) * state.closeup.iv.length));
-        const y = o - (state.closeup.iv[i] / m) * (o - 3);
-        x ? g.lineTo(x, y) : g.moveTo(x, y);
+      context.beginPath();
+      for (let x = 0; x <= toX(until); x += 0.5) {
+        const index = Math.min(state.closeup.motion.length - 1, Math.floor((x / width) * state.closeup.motion.length));
+        const y = middle - (state.closeup.motion[index] / m) * (middle - 3);
+        x ? context.lineTo(x, y) : context.moveTo(x, y);
       }
-      g.strokeStyle = rk;
-      g.lineWidth = 1.1;
-      g.stroke();
+      context.strokeStyle = color;
+      context.lineWidth = 1.1;
+      context.stroke();
     }
-    g.font = '600 12px "Plus Jakarta Sans",sans-serif';
-    for (const [v, n] of [
-      [p.tP, 'P'],
-      [p.tS, 'S'],
-      [p.tF, 'Fay'],
+    context.font = '600 12px "Plus Jakarta Sans",sans-serif';
+    for (const [second, label] of [
+      [params.pArrival, 'P'],
+      [params.sArrival, 'S'],
+      [params.ruptureArrival, 'Fay'],
     ]) {
-      g.fillStyle = '#9fe3f5';
-      g.fillRect(X_(v) - 0.5, 0, 1, h);
-      g.fillText(n, X_(v) + (n === 'S' ? -11 : 4), 10);
+      context.fillStyle = '#9fe3f5';
+      context.fillRect(toX(second) - 0.5, 0, 1, height);
+      context.fillText(label, toX(second) + (label === 'S' ? -11 : 4), 10);
     }
-    g.fillStyle = '#fff';
-    g.fillRect(X_(t) - 0.75, 0, 1.5, h);
-    e1 = '0 sn';
-    e2 = state.closeup.SURE + ' sn';
+    context.fillStyle = '#fff';
+    context.fillRect(toX(time) - 0.75, 0, 1.5, height);
+    startLabel = '0 sn';
+    endLabel = state.closeup.duration + ' sn';
   } else if (state.mode === 'depth') {
-    const y = uniforms.uYil.value,
-      mx = Math.max(...quarterCounts);
-    a = String(Math.floor(y));
-    b = '';
-    quarterCounts.forEach((n, i) => {
-      const t = 1990 + i / 4,
-        x = 9 + ((t - 1990) / 36.7) * (w - 18),
-        q = Math.max(1.5, Math.sqrt(n / mx) * (h - 12));
-      g.fillStyle = t <= y ? '#ff8a45' : 'rgba(255,255,255,.28)';
-      g.fillRect(x, h - 10 - q, Math.max(1.4, (w - 18) / 147 - 1), q);
+    const year = uniforms.uYear.value,
+      largest = Math.max(...quarterCounts);
+    title = String(Math.floor(year));
+    subtitle = '';
+    quarterCounts.forEach((count, i) => {
+      const quarter = 1990 + i / 4,
+        x = 9 + ((quarter - 1990) / 36.7) * (width - 18),
+        barHeight = Math.max(1.5, Math.sqrt(count / largest) * (height - 12));
+      context.fillStyle = quarter <= year ? '#ff8a45' : 'rgba(255,255,255,.28)';
+      context.fillRect(x, height - 10 - barHeight, Math.max(1.4, (width - 18) / 147 - 1), barHeight);
     });
   } else if (state.mode === 'place') {
-    a = '';
-    b = '';
+    title = '';
+    subtitle = '';
   }
-  if ($('buyuk').textContent !== a) $('buyuk').textContent = a;
-  if ($('alt1').textContent !== b) $('alt1').textContent = b;
-  const s = $('eks').children;
-  s[0].textContent = e1;
-  s[1].textContent = e2;
-  c.classList.toggle(
+  if ($('buyuk').textContent !== title) $('buyuk').textContent = title;
+  if ($('alt1').textContent !== subtitle) $('alt1').textContent = subtitle;
+  const axisLabels = $('eks').children;
+  axisLabels[0].textContent = startLabel;
+  axisLabels[1].textContent = endLabel;
+  canvas.classList.toggle(
     'sar',
     state.mode === 'earthquake' || state.mode === 'trigger' || state.mode === 'closeup' || state.mode === 'overview',
   );
   if (state.station && state.quake && !$('sism').hidden) {
-    const q = $('sis'),
-      w = q.clientWidth,
-      h = q.clientHeight;
-    if (!w) return;
-    if (q.width !== Math.round(w * d)) {
-      q.width = Math.round(w * d);
-      q.height = Math.round(h * d);
+    const canvas = $('sis'),
+      width = canvas.clientWidth,
+      height = canvas.clientHeight;
+    if (!width) return;
+    if (canvas.width !== Math.round(width * pixelRatio)) {
+      canvas.width = Math.round(width * pixelRatio);
+      canvas.height = Math.round(height * pixelRatio);
     }
-    const g = q.getContext('2d');
-    g.setTransform(d, 0, 0, d, 0, 0);
-    g.clearRect(0, 0, w, h);
-    const o = h / 2,
-      t = Math.min(state.quake.t, state.quake.top);
-    g.fillStyle = 'rgba(255,255,255,.16)';
-    g.fillRect(0, o - 0.5, w, 1);
-    g.beginPath();
-    for (let x = 0; x <= (w * Math.max(0, t)) / state.quake.top; x += 0.5) {
-      const y = o - stationMotion((x / w) * state.quake.top) * (o - 2);
-      x ? g.lineTo(x, y) : g.moveTo(x, y);
+    const context = canvas.getContext('2d');
+    context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    context.clearRect(0, 0, width, height);
+    const middle = height / 2,
+      time = Math.min(state.quake.time, state.quake.end);
+    context.fillStyle = 'rgba(255,255,255,.16)';
+    context.fillRect(0, middle - 0.5, width, 1);
+    context.beginPath();
+    for (let x = 0; x <= (width * Math.max(0, time)) / state.quake.end; x += 0.5) {
+      const y = middle - stationMotion((x / width) * state.quake.end) * (middle - 2);
+      x ? context.lineTo(x, y) : context.moveTo(x, y);
     }
-    g.strokeStyle = '#9fe3f5';
-    g.lineWidth = 1.1;
-    g.stroke();
-    const m =
-      state.station.ad +
-      (t < state.station.tp
-        ? `, dalga ${formatNumber(Math.round(state.station.d))} km ötede`
-        : t < state.station.ts
-          ? `, güçlü dalgaya ${formatNumber(Math.ceil(state.station.ts - t))} saniye`
-          : `, ${formatNumber(Math.max(1, Math.round(state.station.ts)))}. saniyede sarsıldı`);
-    if ($('siset').textContent !== m) $('siset').textContent = m;
+    context.strokeStyle = '#9fe3f5';
+    context.lineWidth = 1.1;
+    context.stroke();
+    const text =
+      state.station.name +
+      (time < state.station.pArrival
+        ? `, dalga ${formatNumber(Math.round(state.station.distance))} km ötede`
+        : time < state.station.sArrival
+          ? `, güçlü dalgaya ${formatNumber(Math.ceil(state.station.sArrival - time))} saniye`
+          : `, ${formatNumber(Math.max(1, Math.round(state.station.sArrival)))}. saniyede sarsıldı`);
+    if ($('siset').textContent !== text) $('siset').textContent = text;
   }
 }
 
 /* Drag the chart to move through time */
 {
-  const c = $('cizim'),
-    git_ = (e) => {
-      const r = c.getBoundingClientRect(),
-        f = clamp((e.clientX - r.left) / r.width);
-      if (state.mode === 'closeup') state.closeup.t = f * state.closeup.SURE;
+  const canvas = $('cizim'),
+    scrubTo = (event) => {
+      const box = canvas.getBoundingClientRect(),
+        fraction = clamp((event.clientX - box.left) / box.width);
+      if (state.mode === 'closeup') state.closeup.time = fraction * state.closeup.duration;
       else if (state.mode === 'overview') {
-        const y = 1935 + f * 91;
-        let i = EARTHQUAKES.findIndex((d, j) => y < (EARTHQUAKES[j + 1]?.y ?? 2025));
+        const year = 1935 + fraction * 91;
+        let index = EARTHQUAKES.findIndex((quake, j) => year < (EARTHQUAKES[j + 1]?.year ?? 2025));
         state.overviewTime =
-          y < 1939
+          year < 1939
             ? 0
-            : y >= 2024
+            : year >= 2024
               ? OVERVIEW_END
               : clamp(
-                  (i +
+                  (index +
                     0.75 +
                     0.25 *
-                      clamp((y - EARTHQUAKES[i].y) / Math.max(1, (EARTHQUAKES[i + 1]?.y ?? 2025) - EARTHQUAKES[i].y))) *
+                      clamp(
+                        (year - EARTHQUAKES[index].year) /
+                          Math.max(1, (EARTHQUAKES[index + 1]?.year ?? 2025) - EARTHQUAKES[index].year),
+                      )) *
                     OVERVIEW_STEP,
                   0,
                   OVERVIEW_END - 0.01,
                 );
       } else if (state.quake) {
-        state.quake.t = f * state.quake.top;
-        if (state.quake.t < state.quake.son + 40) {
+        state.quake.time = fraction * state.quake.end;
+        if (state.quake.time < state.quake.ruptureEnd + 40) {
           state.lossProgress = 0;
           state.aftershockDay = 0;
-          const d = EARTHQUAKES[state.selected];
+          const quake = EARTHQUAKES[state.selected];
           if (state.mode === 'earthquake') {
-            if (d.isik) d.isik.material.uniforms.uL.value = 0;
-            if (d.art) d.art.material.uniforms.uGun.value = 0;
+            if (quake.lights) quake.lights.material.uniforms.uL.value = 0;
+            if (quake.aftershocks) quake.aftershocks.material.uniforms.uDay.value = 0;
             updateLosses();
           }
         }
       }
       updateTimeline();
     };
-  c.onpointerdown = (e) => {
-    if (!c.classList.contains('sar')) return;
+  canvas.onpointerdown = (event) => {
+    if (!canvas.classList.contains('sar')) return;
     state.scrubbing = true;
-    c.setPointerCapture(e.pointerId);
-    git_(e);
+    canvas.setPointerCapture(event.pointerId);
+    scrubTo(event);
   };
-  c.onpointermove = (e) => {
-    if (state.scrubbing) git_(e);
+  canvas.onpointermove = (event) => {
+    if (state.scrubbing) scrubTo(event);
   };
-  c.onpointerup = c.onpointercancel = () => {
+  canvas.onpointerup = canvas.onpointercancel = () => {
     if (state.scrubbing && state.mode === 'overview' && state.overviewTime < OVERVIEW_END) {
       state.playing = true;
       setPlayButton('Durdur');

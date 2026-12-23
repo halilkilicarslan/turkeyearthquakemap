@@ -7,21 +7,23 @@ import { PATCHES, groundY, patchHeight } from './height.js';
 import { createTexture, scene, uniforms } from './scene.js';
 import { mapMaterial } from './map.js';
 
-export const settleOnGround = (g, ofs, kutu) => {
-  const p = g.attributes.position;
-  let v = 0;
-  for (let i = 0; i < p.count; i++) {
-    const b = xToLon(p.getX(i)),
-      e = zToLat(p.getZ(i));
+export const settleOnGround = (geometry, offset, patches) => {
+  const position = geometry.attributes.position;
+  let changed = 0;
+  for (let i = 0; i < position.count; i++) {
+    const lon = xToLon(position.getX(i)),
+      lat = zToLat(position.getZ(i));
     if (
-      kutu.some((q) => b >= q.b[0] && b <= q.b[1] && e >= q.b[2] && e <= q.b[3]) &&
-      (!g.userData.perde || i % 2 === 0)
+      patches.some(
+        (patch) => lon >= patch.bounds[0] && lon <= patch.bounds[1] && lat >= patch.bounds[2] && lat <= patch.bounds[3],
+      ) &&
+      (!geometry.userData.isCurtain || i % 2 === 0)
     ) {
-      p.setY(i, groundY(b, e) + ofs);
-      v = 1;
+      position.setY(i, groundY(lon, lat) + offset);
+      changed = 1;
     }
   }
-  if (v) p.needsUpdate = true;
+  if (changed) position.needsUpdate = true;
 };
 
 export const patchListeners = [];
@@ -32,114 +34,115 @@ export const patchGroups = {};
 
 export const groupOrder = [];
 
-function buildPatch(q, hb, rb) {
-  const [w, h] = q.n,
-    c = new OffscreenCanvas(w + 1, h + 1),
-    x = c.getContext('2d', { willReadFrequently: true });
-  x.drawImage(hb, 0, 0);
-  const d = x.getImageData(0, 0, w + 1, h + 1).data,
-    H = new Float32Array((w + 1) * (h + 1));
-  for (let i = 0; i < H.length; i++) H[i] = (d[i * 4] * 65536 + d[i * 4 + 1] * 256 + d[i * 4 + 2]) / 8 - 5000;
-  q.H = H;
-  const ad = isPhone ? 2 : 1,
-    g = new THREE.PlaneGeometry(1, 1, w / ad, h / ad),
-    p = g.attributes.position,
-    t = g.attributes.uv;
-  for (let i = 0; i < p.count; i++) {
-    const b = q.b[0] + t.getX(i) * (q.b[1] - q.b[0]),
-      e = q.b[2] + t.getY(i) * (q.b[3] - q.b[2]);
-    p.setXYZ(i, lonToX(b), patchHeight(q, b, e) * HEIGHT_SCALE + 0.0003, latToZ(e));
-    t.setXY(i, (b - BOUNDS.w) / 20, (BOUNDS.n - e) / 7.3);
+function buildPatch(patch, heightImage, colorImage) {
+  const [width, height] = patch.size,
+    canvas = new OffscreenCanvas(width + 1, height + 1),
+    context = canvas.getContext('2d', { willReadFrequently: true });
+  context.drawImage(heightImage, 0, 0);
+  const pixels = context.getImageData(0, 0, width + 1, height + 1).data,
+    heights = new Float32Array((width + 1) * (height + 1));
+  for (let i = 0; i < heights.length; i++)
+    heights[i] = (pixels[i * 4] * 65536 + pixels[i * 4 + 1] * 256 + pixels[i * 4 + 2]) / 8 - 5000;
+  patch.heights = heights;
+  const step = isPhone ? 2 : 1,
+    geometry = new THREE.PlaneGeometry(1, 1, width / step, height / step),
+    position = geometry.attributes.position,
+    uv = geometry.attributes.uv;
+  for (let i = 0; i < position.count; i++) {
+    const lon = patch.bounds[0] + uv.getX(i) * (patch.bounds[1] - patch.bounds[0]),
+      lat = patch.bounds[2] + uv.getY(i) * (patch.bounds[3] - patch.bounds[2]);
+    position.setXYZ(i, lonToX(lon), patchHeight(patch, lon, lat) * HEIGHT_SCALE + 0.0003, latToZ(lat));
+    uv.setXY(i, (lon - BOUNDS.west) / 20, (BOUNDS.north - lat) / 7.3);
   }
-  g.computeBoundingSphere();
-  g.boundingSphere.radius += 0.2;
-  const m = mapMaterial.clone();
-  m.defines = { YAMA: 1 };
-  m.uniforms = {
+  geometry.computeBoundingSphere();
+  geometry.boundingSphere.radius += 0.2;
+  const material = mapMaterial.clone();
+  material.defines = { PATCH: 1 };
+  material.uniforms = {
     ...mapMaterial.uniforms,
-    uD: { value: createTexture(rb) },
-    uKut: {
+    uD: { value: createTexture(colorImage) },
+    uPatch: {
       value: new THREE.Vector4(
-        (q.b[0] - BOUNDS.w) / 20,
-        (BOUNDS.n - q.b[3]) / 7.3,
-        20 / (q.b[1] - q.b[0]),
-        7.3 / (q.b[3] - q.b[2]),
+        (patch.bounds[0] - BOUNDS.west) / 20,
+        (BOUNDS.north - patch.bounds[3]) / 7.3,
+        20 / (patch.bounds[1] - patch.bounds[0]),
+        7.3 / (patch.bounds[3] - patch.bounds[2]),
       ),
     },
   };
-  q.a = new THREE.Mesh(g, m);
-  q.a.renderOrder = 1;
-  q.m = m;
-  scene.add(q.a);
+  patch.mesh = new THREE.Mesh(geometry, material);
+  patch.mesh.renderOrder = 1;
+  patch.material = material;
+  scene.add(patch.mesh);
 }
 
-function refreshPatches(l) {
-  let n = 0;
-  for (const v of uniforms.uDel.value) v.set(9, 9, 9, 9);
-  for (const q of PATCHES)
-    if (q.H) {
-      const [a, b, c, d] = q.i;
-      uniforms.uDel.value[n++].set(
-        (q.b[0] + a * 0.008 - BOUNDS.w) / 20,
-        (BOUNDS.n - q.b[3] + d * 0.006) / 7.3,
-        (q.b[1] - b * 0.008 - BOUNDS.w) / 20,
-        (BOUNDS.n - q.b[2] - c * 0.006) / 7.3,
+function refreshPatches(changed) {
+  let count = 0;
+  for (const vector of uniforms.uHoles.value) vector.set(9, 9, 9, 9);
+  for (const patch of PATCHES)
+    if (patch.heights) {
+      const [westInner, eastInner, southInner, northInner] = patch.innerEdges;
+      uniforms.uHoles.value[count++].set(
+        (patch.bounds[0] + westInner * 0.008 - BOUNDS.west) / 20,
+        (BOUNDS.north - patch.bounds[3] + northInner * 0.006) / 7.3,
+        (patch.bounds[1] - eastInner * 0.008 - BOUNDS.west) / 20,
+        (BOUNDS.north - patch.bounds[2] - southInner * 0.006) / 7.3,
       );
     }
-  for (const [g, o] of settledGeometries) settleOnGround(g, o, l);
-  for (const f of patchListeners) f(l);
+  for (const [geometry, offset] of settledGeometries) settleOnGround(geometry, offset, changed);
+  for (const listener of patchListeners) listener(changed);
 }
 
 /* Neighbouring patches of a region load together. One region stays in memory on phones, three on desktops. */
-export function loadPatch(q) {
-  const k = q.g,
-    l = PATCHES.filter((o) => o.g === k),
-    i = groupOrder.indexOf(k);
-  if (i >= 0) {
-    groupOrder.splice(i, 1);
-    groupOrder.push(k);
+export function loadPatch(patch) {
+  const group = patch.group,
+    members = PATCHES.filter((other) => other.group === group),
+    index = groupOrder.indexOf(group);
+  if (index >= 0) {
+    groupOrder.splice(index, 1);
+    groupOrder.push(group);
   }
-  if (patchGroups[k]) return patchGroups[k];
-  return (patchGroups[k] = (async () => {
-    const v = await Promise.all(
-      l.map(async (o) => {
-        let [h, r] = await Promise.all([
-          loadFile(`terrain/${o.k}_height.png`, 'image/png', 0),
-          loadFile(`terrain/${o.k}_color.webp`, 'image/webp', 0),
+  if (patchGroups[group]) return patchGroups[group];
+  return (patchGroups[group] = (async () => {
+    const loaded = await Promise.all(
+      members.map(async (member) => {
+        let [heightImage, colorImage] = await Promise.all([
+          loadFile(`terrain/${member.id}_height.png`, 'image/png', 0),
+          loadFile(`terrain/${member.id}_color.webp`, 'image/webp', 0),
         ]);
         if (isPhone) {
-          const y = await createImageBitmap(r, {
-            resizeWidth: r.width >> 1,
-            resizeHeight: r.height >> 1,
+          const smaller = await createImageBitmap(colorImage, {
+            resizeWidth: colorImage.width >> 1,
+            resizeHeight: colorImage.height >> 1,
             resizeQuality: 'high',
           });
-          r.close();
-          r = y;
+          colorImage.close();
+          colorImage = smaller;
         }
-        return [o, h, r];
+        return [member, heightImage, colorImage];
       }),
     );
     while (groupOrder.length >= (isPhone ? 1 : 3)) {
-      const e = groupOrder.shift(),
-        el = PATCHES.filter((o) => o.g === e);
-      for (const o of el) {
-        scene.remove(o.a);
-        o.a.geometry.dispose();
-        const b = o.m.uniforms.uD.value;
-        b.image.close?.();
-        b.dispose();
-        o.m.dispose();
-        o.H = o.m = o.a = null;
+      const oldest = groupOrder.shift(),
+        removed = PATCHES.filter((other) => other.group === oldest);
+      for (const member of removed) {
+        scene.remove(member.mesh);
+        member.mesh.geometry.dispose();
+        const texture = member.material.uniforms.uD.value;
+        texture.image.close?.();
+        texture.dispose();
+        member.material.dispose();
+        member.heights = member.material = member.mesh = null;
       }
-      patchGroups[e] = null;
-      refreshPatches(el);
+      patchGroups[oldest] = null;
+      refreshPatches(removed);
     }
-    for (const o of v) buildPatch(...o);
-    groupOrder.push(k);
-    refreshPatches(l);
-    return q;
-  })().catch((e) => {
-    patchGroups[k] = null;
-    throw e;
+    for (const entry of loaded) buildPatch(...entry);
+    groupOrder.push(group);
+    refreshPatches(members);
+    return patch;
+  })().catch((error) => {
+    patchGroups[group] = null;
+    throw error;
   }));
 }

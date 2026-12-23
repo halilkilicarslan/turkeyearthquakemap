@@ -14,30 +14,30 @@ let lastSoundUpdate = 0;
 
 let lastShaking = 0;
 
-export function setSound(a) {
-  soundOn = a;
-  $('b-ses').setAttribute('aria-checked', a);
-  $('f-ses').setAttribute('aria-pressed', a);
-  $('f-ses').lastElementChild.textContent = a ? 'Ses açık' : 'Sesi aç';
-  if (a && !sound) {
-    const K = self.AudioContext || self.webkitAudioContext;
-    if (!K) return;
-    const c = new K(),
-      g = c.createGain();
-    g.gain.value = 0;
-    g.connect(c.destination);
-    sound = { c, g, m: createSound(c, g) };
+export function setSound(on) {
+  soundOn = on;
+  $('b-ses').setAttribute('aria-checked', on);
+  $('f-ses').setAttribute('aria-pressed', on);
+  $('f-ses').lastElementChild.textContent = on ? 'Ses açık' : 'Sesi aç';
+  if (on && !sound) {
+    const Context = self.AudioContext || self.webkitAudioContext;
+    if (!Context) return;
+    const context = new Context(),
+      gain = context.createGain();
+    gain.gain.value = 0;
+    gain.connect(context.destination);
+    sound = { context, gain, mixer: createSound(context, gain) };
   }
   if (!sound) return;
-  const c = sound.c;
-  if (a) {
-    c.resume();
+  const context = sound.context;
+  if (on) {
+    context.resume();
     loadNarration();
   }
-  sound.g.gain.setTargetAtTime(a ? 0.9 : 0, c.currentTime, 0.25);
-  if (!a)
+  sound.gain.gain.setTargetAtTime(on ? 0.9 : 0, context.currentTime, 0.25);
+  if (!on)
     setTimeout(() => {
-      if (!soundOn) c.suspend();
+      if (!soundOn) context.suspend();
     }, 1200);
 }
 
@@ -50,10 +50,10 @@ let narrationRequest = null;
 export const loadNarration = () =>
   narrationRequest ||
   (narrationRequest = fetch(NARRATION_URL)
-    .then((q) => q.arrayBuffer())
-    .then((q) => sound.c.decodeAudioData(q))
-    .then((b) => {
-      narrationBuffer = b;
+    .then((response) => response.arrayBuffer())
+    .then((data) => sound.context.decodeAudioData(data))
+    .then((buffer) => {
+      narrationBuffer = buffer;
     })
     .catch(() => {
       narrationRequest = null;
@@ -61,76 +61,79 @@ export const loadNarration = () =>
 
 function stopNarration() {
   if (!narrationPlaying) return;
-  const { n, g } = narrationPlaying,
-    t = sound.c.currentTime;
-  g.gain.setTargetAtTime(0, t, 0.04);
-  n.stop(t + 0.25);
+  const { source, gain } = narrationPlaying,
+    now = sound.context.currentTime;
+  gain.gain.setTargetAtTime(0, now, 0.04);
+  source.stop(now + 0.25);
   narrationPlaying = null;
 }
 
 function updateNarration() {
   if (!sound || !narrationBuffer) return 0;
-  const i =
+  const index =
     soundOn && state.mode === 'film' && !(state.paused && filmTime < FILM_LENGTH) && !filmFreeLook
       ? NARRATION_CUES.findIndex(
-          (a) => filmTime >= a[0] && filmTime < a[0] + a[2] + (a === NARRATION_CUES[NARRATION_CUES.length - 1] ? 9 : 0),
+          (cue) =>
+            filmTime >= cue[0] &&
+            filmTime < cue[0] + cue[2] + (cue === NARRATION_CUES[NARRATION_CUES.length - 1] ? 9 : 0),
         )
       : -1;
-  if (i < 0) {
+  if (index < 0) {
     stopNarration();
     return 0;
   }
-  const a = NARRATION_CUES[i],
-    c = sound.c,
-    k = narrationPlaying && narrationPlaying.i === i ? c.currentTime - narrationPlaying.t : 0;
+  const cue = NARRATION_CUES[index],
+    context = sound.context,
+    elapsed =
+      narrationPlaying && narrationPlaying.index === index ? context.currentTime - narrationPlaying.startedAt : 0;
   if (
     narrationPlaying &&
-    narrationPlaying.i === i &&
-    (filmTime >= FILM_LENGTH || Math.abs(k - (filmTime - a[0])) < 0.7)
+    narrationPlaying.index === index &&
+    (filmTime >= FILM_LENGTH || Math.abs(elapsed - (filmTime - cue[0])) < 0.7)
   )
-    return k < a[2] ? 1 : 0;
+    return elapsed < cue[2] ? 1 : 0;
   if (filmTime >= FILM_LENGTH) return 0;
   stopNarration();
-  const o = filmTime - a[0];
-  if (a[2] - o < 0.3) return 0;
-  const n = c.createBufferSource(),
-    g = c.createGain();
-  n.buffer = narrationBuffer;
-  g.gain.setValueAtTime(0, c.currentTime);
-  g.gain.linearRampToValueAtTime(1, c.currentTime + (o > 0.2 ? 0.12 : 0.02));
-  n.connect(g).connect(sound.g);
-  n.start(0, a[1] + o, a[2] - o);
-  narrationPlaying = { i, t: c.currentTime - o, n, g };
+  const offset = filmTime - cue[0];
+  if (cue[2] - offset < 0.3) return 0;
+  const source = context.createBufferSource(),
+    gain = context.createGain();
+  source.buffer = narrationBuffer;
+  gain.gain.setValueAtTime(0, context.currentTime);
+  gain.gain.linearRampToValueAtTime(1, context.currentTime + (offset > 0.2 ? 0.12 : 0.02));
+  source.connect(gain).connect(sound.gain);
+  source.start(0, cue[1] + offset, cue[2] - offset);
+  narrationPlaying = { index, startedAt: context.currentTime - offset, source, gain };
   return 1;
 }
 
 document.addEventListener('visibilitychange', () => {
-  if (sound && soundOn) document.hidden ? sound.c.suspend() : sound.c.resume();
+  if (sound && soundOn) document.hidden ? sound.context.suspend() : sound.context.resume();
 });
 
-export function updateSound(g, y, sus) {
+export function updateSound(shaking, rupturing, quiet) {
   if (!sound || !soundOn) {
-    lastShaking = g;
+    lastShaking = shaking;
     return;
   }
-  g = state.paused || state.scrubbing ? 0 : clamp(g);
-  if (g > 0.04 && lastShaking <= 0.012 && !sus) sound.m.vur(clamp(0.45 + g));
-  lastShaking = g;
-  const n = performance.now();
-  if (n - lastSoundUpdate < 45) return;
-  lastSoundUpdate = n;
-  const k = updateNarration();
-  sound.m.durum({
-    sars: g * (1 - 0.45 * k),
-    yir: y && !state.paused ? 1 - 0.6 * k : 0,
-    sus: sus && !state.paused ? 1 : 0,
-    ac: (state.mode === 'film' && filmTime >= FILM_LENGTH ? 0.5 : 1) * (1 - 0.55 * k),
+  shaking = state.paused || state.scrubbing ? 0 : clamp(shaking);
+  if (shaking > 0.04 && lastShaking <= 0.012 && !quiet) sound.mixer.hit(clamp(0.45 + shaking));
+  lastShaking = shaking;
+  const now = performance.now();
+  if (now - lastSoundUpdate < 45) return;
+  lastSoundUpdate = now;
+  const narrating = updateNarration();
+  sound.mixer.update({
+    shaking: shaking * (1 - 0.45 * narrating),
+    rupturing: rupturing && !state.paused ? 1 - 0.6 * narrating : 0,
+    quiet: quiet && !state.paused ? 1 : 0,
+    volume: (state.mode === 'film' && filmTime >= FILM_LENGTH ? 0.5 : 1) * (1 - 0.55 * narrating),
   });
 }
 
 export const narrationInfo = () => ({
-  cue: narrationPlaying?.i,
+  cue: narrationPlaying?.index,
   duration: narrationBuffer?.duration,
   soundOn,
-  context: sound?.c.state,
+  context: sound?.context.state,
 });

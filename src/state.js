@@ -27,7 +27,7 @@ export const state = {
   shakeOn: !reducedMotion,
   closeup: null,
   closeupQuake: '1999a',
-  closeupGround: 'kaya',
+  closeupGround: 'rock',
   closeupSpeed: 1,
   scrubbing: false,
   detailsOpen: false,

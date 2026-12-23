@@ -26,7 +26,7 @@ export function showDepth() {
   setPlayButton(state.playing ? 'Durdur' : 'Oynat');
 }
 
-export const setCatalogYear = (y) => {
-  uniforms.uYil.value = y;
-  $('yil').value = y;
+export const setCatalogYear = (year) => {
+  uniforms.uYear.value = year;
+  $('yil').value = year;
 };

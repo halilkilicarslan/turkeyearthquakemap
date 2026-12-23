@@ -16,7 +16,7 @@
 
 ## Bilinen veri sınırları
 
-- **Tehlike değerleri** EFEHR servisinden alınan ham ESHM20 ızgarasıdır (`data/eshm20_pga_475.csv`): kaya zemin (vs30 800 m/s), ortalama değer, yılda 0,002103 aşılma olasılığı. Izgara aralığı 0,1 derecedir, daha küçük ayrıntı ara değerdir. `g` alanı sınır içindeki ortalama, `x` en yüksek değerdir. Mühendislik hesabında kullanılamaz, resmî değer AFAD'ın Türkiye Deprem Tehlike Haritası'ndadır.
+- **Tehlike değerleri** EFEHR servisinden alınan ham ESHM20 ızgarasıdır (`data/eshm20_pga_475.csv`): kaya zemin (vs30 800 m/s), ortalama değer, yılda 0,002103 aşılma olasılığı. Izgara aralığı 0,1 derecedir, daha küçük ayrıntı ara değerdir. `hazard` alanı sınır içindeki ortalama, `highestHazard` en yüksek değerdir. Mühendislik hesabında kullanılamaz, resmî değer AFAD'ın Türkiye Deprem Tehlike Haritası'ndadır.
 - **1939'un il dağılımı** 32.741 kişilik bir dökümdendir, resmî toplam 32.968'dir.
 - Tehlike katmanı dışındaki verileri üreten betikler henüz repoda değil.
 

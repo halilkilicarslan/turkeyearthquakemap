@@ -10,12 +10,12 @@ export const OVERVIEW_STEP = 0.92;
 
 export const OVERVIEW_END = EARTHQUAKES.length * OVERVIEW_STEP + 1.2;
 
-export function showOverview(oynat = true, s) {
+export function showOverview(animate = true, duration) {
   resetView();
   state.mode = 'overview';
-  state.overviewTime = oynat && !reducedMotion ? -0.6 : OVERVIEW_END;
-  state.playing = oynat && !reducedMotion;
+  state.overviewTime = animate && !reducedMotion ? -0.6 : OVERVIEW_END;
+  state.playing = animate && !reducedMotion;
   setBreadcrumb();
-  flyHome(s);
+  flyHome(duration);
   setPlayButton(state.playing ? 'Durdur' : 'Sırayla izle');
 }

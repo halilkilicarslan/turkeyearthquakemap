@@ -26,17 +26,17 @@ export const filmQuakes = [
   ['1999a', 74.7, 4.2],
   ['2023a', 104, 6.5],
   ['2023b', 114.6, 2.8],
-].map(([k, t, s]) => {
-  const i = EARTHQUAKES.findIndex((d) => d.k === k),
-    d = EARTHQUAKES[i];
-  return { i, d, t, h: Math.max(...d.g.map((g) => g.son)) / s };
+].map(([id, start, duration]) => {
+  const index = EARTHQUAKES.findIndex((quake) => quake.id === id),
+    quake = EARTHQUAKES[index];
+  return { index, quake, time: start, speed: Math.max(...quake.ruptures.map((rupture) => rupture.end)) / duration };
 });
 
 const lossScenes = [
   ['1939', 31.8, 43.2],
   ['1999a', 82, 94.8],
   ['2023b', 119.8, 134],
-].map(([k, a, b]) => ({ i: EARTHQUAKES.findIndex((d) => d.k === k), a, b }));
+].map(([id, start, end]) => ({ index: EARTHQUAKES.findIndex((quake) => quake.id === id), start, end }));
 
 export let filmTime = 0;
 
@@ -48,179 +48,188 @@ export let filmFreeLook = false;
 
 let filmReturn = null;
 
-const marmaraFault = [...Array(faults.length).keys()].reduce((a, i) => {
-  const p = faults[i].p,
-    s =
-      p.some((q) => q[0] > 28 && q[0] < 28.2 && q[1] > 40.7 && q[1] < 40.9) &&
-      /sağ/.test(faults[i].t || '') &&
-      faults[i].v > 15 &&
-      p[p.length - 1][0] > 29;
-  return s ? i : a;
+const marmaraFault = [...Array(faults.length).keys()].reduce((found, i) => {
+  const line = faults[i].path,
+    isMarmara =
+      line.some((point) => point[0] > 28 && point[0] < 28.2 && point[1] > 40.7 && point[1] < 40.9) &&
+      /sağ/.test(faults[i].type || '') &&
+      faults[i].slipRate > 15 &&
+      line[line.length - 1][0] > 29;
+  return isMarmara ? i : found;
 }, -1);
 
 /* Tangents of a smooth curve that does not overshoot its keys */
-const cameraTangents = CAMERA_KEYS.map((k, i) =>
-  k.map((v, c) => {
-    const a = CAMERA_KEYS[i - 1],
-      b = CAMERA_KEYS[i + 1];
-    if (!c || !a || !b || b[0] - k[0] < 0.1 || k[0] - a[0] < 0.1) return 0;
-    const f = c === 3 ? Math.log : (x) => x,
-      p = (f(v) - f(a[c])) / (k[0] - a[0]),
-      q = (f(b[c]) - f(v)) / (b[0] - k[0]);
-    return p * q <= 0 ? 0 : Math.sign(p) * Math.min(Math.abs(p + q) / 2, 2 * Math.abs(p), 2 * Math.abs(q));
+const cameraTangents = CAMERA_KEYS.map((key, index) =>
+  key.map((value, column) => {
+    const before = CAMERA_KEYS[index - 1],
+      after = CAMERA_KEYS[index + 1];
+    if (!column || !before || !after || after[0] - key[0] < 0.1 || key[0] - before[0] < 0.1) return 0;
+    const scaled = column === 3 ? Math.log : (x) => x,
+      slopeIn = (scaled(value) - scaled(before[column])) / (key[0] - before[0]),
+      slopeOut = (scaled(after[column]) - scaled(value)) / (after[0] - key[0]);
+    return slopeIn * slopeOut <= 0
+      ? 0
+      : Math.sign(slopeIn) * Math.min(Math.abs(slopeIn + slopeOut) / 2, 2 * Math.abs(slopeIn), 2 * Math.abs(slopeOut));
   }),
 );
 
-function filmPose(t, P, H) {
-  let i = 0;
-  while (i < CAMERA_KEYS.length - 2 && t >= CAMERA_KEYS[i + 1][0]) i++;
-  const a = CAMERA_KEYS[i],
-    b = CAMERA_KEYS[i + 1],
-    g = b[0] - a[0],
-    x = clamp((t - a[0]) / g),
+function filmPose(time, position, target) {
+  let index = 0;
+  while (index < CAMERA_KEYS.length - 2 && time >= CAMERA_KEYS[index + 1][0]) index++;
+  const from = CAMERA_KEYS[index],
+    to = CAMERA_KEYS[index + 1],
+    span = to[0] - from[0],
+    x = clamp((time - from[0]) / span),
     x2 = x * x,
     x3 = x2 * x,
-    o = [1, 2, 3, 4, 5].map((c) => {
-      const f = c === 3 ? Math.log : (v) => v;
+    pose = [1, 2, 3, 4, 5].map((column) => {
+      const scaled = column === 3 ? Math.log : (v) => v;
       return (
-        (2 * x3 - 3 * x2 + 1) * f(a[c]) +
-        (x3 - 2 * x2 + x) * g * cameraTangents[i][c] +
-        (3 * x2 - 2 * x3) * f(b[c]) +
-        (x3 - x2) * g * cameraTangents[i + 1][c]
+        (2 * x3 - 3 * x2 + 1) * scaled(from[column]) +
+        (x3 - 2 * x2 + x) * span * cameraTangents[index][column] +
+        (3 * x2 - 2 * x3) * scaled(to[column]) +
+        (x3 - x2) * span * cameraTangents[index + 1][column]
       );
     });
-  const d = Math.exp(o[2]),
-    r = d * Math.max(1, 1.4 / camera.aspect);
-  H.set(lonToX(o[0]), groundY(o[0], o[1]) * 0.6 * clamp((3 - d) / 1.6), latToZ(o[1]));
-  P.set(Math.sin(o[4]) * Math.sin(o[3]), Math.cos(o[3]), Math.cos(o[4]) * Math.sin(o[3]))
-    .multiplyScalar(r)
-    .add(H);
-  if (state.width < 700) H.z += r * 0.07;
-  else if (d < 2) H.z += r * 0.03;
+  const distance = Math.exp(pose[2]),
+    radius = distance * Math.max(1, 1.4 / camera.aspect);
+  target.set(lonToX(pose[0]), groundY(pose[0], pose[1]) * 0.6 * clamp((3 - distance) / 1.6), latToZ(pose[1]));
+  position
+    .set(Math.sin(pose[4]) * Math.sin(pose[3]), Math.cos(pose[3]), Math.cos(pose[4]) * Math.sin(pose[3]))
+    .multiplyScalar(radius)
+    .add(target);
+  if (state.width < 700) target.z += radius * 0.07;
+  else if (distance < 2) target.z += radius * 0.03;
 }
 
 const filmPosition = new THREE.Vector3();
 
 const filmTarget = new THREE.Vector3();
 
-export function updateFilm(s) {
-  if (!state.paused && !state.scrubbing) filmTime = Math.min(FILM_LENGTH, filmTime + s);
-  let t = filmTime;
+export function updateFilm(delta) {
+  if (!state.paused && !state.scrubbing) filmTime = Math.min(FILM_LENGTH, filmTime + delta);
+  let time = filmTime;
   if (reducedMotion) {
-    let i = 0;
-    while (i < CHAPTERS.length - 1 && filmTime >= CHAPTERS[i + 1]) i++;
-    t = STILL_TIMES[i];
+    let chapter = 0;
+    while (chapter < CHAPTERS.length - 1 && filmTime >= CHAPTERS[chapter + 1]) chapter++;
+    time = STILL_TIMES[chapter];
   }
   /* current earthquake */
-  let n = -1;
-  filmQuakes.forEach((q, i) => {
-    if (t >= q.t) n = i;
+  let current = -1;
+  filmQuakes.forEach((entry, i) => {
+    if (time >= entry.time) current = i;
   });
-  if (t >= 95.9 && t < 104) n = -1;
-  if (n !== filmQuake) {
-    filmQuake = n;
-    const d = state.paused;
+  if (time >= 95.9 && time < 104) current = -1;
+  if (current !== filmQuake) {
+    filmQuake = current;
+    const wasPaused = state.paused;
     state.quake = null;
     uniforms.uT.value = -1;
-    for (const q of EARTHQUAKES) {
-      q.toz.visible = false;
-      for (const g of q.g) g.uni.uSec.value = 0;
+    for (const quake of EARTHQUAKES) {
+      quake.dust.visible = false;
+      for (const rupture of quake.ruptures) rupture.uniforms.uSelected.value = 0;
     }
-    if (n >= 0) {
-      const q = filmQuakes[n];
-      startQuake(q.d.g, q.d.mw, q.h);
-      state.quake.g0 = state.quake.g * (state.quake.son < 45 && n < 6 ? 0.42 : 1);
-      q.d.toz.visible = true;
+    if (current >= 0) {
+      const entry = filmQuakes[current];
+      startQuake(entry.quake.ruptures, entry.quake.magnitude, entry.speed);
+      state.quake.baseStrength = state.quake.strength * (state.quake.ruptureEnd < 45 && current < 6 ? 0.42 : 1);
+      entry.quake.dust.visible = true;
     }
-    state.paused = d;
+    state.paused = wasPaused;
   }
-  for (const q of EARTHQUAKES) {
-    const f = filmQuakes.find((o) => o.d === q);
-    for (const g of q.g)
-      g.uni.uE.value = f
-        ? t < f.t
+  for (const quake of EARTHQUAKES) {
+    const entry = filmQuakes.find((candidate) => candidate.quake === quake);
+    for (const rupture of quake.ruptures)
+      rupture.uniforms.uE.value = entry
+        ? time < entry.time
           ? -1
-          : (t - f.t) * f.h > g.son + 60
+          : (time - entry.time) * entry.speed > rupture.end + 60
             ? 1e6
-            : (t - f.t) * f.h
-        : t > 95.9 && q.y < 2023
+            : (time - entry.time) * entry.speed
+        : time > 95.9 && quake.year < 2023
           ? 1e6
           : -1;
   }
   if (state.quake) {
-    const q = filmQuakes[n],
-      so = n < filmQuakes.length - 1 ? filmQuakes[n + 1].t : 1e9;
-    state.quake.t = Math.min(state.quake.top, (t - q.t) * q.h);
-    state.quake.g =
-      state.quake.g0 * clamp((so - t) / 0.5) * clamp((n === 6 ? 82 : n === 0 ? 32 : n === 8 ? 120 : 1e9) - t);
-    q.d.toz.material.uniforms.uE.value = state.quake.t;
+    const entry = filmQuakes[current],
+      nextStart = current < filmQuakes.length - 1 ? filmQuakes[current + 1].time : 1e9;
+    state.quake.time = Math.min(state.quake.end, (time - entry.time) * entry.speed);
+    state.quake.strength =
+      state.quake.baseStrength *
+      clamp((nextStart - time) / 0.5) *
+      clamp((current === 6 ? 82 : current === 0 ? 32 : current === 8 ? 120 : 1e9) - time);
+    entry.quake.dust.material.uniforms.uE.value = state.quake.time;
   }
   /* losses */
   state.lossProgress = 0;
-  for (const k of lossScenes) {
-    const d = EARTHQUAKES[k.i],
-      m = d.isik.material.uniforms,
-      a = t >= k.a && t <= k.b + 0.8;
-    d.isik.visible = a;
-    if (a) {
-      state.selected = k.i;
-      state.lossProgress = clamp((t - k.a) / 4);
-      m.uL.value = state.lossProgress;
-      m.uK.value = clamp((k.b + 0.8 - t) / 0.8);
+  for (const lossScene of lossScenes) {
+    const quake = EARTHQUAKES[lossScene.index],
+      lightUniforms = quake.lights.material.uniforms,
+      visible = time >= lossScene.start && time <= lossScene.end + 0.8;
+    quake.lights.visible = visible;
+    if (visible) {
+      state.selected = lossScene.index;
+      state.lossProgress = clamp((time - lossScene.start) / 4);
+      lightUniforms.uL.value = state.lossProgress;
+      lightUniforms.uK.value = clamp((lossScene.end + 0.8 - time) / 0.8);
     }
   }
-  faultUniforms.uF.value = t > 141 ? marmaraFault : -1;
+  faultUniforms.uF.value = time > 141 ? marmaraFault : -1;
   /* captions */
-  let c = CAPTIONS.findIndex((q) => filmTime >= q[0] && filmTime < q[1]);
-  if (filmTime >= FILM_LENGTH) c = CAPTIONS.length - 1;
-  const y = $('fyaz');
-  if (c !== captionIndex) {
-    captionIndex = c;
-    if (c >= 0) {
-      $('fh').textContent = CAPTIONS[c][2] === '*' ? '' : CAPTIONS[c][2];
-      $('fm').textContent = CAPTIONS[c][3];
-      $('fn').textContent = CAPTIONS[c][4] || '';
-      $('fyaz').setAttribute('aria-live', CAPTIONS[c][2] === '*' ? 'off' : 'polite');
+  let index = CAPTIONS.findIndex((caption) => filmTime >= caption[0] && filmTime < caption[1]);
+  if (filmTime >= FILM_LENGTH) index = CAPTIONS.length - 1;
+  const captionBox = $('fyaz');
+  if (index !== captionIndex) {
+    captionIndex = index;
+    if (index >= 0) {
+      $('fh').textContent = CAPTIONS[index][2] === '*' ? '' : CAPTIONS[index][2];
+      $('fm').textContent = CAPTIONS[index][3];
+      $('fn').textContent = CAPTIONS[index][4] || '';
+      $('fyaz').setAttribute('aria-live', CAPTIONS[index][2] === '*' ? 'off' : 'polite');
     }
   }
-  if (c >= 0) {
-    const q = CAPTIONS[c];
-    y.style.opacity = reducedMotion
+  if (index >= 0) {
+    const caption = CAPTIONS[index];
+    captionBox.style.opacity = reducedMotion
       ? 1
       : Math.min(
-          q[2] && CAPTIONS[c - 1]?.[1] === q[0] ? 1 : clamp((filmTime - q[0]) / 0.5),
-          filmTime >= FILM_LENGTH ? 1 : q[2] && CAPTIONS[c + 1]?.[0] === q[1] ? 1 : clamp((q[1] - filmTime) / 0.4),
+          caption[2] && CAPTIONS[index - 1]?.[1] === caption[0] ? 1 : clamp((filmTime - caption[0]) / 0.5),
+          filmTime >= FILM_LENGTH
+            ? 1
+            : caption[2] && CAPTIONS[index + 1]?.[0] === caption[1]
+              ? 1
+              : clamp((caption[1] - filmTime) / 0.4),
         );
-    if (q[2] === '*')
+    if (caption[2] === '*')
       $('fh').textContent = formatNumber(
-        Math.round(EARTHQUAKES[state.selected].k_.o * smoothstep(clamp(state.lossProgress))),
+        Math.round(EARTHQUAKES[state.selected].losses.deaths * smoothstep(clamp(state.lossProgress))),
       );
-  } else y.style.opacity = 0;
-  const k = $('fkara'),
-    ka =
+  } else captionBox.style.opacity = 0;
+  const blackout = $('fkara'),
+    blackoutOpacity =
       filmTime > 94 && filmTime < 102
         ? clamp((filmTime - 95) / 0.8) * clamp((99.9 - filmTime) / 1)
         : clamp(1 - filmTime / 1.4) * (filmTime < 1.4 ? 1 : 0);
-  k.style.opacity = ka;
+  blackout.style.opacity = blackoutOpacity;
   if (filmTime > 90) {
-    k.firstElementChild.textContent = '6 Şubat 2023';
-    k.lastElementChild.textContent = '04.17';
-  } else if (filmTime > 0) k.firstElementChild.textContent = k.lastElementChild.textContent = '';
-  for (const e of k.children)
-    e.style.opacity = filmTime > 90 ? clamp((filmTime - 95.9) / 0.6) * clamp((99.2 - filmTime) / 0.5) : 1;
+    blackout.firstElementChild.textContent = '6 Şubat 2023';
+    blackout.lastElementChild.textContent = '04.17';
+  } else if (filmTime > 0) blackout.firstElementChild.textContent = blackout.lastElementChild.textContent = '';
+  for (const line of blackout.children)
+    line.style.opacity = filmTime > 90 ? clamp((filmTime - 95.9) / 0.6) * clamp((99.2 - filmTime) / 0.5) : 1;
   if (isPhone && filmTime > 95.9 && filmTime < 106) loadPatch(patchAt(36.95, 37.4)).catch(() => {});
-  const i = $('f-sur');
-  if (document.activeElement !== i || !state.paused) i.value = filmTime;
-  i.style.setProperty('--f', (filmTime / FILM_LENGTH) * 100 + '%');
+  const slider = $('f-sur');
+  if (document.activeElement !== slider || !state.paused) slider.value = filmTime;
+  slider.style.setProperty('--f', (filmTime / FILM_LENGTH) * 100 + '%');
   /* camera */
   if (!filmFreeLook) {
-    filmPose(t, filmPosition, filmTarget);
+    filmPose(time, filmPosition, filmTarget);
     if (filmReturn) {
-      filmReturn.k = Math.min(1, filmReturn.k + s / 1.3);
-      const e = 1 - easeInOut(filmReturn.k);
-      filmPosition.addScaledVector(filmReturn.p, e);
-      filmTarget.addScaledVector(filmReturn.h, e);
-      if (filmReturn.k >= 1) filmReturn = null;
+      filmReturn.progress = Math.min(1, filmReturn.progress + delta / 1.3);
+      const remaining = 1 - easeInOut(filmReturn.progress);
+      filmPosition.addScaledVector(filmReturn.position, remaining);
+      filmTarget.addScaledVector(filmReturn.target, remaining);
+      if (filmReturn.progress >= 1) filmReturn = null;
     }
     camera.position.copy(filmPosition);
     controls.target.copy(filmTarget);
@@ -229,29 +238,29 @@ export function updateFilm(s) {
   if (filmTime >= FILM_LENGTH && !state.paused && $('son').hidden) showEndCard();
 }
 
-export function pauseFilm(d = !state.paused) {
+export function pauseFilm(pause = !state.paused) {
   if (state.mode !== 'film') return;
-  if (!d && filmTime >= FILM_LENGTH) filmTime = 0;
-  if (!d && filmFreeLook) {
+  if (!pause && filmTime >= FILM_LENGTH) filmTime = 0;
+  if (!pause && filmFreeLook) {
     filmPose(filmTime, filmPosition, filmTarget);
     filmReturn = {
-      k: reducedMotion ? 1 : 0,
-      p: camera.position.clone().sub(filmPosition),
-      h: controls.target.clone().sub(filmTarget),
+      progress: reducedMotion ? 1 : 0,
+      position: camera.position.clone().sub(filmPosition),
+      target: controls.target.clone().sub(filmTarget),
     };
     filmFreeLook = false;
     controls.enabled = false;
   }
-  state.paused = d;
-  const o = $('f-oyn'),
-    y = d ? 'Sürdür' : 'Duraklat';
-  o.title = y;
-  o.setAttribute('aria-label', y);
-  o.querySelector('path').setAttribute('d', d ? 'M8 5.2v13.6L19 12z' : 'M8 5.5v13M16 5.5v13');
+  state.paused = pause;
+  const button = $('f-oyn'),
+    label = pause ? 'Sürdür' : 'Duraklat';
+  button.title = label;
+  button.setAttribute('aria-label', label);
+  button.querySelector('path').setAttribute('d', pause ? 'M8 5.2v13.6L19 12z' : 'M8 5.5v13M16 5.5v13');
 }
 
-export function seekFilm(t) {
-  filmTime = clamp(t, 0, FILM_LENGTH);
+export function seekFilm(time) {
+  filmTime = clamp(time, 0, FILM_LENGTH);
   filmFreeLook = false;
   filmReturn = null;
   controls.enabled = false;
@@ -265,13 +274,13 @@ export function closeFilm() {
   filmFreeLook = false;
   filmReturn = null;
   filmQuake = -1;
-  for (const d of EARTHQUAKES) for (const g of d.g) g.uni.uSec.value = 0;
+  for (const quake of EARTHQUAKES) for (const rupture of quake.ruptures) rupture.uniforms.uSelected.value = 0;
 }
 
 let filmRun = 0;
 
 export async function startFilm() {
-  const no = ++filmRun;
+  const run = ++filmRun;
   resetView();
   state.mode = 'film';
   state.playing = false;
@@ -288,23 +297,26 @@ export async function startFilm() {
   pauseFilm(false);
   state.paused = true;
   updateFilm(0);
-  const k = $('fkara');
-  k.style.opacity = 1;
-  k.lastElementChild.style.opacity = 1;
-  k.lastElementChild.textContent = 'Film hazırlanıyor';
+  const blackout = $('fkara');
+  blackout.style.opacity = 1;
+  blackout.lastElementChild.style.opacity = 1;
+  blackout.lastElementChild.textContent = 'Film hazırlanıyor';
   $('f-oyn').focus({ preventScroll: true });
-  const yuk = (async () => {
-    for (const c of isPhone
+  const terrainReady = (async () => {
+    for (const point of isPhone
       ? [[29.95, 40.71]]
       : [
           [29.95, 40.71],
           [36.95, 37.4],
         ])
-      await loadPatch(patchAt(...c));
+      await loadPatch(patchAt(...point));
   })().catch(() => {});
-  await Promise.race([Promise.all([yuk, soundOn ? loadNarration() : 0]), new Promise((q) => setTimeout(q, 9000))]);
-  if (state.mode !== 'film' || no !== filmRun) return;
-  k.lastElementChild.textContent = '';
+  await Promise.race([
+    Promise.all([terrainReady, soundOn ? loadNarration() : 0]),
+    new Promise((resolve) => setTimeout(resolve, 9000)),
+  ]);
+  if (state.mode !== 'film' || run !== filmRun) return;
+  blackout.lastElementChild.textContent = '';
   state.paused = false;
 }
 
@@ -327,9 +339,9 @@ export function bindFilmControls() {
     $('sonb').focus({ preventScroll: true });
   };
   $('son-ev').onclick = () => {
-    const f = state.mode === 'film';
+    const wasFilm = state.mode === 'film';
     $('son').hidden = true;
-    if (f) crossfade(() => showOverview(false));
+    if (wasFilm) crossfade(() => showOverview(false));
   };
   $('f-cik').onclick = () => crossfade(() => showOverview(false));
   $('f-oyn').onclick = () => pauseFilm();
@@ -337,10 +349,10 @@ export function bindFilmControls() {
     setSound(!soundOn);
     state.soundDeclined = !soundOn;
   };
-  $('f-sur').oninput = (e) => seekFilm(+e.target.value);
-  const el = (e) => {
-    if (state.mode !== 'film' || e.target !== $('sahne')) return;
-    if (e.type === 'pointerdown') state.filmJustPaused = !state.paused;
+  $('f-sur').oninput = (event) => seekFilm(+event.target.value);
+  const takeCamera = (event) => {
+    if (state.mode !== 'film' || event.target !== $('sahne')) return;
+    if (event.type === 'pointerdown') state.filmJustPaused = !state.paused;
     if (!state.paused) pauseFilm(true);
     if (!filmFreeLook) {
       filmFreeLook = true;
@@ -348,6 +360,6 @@ export function bindFilmControls() {
       controls.enabled = true;
     }
   };
-  addEventListener('pointerdown', el, true);
-  addEventListener('wheel', el, { capture: true, passive: true });
+  addEventListener('pointerdown', takeCamera, true);
+  addEventListener('wheel', takeCamera, { capture: true, passive: true });
 }

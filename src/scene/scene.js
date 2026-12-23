@@ -37,32 +37,32 @@ export const uniforms = {
   uG: { value: 0 },
   uU: { value: 0 },
   uW: { value: 0.03 },
-  uYil: { value: 9999 },
+  uYear: { value: 9999 },
   uZ: { value: 0 },
-  uHaz: { value: 0 },
-  uYak: { value: 0 },
+  uHazard: { value: 0 },
+  uCloseness: { value: 0 },
   uB: { value: 600 },
-  uAc: { value: 0 },
+  uFade: { value: 0 },
   uBy: { value: 1 },
-  uDel: { value: Array.from({ length: 8 }, () => new THREE.Vector4(9, 9, 9, 9)) },
+  uHoles: { value: Array.from({ length: 8 }, () => new THREE.Vector4(9, 9, 9, 9)) },
 };
 
-export const floatAttribute = (a, k) => new THREE.Float32BufferAttribute(a, k);
+export const floatAttribute = (values, itemSize) => new THREE.Float32BufferAttribute(values, itemSize);
 
 export const WAVE_GLSL = `uniform float uT,uG;uniform int uN;uniform vec3 uS[${MAX_SOURCES}];
-float dalga(vec2 p){ if(uT<0.||uG<=0.) return 0.; float s=0.;
+float wave(vec2 p){ if(uT<0.||uG<=0.) return 0.; float s=0.;
  for(int i=0;i<${MAX_SOURCES};i++){ if(i>=uN) break; float d=length(p-uS[i].xy)*100., t=uT-uS[i].z;
   float a=(t-d/3.5)/5., b=(t-d/6.)/4.; float z=1./sqrt(1.+d/80.);
   s+=z*(exp(-a*a)*sin(a*3.6+1.2)+.3*exp(-b*b)*sin(b*4.)); }
  return s*uG/sqrt(float(max(uN,1))); }`;
 
-export const createTexture = (b) => {
-  const t = new THREE.Texture(b);
-  t.flipY = false;
-  t.anisotropy = 8;
-  t.minFilter = THREE.LinearMipmapLinearFilter;
-  t.needsUpdate = true;
-  return t;
+export const createTexture = (image) => {
+  const texture = new THREE.Texture(image);
+  texture.flipY = false;
+  texture.anisotropy = 8;
+  texture.minFilter = THREE.LinearMipmapLinearFilter;
+  texture.needsUpdate = true;
+  return texture;
 };
 
 export const NOISE_GLSL = `float hs1(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}

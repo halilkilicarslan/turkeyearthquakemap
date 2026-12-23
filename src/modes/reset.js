@@ -8,7 +8,7 @@ import { stationMarker } from '../scene/station-marker.js';
 import { closeFilm } from '../film/film.js';
 
 export function resetView() {
-  if (state.mode === 'closeup' && state.closeup) state.closeup.kapat();
+  if (state.mode === 'closeup' && state.closeup) state.closeup.close();
   if (document.body.classList.contains('film')) closeFilm();
   controls.enabled = true;
   state.paused = false;
@@ -19,18 +19,18 @@ export function resetView() {
   $('b-yakin').setAttribute('aria-pressed', 'false');
   $('kart').classList.remove('fu');
   $('in').style.visibility = '';
-  for (const d of EARTHQUAKES) d.toz.visible = false;
+  for (const quake of EARTHQUAKES) quake.dust.visible = false;
   state.quake = null;
   state.lossProgress = 0;
   state.aftershockDay = 0;
   state.waited = 0;
   uniforms.uT.value = -1;
   if (state.customRuptures) {
-    for (const g of state.customRuptures) {
-      scene.remove(g.gr);
-      g.gr.children.forEach((c) => {
-        c.geometry.dispose();
-        c.material.dispose();
+    for (const rupture of state.customRuptures) {
+      scene.remove(rupture.group);
+      rupture.group.children.forEach((mesh) => {
+        mesh.geometry.dispose();
+        mesh.material.dispose();
       });
     }
     state.customRuptures = null;
@@ -42,19 +42,19 @@ export function resetView() {
   state.place = null;
   outlinePlace(null);
   state.depthTarget = 0;
-  for (const d of EARTHQUAKES) {
-    for (const g of d.g) {
-      g.uni.uE.value = 1e6;
-      g.uni.uSec.value = 0;
+  for (const quake of EARTHQUAKES) {
+    for (const rupture of quake.ruptures) {
+      rupture.uniforms.uE.value = 1e6;
+      rupture.uniforms.uSelected.value = 0;
     }
-    if (d.isik) {
-      d.isik.visible = false;
-      d.isik.material.uniforms.uL.value = 0;
-      d.isik.material.uniforms.uK.value = 1;
+    if (quake.lights) {
+      quake.lights.visible = false;
+      quake.lights.material.uniforms.uL.value = 0;
+      quake.lights.material.uniforms.uK.value = 1;
     }
-    if (d.art) d.art.visible = false;
+    if (quake.aftershocks) quake.aftershocks.visible = false;
   }
-  for (const b of $('yillar').children) b.setAttribute('aria-current', 'false');
+  for (const button of $('yillar').children) button.setAttribute('aria-current', 'false');
   $('b-derin').setAttribute('aria-pressed', 'false');
   $('b-tetik').setAttribute('aria-pressed', 'false');
   $('b-arazi').setAttribute('aria-pressed', 'false');

@@ -6,23 +6,25 @@ const FIRST_LOAD_BYTES = 3.1e6;
 
 let loadedBytes = 0;
 
-export async function loadFile(u, tip, say = 1) {
-  const r = await (preload[u] || fetch(dataUrl(u)));
-  if (!r.ok) throw new Error(u);
-  const o = r.body.getReader(),
-    p = [];
+export async function loadFile(path, type, countBytes = 1) {
+  const response = await (preload[path] || fetch(dataUrl(path)));
+  if (!response.ok) throw new Error(path);
+  const reader = response.body.getReader(),
+    chunks = [];
   for (;;) {
-    const { done, value } = await o.read();
+    const { done, value } = await reader.read();
     if (done) break;
-    p.push(value);
-    if (say && $('yuk')) {
+    chunks.push(value);
+    if (countBytes && $('yuk')) {
       loadedBytes += value.length;
       $('yuk').textContent =
         `Harita yükleniyor, ${formatNumber(loadedBytes / 1e6, 1)} / ${formatNumber(FIRST_LOAD_BYTES / 1e6, 1)} MB`;
     }
   }
-  const b = new Blob(p, { type: tip });
-  return tip[0] === 'i' ? createImageBitmap(b, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }) : b.text();
+  const blob = new Blob(chunks, { type: type });
+  return type[0] === 'i'
+    ? createImageBitmap(blob, { colorSpaceConversion: 'none', premultiplyAlpha: 'none' })
+    : blob.text();
 }
 
 export const [heightImage, colorImage, maskImage, rupturesJson, faultsJson, earthquakesCsv, provincesJson] =
@@ -36,7 +38,7 @@ export const [heightImage, colorImage, maskImage, rupturesJson, faultsJson, eart
     loadFile('provinces.json', 'text/plain'),
   ]);
 
-export const ruptures = Object.fromEntries(JSON.parse(rupturesJson).map((o) => [o.k, o.p]));
+export const ruptures = Object.fromEntries(JSON.parse(rupturesJson).map((rupture) => [rupture.id, rupture.paths]));
 
 export const faults = JSON.parse(faultsJson);
 
@@ -45,7 +47,7 @@ export const provinces = JSON.parse(provincesJson);
 export let districts = [];
 
 export const districtsReady = loadFile('districts.json', 'text/plain', 0)
-  .then((t) => {
-    districts = JSON.parse(t);
+  .then((text) => {
+    districts = JSON.parse(text);
   })
   .catch(() => {});

@@ -9,49 +9,49 @@ import { setCleanView } from './controls.js';
 import { CHAPTERS } from '../content/film.js';
 import { filmTime, pauseFilm, seekFilm } from '../film/film.js';
 
-addEventListener('keydown', (e) => {
-  if ($('yontem').open || (/INPUT/.test(e.target.tagName) && e.target.id !== 'f-sur')) return;
+addEventListener('keydown', (event) => {
+  if ($('yontem').open || (/INPUT/.test(event.target.tagName) && event.target.id !== 'f-sur')) return;
   if (!$('son').hidden) {
-    if (e.key === 'Escape') $('son-ev').click();
+    if (event.key === 'Escape') $('son-ev').click();
     return;
   }
   if (state.mode === 'film') {
-    if (e.key === 'Escape') {
+    if (event.key === 'Escape') {
       showOverview(false);
       $('izle').focus();
-    } else if (e.key === ' ' && e.target.tagName !== 'BUTTON') {
+    } else if (event.key === ' ' && event.target.tagName !== 'BUTTON') {
       pauseFilm();
-      e.preventDefault();
-    } else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-      const i = CHAPTERS.findIndex((q, j) => filmTime < (CHAPTERS[j + 1] ?? 1e9) - 0.01);
+      event.preventDefault();
+    } else if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+      const chapter = CHAPTERS.findIndex((start, j) => filmTime < (CHAPTERS[j + 1] ?? 1e9) - 0.01);
       seekFilm(
-        e.key === 'ArrowRight'
-          ? CHAPTERS[Math.min(i + 1, CHAPTERS.length - 1)]
-          : filmTime - CHAPTERS[i] > 2
-            ? CHAPTERS[i]
-            : CHAPTERS[Math.max(0, i - 1)],
+        event.key === 'ArrowRight'
+          ? CHAPTERS[Math.min(chapter + 1, CHAPTERS.length - 1)]
+          : filmTime - CHAPTERS[chapter] > 2
+            ? CHAPTERS[chapter]
+            : CHAPTERS[Math.max(0, chapter - 1)],
       );
-      e.preventDefault();
+      event.preventDefault();
     }
     return;
   }
-  if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
-    const s = EARTHQUAKES.map((d, i) => (d.es ? -1 : i)).filter((i) => i >= 0),
-      c =
+  if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
+    const shown = EARTHQUAKES.map((quake, i) => (quake.isFollowUp ? -1 : i)).filter((i) => i >= 0),
+      current =
         state.mode === 'earthquake'
-          ? s.indexOf(EARTHQUAKES[state.selected].es ? state.selected - 1 : state.selected)
+          ? shown.indexOf(EARTHQUAKES[state.selected].isFollowUp ? state.selected - 1 : state.selected)
           : -1;
-    showEarthquake(s[clamp(c + (e.key === 'ArrowRight' ? 1 : -1), 0, s.length - 1)]);
-    e.preventDefault();
+    showEarthquake(shown[clamp(current + (event.key === 'ArrowRight' ? 1 : -1), 0, shown.length - 1)]);
+    event.preventDefault();
   }
-  if (e.key === 'Escape') {
+  if (event.key === 'Escape') {
     if (document.body.classList.contains('sade')) setCleanView(false);
     else if (state.mode === 'closeup') crossfade(() => showOverview(false));
     else if (state.mode !== 'overview') showOverview(false);
   }
-  if (e.key === ' ' && e.target.tagName !== 'BUTTON') {
+  if (event.key === ' ' && event.target.tagName !== 'BUTTON') {
     $('oyn').click();
-    e.preventDefault();
+    event.preventDefault();
   }
-  if (e.key === 'h' || e.key === 'H') setCleanView(!document.body.classList.contains('sade'));
+  if (event.key === 'h' || event.key === 'H') setCleanView(!document.body.classList.contains('sade'));
 });
