@@ -1,3 +1,4 @@
 package-lock.json
 public/data/
 LICENSE
+tests/browser/snapshots/

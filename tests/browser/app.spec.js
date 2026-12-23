@@ -1,0 +1,141 @@
+// What a visitor can do: buttons, map, search, keyboard, film.
+import { expect, test } from '@playwright/test';
+import { blockExternal, collectErrors, expectNoErrors, mode, openAtlas, press, settle, steps } from './helpers.js';
+
+test('every menu entry opens its view', async ({ page }) => {
+  const errors = await openAtlas(page);
+  for (const [button, expected] of [
+    ['#b-derin', 'depth'],
+    ['#b-tetik', 'trigger'],
+    ['#b-arazi', 'place'],
+    ['#b-yakin', 'closeup'],
+    ['#b-ev', 'overview'],
+    ['#d0', 'earthquake'],
+  ]) {
+    await press(page, button);
+    await expect.poll(() => mode(page), { message: button }).toBe(expected);
+    await steps(page, 5);
+  }
+  expectNoErrors(errors);
+});
+
+test('detailed terrain replaces the coarse height map', async ({ page }) => {
+  const errors = await openAtlas(page);
+  const height = () => page.evaluate(() => __test.groundY(29.95, 40.71) / 5e-5);
+  const coarse = await height();
+  await page.evaluate(() => __test.showTerrainStop(1));
+  const detailed = await height();
+  expect(Math.abs(detailed - coarse), `${coarse} m before, ${detailed} m after`).toBeGreaterThan(10);
+  expectNoErrors(errors);
+});
+
+test('search finds a district without Turkish letters', async ({ page }) => {
+  const errors = await openAtlas(page);
+  await page.locator('#b-ara').click();
+  await page.locator('#ara').fill('uskudar');
+  await expect(page.locator('#sonuc button').first()).toContainText('Üsküdar');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#kart h2')).toHaveText('Üsküdar');
+  await page.locator('#b-ara').click();
+  await page.locator('#ara').fill('xyz');
+  await expect(page.locator('#sonuc')).toContainText('Böyle bir yer yok');
+  expectNoErrors(errors);
+});
+
+test('a click on the map selects the province, a second one the district', async ({ page }) => {
+  const errors = await openAtlas(page);
+  await page.evaluate(() => __test.showOverview(false, 0));
+  await settle(page);
+  const at = (longitude, latitude) =>
+    page.evaluate(
+      ([lon, lat]) => {
+        const point = __test.controls.target.clone().set((lon - 35.2) * 0.86512, 0.05, -(lat - 38.95) * 1.1132);
+        point.project(__test.camera);
+        return [((point.x + 1) / 2) * innerWidth, ((1 - point.y) / 2) * document.body.clientHeight];
+      },
+      [longitude, latitude],
+    );
+  await page.mouse.click(...(await at(32.5, 38)));
+  await expect(page.locator('#kart h2')).toHaveText('Konya');
+  await settle(page);
+  await page.mouse.click(...(await at(33.0, 37.6)));
+  await expect(page.locator('#kart h2')).not.toHaveText('Konya');
+  expect(await page.evaluate(() => __test.state.place.province)).toBe('Konya');
+  expectNoErrors(errors);
+});
+
+test('keyboard: arrows, space and escape', async ({ page }) => {
+  const errors = await openAtlas(page);
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('#kart h2')).toHaveText('Erzincan');
+  await page.keyboard.press('ArrowRight');
+  await expect(page.locator('#kart h2')).toHaveText('Niksar ve Erbaa');
+  await page.keyboard.press('Space');
+  expect(await page.evaluate(() => __test.state.paused)).toBe(true);
+  await page.keyboard.press('Escape');
+  expect(await mode(page)).toBe('overview');
+  expectNoErrors(errors);
+});
+
+test('the method dialog opens at the top and closes with escape', async ({ page }) => {
+  await openAtlas(page);
+  await press(page, '#b-yontem');
+  const dialog = page.locator('#yontem');
+  await expect(dialog).toBeVisible();
+  expect(await dialog.evaluate((element) => element.scrollTop)).toBe(0);
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+});
+
+test('the film can be paused, skipped and left', async ({ page }) => {
+  const errors = await openAtlas(page);
+  await page.evaluate(() => __test.startFilm());
+  await steps(page, 40);
+  const time = () => page.evaluate(() => __test.filmTime);
+  expect(await time()).toBeGreaterThan(1.5);
+  await page.locator('#f-oyn').click();
+  const stopped = await time();
+  await steps(page, 10);
+  expect(await time()).toBe(stopped);
+  await page.keyboard.press('ArrowRight');
+  expect(await time()).toBeCloseTo(20.2);
+  await page.keyboard.press('Escape');
+  expect(await mode(page)).toBe('overview');
+  expectNoErrors(errors);
+});
+
+test.describe('phone', () => {
+  test.use({ viewport: { width: 390, height: 800 }, hasTouch: true });
+
+  test('nothing is wider than the screen', async ({ page }) => {
+    const errors = await openAtlas(page);
+    for (const show of [
+      'showOverview(false, 0)',
+      'showEarthquake(13)',
+      'showDepth()',
+      'showTrigger()',
+      'showCloseup("1999a")',
+    ]) {
+      await page.evaluate(`__test.${show}`);
+      await settle(page);
+      const wide = await page.evaluate(() =>
+        [...document.querySelectorAll('#kart, #kart *, #yol, #zaman, #zaman *')]
+          .filter((element) => element.checkVisibility() && element.getBoundingClientRect().right > innerWidth + 1)
+          .map((element) => element.id || element.className || element.tagName),
+      );
+      expect(wide, show).toEqual([]);
+    }
+    expectNoErrors(errors);
+  });
+});
+
+test('production build: loads, plays the film and has no test access', async ({ page }) => {
+  const errors = collectErrors(page);
+  await blockExternal(page);
+  await page.goto('/site/index.html');
+  await expect(page.locator('#yuk')).toHaveCount(0, { timeout: 60_000 });
+  expect(await page.evaluate(() => '__test' in self)).toBe(false);
+  await page.locator('#izle').click();
+  await expect(page.locator('#fm')).toContainText('Arabistan levhası', { timeout: 60_000 });
+  expectNoErrors(errors);
+});

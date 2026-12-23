@@ -66,8 +66,16 @@ npm ci
 npm run dev      # geliştirme sunucusu
 npm run check    # biçim, veri ve lisans kontrolü
 npm run build    # yayın derlemesi
+npm test         # veri testleri ve tarayıcı testleri, Google Chrome gerekir
 npm run data:hazard  # tehlike verisini kaynağından indirir ve haritaya işler
 ```
+
+## Testler
+
+- **Veri testleri** (`tests/data/`): sayılar tutarlı mı, dosyalar eksiksiz mi. Tarayıcı istemez, `npm run test:data`.
+- **Tarayıcı testleri** (`tests/browser/`): menü, harita, arama, klavye, film.
+- **Metin dökümü** (`tests/browser/snapshots/`): bütün ekranlardaki yazılar. Bir metni ya da sayıyı bilerek değiştirdiysen `npm run test:update` çalıştır ve değişen dosyaları PR'a ekle.
+- **Görsel karşılaştırma**: her PR'da eski ve yeni sürüm yan yana çizilir. Sonuç, PR'ın "visual" kontrolünün özetindedir. Birleştirmeyi engellemez, yalnız neyin değiştiğini gösterir.
 
 ## Kod düzeni
 
