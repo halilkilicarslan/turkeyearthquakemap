@@ -14,9 +14,15 @@
     "preview": "vite preview",
     "check": "prettier --check . && node scripts/check.mjs",
     "format": "prettier --write .",
+    "test": "npm run test:data && npm run test:browser",
+    "test:data": "node --test tests/data/*.test.mjs",
+    "test:browser": "playwright test",
+    "test:update": "playwright test text --update-snapshots",
+    "visual": "node scripts/visual-diff.mjs",
     "data:hazard": "node scripts/data/fetch-hazard.mjs && node scripts/data/build-hazard.mjs"
   },
   "devDependencies": {
+    "@playwright/test": "1.66.1",
     "pngjs": "7.0.0",
     "prettier": "3.10.3",
     "vite": "8.4.5"

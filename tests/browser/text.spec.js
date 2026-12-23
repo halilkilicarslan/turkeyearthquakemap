@@ -1,0 +1,114 @@
+// Text of every screen, compared with the files in snapshots/.
+// After an intended change run `npm run test:update` and review the difference in the pull request.
+import { expect, test } from '@playwright/test';
+import { expectNoErrors, openAtlas, press, settle, steps, visibleText } from './helpers.js';
+
+test('earthquake cards', async ({ page }) => {
+  const errors = await openAtlas(page);
+  await page.evaluate(() => (__test.state.detailsOpen = true));
+  const ids = await page.evaluate(() => __test.EARTHQUAKES.map((quake) => quake.id));
+  const text = [];
+  for (const [index, id] of ids.entries()) {
+    await page.evaluate((i) => __test.showEarthquake(i), index);
+    await settle(page);
+    text.push(`## ${id}, before the waves\n${await visibleText(page)}`);
+    await page.evaluate(() => (__test.state.quake.time = __test.state.quake.end));
+    if (id === '2023a') continue; // goes on to the second earthquake by itself
+    await steps(page, 60, 0.2);
+    text.push(`## ${id}, losses\n${await visibleText(page)}`);
+  }
+  expect(text.join('\n\n') + '\n').toMatchSnapshot('earthquakes.txt');
+  expectNoErrors(errors);
+});
+
+test('places', async ({ page }) => {
+  const errors = await openAtlas(page);
+  const text = [];
+  for (const name of ['İstanbul', 'Erzincan', 'Hatay', 'Konya', 'Tuzla', 'Antakya']) {
+    await page.evaluate((query) => {
+      const place = [...__test.provinces, ...__test.districts].find((entry) => entry.name === query);
+      __test.showPlace(place);
+    }, name);
+    await settle(page);
+    text.push(`## ${name}\n${await visibleText(page)}`);
+  }
+  expect(text.join('\n\n') + '\n').toMatchSnapshot('places.txt');
+  expectNoErrors(errors);
+});
+
+test('other views', async ({ page }) => {
+  const errors = await openAtlas(page);
+  await page.evaluate(() => (__test.state.detailsOpen = true));
+  const text = [];
+  const add = async (title) => text.push(`## ${title}\n${await visibleText(page)}`);
+
+  await page.evaluate(() => __test.showOverview(false, 0));
+  await settle(page);
+  await add('Overview');
+
+  await page.evaluate(() => __test.showDepth());
+  await settle(page);
+  await add('Depth');
+
+  await page.evaluate(() => __test.showTrigger());
+  await settle(page);
+  await add('Trigger, default');
+  await page.evaluate(() => __test.triggerAt(33.5, 38.5));
+  await steps(page, 100);
+  await add('Trigger, no fault nearby');
+
+  for (let stop = 0; stop < 8; stop++) {
+    await page.evaluate((index) => __test.showTerrainStop(index), stop);
+    await settle(page);
+    await add(`Terrain ${stop + 1}`);
+  }
+
+  for (const id of ['1939', '1944', '1999a', '2023a', '2023b']) {
+    await page.evaluate((quake) => __test.showCloseup(quake), id);
+    for (const time of [2, 14, 47]) {
+      await page.evaluate((seconds) => (__test.state.closeup.time = seconds), time);
+      await steps(page, 1);
+      await add(`On the fault, ${id}, second ${time}`);
+    }
+  }
+  expect(text.join('\n\n') + '\n').toMatchSnapshot('views.txt');
+  expectNoErrors(errors);
+});
+
+test('film captions and end card', async ({ page }) => {
+  await openAtlas(page);
+  await page.evaluate(() => __test.startFilm());
+  const lines = [];
+  for (let second = 0.05; second < 162; second += 0.5) {
+    await page.evaluate((time) => __test.seekFilm(time), second);
+    await steps(page, 1, 0.01);
+    const line = await page.evaluate(() =>
+      document.getElementById('fyaz').style.opacity > 0.5
+        ? ['fh', 'fm', 'fn']
+            .map((id) => document.getElementById(id).textContent.trim())
+            .filter(Boolean)
+            .join(' | ')
+        : '',
+    );
+    // The counters run, the last value of a caption is the one that matters.
+    const key = line.replace(/^[\d.]+ \| /, '');
+    if (line && lines.at(-1)?.key === key) lines[lines.length - 1].line = line;
+    else if (line) lines.push({ key, line });
+  }
+  await page.evaluate(() => __test.seekFilm(161.99));
+  await steps(page, 3);
+  await expect(page.locator('#son')).toBeVisible();
+  const end = await page.locator('#son').innerText();
+  expect(`${lines.map((entry) => entry.line).join('\n')}\n\n## End card\n${end}\n`).toMatchSnapshot('film.txt');
+});
+
+test('methods and sources', async ({ page }) => {
+  await openAtlas(page);
+  await press(page, '#b-yontem');
+  const text = await page.evaluate(() =>
+    [...document.querySelectorAll('#yontem h2, #yontem h3, #yontem p')]
+      .map((element) => element.textContent.replace(/\s+/g, ' ').trim())
+      .join('\n'),
+  );
+  expect(text + '\n').toMatchSnapshot('methods.txt');
+});
