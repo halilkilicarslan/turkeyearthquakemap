@@ -59,6 +59,7 @@ const browser = await chromium.launch({
 
 async function capture(build, viewport) {
   const page = await browser.newPage({ viewport, locale: 'tr-TR', timezoneId: 'Europe/Istanbul' });
+  page.setDefaultTimeout(120_000); // drawing without a graphics card is slow
   await page.route(
     (url) => url.hostname !== 'localhost',
     (route) => route.fulfill({ status: 200, contentType: 'text/css', body: '' }),
