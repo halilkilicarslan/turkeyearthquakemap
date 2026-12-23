@@ -81,11 +81,13 @@ export function step(delta) {
   state.hazardLevel += (hazardTarget - state.hazardLevel) * Math.min(1, delta * 1.8);
   uniforms.uHazard.value = state.hazardLevel;
   faultUniforms.uDimming.value +=
-    ((state.mode === 'earthquake' ||
-    state.mode === 'trigger' ||
-    (state.mode === 'film' && filmTime > FILM_MARKS.dimmedFaults[0] && filmTime < FILM_MARKS.dimmedFaults[1])
-      ? 0.3
-      : 1) -
+    ((state.mode === 'film' && filmTime < FILM_MARKS.faultsRise
+      ? 0
+      : state.mode === 'earthquake' ||
+          state.mode === 'trigger' ||
+          (state.mode === 'film' && filmTime > FILM_MARKS.dimmedFaults[0] && filmTime < FILM_MARKS.dimmedFaults[1])
+        ? 0.3
+        : 1) -
       faultUniforms.uDimming.value) *
     Math.min(1, delta * 3);
   if (state.mode === 'film') updateFilm(delta);

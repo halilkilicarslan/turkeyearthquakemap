@@ -24,7 +24,7 @@ Anlatıcı sesi repoda yoktur ([nedeni](DATA_LICENSES.md#anlatıcı-sesi)). Film
 - Yerin altındaki 14 binden fazla deprem
 - Bütün ülkede 90 metre, sekiz bölgede 30 metre çözünürlüklü gerçek arazi, göller ve deniz tabanı
 - Faylar üzerinde on iki duraklı arazi turu
-- 1939'dan Marmara'ya uzanan dört dakikalık belgesel film
+- 1939'dan Marmara'ya uzanan dört buçuk dakikalık belgesel film
 
 ## Bu harita ne değildir
 
