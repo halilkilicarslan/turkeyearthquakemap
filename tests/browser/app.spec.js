@@ -32,7 +32,7 @@ test('detailed terrain replaces the coarse height map', async ({ page }) => {
 test('the story of an earthquake follows the animation', async ({ page }) => {
   const errors = await openAtlas(page);
   const shown = () => page.locator('#anlat .var').count();
-  await page.evaluate(() => __test.showEarthquake(0));
+  await page.evaluate(() => __test.showEarthquake('1939'));
   await steps(page, 2);
   expect(await shown(), 'before the rupture').toBe(1);
   await page.evaluate(() => (__test.state.quake.time = 20));
@@ -78,7 +78,7 @@ test('the narrator follows the animation of an earthquake', async ({ page }) => 
     await steps(page, 1, 0);
     return page.evaluate(() => __test.storyVoiceInfo());
   };
-  await page.evaluate(() => __test.showEarthquake(0));
+  await page.evaluate(() => __test.showEarthquake('1939'));
   await steps(page, 2);
   await expect(page.locator('#kart [data-listen]')).toHaveText('Dinle');
   await page.locator('#kart [data-listen]').click();
@@ -90,7 +90,7 @@ test('the narrator follows the animation of an earthquake', async ({ page }) => 
   expect(await voice(), 'goes on afterwards').toMatchObject({ playing: 0 });
   await page.evaluate(() => (__test.state.quake.time = 20));
   expect(await voice(), 'finishes a step before the next one').toMatchObject({ playing: 0, waiting: [1] });
-  await page.evaluate(() => __test.showEarthquake(1));
+  await page.evaluate(() => __test.showEarthquake('1942'));
   await expect.poll(voice, 'starts again with another earthquake').toMatchObject({ playing: 0, waiting: [] });
   await page.evaluate(() => __test.showOverview(false));
   expect(await voice(), 'stops with the card').toMatchObject({ playing: null, waiting: [] });
@@ -191,12 +191,38 @@ test('a click on the map selects the province, a second one the district', async
   expectNoErrors(errors);
 });
 
+test('an epicentre opens its earthquake, the search finds it too', async ({ page }) => {
+  const errors = await openAtlas(page);
+  await page.evaluate(() => __test.showOverview(false, 0));
+  await settle(page);
+  const point = await page.evaluate(() => {
+    const [lon, lat] = __test.EARTHQUAKES.find((quake) => quake.id === '1938-04-19').epicentre;
+    const target = __test.controls.target
+      .clone()
+      .set((lon - 35.2) * 0.86512, __test.groundY(lon, lat), -(lat - 38.95) * 1.1132);
+    target.project(__test.camera);
+    return [((target.x + 1) / 2) * innerWidth, ((1 - target.y) / 2) * document.body.clientHeight];
+  });
+  await page.mouse.click(...point);
+  await expect(page.locator('#kart h2')).toHaveText('Kırşehir');
+  await steps(page, 2);
+  expect(await page.locator('#anlat .var').count(), 'where').toBe(1);
+  await page.evaluate(() => (__test.state.quake.time = __test.state.quake.ruptureEnd + 1));
+  await steps(page, 2);
+  expect(await page.locator('#anlat .var').count(), 'losses').toBe(2);
+  await page.locator('#b-ara').click();
+  await page.locator('#ara').fill('caldiran');
+  await page.locator('#sonuc button', { hasText: '1976' }).click();
+  await expect(page.locator('#kart h2')).toHaveText('Çaldıran ve Muradiye');
+  expectNoErrors(errors);
+});
+
 test('keyboard: arrows, space and escape', async ({ page }) => {
   const errors = await openAtlas(page);
   await page.keyboard.press('ArrowRight');
-  await expect(page.locator('#kart h2')).toHaveText('Erzincan');
+  await expect(page.locator('#kart h2')).toHaveText('Kağızman');
   await page.keyboard.press('ArrowRight');
-  await expect(page.locator('#kart h2')).toHaveText('Niksar ve Erbaa');
+  await expect(page.locator('#kart h2')).toHaveText('Malazgirt');
   await page.keyboard.press('Space');
   expect(await page.evaluate(() => __test.state.paused)).toBe(true);
   await page.keyboard.press('Escape');
@@ -238,7 +264,8 @@ test.describe('phone', () => {
     const errors = await openAtlas(page);
     for (const show of [
       'showOverview(false, 0)',
-      'showEarthquake(13)',
+      'showEarthquake("2023b")',
+      'showEarthquake("1976-11-24")',
       'showDepth()',
       'showTrigger()',
       'showCloseup("1999a")',

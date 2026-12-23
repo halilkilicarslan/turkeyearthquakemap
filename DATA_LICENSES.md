@@ -29,6 +29,9 @@ Arazi dosyaları `scripts/data/terrain` altındaki betiklerle şu kaynaklardan �
 - **1939'un il dağılımı** 32.741 kişilik bir dökümdendir, resmî toplam 32.968'dir.
 - **1942, 1943 ve 1944'te kaynaklar ayrışıyor.** 1942: AFAD 3.000, 25 Aralık 1942 tarihli arşiv belgesi 493. 1943: Meclis açıklaması 4.016, AFAD 2.824. 1944: AFAD 3.959, il dökümü 4.270.
 - **1957 ve 1967** AFAD'ın can kayıplı depremler tablosunda yok, sayıları ikincil kaynaklardandır.
+- **Hangi depremler var?** Kandilli Rasathanesi'nin [Büyük Depremler](http://www.koeri.boun.edu.tr/sismo/2/deprem-bilgileri/buyuk-depremler/) tablosunda can kaybı yazan bütün depremler. Tablonun can kaybı vermediği Temmuz 2004 sonrası için [NOAA NCEI](https://doi.org/10.7289/V5TD9V7K) kaydındaki 5,0 ve üzeri depremler, daha eskiler için yalnız NOAA'da olan ve en az 10 kişinin öldüğü depremler eklendi. Büyüklüğü bilinmeyenler alınmadı.
+- **89 depremin kırığı yok** (`src/content/point-earthquakes.js`): yalnız merkez üssü gösterilir. Konum ve yaralı sayısı NOAA'dan, can kaybı ve hasar Kandilli'dendir. On tanesinin merkez üssü bulunamadı, ilçe merkezine konuldu. Kaynaklar ayrışınca kart ikinci sayıyı da yazar.
+- **1930** can kaybı sınırın iki yanını kapsar, merkez üssü İran'dadır. **1988** kaydında yalnız Kars tarafının kaybı sayılır.
 - **Arazi rengi uydu görüntüsü değildir.** Yükseklik, eğim ve genel bitki örtüsünden hesaplanan bir çizimdir. Dağların yüksekliği haritada yatay ölçeğin beş katıdır.
 - **Göl kıyıları** OpenStreetMap'teki hâlidir. Tuz Gölü'nün yazın kuruyan bölümü tuz renginde çizilir. Yükseklik verisi 2011-2015 tarihlidir, sonradan dolan barajların (Ilısu gibi) yüzeyi kıyı yüksekliğine göre düzleştirildi.
 - Fay, kırık, sınır ve deprem dosyalarını üreten betikler henüz repoda değil.

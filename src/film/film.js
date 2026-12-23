@@ -1,4 +1,4 @@
-// The film: one camera, 162 seconds, cut to the narration. Everything depends on filmTime only, so it can be scrubbed.
+// The film: one camera, four minutes, cut to the narration. Everything depends on filmTime only, so it can be scrubbed.
 import * as THREE from 'three';
 import { $, clamp, easeInOut, formatNumber, isPhone, reducedMotion, smoothstep } from '../utils.js';
 import { latToZ, lonToX } from '../geo.js';
@@ -13,32 +13,45 @@ import { showOverview } from '../modes/overview.js';
 import { crossfade } from '../ui/panel.js';
 import { resetView } from '../modes/reset.js';
 import { startQuake } from '../waves.js';
-import { CAMERA_KEYS, CAPTIONS, CHAPTERS, FILM_LENGTH, STILL_TIMES } from '../content/film.js';
+import {
+  CAMERA_KEYS,
+  CAPTIONS,
+  CHAPTERS,
+  FILM_EPICENTRES,
+  FILM_LENGTH,
+  FILM_LOSSES,
+  FILM_MARKS,
+  FILM_QUAKES,
+  STILL_TIMES,
+} from '../content/film.js';
 import { loadNarration, setSound, soundOn } from './sound.js';
 
-export const filmQuakes = [
-  ['1939', 25.6, 5],
-  ['1942', 52.2, 1.5],
-  ['1943', 54, 1.3],
-  ['1944', 55.4, 1.1],
-  ['1957', 56.6, 0.8],
-  ['1967', 57.5, 1],
-  ['1999a', 74.7, 4.2],
-  ['2023a', 104, 6.5],
-  ['2023b', 114.6, 2.8],
-].map(([id, start, duration]) => {
-  const index = EARTHQUAKES.findIndex((quake) => quake.id === id),
-    quake = EARTHQUAKES[index];
-  return { index, quake, time: start, speed: Math.max(...quake.ruptures.map((rupture) => rupture.end)) / duration };
+const indexOf = (id) => EARTHQUAKES.findIndex((quake) => quake.id === id);
+
+export const filmQuakes = FILM_QUAKES.map(([id, start, duration, quietAt, strength = 1]) => {
+  const quake = EARTHQUAKES[indexOf(id)];
+  return {
+    quake,
+    time: start,
+    speed: Math.max(...quake.ruptures.map((rupture) => rupture.end)) / duration,
+    quietAt: quietAt || 1e9,
+    strength,
+  };
 });
 
-const lossScenes = [
-  ['1939', 31.8, 43.2],
-  ['1999a', 82, 94.8],
-  ['2023b', 119.8, 134],
-].map(([id, start, end]) => ({ index: EARTHQUAKES.findIndex((quake) => quake.id === id), start, end }));
+const lossScenes = FILM_LOSSES.flatMap(([ids, starts, end, duration]) =>
+  ids.map((id, i) => ({ index: indexOf(id), start: starts[i], end, duration })),
+);
+
+const epicentreKeys = FILM_EPICENTRES.map(([time, id]) => [time, id ? indexOf(id) : -1]);
+
+/** Provinces whose losses are on the map right now. */
+export let filmLosses = [];
 
 export let filmTime = 0;
+
+/** Epicentres without a rupture show up to this earthquake. */
+export let filmEpicentres = -1;
 
 let filmQuake = -1;
 
@@ -119,7 +132,8 @@ export function updateFilm(delta) {
   filmQuakes.forEach((entry, i) => {
     if (time >= entry.time) current = i;
   });
-  if (time >= 95.9 && time < 104) current = -1;
+  // Black screen before 6 February 2023.
+  if (time >= FILM_MARKS.blackout && current >= 0 && filmQuakes[current].time < FILM_MARKS.blackout) current = -1;
   if (current !== filmQuake) {
     filmQuake = current;
     const wasPaused = state.paused;
@@ -132,7 +146,7 @@ export function updateFilm(delta) {
     if (current >= 0) {
       const entry = filmQuakes[current];
       startQuake(entry.quake.ruptures, entry.quake.magnitude, entry.speed);
-      state.quake.baseStrength = state.quake.strength * (state.quake.ruptureEnd < 45 && current < 6 ? 0.42 : 1);
+      state.quake.baseStrength = state.quake.strength * entry.strength;
       entry.quake.dust.visible = true;
     }
     state.paused = wasPaused;
@@ -146,35 +160,42 @@ export function updateFilm(delta) {
           : (time - entry.time) * entry.speed > rupture.end + 60
             ? 1e6
             : (time - entry.time) * entry.speed
-        : time > 95.9 && quake.year < 2023
-          ? 1e6
-          : -1;
+        : -1;
   }
   if (state.quake) {
     const entry = filmQuakes[current],
       nextStart = current < filmQuakes.length - 1 ? filmQuakes[current + 1].time : 1e9;
     state.quake.time = Math.min(state.quake.end, (time - entry.time) * entry.speed);
-    state.quake.strength =
-      state.quake.baseStrength *
-      clamp((nextStart - time) / 0.5) *
-      clamp((current === 6 ? 82 : current === 0 ? 32 : current === 8 ? 120 : 1e9) - time);
+    state.quake.strength = state.quake.baseStrength * clamp((nextStart - time) / 0.5) * clamp(entry.quietAt - time);
     entry.quake.dust.material.uniforms.uE.value = state.quake.time;
   }
   /* losses */
   state.lossProgress = 0;
-  for (const lossScene of lossScenes) {
-    const quake = EARTHQUAKES[lossScene.index],
+  filmLosses = [];
+  for (const { index, start, end, duration } of lossScenes) {
+    const quake = EARTHQUAKES[index],
       lightUniforms = quake.lights.material.uniforms,
-      visible = time >= lossScene.start && time <= lossScene.end + 0.8;
+      visible = time >= start && time <= end + 0.8;
     quake.lights.visible = visible;
     if (visible) {
-      state.selected = lossScene.index;
-      state.lossProgress = clamp((time - lossScene.start) / 4);
-      lightUniforms.uL.value = state.lossProgress;
-      lightUniforms.uK.value = clamp((lossScene.end + 0.8 - time) / 0.8);
+      const progress = clamp((time - start) / duration);
+      state.selected = index;
+      state.lossProgress = progress;
+      filmLosses.push(...quake.clusters.map((cluster) => ({ cluster, progress })));
+      lightUniforms.uL.value = progress;
+      lightUniforms.uK.value = clamp((end + 0.8 - time) / 0.8);
     }
   }
-  faultUniforms.uF.value = time > 141 ? marmaraFault : -1;
+  {
+    const next = epicentreKeys.findIndex(([start]) => time < start),
+      [from, to] = next < 0 ? [epicentreKeys.at(-1), epicentreKeys.at(-1)] : epicentreKeys.slice(next - 1, next + 1);
+    filmEpicentres = !next
+      ? -1
+      : to === from
+        ? to[1]
+        : from[1] + ((to[1] - from[1]) * (time - from[0])) / (to[0] - from[0]);
+  }
+  faultUniforms.uF.value = time > FILM_MARKS.marmara ? marmaraFault : -1;
   /* captions */
   let index = CAPTIONS.findIndex((caption) => filmTime >= caption[0] && filmTime < caption[1]);
   if (filmTime >= FILM_LENGTH) index = CAPTIONS.length - 1;
@@ -206,18 +227,19 @@ export function updateFilm(delta) {
       );
   } else captionBox.style.opacity = 0;
   const blackout = $('fkara'),
+    sinceCut = filmTime - FILM_MARKS.blackout,
     blackoutOpacity =
-      filmTime > 94 && filmTime < 102
-        ? clamp((filmTime - 95) / 0.8) * clamp((99.9 - filmTime) / 1)
+      sinceCut > -1 && sinceCut < 5
+        ? clamp((sinceCut + 0.9) / 0.8) * clamp(4 - sinceCut)
         : clamp(1 - filmTime / 1.4) * (filmTime < 1.4 ? 1 : 0);
   blackout.style.opacity = blackoutOpacity;
-  if (filmTime > 90) {
+  if (sinceCut > -5) {
     blackout.firstElementChild.textContent = '6 Şubat 2023';
     blackout.lastElementChild.textContent = '04.17';
   } else if (filmTime > 0) blackout.firstElementChild.textContent = blackout.lastElementChild.textContent = '';
   for (const line of blackout.children)
-    line.style.opacity = filmTime > 90 ? clamp((filmTime - 95.9) / 0.6) * clamp((99.2 - filmTime) / 0.5) : 1;
-  if (isPhone && filmTime > 95.9 && filmTime < 106) loadPatch(patchAt(36.95, 37.4)).catch(() => {});
+    line.style.opacity = sinceCut > -5 ? clamp(sinceCut / 0.6) * clamp((3.3 - sinceCut) / 0.5) : 1;
+  if (isPhone && sinceCut > 0 && sinceCut < 10) loadPatch(patchAt(36.95, 37.4)).catch(() => {});
   const slider = $('f-sur');
   if (document.activeElement !== slider || !state.paused) slider.value = filmTime;
   slider.style.setProperty('--f', (filmTime / FILM_LENGTH) * 100 + '%');
@@ -327,6 +349,7 @@ function showEndCard() {
 }
 
 export function bindFilmControls() {
+  $('f-sur').max = FILM_LENGTH;
   $('izle').onclick =
     $('b-film').onclick =
     $('son-yen').onclick =

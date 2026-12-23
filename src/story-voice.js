@@ -19,7 +19,7 @@ const selected = () => EARTHQUAKES[state.selected];
 export const connectStoryVoice = (context, gain) => (output = { context, gain });
 
 export function loadStoryVoice(id) {
-  if (!output || recordings.has(id)) return;
+  if (!output || recordings.has(id) || !EARTHQUAKES.find((quake) => quake.id === id).voice) return;
   const recording = fetch(storyVoiceUrl(id))
     .then((response) => {
       if (!response.ok) throw new Error(response.status);

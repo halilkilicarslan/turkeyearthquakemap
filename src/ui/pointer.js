@@ -1,6 +1,9 @@
 // Mouse and touch on the map.
+import * as THREE from 'three';
 import { $, clamp, formatNumber } from '../utils.js';
-import { BOUNDS, distanceKm, findPlace, xToLon, zToLat } from '../geo.js';
+import { BOUNDS, distanceKm, findPlace, latToZ, lonToX, xToLon, zToLat } from '../geo.js';
+import { EARTHQUAKES } from '../content/earthquakes.js';
+import { showEarthquake } from '../modes/earthquake.js';
 import { state } from '../state.js';
 import { districts, faults, provinces } from '../data.js';
 import { groundY } from '../scene/height.js';
@@ -29,6 +32,32 @@ $('sahne').addEventListener(
   },
   { passive: true },
 );
+
+// The losses of both earthquakes of 6 February 2023 are with the second one.
+const quakePoints = EARTHQUAKES.filter((quake) => !quake.isFollowUp).map((quake) => ({
+  quake,
+  deaths: (quake.losses ?? EARTHQUAKES[EARTHQUAKES.indexOf(quake) + 1].losses).deaths,
+  position: new THREE.Vector3(
+    lonToX(quake.epicentre[0]),
+    groundY(...quake.epicentre) + 0.02,
+    latToZ(quake.epicentre[1]),
+  ),
+}));
+
+/** The earthquake whose epicentre is at most a finger's width away from a point of the screen. */
+function nearestQuake(x, y) {
+  let nearest = null,
+    shortest = 13;
+  for (const point of quakePoints) {
+    scratch.copy(point.position).project(camera);
+    const distance = Math.hypot(((scratch.x + 1) / 2) * state.width - x, ((1 - scratch.y) / 2) * state.height - y);
+    if (distance < shortest) {
+      shortest = distance;
+      nearest = point;
+    }
+  }
+  return nearest;
+}
 
 let pressedAt = null;
 
@@ -122,6 +151,11 @@ $('sahne').addEventListener('pointerup', (event) => {
     }
     return;
   }
+  const closeQuake = state.mode === 'overview' && nearestQuake(x, y);
+  if (closeQuake) {
+    showEarthquake(closeQuake.quake.id);
+    return;
+  }
   const province = findPlace(provinces, lon, lat);
   if (!province) return;
   if (state.mode === 'place' && (state.place.province || state.place.name) === province.name) {
@@ -176,7 +210,16 @@ $('sahne').addEventListener('pointermove', (event) => {
         }
       }
     }
+    const { quake, deaths } = (state.mode === 'overview' && nearestQuake(x, y)) || {};
+    $('sahne').style.cursor = quake ? 'pointer' : '';
+    if (quake) faultId = -1;
     faultUniforms.uF.value = faultId;
+    if (quake) {
+      hint.textContent = `${quake.year} ${quake.name}, ${quake.magnitudeText} büyüklüğünde, ${formatNumber(deaths)} can kaybı`;
+      hint.hidden = false;
+      hint.style.transform = `translate(${clamp(x + 16, 8, state.width - hint.offsetWidth - 8)}px,${Math.max(8, y - 44)}px)`;
+      return;
+    }
     if (faultId < 0) {
       hint.hidden = true;
       return;

@@ -1,6 +1,6 @@
 # Türkiye Deprem Atlası
 
-Türkiye'nin faylarını, 1939'dan bugüne büyük depremlerini ve deprem tehlikesini üç boyutlu bir harita üzerinde anlatan açık kaynak bir proje. [three.js](https://threejs.org) ile yazıldı, tarayıcıda çalışır.
+Türkiye'nin faylarını, 1900'den bugüne yıkıcı depremlerini ve deprem tehlikesini üç boyutlu bir harita üzerinde anlatan açık kaynak bir proje. [three.js](https://threejs.org) ile yazıldı, tarayıcıda çalışır.
 
 ## Çalıştırma
 
@@ -20,11 +20,11 @@ Anlatıcı sesi repoda yoktur ([nedeni](DATA_LICENSES.md#anlatıcı-sesi)). Film
 ## Neler var
 
 - 81 il ve ilçeler için beklenen yer ivmesi
-- 14 büyük depremin kırılma canlandırması, can kaybı ve hasar bilgisi
+- 1900'den bugüne can kaybı olan 103 deprem: 14'ünün kırılma canlandırması, ötekilerin merkez üssü, can kaybı ve hasarı
 - Yerin altındaki 14 binden fazla deprem
 - Bütün ülkede 90 metre, sekiz bölgede 30 metre çözünürlüklü gerçek arazi, göller ve deniz tabanı
 - Faylar üzerinde on iki duraklı arazi turu
-- 1939'dan Marmara'ya uzanan kısa belgesel film
+- 1939'dan Marmara'ya uzanan dört dakikalık belgesel film
 
 ## Bu harita ne değildir
 
@@ -40,6 +40,6 @@ Kod [MIT](LICENSE) lisanslıdır. **Veriler MIT değildir**, her veri kaynağın
 
 ## In English
 
-An open source, interactive 3D atlas of earthquakes in Türkiye: active faults, 14 major earthquakes since 1939, seismic hazard by province and district, and a short documentary film. Built with three.js.
+An open source, interactive 3D atlas of earthquakes in Türkiye: active faults, 103 deadly earthquakes since 1900, seismic hazard by province and district, and a short documentary film. Built with three.js.
 
 Run it with `npm ci && npm run dev`. The code was ported from a working prototype. Names in the code and in the data files are English, short names inside the GLSL shaders, HTML ids and CSS classes are still Turkish. Issues and pull requests in English are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md#in-english). Code is MIT, data is not: see [DATA_LICENSES.md](DATA_LICENSES.md).

@@ -6,10 +6,15 @@ import { expectNoErrors, openAtlas, press, settle, steps, visibleText } from './
 test('earthquake cards', async ({ page }) => {
   const errors = await openAtlas(page);
   await page.evaluate(() => (__test.state.detailsOpen = true));
-  const ids = await page.evaluate(() => __test.EARTHQUAKES.map((quake) => quake.id));
+  // The cards of the others follow the same pattern, a few of them are enough.
+  const ids = await page.evaluate(() =>
+    __test.EARTHQUAKES.filter(({ pointOnly, year }) => !pointOnly || [1900, 1933, 1976, 1988, 2003].includes(year)).map(
+      (quake) => quake.id,
+    ),
+  );
   const text = [];
-  for (const [index, id] of ids.entries()) {
-    await page.evaluate((i) => __test.showEarthquake(i), index);
+  for (const id of ids) {
+    await page.evaluate((quake) => __test.showEarthquake(quake), id);
     await settle(page);
     text.push(`## ${id}, before the waves\n${await visibleText(page)}`);
     await page.evaluate(() => (__test.state.quake.time = __test.state.quake.end));
@@ -77,9 +82,9 @@ test('other views', async ({ page }) => {
 
 test('film captions and end card', async ({ page }) => {
   await openAtlas(page);
-  await page.evaluate(() => __test.startFilm());
+  const length = await page.evaluate(() => __test.startFilm().then(() => +document.getElementById('f-sur').max));
   const lines = [];
-  for (let second = 0.05; second < 162; second += 0.5) {
+  for (let second = 0.05; second < length; second += 0.5) {
     await page.evaluate((time) => __test.seekFilm(time), second);
     await steps(page, 1, 0.01);
     const line = await page.evaluate(() =>
@@ -95,7 +100,7 @@ test('film captions and end card', async ({ page }) => {
     if (line && lines.at(-1)?.key === key) lines[lines.length - 1].line = line;
     else if (line) lines.push({ key, line });
   }
-  await page.evaluate(() => __test.seekFilm(161.99));
+  await page.evaluate((end) => __test.seekFilm(end), length - 0.01);
   await steps(page, 3);
   await expect(page.locator('#son')).toBeVisible();
   const end = await page.locator('#son').innerText();

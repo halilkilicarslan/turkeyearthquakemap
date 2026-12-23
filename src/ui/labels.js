@@ -14,7 +14,8 @@ import { patchListeners } from '../scene/patches.js';
 import { DEPTH_MARKS } from '../scene/depth-frame.js';
 import { stationMarker } from '../scene/station-marker.js';
 import { OVERVIEW_END } from '../modes/overview.js';
-import { filmTime } from '../film/film.js';
+import { FILM_MARKS } from '../content/film.js';
+import { filmLosses, filmTime } from '../film/film.js';
 
 const labelLayer = $('etiket');
 
@@ -125,15 +126,16 @@ export function updateLabels() {
     const display = visible ? '' : 'none';
     if (label.element.style.display !== display) label.element.style.display = display;
   };
-  const clusters =
-    (state.mode === 'earthquake' || state.mode === 'film') && state.lossProgress > 0.15
-      ? EARTHQUAKES[state.selected].clusters
-      : [];
+  const losses =
+    state.mode === 'film'
+      ? filmLosses.filter(({ progress }) => progress > 0.15)
+      : state.mode === 'earthquake' && state.lossProgress > 0.15
+        ? EARTHQUAKES[state.selected].clusters.map((cluster) => ({ cluster, progress: state.lossProgress }))
+        : [];
   lossLabels.forEach((label, i) => {
-    const cluster = clusters[i];
+    const { cluster, progress } = losses[i] ?? {};
     if (cluster) {
-      const text =
-        cluster.name + ' ' + formatNumber(Math.round(cluster.deaths * smoothstep(clamp(state.lossProgress))));
+      const text = cluster.name + ' ' + formatNumber(Math.round(cluster.deaths * smoothstep(clamp(progress))));
       if (label.element.textContent !== text) label.element.textContent = text;
       label.position.copy(cluster.position);
       label.position.y = cluster.y + cluster.height * 0.96 * uniforms.uBy.value;
@@ -151,7 +153,7 @@ export function updateLabels() {
     placeLabel(
       label,
       ((state.mode === 'overview' && state.overviewTime >= OVERVIEW_END) ||
-        (state.mode === 'film' && filmTime > 141 && label === gapLabels[0])) &&
+        (state.mode === 'film' && filmTime > FILM_MARKS.marmara && label === gapLabels[0])) &&
         state.depthView < 0.3,
       label.text.length * 7.6,
     ),
@@ -161,7 +163,10 @@ export function updateLabels() {
       label,
       state.depthView < 0.3 &&
         ((state.mode === 'overview' && state.overviewTime >= OVERVIEW_END && i < 2) ||
-          (state.mode === 'film' && filmTime > 5 && filmTime < 20 && i < 2) ||
+          (state.mode === 'film' &&
+            filmTime > FILM_MARKS.faultNames[0] &&
+            filmTime < FILM_MARKS.faultNames[1] &&
+            i < 2) ||
           (state.mode === 'earthquake' &&
             !(state.lossProgress > 0.15) &&
             (i === 1
@@ -254,7 +259,7 @@ export function updateLabels() {
       label,
       (state.mode !== 'place' || !state.place) &&
         i < maxCities &&
-        !clusters.some((cluster) => cluster.name === label.text),
+        !losses.some(({ cluster }) => cluster.name === label.text),
       label.text.length * 7.5 + (badgeText ? 42 : 0),
     );
   });

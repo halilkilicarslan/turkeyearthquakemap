@@ -11,25 +11,26 @@ const number = (value) => value.toLocaleString('tr-TR');
 
 test('earthquakes are in order of time and have unique ids', () => {
   assert.equal(new Set(EARTHQUAKES.map((quake) => quake.id)).size, EARTHQUAKES.length);
-  const years = EARTHQUAKES.map((quake) => quake.year);
-  assert.deepEqual(
-    years,
-    [...years].sort((a, b) => a - b),
-  );
+  EARTHQUAKES.forEach((quake, i) => {
+    if (i) assert.ok(quake.time >= EARTHQUAKES[i - 1].time, `${quake.id} follows ${EARTHQUAKES[i - 1].id}`);
+    if (quake.pointOnly) assert.ok(quake.id.startsWith(`${quake.year}-`), quake.id);
+  });
 });
 
 for (const quake of EARTHQUAKES)
   test(`${quake.id} ${quake.name}: record is complete`, () => {
     for (const field of ['name', 'magnitudeText', 'date']) assert.ok(quake[field], `${field} is missing`);
-    assert.equal(quake.story.length, 3, 'the story has three steps');
+    assert.equal(quake.story.length, quake.pointOnly ? 2 : 3, 'number of steps in the story');
     for (const step of quake.story) assert.ok(step.length < 230 && /[.]$/.test(step), `"${step}"`);
-    assert.ok(quake.magnitude > 6 && quake.magnitude < 8, `magnitude ${quake.magnitude}`);
+    assert.ok(quake.magnitude > (quake.pointOnly ? 4.5 : 6) && quake.magnitude < 8, `magnitude ${quake.magnitude}`);
     assert.ok(insideMap(...quake.epicentre), 'epicentre is outside the map');
 
-    const rupture = ruptures.find((entry) => entry.id === quake.id);
-    assert.ok(rupture, 'has no line in ruptures.json');
-    const distance = Math.min(...rupture.paths.flat().map((point) => distanceKm(point, quake.epicentre)));
-    assert.ok(distance < 30, `epicentre is ${Math.round(distance)} km away from the rupture`);
+    if (!quake.pointOnly) {
+      const rupture = ruptures.find((entry) => entry.id === quake.id);
+      assert.ok(rupture, 'has no line in ruptures.json');
+      const distance = Math.min(...rupture.paths.flat().map((point) => distanceKm(point, quake.epicentre)));
+      assert.ok(distance < 30, `epicentre is ${Math.round(distance)} km away from the rupture`);
+    }
 
     if (!quake.losses) return assert.ok(quake.hasFollowUp, 'losses are missing');
     const { deaths, buildings, provinces, note } = quake.losses;
@@ -48,12 +49,23 @@ test('close-ups belong to an earthquake and have a name', () => {
 
 test('the narrator reads every step of a story in one go', () => {
   for (const { id, story, voice } of EARTHQUAKES) {
+    if (!voice) continue;
     assert.equal(voice.length, story.length, id);
     voice.forEach(([start, duration], i) => {
       if (i) assert.ok(start >= voice[i - 1][0] + voice[i - 1][1], `${id}: step ${i} starts too early`);
       const speed = story[i].split(' ').length / duration;
       assert.ok(speed > 1 && speed < 3.5, `${id}: step ${i} has ${speed.toFixed(1)} words per second`);
     });
+  }
+});
+
+test('a card without a rupture says the same as its numbers', () => {
+  for (const { id, date, magnitudeText, story, losses } of EARTHQUAKES.filter((quake) => quake.pointOnly)) {
+    assert.ok(story[0].startsWith(date), `${id}: date`);
+    assert.ok(story[0].includes(`${magnitudeText} büyüklüğünde`), `${id}: magnitude`);
+    assert.ok(story[1].includes(`${number(losses.deaths)} kişi`), `${id}: deaths`);
+    if (losses.injured) assert.ok(story[1].includes(`${number(losses.injured)} kişi yaralandı`), `${id}: injured`);
+    for (const [, count] of losses.buildings) assert.ok(story[1].includes(`${number(count)} bina`), `${id}: buildings`);
   }
 });
 

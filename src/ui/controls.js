@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { $, escapeHtml } from '../utils.js';
 import { state } from '../state.js';
-import { CLOSEUPS, EARTHQUAKES } from '../content/earthquakes.js';
+import { CLOSEUPS, EARTHQUAKES, isMajor } from '../content/earthquakes.js';
 import { districts } from '../data.js';
 import { camera, controls, uniforms } from '../scene/scene.js';
 import { catalogMaterial } from '../scene/catalog.js';
@@ -17,11 +17,22 @@ import { lastTrigger, showTrigger, triggerAt } from '../modes/trigger.js';
 import { showCloseup } from '../modes/closeup.js';
 import { showPlace } from '../modes/place.js';
 
-$('yillar').innerHTML = EARTHQUAKES.map((quake, i) =>
-  quake.isFollowUp
-    ? ''
-    : `<button id="d${i}" aria-current="false" aria-label="${quake.year} ${escapeHtml(quake.hasFollowUp ? 'Maraş' : quake.shortName || quake.name)}"><span>${quake.year}</span><small aria-hidden="true">${escapeHtml(quake.hasFollowUp ? 'Maraş' : quake.shortName || quake.name)}</small></button>`,
-).join('');
+$('yillar').innerHTML = EARTHQUAKES.map((quake, i) => {
+  if (quake.isFollowUp) return '';
+  const name = escapeHtml(quake.hasFollowUp ? 'Maraş' : quake.shortName || quake.name);
+  return `<button id="d${i}"${isMajor(quake) ? '' : ' class="kucuk"'} aria-current="false" aria-label="${quake.year} ${name}"><span>${quake.year}</span><small aria-hidden="true">${name}</small></button>`;
+}).join('');
+
+// A mouse wheel only scrolls up and down.
+$('yillar').addEventListener(
+  'wheel',
+  (event) => {
+    if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+    $('yillar').scrollLeft += event.deltaY;
+    event.preventDefault();
+  },
+  { passive: false },
+);
 
 $('yillar').onclick = (event) => {
   const button = event.target.closest('button');
@@ -32,7 +43,7 @@ $('oyn').onclick = () => {
   if (state.mode === 'overview') {
     if (state.playing && state.overviewTime < OVERVIEW_END)
       ((state.overviewTime = OVERVIEW_END), (state.playing = false), setPlayButton('Sırayla izle'));
-    else showEarthquake(0, true);
+    else showEarthquake(EARTHQUAKES.findIndex(isMajor), true);
   } else if (state.mode === 'closeup') {
     if (state.closeup.time >= state.closeup.duration) {
       state.closeup.time = 0;

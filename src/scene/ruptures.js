@@ -155,7 +155,22 @@ export function createRupture(path, start, delay = 0, maxDistance = 1e9, options
   };
 }
 
+/** Stands in where the rupture is unknown: waves start at the epicentre, nothing is drawn on the ground. */
+const createPointSource = (epicentre) => ({
+  group: new THREE.Group(),
+  uniforms: { uE: { value: -1 }, uSelected: { value: 0 } },
+  points: [epicentre],
+  along: [0],
+  delay: 0,
+  curtain: new THREE.Group(),
+  end: 20,
+});
+
 for (const quake of EARTHQUAKES) {
+  if (quake.pointOnly) {
+    quake.ruptures = [createPointSource(quake.epicentre)];
+    continue;
+  }
   const [main, branch] = ruptures[quake.id];
   quake.ruptures = [];
   let delay = 0;
