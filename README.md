@@ -1,6 +1,8 @@
 # Türkiye Deprem Haritası
 
-![3D map of Türkiye, the North and East Anatolian faults glow orange](public/cover.jpg)
+[![3D map of Türkiye, the North and East Anatolian faults glow orange](public/cover.jpg)](https://earthquake.halilkilicarslan.com/)
+
+**Live: [earthquake.halilkilicarslan.com](https://earthquake.halilkilicarslan.com/)**
 
 An open source, interactive 3D map of earthquakes in Türkiye: the active faults, 103 deadly earthquakes since 1900, the seismic hazard of each province and district, and a five minute documentary with a narrator. Built with [three.js](https://threejs.org), runs in the browser. The user interface is in Turkish.
 
@@ -10,13 +12,13 @@ An open source, interactive 3D map of earthquakes in Türkiye: the active faults
 | **Places shaped by the fault**                                      | **The film**                                                             |
 | ![İzmit Bay and Lake Sapanca lined up on a fault](docs/terrain.jpg) | ![The silent fault below the Sea of Marmara in the film](docs/film.jpg)  |
 
-**Contents:** [What you can do](#what-you-can-do) · [Getting started](#getting-started) · [Data and sources](#data-and-sources) · [How the numbers are chosen](#how-the-numbers-are-chosen) · [Sound and narrator](#sound-and-narrator) · [How it works](#how-it-works) · [What this map is not](#what-this-map-is-not) · [Contributing](#contributing) · [License](#license)
+**Contents:** [What you can do](#what-you-can-do) · [Getting started](#getting-started) · [Data and sources](#data-and-sources) · [How the numbers are chosen](#how-the-numbers-are-chosen) · [Sound and narrator](#sound-and-narrator) · [How it works](#how-it-works) · [Hosting](#hosting) · [What this map is not](#what-this-map-is-not) · [Contributing](#contributing) · [License](#license)
 
 ## What you can do
 
 - **Overview.** Watch 103 deadly earthquakes appear in order of time on a map coloured by seismic hazard.
 - **One earthquake.** Each has a card with a short story, casualties and damage. For 14 of them the rupture runs along the fault while the waves spread and reach the cities. The other 89 show the epicentre.
-- **Links.** Every earthquake has its own address: add `#1999-izmit` or `#2023-pazarcik` and the map opens there.
+- **Links.** Every earthquake has its own address: [`#1999-izmit`](https://earthquake.halilkilicarslan.com/#1999-izmit) or [`#2023-pazarcik`](https://earthquake.halilkilicarslan.com/#2023-pazarcik) opens the map there.
 - **The film.** "Deprem Kuşağı: Türkiye" tells the chain of earthquakes from Erzincan 1939 to İzmit 1999, February 2023 and the silent fault below the Sea of Marmara.
 - **Places shaped by the fault.** A tour of twelve lakes, valleys and plains, in the order of the faults.
 - **Provinces and districts.** Expected ground acceleration, distance to the nearest fault and the earthquakes since 1990 for 81 provinces and 973 districts.
@@ -121,6 +123,15 @@ Plain JavaScript modules, [three.js](https://threejs.org) and [Vite](https://vit
 The terrain loads in three steps: a small map of the whole country first, then detailed tiles where the visitor looks, then 30 m terrain in the close-ups. The film depends only on its current second, so it can be paused and scrubbed.
 
 The app was ported from a working prototype. Names in the code and in the data files are English. Short names inside the GLSL shaders, HTML ids and CSS classes are still Turkish.
+
+## Hosting
+
+The live site runs on [Cloudflare Workers static assets](https://developers.cloudflare.com/workers/static-assets/), set up in `wrangler.jsonc`:
+
+- Cloudflare builds every commit on `master` with `npm run build` and deploys `dist/`. Headers are in `public/_headers`.
+- The recordings of the narrator are not in the repository, so a second Worker, `earthquake-audio`, serves `/narration*` on the same address. New recordings are uploaded there by hand.
+
+For a copy of your own, change `name` and `routes` in `wrangler.jsonc`, and the address in the `canonical`, `og:url` and `og:image` tags of `index.html`.
 
 ## What this map is not
 
