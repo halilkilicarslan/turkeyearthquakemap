@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { $, clamp, formatNumber } from '../utils.js';
 import { BOUNDS, distanceKm, findPlace, latToZ, lonToX, xToLon, zToLat } from '../geo.js';
 import { EARTHQUAKES } from '../content/earthquakes.js';
-import { showEarthquake } from '../modes/earthquake.js';
+import { selectEarthquake } from '../modes/earthquake.js';
 import { state } from '../state.js';
 import { districts, faults, provinces } from '../data.js';
 import { groundY } from '../scene/height.js';
@@ -148,7 +148,7 @@ $('sahne').addEventListener('pointerup', (event) => {
   }
   const closeQuake = state.mode === 'overview' && nearestQuake(x, y);
   if (closeQuake) {
-    showEarthquake(closeQuake.quake.id);
+    selectEarthquake(closeQuake.quake.id);
     return;
   }
   const province = findPlace(provinces, lon, lat);

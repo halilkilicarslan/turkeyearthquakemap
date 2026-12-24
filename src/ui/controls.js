@@ -10,8 +10,8 @@ import { catalogMaterial } from '../scene/catalog.js';
 import { OVERVIEW_END, showOverview } from '../modes/overview.js';
 import { zoomBy } from '../camera.js';
 import { detailsLabel, setHazard, setPlayButton, updateSpeedButton } from './panel.js';
-import { replayEarthquake, showEarthquake, toggleTerrainClose } from '../modes/earthquake.js';
-import { isStorySpeaking, setSound, soundOn } from '../film/sound.js';
+import { replayEarthquake, selectEarthquake, showEarthquake, toggleTerrainClose } from '../modes/earthquake.js';
+import { isStorySpeaking, setSound, soundOn, turnSoundOn } from '../film/sound.js';
 import { showTerrainStop, terrainStop } from '../modes/terrain.js';
 import { setCatalogYear, showDepth } from '../modes/depth.js';
 import { lastTrigger, showTrigger, triggerAt } from '../modes/trigger.js';
@@ -38,14 +38,14 @@ for (const strip of [$('yillar'), $('duraklar')])
 
 $('yillar').onclick = (event) => {
   const button = event.target.closest('button');
-  if (button) showEarthquake(+button.id.slice(1));
+  if (button) selectEarthquake(+button.id.slice(1));
 };
 
 $('oyn').onclick = () => {
   if (state.mode === 'overview') {
     if (state.playing && state.overviewTime < OVERVIEW_END)
       ((state.overviewTime = OVERVIEW_END), (state.playing = false), setPlayButton('sequence'));
-    else showEarthquake(EARTHQUAKES.findIndex(isMajor), true);
+    else selectEarthquake(EARTHQUAKES.findIndex(isMajor), true);
   } else if (state.mode === 'earthquake') {
     if (state.lossProgress >= 1 && !isStorySpeaking())
       showEarthquake(EARTHQUAKES[state.selected].isFollowUp ? state.selected - 1 : state.selected);
