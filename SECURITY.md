@@ -1,9 +1,7 @@
-# Güvenlik
+# Security
 
-Güvenlik açığı bulduysan herkese açık issue açma. Reponun **Security** sekmesinden **Report a vulnerability** ile özel olarak bildir.
+If you found a vulnerability, please do not open a public issue. Report it privately with **Report a vulnerability** in the **Security** tab of the repository.
 
-Bildirimde açığın ne olduğunu, nasıl tekrarlandığını ve etkisini yaz. Yalnız `master` dalındaki güncel sürüm desteklenir.
+Describe the vulnerability, how to reproduce it and what it affects. Only the current version on `master` is supported.
 
-Deprem verisindeki bir yanlış güvenlik açığı değildir, onun için "Veri düzeltme" issue'su aç.
-
-**In English:** please report vulnerabilities privately through the repository's **Security** tab, not in a public issue.
+A mistake in the earthquake data is not a vulnerability. Open a "Data correction" issue for it.

@@ -1,29 +1,29 @@
-name: Hata bildir
-description: Bir şey çalışmıyor ya da yanlış görünüyor
+name: Bug report
+description: Something does not work or looks wrong (Türkçe yazabilirsin)
 title: 'fix: '
 labels: [bug]
 body:
   - type: textarea
     id: what
     attributes:
-      label: Ne oldu?
-      description: Ne bekliyordun, ne gördün? Ekran görüntüsü ekleyebilirsin.
+      label: What happened?
+      description: What did you expect, what did you see? You can add a screenshot.
     validations:
       required: true
   - type: textarea
     id: steps
     attributes:
-      label: Nasıl tekrarlanır?
+      label: How can we reproduce it?
       placeholder: |
-        1. Menüden "Gerçek arazi"yi aç
-        2. Van'ı seç
+        1. Open "Fayın şekillendirdiği yerler" in the menu
+        2. Choose Van
         3. ...
     validations:
       required: true
   - type: input
     id: device
     attributes:
-      label: Cihaz ve tarayıcı
+      label: Device and browser
       placeholder: iPhone 15, Safari 19
     validations:
       required: true

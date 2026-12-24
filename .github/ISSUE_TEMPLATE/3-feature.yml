@@ -1,24 +1,24 @@
-name: Öneri
-description: Yeni bir özellik ya da iyileştirme öner
+name: Suggestion
+description: Suggest a new feature or an improvement (Türkçe yazabilirsin)
 title: 'feat: '
 labels: [enhancement]
 body:
   - type: textarea
     id: problem
     attributes:
-      label: Hangi ihtiyacı karşılıyor?
+      label: What is it needed for?
     validations:
       required: true
   - type: textarea
     id: idea
     attributes:
-      label: Nasıl çalışsın?
+      label: How should it work?
     validations:
       required: true
   - type: checkboxes
     id: rules
     attributes:
-      label: İçerik kuralları
+      label: Rules for content
       options:
-        - label: Önerim deprem tahmini yapmıyor ve bir yerin güvenli olduğunu iddia etmiyor.
+        - label: My suggestion does not predict earthquakes and does not claim that a place is safe.
           required: true

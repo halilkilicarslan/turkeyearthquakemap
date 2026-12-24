@@ -1,21 +1,21 @@
-# Davranış kuralları
+# Code of conduct
 
-Bu projede herkes saygı görür. Yaş, cinsiyet, köken, inanç, engellilik, deneyim düzeyi ya da başka bir özellik nedeniyle kimse dışlanmaz.
+Everyone is treated with respect in this project. Nobody is excluded because of age, gender, origin, belief, disability, level of experience or any other characteristic.
 
-## Beklenen
+## What we expect
 
-- Fikri eleştir, kişiyi değil.
-- Yeni başlayanlara sabırlı ol.
-- Depremde yakınını kaybetmiş insanların da burada olabileceğini unutma. Kayıplardan saygıyla söz et.
-- Yanıldığında kabul et ve düzelt.
+- Criticise the idea, not the person.
+- Be patient with beginners.
+- Remember that people who lost someone in an earthquake may be reading. Speak of the losses with respect.
+- If you were wrong, say so and correct it.
 
-## Kabul edilmeyen
+## What we do not accept
 
-- Hakaret, tehdit, taciz ve ayrımcı dil
-- Depremler ve kayıplar üzerine şaka ya da siyasi kavga
-- Başkasının kişisel bilgilerini paylaşmak
-- Korku yaymak için kaynaksız deprem iddiası paylaşmak
+- Insults, threats, harassment and discriminating language
+- Jokes or political fights about earthquakes and their victims
+- Publishing personal information about others
+- Spreading fear with claims about earthquakes that have no source
 
-## Bildirme
+## Reporting
 
-Bir ihlal gördüğünde yorumu GitHub'ın "Report content" seçeneğiyle bildir ya da proje sahibine ([@halilkilicarslan](https://github.com/halilkilicarslan)) ulaş. Proje sahibi yorumu silebilir, uyarabilir ya da kişiyi geçici veya kalıcı olarak engelleyebilir.
+If you see a violation, use "Report content" on GitHub or contact the owner of the project ([@halilkilicarslan](https://github.com/halilkilicarslan)). The owner can delete the comment, give a warning, or block the person for a time or permanently.
