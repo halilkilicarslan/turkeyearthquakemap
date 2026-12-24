@@ -1,0 +1,468 @@
+{
+  "voice": "Gemini, Charon",
+  "style": "Calm, serious documentary narrator. Measured, even pace, clear diction, restrained emotion, neutral international English. Turkish place names pronounced as a native Turkish speaker would. A clear pause of one second between paragraphs.",
+  "runs": [
+    [
+      [
+        "film-1",
+        "Türkiye lies where Asia meets Europe, with the sea on three sides: the Black Sea to the north, the Aegean to the west, the Mediterranean to the south. Towards the east, Anatolia rises and the mountains crowd together. The movement that lifts these mountains also causes the earthquakes. Anatolia sits between three great plates of the Earth's crust: Eurasia to the north, Africa to the southwest, Arabia to the southeast. And none of them stands still."
+      ],
+      [
+        "film-2",
+        "The Arabian plate moves north and squeezes Anatolia. Under this pressure, Anatolia moves west along two great faults, about two centimetres a year. But most of the time, the faults are locked. Strain builds up for centuries, then it is released within seconds."
+      ],
+      [
+        "film-3",
+        "Erzincan lived through this on a December night in 1939. The North Anatolian Fault broke for 360 kilometres, from Erzincan to Amasya. The magnitude 7.9 earthquake also brought destruction to Sivas, Tokat and Giresun."
+      ],
+      ["film-4", "Nearly 33,000 people died. About 100,000 were injured."],
+      [
+        "film-5",
+        "It was the first link in a chain that would last sixty years. As each section broke, the load on the next one to the west grew. The ruptures reached Niksar, Ladik, Gerede, Abant and Mudurnu."
+      ],
+      ["film-6", "These five earthquakes killed about 11,000 more people."],
+      [
+        "film-7",
+        "But earthquakes did not strike only along this chain. From 1966 to 1983, about 12,000 people died in Varto, Gediz, Bingöl, Lice, Çaldıran and Horasan."
+      ],
+      [
+        "film-8",
+        "On 13 March 1992, Erzincan, the place where the chain began, was shaken again. The magnitude 6.6 earthquake killed 653 people."
+      ],
+      ["film-9", "In the west, İzmit was next. Here the fault had stayed quiet for 32 years."]
+    ],
+    [
+      ["film-10", "On 17 August 1999, at two minutes past three in the morning, it broke while people slept."],
+      ["film-11", "The magnitude 7.6 earthquake hit Kocaeli, Sakarya, Yalova and İstanbul hardest."],
+      ["film-12", "It killed 17,480 people. About 24,000 were injured."],
+      [
+        "film-13",
+        "Eighty-seven days later, the rupture reached east to Düzce. The magnitude 7.1 earthquake killed another 845 people. It was the last great link in the chain."
+      ],
+      [
+        "film-14",
+        "On 23 October 2011, the earthquake came from outside the two great faults, east of Lake Van. At magnitude 7.1, it killed 604 people."
+      ],
+      [
+        "film-15",
+        "On 30 October 2020, a fault broke under the Aegean Sea. The magnitude 6.6 earthquake did its worst damage 70 kilometres away, in Bayraklı, and killed 117 people in Türkiye."
+      ],
+      [
+        "film-16",
+        "In January of the same year, the East Anatolian Fault had broken too. The magnitude 6.8 earthquake in Sivrice, in Elazığ, killed 41 people."
+      ],
+      ["film-17", "Three years later, it broke further southwest."],
+      [
+        "film-18",
+        "The magnitude 7.7 earthquake began in Pazarcık, in Kahramanmaraş. The rupture reached Adıyaman on one side and Hatay on the other."
+      ],
+      ["film-19", "Nine hours later, a second earthquake struck Elbistan, with a magnitude of 7.6."],
+      [
+        "film-20",
+        "Eleven provinces were devastated, above all Kahramanmaraş, Hatay, Adıyaman, Gaziantep and Malatya. In Türkiye, 53,537 people died and more than 107,000 were injured."
+      ],
+      [
+        "film-21",
+        "Eight great earthquakes broke the northern fault along about a thousand kilometres, from Erzincan to İzmit Bay."
+      ],
+      [
+        "film-22",
+        "But one link in the northern chain is still waiting to break: the fault under the Sea of Marmara, south of İstanbul. The last great earthquake here was in 1766. Strain has been building up for 260 years."
+      ],
+      ["film-23", "Twenty-four and a half million people live in the seven provinces on the Sea of Marmara."],
+      ["film-24", "No one knows when it will break. But preparing for that day is in our hands."]
+    ],
+    [
+      ["1900-07-12#0", "On 12 July 1900, a magnitude 5.9 earthquake struck the area around Kağızman, in Kars."],
+      ["1900-07-12#1", "It killed 140 people."],
+      ["1903-04-29#0", "On 29 April 1903, at 1:46 a.m., a magnitude 6.7 earthquake struck Malazgirt, in Muş."],
+      ["1903-04-29#1", "It killed 600 people and damaged 450 buildings. Sources give between 600 and 3,560 deaths."],
+      ["1903-05-28#0", "On 28 May 1903, a magnitude 5.8 earthquake struck the area around Göle, in Ardahan."],
+      ["1903-05-28#1", "It killed 1,000 people. Only a month had passed since the Malazgirt earthquake."],
+      ["1912-08-09#0", "On 9 August 1912, at 3:29 a.m., a magnitude 7.3 earthquake struck Mürefte, in Tekirdağ."],
+      ["1912-08-09#1", "It killed 216 people and damaged 5,540 buildings. Sources give between 216 and 2,800 deaths."],
+      ["1914-10-04#0", "On 4 October 1914, at 12:07 a.m., a magnitude 6.9 earthquake struck Burdur."],
+      ["1914-10-04#1", "It killed 300 people and damaged 6,000 buildings. Sources give between 300 and 4,000 deaths."],
+      ["1924-05-13#0", "On 13 May 1924, a magnitude 5.3 earthquake struck the area east of Erzurum."],
+      ["1924-05-13#1", "It killed 50 people."],
+      ["1924-09-13#0", "On 13 September 1924, at 4:34 p.m., a magnitude 6.8 earthquake struck Horasan, in Erzurum."],
+      ["1924-09-13#1", "It killed 60 people and damaged 380 buildings."],
+      ["1925-01-09#0", "On 9 January 1925, a magnitude 5.8 earthquake struck Ardahan."],
+      ["1925-01-09#1", "It killed 200 people."],
+      ["1925-08-07#0", "On 7 August 1925, at 8:46 a.m., a magnitude 5.9 earthquake struck Dinar, in Afyon."],
+      ["1925-08-07#1", "It killed three people and damaged 2,043 buildings."],
+      [
+        "1926-10-22#0",
+        "On 22 October 1926, at 9:59 p.m., a magnitude 6.0 earthquake struck Kars, on the border with Armenia."
+      ],
+      ["1926-10-22#1", "It killed 355 people."],
+      ["1928-03-31#0", "On 31 March 1928, at 2:29 a.m., a magnitude 6.5 earthquake struck Torbalı, in İzmir."],
+      ["1928-03-31#1", "It killed 50 people and damaged 2,500 buildings."],
+      ["1929-05-18#0", "On 18 May 1929, at 8:37 a.m., a magnitude 6.1 earthquake struck Suşehri, in Sivas."],
+      ["1929-05-18#1", "It killed 64 people and damaged 1,357 buildings."],
+      [
+        "1930-05-07#0",
+        "On 7 May 1930, at 12:34 a.m., a magnitude 7.2 earthquake struck the border between Türkiye and Iran."
+      ],
+      [
+        "1930-05-07#1",
+        "It killed 2,514 people. The epicentre was on the other side of the border, in the Salmas region of Iran."
+      ],
+      ["1933-07-19#0", "On 19 July 1933, at 10:07 p.m., a magnitude 5.7 earthquake struck Çivril, in Denizli."],
+      ["1933-07-19#1", "It killed 20 people and damaged 200 buildings."],
+      [
+        "1935-01-04#0",
+        "On 4 January 1935, at 4:41 p.m., a magnitude 6.4 earthquake struck off the coast of Erdek, in Balıkesir."
+      ],
+      ["1935-01-04#1", "It killed five people, injured 30 and damaged 600 buildings."],
+      ["1935-05-01#0", "On 1 May 1935, a magnitude 6.1 earthquake struck the area around Digor, in Kars."],
+      ["1935-05-01#1", "It killed 540 people."],
+      ["1938-04-19#0", "On 19 April 1938, at 12:59 p.m., a magnitude 6.6 earthquake struck Kırşehir."],
+      ["1938-04-19#1", "It killed 160 people and damaged 4,066 buildings."],
+      ["1939-09-22#0", "On 22 September 1939, at 2:36 a.m., a magnitude 6.6 earthquake struck Dikili, in İzmir."],
+      ["1939-09-22#1", "It killed 60 people and damaged 1,235 buildings."]
+    ],
+    [
+      ["1939-11-21#0", "On 21 November 1939, at 10:48 a.m., a magnitude 5.9 earthquake struck Tercan, in Erzincan."],
+      ["1939-11-21#1", "It killed 43 people. The great Erzincan earthquake was five weeks away."],
+      ["1939#0", "It was 1:57 in the morning. Erzincan was asleep in the snow and the cold."],
+      [
+        "1939#1",
+        "The fault began to break close to the city, and the rupture ran 360 kilometres west, towards Amasya."
+      ],
+      [
+        "1939#2",
+        "The magnitude 7.9 earthquake destroyed the city so badly that it was rebuilt a little further north. It killed 32,968 people and injured about 100,000. A chain of earthquakes that would last sixty years had begun here."
+      ],
+      ["1941-09-10#0", "On 10 September 1941, at 11:53 p.m., a magnitude 5.9 earthquake struck Erciş, in Van."],
+      [
+        "1941-09-10#1",
+        "It killed 192 people and damaged 600 buildings. Seventy years later, Erciş would be destroyed once more."
+      ],
+      ["1941-11-12#0", "On 12 November 1941, at 12:04 p.m., a magnitude 5.9 earthquake struck Erzincan."],
+      ["1941-11-12#1", "It killed 15 people. The city was shaken again two years after the destruction of 1939."],
+      ["1942-11-15#0", "On 15 November 1942, at 7:01 p.m., a magnitude 6.1 earthquake struck Bigadiç, in Balıkesir."],
+      ["1942-11-15#1", "It killed 16 people and damaged 2,187 buildings."],
+      ["1942-11-21#0", "On 21 November 1942, at 4:01 p.m., a magnitude 5.5 earthquake struck Osmancık, in Çorum."],
+      ["1942-11-21#1", "It killed two people and damaged 150 buildings."],
+      ["1942#0", "Three years later it was the turn of the short section west of the 1939 rupture."],
+      [
+        "1942#1",
+        "At 4:03 in the afternoon, a magnitude 7.0 earthquake broke about 50 kilometres of the fault around Niksar and Erbaa."
+      ],
+      [
+        "1942#2",
+        "Erbaa was almost completely destroyed, and the fires that followed swept through the town. According to AFAD, Türkiye's disaster agency, 3,000 people died and 6,300 were injured."
+      ],
+      ["1943-06-20#0", "On 20 June 1943, at 5:32 p.m., a magnitude 6.6 earthquake struck Hendek, in Sakarya."],
+      ["1943-06-20#1", "It killed 336 people and damaged 2,240 buildings."],
+      [
+        "1943#0",
+        "Less than a year had passed. At 1:20 in the morning, a magnitude 7.2 earthquake produced the longest rupture of the chain since 1939."
+      ],
+      [
+        "1943#1",
+        "It started at the western end and ran 280 kilometres east, towards the section that had broken in 1942."
+      ],
+      ["1943#2", "It killed 4,016 people and injured 4,471. Samsun and Kastamonu lost the most."],
+      [
+        "1944#0",
+        "This time only two months had passed. At 6:21 in the morning, the fault broke westwards from the place where the 1943 rupture had begun."
+      ],
+      ["1944#1", "The rupture of the magnitude 7.3 earthquake ran 180 kilometres, along Gerede and Bolu."],
+      [
+        "1944#2",
+        "It killed 3,959 people and injured about 7,000. More than half of the deaths were in Bolu. The chain was now getting close to Marmara."
+      ],
+      [
+        "1944-06-25#0",
+        "On 25 June 1944, at 6:16 a.m., a magnitude 6.0 earthquake struck the area between Gediz and Uşak."
+      ],
+      ["1944-06-25#1", "It killed 21 people and damaged 3,476 buildings."],
+      ["1944-10-06#0", "On 6 October 1944, at 4:34 a.m., a magnitude 6.8 earthquake struck Ayvalık, in Balıkesir."],
+      ["1944-10-06#1", "It killed 30 people and damaged 5,500 buildings."]
+    ],
+    [
+      ["1945-03-20#0", "On 20 March 1945, at 9:58 a.m., a magnitude 6.0 earthquake struck Ceyhan, in Adana."],
+      ["1945-03-20#1", "It killed 13 people and damaged 2,500 buildings."],
+      ["1946-02-21#0", "On 21 February 1946, at 5:43 p.m., a magnitude 5.5 earthquake struck Ilgın, in Konya."],
+      ["1946-02-21#1", "It killed 12 people and damaged 3,349 buildings."],
+      ["1946-05-31#0", "On 31 May 1946, at 5:12 a.m., a magnitude 5.9 earthquake struck Varto, in Muş."],
+      [
+        "1946-05-31#1",
+        "It killed 839 people, injured 349 and damaged 3,000 buildings. Twenty years later, a stronger earthquake would destroy the same place."
+      ],
+      [
+        "1949-07-23#0",
+        "On 23 July 1949, at 5:03 p.m., a magnitude 6.6 earthquake struck off the coast of Karaburun, in İzmir."
+      ],
+      ["1949-07-23#1", "It killed seven people and damaged 865 buildings."],
+      ["1949-08-17#0", "On 17 August 1949, at 8:44 p.m., a magnitude 6.7 earthquake struck Karlıova, in Bingöl."],
+      [
+        "1949-08-17#1",
+        "It killed 450 people, injured 355 and damaged 3,500 buildings. Karlıova is where the North and East Anatolian faults meet."
+      ],
+      ["1951-04-08#0", "On 8 April 1951, at 11:38 p.m., a magnitude 5.8 earthquake struck İskenderun, in Hatay."],
+      ["1951-04-08#1", "It killed six people and damaged 13 buildings."],
+      ["1951-08-13#0", "On 13 August 1951, at 8:33 p.m., a magnitude 6.9 earthquake struck Kurşunlu, in Çankırı."],
+      ["1951-08-13#1", "It killed 50 people, injured 150 and damaged 3,354 buildings."],
+      ["1952-01-03#0", "On 3 January 1952, at 8:03 a.m., a magnitude 5.8 earthquake struck Pasinler, in Erzurum."],
+      ["1952-01-03#1", "It killed 41 people and damaged 701 buildings."],
+      [
+        "1952-10-22#0",
+        "On 22 October 1952, at 7:00 p.m., a magnitude 5.6 earthquake struck the area between Ceyhan and Misis, in Adana."
+      ],
+      ["1952-10-22#1", "It killed ten people and damaged 617 buildings."],
+      ["1953-03-18#0", "On 18 March 1953, at 9:06 p.m., a magnitude 7.2 earthquake struck Yenice, in Çanakkale."],
+      ["1953-03-18#1", "It killed 265 people and damaged 6,750 buildings. Sources give between 265 and 1,070 deaths."],
+      ["1953-09-07#0", "On 7 September 1953, at 5:58 a.m., a magnitude 6.0 earthquake struck Kurşunlu, in Çankırı."],
+      ["1953-09-07#1", "It killed two people and damaged 230 buildings."],
+      ["1955-07-16#0", "On 16 July 1955, at 9:07 a.m., a magnitude 6.8 earthquake struck Söke, in Aydın."],
+      ["1955-07-16#1", "It killed 23 people and damaged 470 buildings."],
+      ["1956-02-20#0", "On 20 February 1956, at 10:31 p.m., a magnitude 6.4 earthquake struck Eskişehir."],
+      ["1956-02-20#1", "It killed one person and damaged 2,819 buildings."],
+      ["1957-04-25#0", "On 25 April 1957, at 4:25 a.m., a magnitude 7.1 earthquake struck Fethiye, in Muğla."],
+      ["1957-04-25#1", "It killed 67 people and damaged 3,200 buildings."],
+      ["1957#0", "The chain stayed quiet for thirteen years."],
+      ["1957#1", "Then, on the morning of 26 May, at 8:33, a short section broke around Lake Abant."],
+      [
+        "1957#2",
+        "The magnitude 7.1 earthquake killed 52 people and injured 101. Far fewer people died than before, but more than 5,000 buildings were damaged."
+      ],
+      ["1959-10-25#0", "On 25 October 1959, at 5:57 p.m., a magnitude 5.3 earthquake struck Hınıs, in Erzurum."],
+      ["1959-10-25#1", "It killed 12 people, injured ten and damaged at least 1,000 buildings."]
+    ],
+    [
+      ["1963-09-18#0", "On 18 September 1963, at 6:58 p.m., a magnitude 6.3 earthquake struck Çınarcık, in Yalova."],
+      ["1963-09-18#1", "It killed one person and damaged 230 buildings."],
+      ["1964-06-14#0", "On 14 June 1964, at 3:15 p.m., a magnitude 6.0 earthquake struck Malatya."],
+      ["1964-06-14#1", "It killed eight people and damaged 847 buildings."],
+      ["1964-10-06#0", "On 6 October 1964, at 4:31 p.m., a magnitude 7.0 earthquake struck Manyas, in Balıkesir."],
+      ["1964-10-06#1", "It killed 23 people and damaged 5,398 buildings."],
+      ["1965-06-13#0", "On 13 June 1965, at 10:01 p.m., a magnitude 5.7 earthquake struck Denizli."],
+      ["1965-06-13#1", "It killed 14 people and damaged 488 buildings."],
+      ["1966-03-07#0", "On 7 March 1966, at 3:16 a.m., a magnitude 5.6 earthquake struck Varto, in Muş."],
+      [
+        "1966-03-07#1",
+        "It killed 14 people and damaged 1,100 buildings. The great earthquake was still five months away."
+      ],
+      ["1966-07-12#0", "On 12 July 1966, a magnitude 4.6 earthquake struck the area south of Varto, in Muş."],
+      ["1966-07-12#1", "It killed 12 people and injured 20."],
+      ["1966-08-19#0", "On 19 August 1966, at 2:22 p.m., a magnitude 6.9 earthquake struck Varto, in Muş."],
+      [
+        "1966-08-19#1",
+        "It killed 2,396 people and damaged 20,007 buildings. Varto had already lost people to earthquakes in March and July of that year."
+      ],
+      ["1967#0", "Ten years later it was the turn of the Mudurnu Valley."],
+      ["1967#1", "On the evening of 22 July, at 6:57, the fault broke along the valley, towards Sakarya."],
+      [
+        "1967#2",
+        "The destruction of the magnitude 7.1 earthquake reached Adapazarı, and 89 people died. The next place to the west was now İzmit. It would stay quiet for another 32 years."
+      ],
+      ["1967-07-26#0", "On 26 July 1967, at 8:53 p.m., a magnitude 5.9 earthquake struck Pülümür, in Tunceli."],
+      [
+        "1967-07-26#1",
+        "It killed 97 people and damaged 1,282 buildings. Four days had passed since the Mudurnu earthquake."
+      ],
+      ["1968-09-03#0", "On 3 September 1968, at 10:19 a.m., a magnitude 6.5 earthquake struck Bartın."],
+      ["1968-09-03#1", "It killed 29 people and damaged 2,478 buildings."],
+      ["1969-03-28#0", "On 28 March 1969, at 3:48 a.m., a magnitude 6.5 earthquake struck Alaşehir, in Manisa."],
+      ["1969-03-28#1", "It killed 53 people and damaged 3,072 buildings."],
+      ["1970-03-28#0", "On 28 March 1970, at 11:02 p.m., a magnitude 7.2 earthquake struck Gediz, in Kütahya."],
+      ["1970-03-28#1", "It killed 1,086 people, injured 1,174 and damaged 19,291 buildings."],
+      ["1971-05-12#0", "On 12 May 1971, at 8:25 a.m., a magnitude 5.9 earthquake struck Burdur."],
+      [
+        "1971-05-12#1",
+        "It killed 57 people, injured 150 and damaged 3,227 buildings. Burdur had also been destroyed 57 years earlier."
+      ],
+      ["1971-05-22#0", "On 22 May 1971, at 6:43 p.m., a magnitude 6.8 earthquake struck Bingöl."],
+      [
+        "1971-05-22#1",
+        "It killed 878 people and damaged 9,111 buildings. It came only ten days after the Burdur earthquake."
+      ],
+      ["1975-09-06#0", "On 6 September 1975, at 12:20 p.m., a magnitude 6.6 earthquake struck Lice, in Diyarbakır."],
+      ["1975-09-06#1", "It killed 2,385 people, injured 3,372 and damaged 8,149 buildings."]
+    ],
+    [
+      [
+        "1976-11-24#0",
+        "On 24 November 1976, at 2:22 p.m., a magnitude 7.5 earthquake struck Çaldıran and Muradiye, in Van."
+      ],
+      [
+        "1976-11-24#1",
+        "It killed 3,840 people and damaged 9,232 buildings. In Çaldıran, 95 percent of the houses were destroyed."
+      ],
+      ["1977-03-25#0", "On 25 March 1977, a magnitude 4.9 earthquake struck Palu, in Elazığ."],
+      ["1977-03-25#1", "It killed 30 people."],
+      ["1983-07-05#0", "On 5 July 1983, at 3:01 p.m., a magnitude 6.1 earthquake struck Biga, in Çanakkale."],
+      ["1983-07-05#1", "It killed three people and damaged 85 buildings."],
+      [
+        "1983-10-30#0",
+        "On 30 October 1983, at 7:12 a.m., a magnitude 6.9 earthquake struck Horasan and Narman, in Erzurum."
+      ],
+      ["1983-10-30#1", "It killed 1,155 people and damaged 3,241 buildings."],
+      [
+        "1984-09-18#0",
+        "On 18 September 1984, at 3:26 p.m., a magnitude 6.4 earthquake struck Olur and Şenkaya, in Erzurum."
+      ],
+      ["1984-09-18#1", "It killed three people, injured 38 and damaged 570 buildings."],
+      ["1986-05-05#0", "On 5 May 1986, at 6:35 a.m., a magnitude 5.9 earthquake struck Doğanşehir, in Malatya."],
+      ["1986-05-05#1", "It killed seven people and damaged 824 buildings."],
+      ["1986-06-06#0", "On 6 June 1986, at 1:39 p.m., a magnitude 5.6 earthquake struck Doğanşehir, in Malatya."],
+      [
+        "1986-06-06#1",
+        "It killed one person and damaged 1,174 buildings. The same district had been shaken a month before."
+      ],
+      ["1988-12-07#0", "On 7 December 1988, at 9:41 a.m., a magnitude 6.9 earthquake struck Spitak, in Armenia."],
+      [
+        "1988-12-07#1",
+        "The heaviest destruction was in Armenia, where about 25,000 people died. On the Kars side, four people died and 546 buildings were damaged."
+      ],
+      ["1992#0", "After 53 years, the same fault shook Erzincan again."],
+      [
+        "1992#1",
+        "On the evening of 13 March, at 7:18, the eastern end of the 1939 rupture slipped once more. The rupture stayed deep and left no clear trace at the surface."
+      ],
+      [
+        "1992#2",
+        "But the epicentre was less than 8 kilometres from the centre of the new city, built after 1939. The magnitude 6.6 earthquake killed 653 people and injured 3,850."
+      ],
+      ["1995-10-01#0", "On 1 October 1995, at 5:57 p.m., a magnitude 6.1 earthquake struck Dinar, in Afyon."],
+      ["1995-10-01#1", "It killed 90 people, injured 348 and damaged 14,156 buildings."],
+      ["1995-12-05#0", "On 5 December 1995, at 6:49 p.m., a magnitude 5.7 earthquake struck Kığı, in Bingöl."],
+      ["1995-12-05#1", "It killed one person."],
+      ["1996-08-14#0", "On 14 August 1996, at 1:55 a.m., a magnitude 5.6 earthquake struck Mecitözü, in Çorum."],
+      ["1996-08-14#1", "It killed one person and damaged 2,606 buildings."],
+      ["1997-01-22#0", "On 22 January 1997, at 5:57 p.m., a magnitude 5.4 earthquake struck Antakya, in Hatay."],
+      ["1997-01-22#1", "It killed one person and damaged 1,841 buildings."],
+      ["1998-06-27#0", "On 27 June 1998, at 4:55 p.m., a magnitude 6.2 earthquake struck Ceyhan, in Adana."],
+      ["1998-06-27#1", "It killed 146 people, injured 1,500 and damaged 31,463 buildings."]
+    ],
+    [
+      ["1999a#0", "On the night of 17 August, at 3:02, the shores of İzmit Bay were asleep."],
+      [
+        "1999a#1",
+        "The fault broke in both directions at once. The rupture reached 145 kilometres and stopped in the west near Hersek, on the shore of Marmara."
+      ],
+      [
+        "1999a#2",
+        "The destruction of the magnitude 7.6 earthquake stretched across Kocaeli, Sakarya, Yalova and İstanbul. It killed 17,480 people and injured about 24,000."
+      ],
+      ["1999b#0", "The region was still recovering from the earthquake 87 days before."],
+      [
+        "1999b#1",
+        "On the evening of 12 November, at 6:57, the fault broke about 40 kilometres further east, from the place where the İzmit rupture had ended."
+      ],
+      [
+        "1999b#2",
+        "The magnitude 7.1 earthquake hit Düzce and Kaynaşlı hardest. It killed 845 people and injured 4,948. This was the last great link in the chain that began in 1939."
+      ],
+      ["2000-06-06#0", "On 6 June 2000, at 5:41 a.m., a magnitude 6.1 earthquake struck Orta, in Çankırı."],
+      ["2000-06-06#1", "It killed one person and damaged 1,766 buildings."],
+      ["2000-12-15#0", "On 15 December 2000, at 6:44 p.m., a magnitude 5.8 earthquake struck Sultandağı, in Afyon."],
+      ["2000-12-15#1", "It killed six people, injured 41 and damaged 547 buildings."],
+      [
+        "2002-02-03#0",
+        "On 3 February 2002, at 9:11 a.m., a magnitude 6.4 earthquake struck Çay and Sultandağı, in Afyon."
+      ],
+      ["2002-02-03#1", "It killed 44 people, injured 318 and damaged 622 buildings."],
+      ["2003-01-27#0", "On 27 January 2003, at 7:26 a.m., a magnitude 6.2 earthquake struck Pülümür, in Tunceli."],
+      ["2003-01-27#1", "It killed one person and damaged 50 buildings."],
+      ["2003-05-01#0", "On 1 May 2003, at 3:27 a.m., a magnitude 6.4 earthquake struck Bingöl."],
+      [
+        "2003-05-01#1",
+        "It killed 176 people, injured 521 and damaged 6,000 buildings. Of those who died, 84 were in the dormitory of a boarding school that collapsed in Çeltiksuyu."
+      ],
+      ["2004-03-25#0", "On 25 March 2004, at 9:30 p.m., a magnitude 5.6 earthquake struck Aşkale, in Erzurum."],
+      ["2004-03-25#1", "It killed nine people, injured 46 and damaged 1,280 buildings."],
+      ["2004-07-02#0", "On 2 July 2004, at 1:30 a.m., a magnitude 5.1 earthquake struck Doğubayazıt, in Ağrı."],
+      ["2004-07-02#1", "It killed 17 people, injured 21 and damaged 1,000 buildings."],
+      ["2004-08-11#0", "On 11 August 2004, at 6:48 p.m., a magnitude 5.9 earthquake struck Sivrice, in Elazığ."],
+      ["2004-08-11#1", "It killed one person and injured 11."],
+      ["2005-01-25#0", "On 25 January 2005, at 6:44 p.m., a magnitude 5.9 earthquake struck Hakkâri."],
+      ["2005-01-25#1", "It killed two people and injured 22."],
+      ["2005-10-21#0", "On 21 October 2005, at 12:40 a.m., a magnitude 5.9 earthquake struck Sığacık Bay, in İzmir."],
+      ["2005-10-21#1", "It killed one person and injured 15."],
+      ["2010-03-08#0", "On 8 March 2010, at 4:32 a.m., a magnitude 6.1 earthquake struck Karakoçan, in Elazığ."],
+      ["2010-03-08#1", "It killed 42 people and injured 100."],
+      ["2011-05-19#0", "On 19 May 2011, at 11:15 p.m., a magnitude 5.9 earthquake struck Simav, in Kütahya."],
+      ["2011-05-19#1", "It killed three people and injured 125."]
+    ],
+    [
+      ["2011#0", "This earthquake happened away from the two great faults."],
+      [
+        "2011#1",
+        "On a Sunday, at 1:41 in the afternoon, the block north of the fault, east of Lake Van, was pushed up over the block to the south. The main slip stayed deeper than 8 kilometres and did not reach the surface."
+      ],
+      [
+        "2011#2",
+        "The magnitude 7.1 earthquake killed 604 people and injured 4,152. Erciş had the heaviest losses. Seventeen days later, a second earthquake took 40 more lives."
+      ],
+      ["2011-11-09#0", "On 9 November 2011, at 9:23 p.m., a magnitude 5.6 earthquake struck Edremit, in Van."],
+      ["2011-11-09#1", "It killed 40 people. Seventeen days had passed since the great earthquake of 23 October."],
+      [
+        "2019-09-26#0",
+        "On 26 September 2019, at 1:59 p.m., a magnitude 5.7 earthquake struck off the coast of Silivri, in İstanbul."
+      ],
+      ["2019-09-26#1", "It killed one person and injured 34."],
+      ["2020a#0", "This part of the East Anatolian Fault had been quiet since 1875."],
+      [
+        "2020a#1",
+        "On the evening of 24 January, at 8:55, about 40 kilometres of it broke near Sivrice, but no continuous rupture was seen at the surface."
+      ],
+      [
+        "2020a#2",
+        "The magnitude 6.8 earthquake killed 41 people and injured 1,631. Three years later, the same fault would break to the southwest."
+      ],
+      [
+        "2020-02-23#0",
+        "On 23 February 2020, at 7:00 p.m., a magnitude 6.0 earthquake struck Başkale, in Van, on the border with Iran."
+      ],
+      ["2020-02-23#1", "It killed ten people."],
+      ["2020-06-14#0", "On 14 June 2020, at 5:24 p.m., a magnitude 5.9 earthquake struck Karlıova, in Bingöl."],
+      ["2020-06-14#1", "It killed one person and injured 35."],
+      ["2020b#0", "This time the fault was not on land. It was under the sea, north of the island of Samos."],
+      [
+        "2020b#1",
+        "On 30 October, at 2:51 in the afternoon, part of the sea floor dropped. The small tsunami that followed dragged boats and cars along the shore."
+      ],
+      [
+        "2020b#2",
+        "But the worst destruction was 70 kilometres away in Bayraklı, because the soft ground there made the shaking stronger. The magnitude 6.6 earthquake killed 117 people in Türkiye and injured 1,034."
+      ],
+      ["2022-11-23#0", "On 23 November 2022, at 4:08 a.m., a magnitude 6.1 earthquake struck Gölyaka, in Düzce."],
+      ["2022-11-23#1", "It killed two people and injured 63. Düzce was shaken again, 23 years after 1999."],
+      ["2023a#0", "On the night of 6 February, at 4:17, the region was asleep."],
+      [
+        "2023a#1",
+        "The magnitude 7.7 earthquake began on a small side fault, then passed to the East Anatolian Fault. The rupture spread in both directions, more than 300 kilometres in total."
+      ],
+      ["2023a#2", "Nine hours later, the same region would be shaken again."],
+      ["2023b#0", "At 1:24 in the afternoon, while people were still searching the rubble, the ground shook again."],
+      ["2023b#1", "This time the Çardak fault in the north broke, with a magnitude of 7.6."],
+      [
+        "2023b#2",
+        "Together, the two earthquakes devastated 11 provinces. In Türkiye they killed 53,537 people and injured more than 107,000."
+      ]
+    ],
+    [
+      ["2023-02-20#0", "On 20 February 2023, at 8:04 p.m., a magnitude 6.3 earthquake struck Hatay."],
+      [
+        "2023-02-20#1",
+        "It killed six people and injured 764. Two weeks had passed since the earthquakes of 6 February."
+      ],
+      ["2023-02-27#0", "On 27 February 2023, at 12:04 p.m., a magnitude 5.2 earthquake struck Yeşilyurt, in Malatya."],
+      [
+        "2023-02-27#1",
+        "It killed two people and injured 260. Three weeks had passed since the earthquakes of 6 February."
+      ],
+      [
+        "2025-06-03#0",
+        "On 3 June 2025, at 2:17 a.m., a magnitude 5.8 earthquake struck off the coast of Marmaris, in Muğla."
+      ],
+      ["2025-06-03#1", "It killed one person."],
+      ["2025-08-10#0", "On 10 August 2025, at 7:53 p.m., a magnitude 6.1 earthquake struck Sındırgı, in Balıkesir."],
+      ["2025-08-10#1", "It killed one person and injured 52."]
+    ]
+  ]
+}
