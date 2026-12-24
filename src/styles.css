@@ -962,6 +962,7 @@ input[type='range']::-moz-range-thumb {
   position: relative;
 }
 #an {
+  min-height: 44px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -1043,7 +1044,7 @@ input[type='range']::-moz-range-thumb {
   color: var(--soft);
   min-height: 20px;
 }
-#yillar {
+:is(#yillar, #duraklar) {
   display: flex;
   gap: 0 12px;
   margin-top: 4px;
@@ -1054,10 +1055,10 @@ input[type='range']::-moz-range-thumb {
   -webkit-mask-image: linear-gradient(90deg, #000 90%, transparent);
   mask-image: linear-gradient(90deg, #000 90%, transparent);
 }
-#yillar .kucuk span {
+:is(#yillar, #duraklar) .kucuk span {
   color: var(--soft);
 }
-#yillar button {
+:is(#yillar, #duraklar) button {
   flex: none;
   min-width: 40px;
   min-height: 44px;
@@ -1067,30 +1068,30 @@ input[type='range']::-moz-range-thumb {
   text-align: left;
   transition: color 0.2s;
 }
-#yillar span {
+:is(#yillar, #duraklar) span {
   display: block;
 }
-#yillar small {
+:is(#yillar, #duraklar) small {
   display: block;
   font-size: 12px;
   letter-spacing: -0.01em;
   color: var(--soft);
   white-space: nowrap;
 }
-#yillar button:hover,
-#yillar button:focus-visible {
+:is(#yillar, #duraklar) button:hover,
+:is(#yillar, #duraklar) button:focus-visible {
   color: #ffd9b0;
 }
-#yillar button[aria-current='true'],
-#yillar button[aria-current='true'] :is(span, small) {
+:is(#yillar, #duraklar) button[aria-current='true'],
+:is(#yillar, #duraklar) button[aria-current='true'] :is(span, small) {
   color: var(--hot);
   font-weight: 700;
 }
 @media (max-width: 1330px) {
-  #yillar button {
+  :is(#yillar, #duraklar) button {
     font-size: 13px;
   }
-  #yillar small {
+  :is(#yillar, #duraklar) small {
     font-size: 11px;
   }
 }
@@ -1420,13 +1421,13 @@ dialog button {
   #cizim {
     height: 30px;
   }
-  #yillar {
+  :is(#yillar, #duraklar) {
     scrollbar-width: none;
   }
-  #yillar button {
+  :is(#yillar, #duraklar) button {
     font-size: 14px;
   }
-  #yillar small {
+  :is(#yillar, #duraklar) small {
     font-size: 12px;
   }
   #sag {

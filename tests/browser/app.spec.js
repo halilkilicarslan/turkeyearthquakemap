@@ -1,9 +1,9 @@
 // What a visitor can do: buttons, map, search, keyboard, film.
 import { expect, test } from '@playwright/test';
-import { blockExternal, collectErrors, expectNoErrors, mode, openAtlas, press, settle, steps } from './helpers.js';
+import { blockExternal, collectErrors, expectNoErrors, mode, openMap, press, settle, steps } from './helpers.js';
 
 test('every menu entry opens its view', async ({ page }) => {
-  const errors = await openAtlas(page);
+  const errors = await openMap(page);
   for (const [button, expected] of [
     ['#b-derin', 'depth'],
     ['#b-tetik', 'trigger'],
@@ -19,7 +19,7 @@ test('every menu entry opens its view', async ({ page }) => {
 });
 
 test('detailed terrain replaces the coarse height map', async ({ page }) => {
-  const errors = await openAtlas(page);
+  const errors = await openMap(page);
   const height = () => page.evaluate(() => __test.groundY(29.95, 40.71) / 5e-5);
   const coarse = await height();
   await page.evaluate(() => __test.showTerrainStop(1));
@@ -29,7 +29,7 @@ test('detailed terrain replaces the coarse height map', async ({ page }) => {
 });
 
 test('the story of an earthquake follows the animation', async ({ page }) => {
-  const errors = await openAtlas(page);
+  const errors = await openMap(page);
   const shown = () => page.locator('#anlat .var').count();
   await page.evaluate(() => __test.showEarthquake('1939'));
   await steps(page, 2);
@@ -49,8 +49,8 @@ test('the story of an earthquake follows the animation', async ({ page }) => {
   expectNoErrors(errors);
 });
 
-test('the narrator follows the animation of an earthquake', async ({ page }) => {
-  // One minute of silence stands in for the recordings.
+/** One minute of silence stands in for the recordings. */
+function silence() {
   const samples = 60 * 8000,
     wav = Buffer.alloc(44 + samples, 128);
   wav.write('RIFF', 0);
@@ -68,9 +68,31 @@ test('the narrator follows the animation of an earthquake', async ({ page }) => 
   wav.writeUInt32LE(8000, 28);
   wav.write('data', 36);
   wav.writeUInt32LE(samples, 40);
-  await page.route('**/narration/*.mp3', (route) => route.fulfill({ body: wav, contentType: 'audio/wav' }));
+  return { body: wav, contentType: 'audio/wav' };
+}
 
-  const errors = await openAtlas(page);
+test('a voice that fails or comes late is not lost', async ({ page }) => {
+  let requests = 0;
+  await page.route('**/narration/*.mp3', (route) => (++requests === 1 ? route.abort() : route.fulfill(silence())));
+  await openMap(page);
+  await page.evaluate(() => __test.showEarthquake('1939'));
+  await steps(page, 2);
+  const listen = page.locator('#kart [data-listen]');
+  await listen.click();
+  const update = async () => {
+    await page.waitForTimeout(60);
+    await steps(page, 1, 0);
+    return { label: await listen.textContent(), ...(await page.evaluate(() => __test.storyVoiceInfo())) };
+  };
+  expect(await update()).toMatchObject({ label: 'Ses yükleniyor', loading: true });
+  await expect.poll(update, 'after the second attempt').toMatchObject({ label: 'Sesi kapat', playing: 0 });
+  expect(requests).toBe(2);
+});
+
+test('the narrator follows the animation of an earthquake', async ({ page }) => {
+  await page.route('**/narration/*.mp3', (route) => route.fulfill(silence()));
+
+  const errors = await openMap(page);
   // The sound follows the clock, not the steps of the test.
   const voice = async () => {
     await page.waitForTimeout(60);
@@ -96,12 +118,38 @@ test('the narrator follows the animation of an earthquake', async ({ page }) => 
   expectNoErrors(errors);
 });
 
+test('the terrain tour has one list of places and leaves the hazard colours as they were', async ({ page }) => {
+  const errors = await openMap(page);
+  const heading = page.locator('#kart h2');
+  const hazard = page.locator('#b-renk');
+  await press(page, '#b-arazi');
+  await steps(page, 2);
+  await expect(heading).toHaveText('İstanbul');
+  await expect(page.locator('#yillar')).toBeHidden();
+  await expect(page.locator('#duraklar')).toBeVisible();
+  await expect(hazard).toHaveAttribute('aria-checked', 'false');
+  await page.getByRole('button', { name: 'Sonraki durak' }).click();
+  await expect(heading).toHaveText('İzmit');
+  await page.keyboard.press('ArrowLeft');
+  await page.keyboard.press('ArrowLeft');
+  await expect(heading).toHaveText('İzmir');
+  await page.keyboard.press('Escape');
+  await steps(page, 2);
+  await expect(page.locator('#yillar')).toBeVisible();
+  await expect(page.locator('#duraklar')).toBeHidden();
+  await expect(hazard).toHaveAttribute('aria-checked', 'true');
+  expectNoErrors(errors);
+});
+
 test('every stop of the terrain tour has detailed ground', async ({ page }) => {
-  const errors = await openAtlas(page);
+  const errors = await openMap(page);
   const count = await page.evaluate(() => __test.TERRAIN_STOPS.length);
   for (let index = 0; index < count; index++) {
     const { name, detailed } = await page.evaluate(async (i) => {
-      const [name, lon, lat] = __test.TERRAIN_STOPS[i];
+      const {
+        name,
+        view: [lon, lat],
+      } = __test.TERRAIN_STOPS[i];
       await __test.showTerrainStop(i);
       const isLoaded = ({ heights, bounds: [west, east, south, north] }) =>
         heights && lon > west && lon < east && lat > south && lat < north;
@@ -114,7 +162,7 @@ test('every stop of the terrain tour has detailed ground', async ({ page }) => {
 });
 
 test('tiles load where the visitor looks and give way underground', async ({ page }) => {
-  const errors = await openAtlas(page);
+  const errors = await openMap(page);
   const loaded = () => page.evaluate(() => __test.TILES.filter((tile) => tile.mesh?.visible).map((tile) => tile.id));
   const summit = () => page.evaluate(() => __test.groundY(35.447, 38.531) / 5e-5);
   await page.evaluate(() => __test.showOverview(false, 0));
@@ -134,7 +182,7 @@ test('tiles load where the visitor looks and give way underground', async ({ pag
 });
 
 test('far away tiles are released again', async ({ page }) => {
-  const errors = await openAtlas(page);
+  const errors = await openMap(page);
   await page.evaluate(() => __test.showOverview(false, 0));
   await settle(page);
   for (const [longitude, latitude] of [
@@ -156,7 +204,7 @@ test('far away tiles are released again', async ({ page }) => {
 });
 
 test('search finds a district without Turkish letters', async ({ page }) => {
-  const errors = await openAtlas(page);
+  const errors = await openMap(page);
   await page.locator('#b-ara').click();
   await page.locator('#ara').fill('uskudar');
   await expect(page.locator('#sonuc button').first()).toContainText('Üsküdar');
@@ -169,7 +217,7 @@ test('search finds a district without Turkish letters', async ({ page }) => {
 });
 
 test('a click on the map selects the province, a second one the district', async ({ page }) => {
-  const errors = await openAtlas(page);
+  const errors = await openMap(page);
   await page.evaluate(() => __test.showOverview(false, 0));
   await settle(page);
   const at = (longitude, latitude) =>
@@ -191,7 +239,7 @@ test('a click on the map selects the province, a second one the district', async
 });
 
 test('an epicentre opens its earthquake, the search finds it too', async ({ page }) => {
-  const errors = await openAtlas(page);
+  const errors = await openMap(page);
   await page.evaluate(() => __test.showOverview(false, 0));
   await settle(page);
   const point = await page.evaluate(() => {
@@ -217,7 +265,7 @@ test('an epicentre opens its earthquake, the search finds it too', async ({ page
 });
 
 test('keyboard: arrows, space and escape', async ({ page }) => {
-  const errors = await openAtlas(page);
+  const errors = await openMap(page);
   await page.keyboard.press('ArrowRight');
   await expect(page.locator('#kart h2')).toHaveText('Kağızman');
   await page.keyboard.press('ArrowRight');
@@ -230,7 +278,7 @@ test('keyboard: arrows, space and escape', async ({ page }) => {
 });
 
 test('the method dialog opens at the top and closes with escape', async ({ page }) => {
-  await openAtlas(page);
+  await openMap(page);
   await press(page, '#b-yontem');
   const dialog = page.locator('#yontem');
   await expect(dialog).toBeVisible();
@@ -240,7 +288,7 @@ test('the method dialog opens at the top and closes with escape', async ({ page 
 });
 
 test('the film opens with the three plates, without cities and faults', async ({ page }) => {
-  const errors = await openAtlas(page);
+  const errors = await openMap(page);
   await page.evaluate(() => __test.startFilm());
   await page.evaluate(() => __test.pauseFilm(true));
   const shown = async (second) => {
@@ -259,7 +307,7 @@ test('the film opens with the three plates, without cities and faults', async ({
 });
 
 test('the film can be paused, skipped and left', async ({ page }) => {
-  const errors = await openAtlas(page);
+  const errors = await openMap(page);
   await page.evaluate(() => __test.startFilm());
   await steps(page, 40);
   const time = () => page.evaluate(() => __test.filmTime);
@@ -279,7 +327,7 @@ test.describe('phone', () => {
   test.use({ viewport: { width: 390, height: 800 }, hasTouch: true });
 
   test('nothing is wider than the screen', async ({ page }) => {
-    const errors = await openAtlas(page);
+    const errors = await openMap(page);
     for (const show of [
       'showOverview(false, 0)',
       'showEarthquake("2023b")',

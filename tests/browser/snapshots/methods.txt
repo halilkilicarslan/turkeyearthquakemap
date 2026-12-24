@@ -1,5 +1,5 @@
 Yöntem ve kaynaklar
-Bu harita olmuş depremleri ve bilimsel tehlike hesabını gösterir. Ne zaman, nerede deprem olacağını söylemez; bunu bugün kimse söyleyemez.
+Bu harita olmuş depremleri ve bilimsel tehlike hesabını gösterir. Ne zaman, nerede deprem olacağını söylemez; bunu bugün kimse söyleyemez. Bağımsız, açık kaynak bir projedir; AFAD'ın Türkiye Deprem Tehlike Haritası değildir.
 Kırmızı katman
 2020 Avrupa Sismik Tehlike Modeli'nin (ESHM20) kaya zemin için hesapladığı en büyük yer ivmesi. 50 yılda yaklaşık yüzde 10 olasılıkla aşılan değerdir; "475 yıllık" diye anılır. Tehlikeyi anlatır, riski değil: binanın sağlamlığı, zemin ve nüfus hesapta yoktur. Değerler, modelin yayımlanan 0,1 derecelik ızgarasından alındı; aradaki yerler hesapla dolduruldu. Resmî değer AFAD'ın Türkiye Deprem Tehlike Haritası'ndadır. İl ve ilçe değeri, sınırın içindeki ortalamadır; geniş illerde ortalama yanıltabilir, bu yüzden en yüksek yeri de yazar.
 Kırılmalar

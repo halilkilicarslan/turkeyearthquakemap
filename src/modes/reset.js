@@ -5,9 +5,14 @@ import { EARTHQUAKES } from '../content/earthquakes.js';
 import { controls, scene, uniforms } from '../scene/scene.js';
 import { outlinePlace } from '../scene/borders.js';
 import { stationMarker } from '../scene/station-marker.js';
+import { setHazard } from '../ui/panel.js';
 import { closeFilm } from '../film/film.js';
 
 export function resetView() {
+  if (state.hazardBefore !== null) {
+    if (state.hazardBefore) setHazard(true);
+    state.hazardBefore = null;
+  }
   if (document.body.classList.contains('film')) closeFilm();
   controls.enabled = true;
   state.paused = false;

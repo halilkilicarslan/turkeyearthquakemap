@@ -48,6 +48,12 @@ export const updateSpeedButton = () => {
   button.setAttribute('aria-label', 'Oynatma hızı ' + button.firstChild.textContent);
 };
 
+export function setHazard(on) {
+  state.hazardOn = on;
+  $('b-renk').setAttribute('aria-checked', on);
+  $('olcek').classList.toggle('so', !on);
+}
+
 export const setPlayButton = (text) => {
   const button = $('oyn');
   button.firstChild.textContent = text;

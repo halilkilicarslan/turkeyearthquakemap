@@ -2,10 +2,10 @@
 <html lang="tr">
   <head>
     <meta charset="utf-8" />
-    <title>Türkiye Deprem Atlası</title>
+    <title>Türkiye Deprem Haritası</title>
     <meta
       name="description"
-      content="Türkiye Deprem Atlası, 3D deprem haritası ve sesli film. Uydu renkli maket üzerinde tehlike katmanı, 1900'den bugüne can kaybı olan 103 deprem, büyük kırıkların canlandırması, can kaybı ve bina hasarı, 81 il ve ilçe araması, yerin altındaki depremler ve deprem tetikleme. Siyah zeminde sinematik, animasyonlu fay hattı haritası."
+      content="Türkiye Deprem Haritası: faylar, depremler ve sesli film, üç boyutlu. Uydu renkli maket üzerinde tehlike katmanı, 1900'den bugüne can kaybı olan 103 deprem, büyük kırıkların canlandırması, can kaybı ve bina hasarı, 81 il ve ilçe araması, yerin altındaki depremler ve deprem tetikleme. Siyah zeminde sinematik, animasyonlu fay hattı haritası."
     />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -31,9 +31,11 @@
         <path class="m3" d="M4 17h16" /></svg
     ></button>
     <nav id="menu" aria-label="Menü" inert>
-      <button data-k id="b-film"><b>Filmi izle</b><small>4 dk 35 sn</small></button>
+      <button data-k id="b-film"><b>Deprem Kuşağı: Türkiye</b><small>Belgeseli izle, 4 dk 35 sn</small></button>
       <button data-k id="b-ev"><b>Türkiye haritası</b><small>1900'den bugüne yıkıcı depremler</small></button>
-      <button data-k id="b-arazi"><b>Gerçek arazi</b><small>On iki durak, yakından</small></button>
+      <button data-k id="b-arazi"
+        ><b>Fayın şekillendirdiği yerler</b><small>Göller, vadiler, ovalar: 12 durak</small></button
+      >
       <button data-k id="b-derin"><b>Derinlik</b><small>14.220 deprem yerin altında</small></button>
       <button data-k id="b-tetik"><b>Deprem tetikle</b><small>Yeri ve büyüklüğü sen seç</small></button>
       <hr />
@@ -47,13 +49,13 @@
       <button data-k class="kc" id="gizle">Arayüzü gizle</button>
     </nav>
     <div id="ust"
-      ><h1>Türkiye Deprem Atlası</h1><div id="yol"><b>1900'den bugüne</b></div></div
+      ><h1>Türkiye Deprem Haritası</h1><div id="yol"><b>1900'den bugüne</b></div></div
     >
     <button id="izle" hidden
       ><svg viewBox="0 0 48 48" aria-hidden="true">
         <circle cx="24" cy="24" r="22.500" />
         <path d="M19.500 15.500v17L33 24z" /></svg
-      ><span><b>Filmi izle</b><small>4 dk 35 sn</small></span></button
+      ><span><b>Deprem Kuşağı: Türkiye</b><small>Belgeseli izle, 4 dk 35 sn</small></span></button
     >
     <div id="kart" hidden></div>
     <div id="arac"
@@ -113,6 +115,7 @@
         <label class="ck" id="olcl" hidden><input type="checkbox" id="olculu" />Yalnız ölçülmüş derinlikler</label>
       </div>
       <div id="yillar"></div>
+      <nav id="duraklar" aria-label="Duraklar" hidden></nav>
     </div>
     <div id="ipucu" hidden></div>
     <div id="kara"></div>
@@ -171,7 +174,8 @@
       <h2 id="yontem-baslik" tabindex="-1" autofocus>Yöntem ve kaynaklar</h2>
       <p
         >Bu harita olmuş depremleri ve bilimsel tehlike hesabını gösterir. Ne zaman, nerede deprem olacağını söylemez;
-        bunu bugün kimse söyleyemez.</p
+        bunu bugün kimse söyleyemez. Bağımsız, açık kaynak bir projedir; AFAD'ın Türkiye Deprem Tehlike Haritası
+        değildir.</p
       >
       <h3>Kırmızı katman</h3>
       <p

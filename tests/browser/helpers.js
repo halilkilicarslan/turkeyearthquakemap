@@ -4,7 +4,7 @@ import { expect } from '@playwright/test';
  * Opens the test build with a fixed random seed and a stopped frame loop, so that every run shows the same thing.
  * With draw: false nothing is painted, which makes tests that only read text and state much faster.
  */
-export async function openAtlas(page, { draw = false, path = '/test/index.html' } = {}) {
+export async function openMap(page, { draw = false, path = '/test/index.html' } = {}) {
   const errors = collectErrors(page);
   await blockExternal(page);
   await page.addInitScript((shouldDraw) => {

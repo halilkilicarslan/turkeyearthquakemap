@@ -1,8 +1,8 @@
 {
-  "name": "turkiye-earthquake-atlas",
+  "name": "turkiye-earthquake-map",
   "version": "0.0.0",
   "private": true,
-  "description": "Interactive 3D earthquake atlas of Türkiye",
+  "description": "Interactive 3D earthquake map of Türkiye",
   "license": "MIT",
   "type": "module",
   "engines": {

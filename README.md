@@ -1,4 +1,4 @@
-# Türkiye Deprem Atlası
+# Türkiye Deprem Haritası
 
 Türkiye'nin faylarını, 1900'den bugüne yıkıcı depremlerini ve deprem tehlikesini üç boyutlu bir harita üzerinde anlatan açık kaynak bir proje. [three.js](https://threejs.org) ile yazıldı, tarayıcıda çalışır.
 
@@ -23,12 +23,12 @@ Anlatıcı sesi repoda yoktur ([nedeni](DATA_LICENSES.md#anlatıcı-sesi)). Film
 - 1900'den bugüne can kaybı olan 103 deprem: 14'ünün kırılma canlandırması, ötekilerin merkez üssü, can kaybı ve hasarı
 - Yerin altındaki 14 binden fazla deprem
 - Bütün ülkede 90 metre, sekiz bölgede 30 metre çözünürlüklü gerçek arazi, göller ve deniz tabanı
-- Faylar üzerinde on iki duraklı arazi turu
-- 1939'dan Marmara'ya uzanan dört buçuk dakikalık belgesel film
+- Fayların şekillendirdiği yerlerde on iki duraklı arazi turu
+- "Deprem Kuşağı: Türkiye", 1939'dan Marmara'ya uzanan dört buçuk dakikalık belgesel
 
 ## Bu harita ne değildir
 
-Harita olmuş depremleri ve yayımlanmış bilimsel hesapları gösterir. Deprem tahmini yapmaz, bir binanın güvenli olup olmadığını söylemez. Resmî bilgi için [AFAD](https://www.afad.gov.tr) kaynaklarını kullan.
+Harita olmuş depremleri ve yayımlanmış bilimsel hesapları gösterir. Deprem tahmini yapmaz, bir binanın güvenli olup olmadığını söylemez. Bağımsız bir projedir, AFAD'ın Türkiye Deprem Tehlike Haritası değildir. Resmî bilgi için [AFAD](https://www.afad.gov.tr) kaynaklarını kullan.
 
 ## Katkı
 
@@ -40,6 +40,6 @@ Kod [MIT](LICENSE) lisanslıdır. **Veriler MIT değildir**, her veri kaynağın
 
 ## In English
 
-An open source, interactive 3D atlas of earthquakes in Türkiye: active faults, 103 deadly earthquakes since 1900, seismic hazard by province and district, and a short documentary film. Built with three.js.
+An open source, interactive 3D map of earthquakes in Türkiye: active faults, 103 deadly earthquakes since 1900, seismic hazard by province and district, and a short documentary film. Built with three.js.
 
 Run it with `npm ci && npm run dev`. The code was ported from a working prototype. Names in the code and in the data files are English, short names inside the GLSL shaders, HTML ids and CSS classes are still Turkish. Issues and pull requests in English are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md#in-english). Code is MIT, data is not: see [DATA_LICENSES.md](DATA_LICENSES.md).

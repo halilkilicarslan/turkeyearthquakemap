@@ -8,7 +8,7 @@ import { camera, controls, uniforms } from '../scene/scene.js';
 import { catalogMaterial } from '../scene/catalog.js';
 import { OVERVIEW_END, showOverview } from '../modes/overview.js';
 import { zoomBy } from '../camera.js';
-import { setPlayButton, updateSpeedButton } from './panel.js';
+import { setHazard, setPlayButton, updateSpeedButton } from './panel.js';
 import { replayEarthquake, showEarthquake, toggleTerrainClose } from '../modes/earthquake.js';
 import { isStorySpeaking, setSound, soundOn } from '../film/sound.js';
 import { showTerrainStop, terrainStop } from '../modes/terrain.js';
@@ -23,15 +23,16 @@ $('yillar').innerHTML = EARTHQUAKES.map((quake, i) => {
 }).join('');
 
 // A mouse wheel only scrolls up and down.
-$('yillar').addEventListener(
-  'wheel',
-  (event) => {
-    if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
-    $('yillar').scrollLeft += event.deltaY;
-    event.preventDefault();
-  },
-  { passive: false },
-);
+for (const strip of [$('yillar'), $('duraklar')])
+  strip.addEventListener(
+    'wheel',
+    (event) => {
+      if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+      strip.scrollLeft += event.deltaY;
+      event.preventDefault();
+    },
+    { passive: false },
+  );
 
 $('yillar').onclick = (event) => {
   const button = event.target.closest('button');
@@ -92,11 +93,7 @@ $('derinlik').onchange = () => {
   }
 };
 
-$('b-renk').onclick = () => {
-  state.hazardOn = !state.hazardOn;
-  $('b-renk').setAttribute('aria-checked', state.hazardOn);
-  $('olcek').classList.toggle('so', !state.hazardOn);
-};
+$('b-renk').onclick = () => setHazard(!state.hazardOn);
 
 const toggleSound = () => {
   setSound(!soundOn);
@@ -155,6 +152,11 @@ $('b-derin').onclick = () => showDepth();
 $('b-tetik').onclick = () => showTrigger();
 
 $('b-arazi').onclick = () => showTerrainStop(terrainStop);
+
+$('duraklar').onclick = (event) => {
+  const button = event.target.closest('button');
+  if (button) showTerrainStop(+button.dataset.stop);
+};
 
 $('kart').addEventListener('click', (event) => {
   const button = event.target.closest('button');

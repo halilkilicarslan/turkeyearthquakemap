@@ -338,7 +338,8 @@ export async function startFilm() {
   })().catch(() => {});
   await Promise.race([
     Promise.all([terrainReady, soundOn ? loadNarration() : 0]),
-    new Promise((resolve) => setTimeout(resolve, 9000)),
+    // The voice comes in later when it takes longer than this.
+    new Promise((resolve) => setTimeout(resolve, 12_000)),
   ]);
   if (state.mode !== 'film' || run !== filmRun) return;
   blackout.lastElementChild.textContent = '';

@@ -28,7 +28,7 @@ const SCENES = {
   depth: `__test.showDepth(); __test.setCatalogYear(2026.7); __test.state.depthView = 1;`,
   trigger: `__test.showTrigger(); __test.finishTransitions(); __test.step(.05); __test.state.quake.time = 25;`,
   'terrain-izmit': `await __test.showTerrainStop(1);`,
-  'terrain-hatay': `await __test.showTerrainStop(3);`,
+  'terrain-hatay': `await __test.showTerrainStop(__test.TERRAIN_STOPS.findIndex((stop) => (stop.name ?? stop[0]) === 'Hatay'));`,
   'close-van': `__test.showOverview(false, 0); __test.flyTo(42.9, 38.6, 2.2, .9, .1, 0);`,
   'close-erciyes': `__test.showOverview(false, 0); __test.flyTo(35.3, 38.55, .9, 1.05, .2, 0);`,
   'film-opening': film(32),
