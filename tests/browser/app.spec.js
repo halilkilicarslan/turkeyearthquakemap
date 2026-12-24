@@ -23,7 +23,7 @@ test('the menu links to the repository in a new tab', async ({ page }) => {
   await page.locator('#b-menu').click();
   const link = page.locator('#menu a', { hasText: 'GitHub' });
   await expect(link).toBeVisible();
-  await expect(link).toHaveAttribute('href', 'https://github.com/halilkilicarslan/turkiye-earthquake-map');
+  await expect(link).toHaveAttribute('href', 'https://github.com/halilkilicarslan/turkeyearthquakemap');
   await expect(link).toHaveAttribute('target', '_blank');
 });
 
