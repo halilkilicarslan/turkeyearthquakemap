@@ -2,7 +2,7 @@
 
 ![3D map of Türkiye, the North and East Anatolian faults glow orange](public/cover.jpg)
 
-An open source, interactive 3D map of earthquakes in Türkiye: the active faults, every deadly earthquake since 1900, and the seismic hazard of each province and district. Built with [three.js](https://threejs.org), runs in the browser. The user interface is in Turkish.
+An open source, interactive 3D map of earthquakes in Türkiye: the active faults, 103 deadly earthquakes since 1900, and the seismic hazard of each province and district. Built with [three.js](https://threejs.org), runs in the browser. The user interface is in Turkish.
 
 | Since 1900                                                          | One earthquake                                                           |
 | ------------------------------------------------------------------- | ------------------------------------------------------------------------ |
