@@ -12,6 +12,8 @@
 | `public/data/base/color.webp`, `public/data/base/height.png`, `public/data/tiles/*`, `public/data/terrain/*` | Arazi: genel harita, 90 m ülke geneli, 30 m yakın bölgeler | Beş kaynaktan üretildi, [aşağıda](#arazi)                                                                                    | Kaynak başına, aşağıda            |
 | `public/data/base/mask.png`                                                                                  | Kırmızı kanal tehlike, yeşil kara, mavi ülke               | Tehlike ESHM20, kara Copernicus DEM, göller ve ülke OpenStreetMap                                                            | Tehlike CC BY 4.0, kalanı aşağıda |
 
+`public/cover.jpg` ve `docs/*.jpg` uygulamanın ekran görüntüleridir (`npm run images`). İçlerindeki veri ve arazi yukarıdaki kaynaklardan gelir, paylaşırken kaynakları belirt.
+
 ## Arazi
 
 Arazi dosyaları `scripts/data/terrain` altındaki betiklerle şu kaynaklardan çizildi:

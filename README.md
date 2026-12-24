@@ -1,6 +1,16 @@
 # Türkiye Deprem Haritası
 
+![Türkiye'nin üç boyutlu haritası, Kuzey ve Doğu Anadolu fayları turuncu parlıyor](public/cover.jpg)
+
 Türkiye'nin faylarını, 1900'den bugüne yıkıcı depremlerini ve deprem tehlikesini üç boyutlu bir harita üzerinde anlatan açık kaynak bir proje. [three.js](https://threejs.org) ile yazıldı, tarayıcıda çalışır.
+
+| 1900'den bugüne                                                          | Deprem canlandırması                                                       |
+| ------------------------------------------------------------------------ | -------------------------------------------------------------------------- |
+| ![Genel harita: tehlike renkleri, faylar ve depremler](docs/map.jpg)     | ![6 Şubat 2023 depreminin dalgası haritada yayılıyor](docs/earthquake.jpg) |
+| **Fayın şekillendirdiği yerler**                                         | **Belgesel**                                                               |
+| ![İzmit Körfezi ve Sapanca Gölü fay boyunca diziliyor](docs/terrain.jpg) | ![Belgeselde Marmara'daki sessiz fay](docs/film.jpg)                       |
+
+Görüntülerdeki veri ve arazi: GEM, ESHM20, USGS, Copernicus DEM, © OpenStreetMap katkıcıları, Overture Maps, NOAA, Natural Earth. Ayrıntı: [DATA_LICENSES.md](DATA_LICENSES.md).
 
 ## Çalıştırma
 
