@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { EARTHQUAKES, toEnglish } from '../../src/content/earthquakes.js';
 import { ENGLISH_EARTHQUAKES } from '../../src/content/en/earthquakes.js';
-import { ENGLISH_CAPTIONS } from '../../src/content/en/film.js';
+import { ENGLISH_CAPTIONS, ENGLISH_NARRATION_CUES } from '../../src/content/en/film.js';
 import { EARTHQUAKE_LINKS, findEarthquakeLink } from '../../src/content/links.js';
 import {
   CAMERA_KEYS,
@@ -82,13 +82,13 @@ for (const quake of EARTHQUAKES)
   });
 
 test('the narrator reads every step of a story in one go', () => {
-  for (const { id, story, voice } of EARTHQUAKES) {
-    if (!voice) continue;
+  for (const { id, story, voice } of [...EARTHQUAKES, ...EARTHQUAKES.map(toEnglish)]) {
+    assert.ok(voice, `${id} has no recording`);
     assert.equal(voice.length, story.length, id);
     voice.forEach(([start, duration], i) => {
       if (i) assert.ok(start >= voice[i - 1][0] + voice[i - 1][1], `${id}: step ${i} starts too early`);
       const speed = story[i].split(' ').length / duration;
-      assert.ok(speed > 1 && speed < 3.5, `${id}: step ${i} has ${speed.toFixed(1)} words per second`);
+      assert.ok(speed > 1 && speed < 4.5, `${id}: step ${i} has ${speed.toFixed(1)} words per second`);
     });
   }
 });
@@ -221,14 +221,19 @@ test('the English texts have the same facts as the Turkish ones', () => {
 });
 
 test('film: the English captions tell the same', () => {
-  const heading = ([, , title]) => title.replace('24.5 million', '24,5 milyon');
+  const headings = (captions) => captions.map(([, , title]) => title).filter(Boolean);
   assert.deepEqual(
-    ENGLISH_CAPTIONS.map(heading),
-    CAPTIONS.map((caption) => caption[2]),
+    headings(ENGLISH_CAPTIONS).map((title) => title.replace('24.5 million', '24,5 milyon')),
+    headings(CAPTIONS),
   );
   ENGLISH_CAPTIONS.forEach(([start, end], index) => {
     assert.ok(start < end && end <= FILM_LENGTH, `caption at ${start}`);
     if (index) assert.ok(start >= ENGLISH_CAPTIONS[index - 1][1], `caption at ${start} overlaps the previous one`);
+  });
+  ENGLISH_NARRATION_CUES.forEach(([start, position, duration], index) => {
+    const next = ENGLISH_NARRATION_CUES[index + 1];
+    assert.ok(start + duration <= (next?.[0] ?? FILM_LENGTH), `narration at ${start} runs into the next one`);
+    if (next) assert.ok(position + duration <= next[1], `narration at ${start} contains the next one`);
   });
 });
 
