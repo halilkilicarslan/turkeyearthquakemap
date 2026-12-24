@@ -1,8 +1,8 @@
 # Türkiye Deprem Haritası
 
-[![3D map of Türkiye, the North and East Anatolian faults glow orange](public/cover.jpg)](https://earthquake.halilkilicarslan.com/)
+[![3D map of Türkiye, the North and East Anatolian faults glow orange](public/cover.jpg)](https://turkeyearthquakemap.app/)
 
-**Live: [earthquake.halilkilicarslan.com](https://earthquake.halilkilicarslan.com/)**
+**Live: [turkeyearthquakemap.app](https://turkeyearthquakemap.app/)**
 
 An open source, interactive 3D map of earthquakes in Türkiye: the active faults, 103 deadly earthquakes since 1900, the seismic hazard of each province and district, and a five minute documentary with a narrator. Built with [three.js](https://threejs.org), runs in the browser. The user interface is in Turkish.
 
@@ -18,7 +18,7 @@ An open source, interactive 3D map of earthquakes in Türkiye: the active faults
 
 - **Overview.** Watch 103 deadly earthquakes appear in order of time on a map coloured by seismic hazard.
 - **One earthquake.** Each has a card with a short story, casualties and damage. For 14 of them the rupture runs along the fault while the waves spread and reach the cities. The other 89 show the epicentre.
-- **Links.** Every earthquake has its own address: [`#1999-izmit`](https://earthquake.halilkilicarslan.com/#1999-izmit) or [`#2023-pazarcik`](https://earthquake.halilkilicarslan.com/#2023-pazarcik) opens the map there.
+- **Links.** Every earthquake has its own address: [`#1999-izmit`](https://turkeyearthquakemap.app/#1999-izmit) or [`#2023-pazarcik`](https://turkeyearthquakemap.app/#2023-pazarcik) opens the map there.
 - **The film.** "Deprem Kuşağı: Türkiye" tells the chain of earthquakes from Erzincan 1939 to İzmit 1999, February 2023 and the silent fault below the Sea of Marmara.
 - **Places shaped by the fault.** A tour of twelve lakes, valleys and plains, in the order of the faults.
 - **Provinces and districts.** Expected ground acceleration, distance to the nearest fault and the earthquakes since 1990 for 81 provinces and 973 districts.
