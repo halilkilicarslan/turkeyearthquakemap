@@ -1,11 +1,9 @@
 // Compares how two builds look: node scripts/visual-diff.mjs <old build> <new build>
 // Both are drawn on the same machine, so the result does not depend on the graphics card or the installed fonts.
 // Writes visual-diff/report.md and, for every scene that changed, an image with old, new and difference.
-import { createReadStream, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
-import { createServer } from 'node:http';
-import { extname, join, normalize } from 'node:path';
-import { chromium } from '@playwright/test';
+import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { PNG } from 'pngjs';
+import { launch, openPage, serve, showScene } from './lib/render.mjs';
 
 const [oldBuild, newBuild] = process.argv.slice(2);
 if (!oldBuild || !newBuild) throw new Error('Usage: node scripts/visual-diff.mjs <old build> <new build>');
@@ -41,56 +39,15 @@ const SCENES = {
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT);
 
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
-const server = createServer((request, response) => {
-  const [, build, ...rest] = decodeURIComponent(new URL(request.url, 'http://localhost').pathname).split('/');
-  const file = join(build === 'old' ? oldBuild : newBuild, normalize(`/${rest.join('/')}`));
-  if (!existsSync(file)) return response.writeHead(404).end();
-  response.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' });
-  createReadStream(file).pipe(response);
-});
-await new Promise((resolve) => server.listen(0, 'localhost', resolve));
-const { port } = server.address();
-
-const browser = await chromium.launch({
-  ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' }),
-  args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'],
-});
+const server = await serve({ old: oldBuild, new: newBuild });
+const browser = await launch();
 
 async function capture(build, viewport) {
-  const page = await browser.newPage({ viewport, locale: 'tr-TR', timezoneId: 'Europe/Istanbul' });
-  page.setDefaultTimeout(120_000); // drawing without a graphics card is slow
-  await page.route(
-    (url) => url.hostname !== 'localhost',
-    (route) => route.fulfill({ status: 200, contentType: 'text/css', body: '' }),
-  );
-  await page.addInitScript(() => {
-    self.__manualSteps = true;
-    // Smooth scrolling would end at a different place in every run.
-    const { scrollTo } = Element.prototype;
-    Element.prototype.scrollTo = function (options) {
-      scrollTo.call(this, { ...options, behavior: 'instant' });
-    };
-    let seed = 7;
-    Math.random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-  });
-  await page.goto(`http://localhost:${port}/${build}/index.html`);
-  await page.waitForFunction(() => self.__test, null, { timeout: 60_000 });
-  await page.addStyleTag({
-    content: '*, *::before, *::after { animation: none !important; transition: none !important; }',
-  });
-  await page.evaluate(() => __test.districtsReady);
+  const page = await openPage(browser, `${server.origin}/${build}/index.html`, { viewport });
   const images = {};
   for (const [name, code] of Object.entries(SCENES)) {
     try {
-      await page.evaluate(`(async () => {
-        ${code}
-        __test.finishTransitions();
-        for (let i = 0; i < 3; i++) __test.step(.05);
-        await __test.tilesLoaded?.();
-        __test.step(1);
-        await new Promise((resolve) => setTimeout(resolve, 300));
-      })()`);
+      await showScene(page, code);
       images[name] = PNG.sync.read(await page.screenshot());
     } catch (error) {
       images[name] = String(error).split('\n')[0];
