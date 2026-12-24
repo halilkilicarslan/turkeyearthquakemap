@@ -622,6 +622,7 @@ export const ENGLISH_EARTHQUAKES = {
     note: `${KANDILLI} ${NO_RUPTURE}`,
   },
   1967: {
+    name: 'Mudurnu Valley',
     story: [
       'Ten years later it was the turn of the Mudurnu Valley.',
       'On the evening of 22 July, at 6:57, the fault broke along the valley, towards Sakarya.',
