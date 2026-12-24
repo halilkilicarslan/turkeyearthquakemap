@@ -31,7 +31,9 @@ Katkın için teşekkürler. Bu proje gerçek insanların kaybını anlatıyor, 
 | `build`, `ci`, `chore`      | Araçlar ve bakım                       |
 | `revert`                    | Geri alma                              |
 
-Örnek: `data(1999): AFAD yaralı sayısını kullan`
+Örnek: `data(1999): use the AFAD number of injured`
+
+Commit mesajları, PR başlığı ve açıklaması ile README İngilizce yazılır. Issue'lar Türkçe ya da İngilizce olabilir. İngilizcen yeterli değilse PR'ı yine aç, metni birlikte düzeltiriz.
 
 ## Veri kuralları
 
@@ -83,7 +85,7 @@ npm run data:hazard  # tehlike verisini kaynağından indirir ve haritaya işler
 | -------------- | ----------------------------------------------------------------------- |
 | `src/content/` | Depremler, şehirler, film metni ve arazi durakları. Yazı burada değişir |
 | `src/scene/`   | three.js sahnesi: harita, faylar, kırıklar, ışıklar, artçılar           |
-| `src/modes/`   | Ekranlar: genel bakış, deprem, derinlik, tetikleme, fayın üstü, il      |
+| `src/modes/`   | Ekranlar: genel bakış, deprem, derinlik, tetikleme, arazi turu, il      |
 | `src/ui/`      | Etiketler, grafik, düğmeler, arama, fare ve klavye                      |
 | `src/film/`    | Film ve ses                                                             |
 | `src/state.js` | Birden çok modülün değiştirdiği durum                                   |
@@ -99,7 +101,7 @@ Gönderdiğin kod [MIT](LICENSE) lisansıyla yayımlanır. Göndermeye hakkın o
 
 ## In English
 
-Issues and pull requests in English are welcome.
+Commit messages, pull requests and the README are in English. Issues can be in Turkish or English.
 
 - Never push to `master`. Fork, branch off `master`, open a pull request.
 - PR titles follow Conventional Commits, plus a `data` type for data changes.
