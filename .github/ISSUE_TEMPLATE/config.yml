@@ -1,7 +1,7 @@
 blank_issues_enabled: false
 contact_links:
   - name: Report a vulnerability
-    url: https://github.com/halilkilicarslan/turkiye-earthquake-map/security/advisories/new
+    url: https://github.com/halilkilicarslan/turkeyearthquakemap/security/advisories/new
     about: Please do not describe vulnerabilities in a public issue, report them privately here.
   - name: Emergency and official earthquake information
     url: https://www.afad.gov.tr

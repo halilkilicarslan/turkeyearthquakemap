@@ -1,6 +1,7 @@
 // Hosting on Cloudflare: the built site as static files, without server code. Cloudflare builds and deploys every
 // commit on master. The recordings of the narrator are not part of it, a second Worker serves /narration*.
 {
+  // The name of the Worker in Cloudflare. It has to match the dashboard, not the name of the repository.
   "name": "turkiye-earthquake-map",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./dist" },
