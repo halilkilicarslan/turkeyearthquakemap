@@ -1,56 +1,54 @@
 # Türkiye Deprem Haritası
 
-![Türkiye'nin üç boyutlu haritası, Kuzey ve Doğu Anadolu fayları turuncu parlıyor](public/cover.jpg)
+![3D map of Türkiye, the North and East Anatolian faults glow orange](public/cover.jpg)
 
-Türkiye'nin faylarını, 1900'den bugüne yıkıcı depremlerini ve deprem tehlikesini üç boyutlu bir harita üzerinde anlatan açık kaynak bir proje. [three.js](https://threejs.org) ile yazıldı, tarayıcıda çalışır.
+An open source, interactive 3D map of earthquakes in Türkiye: the active faults, 103 deadly earthquakes since 1900, and the seismic hazard of each province and district. Built with [three.js](https://threejs.org), runs in the browser. The user interface is in Turkish.
 
-| 1900'den bugüne                                                          | Deprem canlandırması                                                       |
-| ------------------------------------------------------------------------ | -------------------------------------------------------------------------- |
-| ![Genel harita: tehlike renkleri, faylar ve depremler](docs/map.jpg)     | ![6 Şubat 2023 depreminin dalgası haritada yayılıyor](docs/earthquake.jpg) |
-| **Fayın şekillendirdiği yerler**                                         | **Belgesel**                                                               |
-| ![İzmit Körfezi ve Sapanca Gölü fay boyunca diziliyor](docs/terrain.jpg) | ![Belgeselde Marmara'daki sessiz fay](docs/film.jpg)                       |
+| Since 1900                                                          | One earthquake                                                           |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| ![Overview: hazard colours, faults and earthquakes](docs/map.jpg)   | ![The wave of 6 February 2023 spreads over the map](docs/earthquake.jpg) |
+| **Places shaped by the fault**                                      | **The film**                                                             |
+| ![İzmit Bay and Lake Sapanca lined up on a fault](docs/terrain.jpg) | ![The silent fault below the Sea of Marmara in the film](docs/film.jpg)  |
 
-Görüntülerdeki veri ve arazi: GEM, ESHM20, USGS, Copernicus DEM, © OpenStreetMap katkıcıları, Overture Maps, NOAA, Natural Earth. Ayrıntı: [DATA_LICENSES.md](DATA_LICENSES.md).
+Data and terrain in the pictures: GEM, ESHM20, USGS, Copernicus DEM, © OpenStreetMap contributors, Overture Maps, NOAA, Natural Earth. Details: [DATA_LICENSES.md](DATA_LICENSES.md).
 
-## Çalıştırma
+## Features
 
-Node.js 22.12 ya da üzeri gerekir.
+- Expected ground acceleration for 81 provinces and their districts
+- 103 deadly earthquakes since 1900: 14 with an animated rupture, the others with epicentre, casualties and damage
+- A link for every earthquake: add `#1999-izmit` or `#2023-pazarcik` to the address and the map opens there
+- More than 14,000 earthquakes below the ground
+- Real terrain, 90 m for the whole country and 30 m in eight regions, with lakes and the sea floor
+- A tour of twelve places shaped by a fault
+- "Deprem Kuşağı: Türkiye", a short documentary from the 1939 Erzincan earthquake to the Sea of Marmara
+
+## Getting started
+
+You need Node.js 22.12 or newer.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Yayın için `npm run build`, çıktı `dist/` klasörüne yazılır ve her statik sunucuda, alt klasörde de çalışır.
+`npm run build` writes the site to `dist/`. It runs on any static server, also in a subfolder.
 
-Anlatıcı sesi repoda yoktur ([nedeni](DATA_LICENSES.md#anlatıcı-sesi)). Film `public/narration.mp3`, deprem kartları `public/narration/<deprem kimliği>.mp3` dosyasını bulursa çalar, bulamazsa anlatım yazılı kalır.
+The voice of the narrator is not in the repository ([why](DATA_LICENSES.md#anlatıcı-sesi), in Turkish). The film plays `public/narration.mp3` and the earthquake cards play `public/narration/<earthquake id>.mp3` if the files exist. Without them the narration stays on screen as text.
 
-> **Durum:** Uygulama çalışan bir prototipten taşındı. Kod modüllere ayrıldı, değişken ve veri alanı adları İngilizce. Gölgelendirici (GLSL) kodunun içindeki kısa adlar ile HTML kimlikleri ve CSS sınıfları hâlâ Türkçe.
+> **Status:** The app was ported from a working prototype. Names in the code and in the data files are English. Short names inside the GLSL shaders, HTML ids and CSS classes are still Turkish.
 
-## Neler var
+## What this map is not
 
-- 81 il ve ilçeler için beklenen yer ivmesi
-- 1900'den bugüne can kaybı olan 103 deprem: 14'ünün kırılma canlandırması, ötekilerin merkez üssü, can kaybı ve hasarı
-- Yerin altındaki 14 binden fazla deprem
-- Bütün ülkede 90 metre, sekiz bölgede 30 metre çözünürlüklü gerçek arazi, göller ve deniz tabanı
-- Her depremin kendi bağlantısı: adresin sonuna `#1999-izmit` ya da `#2023-pazarcik` yazınca harita o depremde açılır
-- Fayların şekillendirdiği yerlerde on iki duraklı arazi turu
-- "Deprem Kuşağı: Türkiye", 1939'dan Marmara'ya uzanan dört buçuk dakikalık belgesel
+The map shows past earthquakes and published scientific models. It does not predict earthquakes and does not say whether a building is safe. It is an independent project and not the official Turkish Earthquake Hazard Map. For official information see [AFAD](https://www.afad.gov.tr).
 
-## Bu harita ne değildir
+## Contributing
 
-Harita olmuş depremleri ve yayımlanmış bilimsel hesapları gösterir. Deprem tahmini yapmaz, bir binanın güvenli olup olmadığını söylemez. Bağımsız bir projedir, AFAD'ın Türkiye Deprem Tehlike Haritası değildir. Resmî bilgi için [AFAD](https://www.afad.gov.tr) kaynaklarını kullan.
+To report a bug, correct data or write code, see [CONTRIBUTING.md](CONTRIBUTING.md#in-english). Direct pushes to `master` are disabled, every change arrives as a pull request.
 
-## Katkı
+## License
 
-Hata bildirmek, veri düzeltmek ya da kod yazmak için [CONTRIBUTING.md](CONTRIBUTING.md) dosyasına bak. `master` dalına doğrudan push kapalıdır, bütün değişiklikler pull request ile gelir.
+The code is licensed under [MIT](LICENSE). **The data is not**, each source has its own terms: [DATA_LICENSES.md](DATA_LICENSES.md).
 
-## Lisans
+## Türkçe
 
-Kod [MIT](LICENSE) lisanslıdır. **Veriler MIT değildir**, her veri kaynağının kendi koşulu vardır: [DATA_LICENSES.md](DATA_LICENSES.md).
-
-## In English
-
-An open source, interactive 3D map of earthquakes in Türkiye: active faults, 103 deadly earthquakes since 1900, seismic hazard by province and district, and a short documentary film. Built with three.js.
-
-Run it with `npm ci && npm run dev`. The code was ported from a working prototype. Names in the code and in the data files are English, short names inside the GLSL shaders, HTML ids and CSS classes are still Turkish. Issues and pull requests in English are welcome, see [CONTRIBUTING.md](CONTRIBUTING.md#in-english). Code is MIT, data is not: see [DATA_LICENSES.md](DATA_LICENSES.md).
+Türkiye'nin faylarını, 1900'den bugüne can kaybı olan 103 depremi ve deprem tehlikesini üç boyutlu gösteren açık kaynak bir harita. Deprem tahmini yapmaz, resmî bilgi için [AFAD](https://www.afad.gov.tr) kaynaklarını kullan. Hata bildirmek ya da katkı vermek için [katkı rehberine](CONTRIBUTING.md) bak, Türkçe issue açabilirsin.

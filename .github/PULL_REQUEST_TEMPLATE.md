@@ -1,20 +1,22 @@
-<!-- Başlık örneği: data(1999): AFAD yaralı sayısını kullan -->
+<!-- Example title: data(1999): use the AFAD number of injured -->
 
-## Ne değişti ve neden
+## What changed and why
 
-Kapattığı issue: #
+Closes #
 
-## Veri ve kaynaklar
+## Data and sources
 
-<!-- Yeni ya da değişen her sayının kaynağı. Veri değişmediyse "Veri değişmedi" yaz. -->
+<!-- A link for every new or changed number. Write "No data changed" if that is the case. -->
 
-## Ekran görüntüsü
+## How it was tested
 
-<!-- Görsel değişiklik varsa masaüstü ve telefon görüntüsü. -->
+## Screenshots
 
-## Kontrol listesi
+<!-- Desktop and phone, if anything looks different. -->
 
-- [ ] `npm run check` geçiyor
-- [ ] Yeni veri dosyası varsa `DATA_LICENSES.md` güncel
-- [ ] Temsilî ya da varsayımsal içerik açıkça etiketli
-- [ ] Yapay zekâ kullandıysam belirttim ve çıktıyı doğruladım
+## Checklist
+
+- [ ] `npm run check` passes
+- [ ] `DATA_LICENSES.md` is up to date if there is a new data file
+- [ ] Illustrative or hypothetical content is clearly labelled
+- [ ] I said so if I used AI, and I verified its output
