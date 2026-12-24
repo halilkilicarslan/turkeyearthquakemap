@@ -129,6 +129,7 @@ The app was ported from a working prototype. Names in the code and in the data f
 The live site runs on [Cloudflare Workers static assets](https://developers.cloudflare.com/workers/static-assets/), set up in `wrangler.jsonc`:
 
 - Cloudflare builds every commit on `master` with `npm run build` and deploys `dist/`. Headers are in `public/_headers`.
+- Every pull request from this repository gets its own preview address, without the recordings of the narrator.
 - The recordings of the narrator are not in the repository, so a second Worker, `earthquake-audio`, serves `/narration*` on the same address. New recordings are uploaded there by hand.
 
 For a copy of your own, change `name` and `routes` in `wrangler.jsonc`, and the address in the `canonical`, `og:url` and `og:image` tags of `index.html`.

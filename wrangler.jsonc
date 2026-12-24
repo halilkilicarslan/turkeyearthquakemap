@@ -7,4 +7,6 @@
   "routes": [{ "pattern": "earthquake.halilkilicarslan.com", "custom_domain": true }],
   "workers_dev": false,
   "preview_urls": true,
+  // "wrangler preview" needs this block, also when it is empty. It gives every pull request its own address.
+  "previews": {},
 }
