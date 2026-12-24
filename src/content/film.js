@@ -1,10 +1,10 @@
 // Film script: camera keys, chapters, captions and narration cues.
 
 import { isEnglish, t } from '../language.js';
-import { ENGLISH_CAPTIONS } from './en/film.js';
+import { ENGLISH_CAPTIONS, ENGLISH_NARRATION_CUES, ENGLISH_SIX_SECONDS } from './en/film.js';
 
 /* Narration: [film second, start in the audio file, duration] */
-export const NARRATION_CUES = [
+const TURKISH_NARRATION_CUES = [
   [1.2, 227.6, 31.6],
   [33.7, 0, 18.2],
   [52.9, 19.14, 16.39],
@@ -30,6 +30,8 @@ export const NARRATION_CUES = [
   [279.4, 268.37, 4.87],
   [285.7, 137.11, 5.63],
 ];
+
+export const NARRATION_CUES = isEnglish ? ENGLISH_NARRATION_CUES : TURKISH_NARRATION_CUES;
 
 export const FILM_LENGTH = 300;
 
@@ -66,15 +68,13 @@ export const FILM_QUAKES = [
   ['2023b', 227.7, 2.8, 233.1],
 ];
 
+/* The narrator names Varto, Gediz, Bingöl, Lice, Çaldıran and Horasan at these seconds */
+const SIX_SECONDS = isEnglish ? ENGLISH_SIX_SECONDS : [102.2, 103.4, 104.5, 105.5, 106.4, 107.2];
+
 /* Losses: [ids, seconds at which their lights rise, end, seconds they take to rise] */
 export const FILM_LOSSES = [
   [['1939'], [64.3], 75.7, 4],
-  [
-    ['1966-08-19', '1970-03-28', '1971-05-22', '1975-09-06', '1976-11-24', '1983-10-30'],
-    [102.2, 103.4, 104.5, 105.5, 106.4, 107.2],
-    110.9,
-    1.4,
-  ],
+  [['1966-08-19', '1970-03-28', '1971-05-22', '1975-09-06', '1976-11-24', '1983-10-30'], SIX_SECONDS, 110.9, 1.4],
   [['1992'], [117.3], 122.1, 2.4],
   [['1999a'], [143.7], 156.5, 4],
   [['1999b'], [161.7], 168.9, 2.6],
@@ -148,7 +148,7 @@ export const FILM_RECAP = {
  */
 export const FILM_PROVINCES = [
   [['Erzincan', 'Sivas', 'Tokat', 'Giresun', 'Amasya', 'Ordu', 'Gümüşhane'], 63.4, 76],
-  [['Muş', 'Kütahya', 'Bingöl', 'Diyarbakır', 'Van', 'Erzurum'], [102.2, 103.4, 104.5, 105.5, 106.4, 107.2], 111],
+  [['Muş', 'Kütahya', 'Bingöl', 'Diyarbakır', 'Van', 'Erzurum'], SIX_SECONDS, 111],
   [['Erzincan'], 114.4, 122],
   [['Kocaeli', 'Sakarya', 'Yalova', 'İstanbul', 'Bolu', 'Düzce', 'Bursa', 'Eskişehir'], 143.4, 156.7],
   [['Düzce', 'Bolu'], 161, 168.9],
@@ -190,9 +190,9 @@ export const FILM_EPICENTRES = [
 export const OPENING_NAMES = [
   [t('Avrupa', 'Europe'), 26.6, 41.75, 2.8, 7.4, 'kita'],
   [t('Asya', 'Asia'), 35.2, 39.1, 1.9, 7.4, 'kita'],
-  [t('Karadeniz', 'Black Sea'), 34.6, 42.2, 8.4, 13.2, 'deniz'],
-  [t('Ege Denizi', 'Aegean Sea'), 25.9, 38.4, 10, 13.2, 'deniz'],
-  [t('Akdeniz', 'Mediterranean Sea'), 32.6, 35.85, 11.3, 13.2, 'deniz'],
+  [t('Karadeniz', 'Black Sea'), 34.6, 42.2, t(8.4, 6.4), 13.2, 'deniz'],
+  [t('Ege Denizi', 'Aegean Sea'), 25.9, 38.4, t(10, 8.2), 13.2, 'deniz'],
+  [t('Akdeniz', 'Mediterranean Sea'), 32.6, 35.85, t(11.3, 9.9), 13.2, 'deniz'],
   [t('Anadolu', 'Anatolia'), 39.6, 39.3, 13.9, 16.8, 'kita'],
   [t('Anadolu', 'Anatolia'), 33.8, 39.2, 22.4, 32.8, 'kita'],
 ];
