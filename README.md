@@ -103,7 +103,7 @@ To use another voice, record the same text, put your files there and adjust thes
 - a low thud when the first strong wave arrives
 - a crackle while the fault ruptures
 
-They are not recordings of an earthquake. They fade down while the narrator speaks, and sound stays off until the visitor turns it on.
+They are not recordings of an earthquake. They fade down while the narrator speaks, and sound starts only when the visitor chooses an earthquake or the film. Once turned off, it stays off.
 
 ## How it works
 

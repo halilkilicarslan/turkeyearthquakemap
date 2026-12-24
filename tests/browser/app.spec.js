@@ -162,6 +162,25 @@ test('the narrator follows the animation of an earthquake', async ({ page }) => 
   expectNoErrors(errors);
 });
 
+test('choosing an earthquake starts its narrator, unless the sound was turned off', async ({ page }) => {
+  await page.route('**/narration/*.mp3', (route) => route.fulfill(silence()));
+  const errors = await openMap(page);
+  const listen = page.locator('#kart [data-listen]');
+  const playing = async () => {
+    await page.waitForTimeout(60);
+    await steps(page, 1, 0);
+    return page.evaluate(() => __test.storyVoiceInfo().playing);
+  };
+  await press(page, '#d1');
+  await expect(listen).toHaveText('Sesi kapat');
+  await expect.poll(playing).toBe(0);
+  await listen.click();
+  await press(page, '#d2');
+  await expect(listen).toHaveText('Dinle');
+  expect(await playing()).toBe(null);
+  expectNoErrors(errors);
+});
+
 test('the terrain tour has one list of places and leaves the hazard colours as they were', async ({ page }) => {
   const errors = await openMap(page);
   const heading = page.locator('#kart h2');

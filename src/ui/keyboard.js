@@ -4,7 +4,7 @@ import { isTour, state } from '../state.js';
 import { EARTHQUAKES } from '../content/earthquakes.js';
 import { showOverview } from '../modes/overview.js';
 import { showTerrainStop, terrainStop } from '../modes/terrain.js';
-import { showEarthquake } from '../modes/earthquake.js';
+import { selectEarthquake } from '../modes/earthquake.js';
 import { setCleanView } from './controls.js';
 import { CHAPTERS } from '../content/film.js';
 import { filmTime, pauseFilm, seekFilm } from '../film/film.js';
@@ -44,7 +44,7 @@ addEventListener('keydown', (event) => {
         state.mode === 'earthquake'
           ? shown.indexOf(EARTHQUAKES[state.selected].isFollowUp ? state.selected - 1 : state.selected)
           : -1;
-    showEarthquake(shown[clamp(current + (event.key === 'ArrowRight' ? 1 : -1), 0, shown.length - 1)]);
+    selectEarthquake(shown[clamp(current + (event.key === 'ArrowRight' ? 1 : -1), 0, shown.length - 1)]);
     event.preventDefault();
   }
   if (event.key === 'Escape') {

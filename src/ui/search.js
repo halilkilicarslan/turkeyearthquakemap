@@ -4,7 +4,7 @@ import { $, escapeHtml } from '../utils.js';
 import { districts, provinces } from '../data.js';
 import { EARTHQUAKES } from '../content/earthquakes.js';
 import { showPlace } from '../modes/place.js';
-import { showEarthquake } from '../modes/earthquake.js';
+import { selectEarthquake } from '../modes/earthquake.js';
 
 const toggleSearch = (open) => {
   $('arak').classList.toggle('ac', open);
@@ -75,7 +75,7 @@ const selectMatch = (index) => {
   $('sonuc').innerHTML = '';
   toggleSearch(false);
   $('ara').blur();
-  if (place.quake) showEarthquake(place.quake);
+  if (place.quake) selectEarthquake(place.quake);
   else showPlace(place);
 };
 

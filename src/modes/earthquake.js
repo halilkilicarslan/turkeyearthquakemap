@@ -12,7 +12,7 @@ import { detailsButton, detailsPanel, setBreadcrumb, setPlayButton, updateSpeedB
 import { resetView } from './reset.js';
 import { startQuake } from '../waves.js';
 import { placeStation } from '../station.js';
-import { listenLabel, soundOn } from '../film/sound.js';
+import { listenLabel, soundOn, turnSoundOn } from '../film/sound.js';
 import { loadStoryVoice, restartStoryVoice } from '../story-voice.js';
 import { canShare } from '../address.js';
 
@@ -169,6 +169,12 @@ export function showEarthquake(index, playAll = false) {
   if (reducedMotion) showResult();
   setPlayButton('pause');
   updateSpeedButton();
+}
+
+/** The visitor chose an earthquake: its narrator starts, unless the sound was turned off before. */
+export function selectEarthquake(index, playAll) {
+  turnSoundOn();
+  showEarthquake(index, playAll);
 }
 
 const READING_SPEED = 3.2; // words per second

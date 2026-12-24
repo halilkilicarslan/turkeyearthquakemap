@@ -28,7 +28,7 @@ import {
   FILM_RECAP,
   STILL_TIMES,
 } from '../content/film.js';
-import { loadNarration, setSound, soundOn } from './sound.js';
+import { loadNarration, soundOn, turnSoundOn } from './sound.js';
 import { hideAffected, prepareAffected, updateAffected } from '../scene/affected.js';
 import { updateDistances } from './distance.js';
 
@@ -399,7 +399,7 @@ export function bindFilmControls() {
     $('b-film').onclick =
     $('son-yen').onclick =
       () => {
-        if (!state.soundDeclined && !soundOn) setSound(true);
+        turnSoundOn();
         crossfade(startFilm);
       };
   $('b-hazir').onclick = () => {

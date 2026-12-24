@@ -63,6 +63,16 @@ export function setSound(on) {
     }, 1200);
 }
 
+/** For a click that starts something with a narrator. Browsers allow sound only then. */
+export function turnSoundOn() {
+  if (!soundOn && !state.soundDeclined) setSound(true);
+}
+
+// iPhones stop the sound after a call or while locked, the next click brings it back.
+document.addEventListener('click', () => {
+  if (soundOn && sound && sound.context.state !== 'running') sound.context.resume();
+});
+
 let narration = null;
 
 let narrationPlaying = null;
