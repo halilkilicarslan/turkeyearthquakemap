@@ -1,5 +1,5 @@
-// The name of each earthquake in a link: #1999-izmit
-import { EARTHQUAKES } from './earthquakes.js';
+// The name of each earthquake in a link: #1999-izmit. Both languages use the same links.
+import { TURKISH_EARTHQUAKES as EARTHQUAKES } from './earthquakes.js'; // in the same order
 
 /** Plain letters, digits and hyphens: "Çaldıran" becomes "caldiran". */
 const plain = (text) =>

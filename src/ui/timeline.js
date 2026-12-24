@@ -1,4 +1,5 @@
 // Counter and chart at the bottom.
+import { t } from '../language.js';
 import { $, clamp, formatNumber } from '../utils.js';
 import { S_WAVE_SPEED } from '../geo.js';
 import { isTour, state } from '../state.js';
@@ -19,6 +20,18 @@ catalogYears.forEach((year, i) => {
 });
 
 const CHART_START = 1900;
+
+const dayText = (day) => t(`${day}. gün`, `Day ${day}`);
+
+const secondText = (second) => t(`${second}. saniye`, `${second} ${second === 1 ? 'second' : 'seconds'}`);
+
+const waveDistanceText = (km) => t(`dalga ${km} km ötede`, `wave ${km} km away`);
+
+const waveComingText = (seconds) => t(`güçlü dalgaya ${seconds} saniye`, `strong wave in ${seconds} s`);
+
+const shakenText = (second) => t(`${second}. saniyede sarsıldı`, `shaken after ${second} s`);
+
+const brokenText = (length) => `${formatNumber(Math.round(length))} ${t('km kırıldı', 'km broken')}`;
 
 const deathsUntil = (year) =>
   EARTHQUAKES.reduce((sum, quake) => sum + (quake.time <= year ? (quake.losses?.deaths ?? 0) : 0), 0);
@@ -76,8 +89,8 @@ export function updateTimeline() {
       year = overviewYear(state.overviewTime);
     title = finished ? `${EARTHQUAKES[0].year}–${EARTHQUAKES.at(-1).year}` : String(Math.floor(year));
     subtitle = finished
-      ? `${EARTHQUAKES.length} deprem, ${formatNumber(TOTAL_DEATHS)} can kaybı`
-      : `${formatNumber(deathsUntil(year))} can kaybı`;
+      ? `${EARTHQUAKES.length} ${t('deprem', 'earthquakes')}, ${formatNumber(TOTAL_DEATHS)} ${t('can kaybı', 'deaths')}`
+      : `${formatNumber(deathsUntil(year))} ${t('can kaybı', 'deaths')}`;
     drawArea((year) => deathsUntil(year) / TOTAL_DEATHS, CHART_START, 2026, year, 'rgba(255,138,69,.62)');
     startLabel = String(CHART_START);
     endLabel = '2026';
@@ -87,23 +100,26 @@ export function updateTimeline() {
     title =
       state.lossProgress > 0 || state.aftershockDay > 0
         ? state.aftershockDay > 0 && EARTHQUAKES[state.selected].aftershocks && state.mode === 'earthquake'
-          ? `${Math.min(30, Math.ceil(state.aftershockDay))}. gün`
-          : `${Math.round(state.quake.end)}. saniye`
-        : `${Math.round(time)}. saniye`;
+          ? dayText(Math.min(30, Math.ceil(state.aftershockDay)))
+          : secondText(Math.round(state.quake.end))
+        : secondText(Math.round(time));
     subtitle =
       state.mode === 'earthquake' && state.aftershockDay > 0 && EARTHQUAKES[state.selected].aftershocks
-        ? `${formatNumber(EARTHQUAKES[state.selected].aftershockDays.filter((day) => day <= state.aftershockDay).length)} artçı`
+        ? `${formatNumber(EARTHQUAKES[state.selected].aftershockDays.filter((day) => day <= state.aftershockDay).length)} ${t('artçı', 'aftershocks')}`
         : pointOnly
-          ? `Yıkıcı dalga ${formatNumber(Math.round(time * S_WAVE_SPEED))} km'de`
+          ? t(
+              `Yıkıcı dalga ${formatNumber(Math.round(time * S_WAVE_SPEED))} km'de`,
+              `Destructive wave at ${formatNumber(Math.round(time * S_WAVE_SPEED))} km`,
+            )
           : time < state.quake.ruptureEnd
-            ? `${formatNumber(Math.round(state.quake.brokenKm(time)))} km kırıldı`
-            : `${formatNumber(Math.round(state.quake.length))} km kırıldı`;
+            ? brokenText(state.quake.brokenKm(time))
+            : brokenText(state.quake.length);
     if (
       !pointOnly &&
       state.quake.time >= state.quake.end &&
       !(state.aftershockDay > 0 && EARTHQUAKES[state.selected].aftershocks && state.mode === 'earthquake')
     )
-      subtitle = `${formatNumber(Math.round(state.quake.length))} km kırıldı`;
+      subtitle = brokenText(state.quake.length);
     drawArea(
       (second) => (pointOnly ? second / state.quake.end : state.quake.brokenKm(second) / state.quake.length),
       0,
@@ -111,8 +127,8 @@ export function updateTimeline() {
       time,
       'rgba(255,138,69,.62)',
     );
-    startLabel = '0 sn';
-    endLabel = Math.round(state.quake.end) + ' sn';
+    startLabel = t('0 sn', '0 s');
+    endLabel = Math.round(state.quake.end) + t(' sn', ' s');
   } else if (state.mode === 'depth') {
     const year = uniforms.uYear.value,
       largest = Math.max(...quarterCounts);
@@ -127,7 +143,10 @@ export function updateTimeline() {
     });
   } else if (isTour()) {
     title = TERRAIN_STOPS[terrainStop].fault;
-    subtitle = `${terrainStop + 1}. durak, toplam ${TERRAIN_STOPS.length}`;
+    subtitle = t(
+      `${terrainStop + 1}. durak, toplam ${TERRAIN_STOPS.length}`,
+      `Stop ${terrainStop + 1} of ${TERRAIN_STOPS.length}`,
+    );
   } else if (state.mode === 'place') {
     title = '';
     subtitle = '';
@@ -164,11 +183,12 @@ export function updateTimeline() {
     context.stroke();
     const text =
       state.station.name +
+      ', ' +
       (time < state.station.pArrival
-        ? `, dalga ${formatNumber(Math.round(state.station.distance))} km ötede`
+        ? waveDistanceText(formatNumber(Math.round(state.station.distance)))
         : time < state.station.sArrival
-          ? `, güçlü dalgaya ${formatNumber(Math.ceil(state.station.sArrival - time))} saniye`
-          : `, ${formatNumber(Math.max(1, Math.round(state.station.sArrival)))}. saniyede sarsıldı`);
+          ? waveComingText(formatNumber(Math.ceil(state.station.sArrival - time)))
+          : shakenText(formatNumber(Math.max(1, Math.round(state.station.sArrival)))));
     if ($('siset').textContent !== text) $('siset').textContent = text;
   }
 }
@@ -209,7 +229,7 @@ export function updateTimeline() {
   canvas.onpointerup = canvas.onpointercancel = () => {
     if (state.scrubbing && state.mode === 'overview' && state.overviewTime < OVERVIEW_END) {
       state.playing = true;
-      setPlayButton('Durdur');
+      setPlayButton('stop');
     }
     state.scrubbing = false;
   };

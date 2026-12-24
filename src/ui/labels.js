@@ -1,4 +1,5 @@
 // Map labels and their collision handling.
+import { t } from '../language.js';
 import * as THREE from 'three';
 import { $, clamp, formatNumber, reducedMotion, smoothstep } from '../utils.js';
 import { DEPTH_SCALE, distanceKm, latToZ, lonToX, xToLon, zToLat } from '../geo.js';
@@ -38,9 +39,9 @@ const cityLabels = CITIES.map(([name, lon, lat]) => {
 });
 
 const seaLabels = [
-  ['Karadeniz', 34.4, 42.32],
-  ['Akdeniz', 31.4, 35.95],
-  ['Ege Denizi', 25.75, 38.5],
+  [t('Karadeniz', 'Black Sea'), 34.4, 42.32],
+  [t('Akdeniz', 'Mediterranean Sea'), 31.4, 35.95],
+  [t('Ege Denizi', 'Aegean Sea'), 25.75, 38.5],
 ].map(([name, lon, lat]) => createLabel(name, 'd', new THREE.Vector3(lonToX(lon), 0, latToZ(lat))));
 
 const waterLabels = WATERS.map(([name, lon, lat, farthest]) => ({
@@ -55,14 +56,14 @@ const depthLabels = DEPTH_MARKS.map((depth) =>
 const lossLabels = Array.from({ length: 8 }, () => createLabel('', 'k', new THREE.Vector3()));
 
 const gapLabels = [
-  ["Marmara, 1766'dan beri sessiz", 28.2, 40.9],
-  ["Yedisu, 1784'ten beri sessiz", 40.3, 39.55],
+  [t("Marmara, 1766'dan beri sessiz", 'Marmara, quiet since 1766'), 28.2, 40.9],
+  [t("Yedisu, 1784'ten beri sessiz", 'Yedisu, quiet since 1784'), 40.3, 39.55],
 ].map(([name, lon, lat]) => createLabel(name, 'f', new THREE.Vector3(lonToX(lon), 0.05, latToZ(lat))));
 
 const faultLabels = [
-  ['Kuzey Anadolu Fayı', 34.6, 41.12],
-  ['Doğu Anadolu Fayı', 39.2, 38.62],
-  ['Kuzey Anadolu Fayı', 38.6, 40.08],
+  [t('Kuzey Anadolu Fayı', 'North Anatolian Fault'), 34.6, 41.12],
+  [t('Doğu Anadolu Fayı', 'East Anatolian Fault'), 39.2, 38.62],
+  [t('Kuzey Anadolu Fayı', 'North Anatolian Fault'), 38.6, 40.08],
 ].map(([name, lon, lat]) =>
   createLabel(name, 'n', new THREE.Vector3(lonToX(lon), groundY(lon, lat) + 0.03, latToZ(lat))),
 );
@@ -271,7 +272,7 @@ export function updateLabels() {
         state.quake.cityArrivals[i] < state.quake.ruptureEnd + 34
           ? state.quake.cityArrivals[i]
           : 0,
-      badgeText = arrival ? Math.max(1, Math.round(arrival)) + ' sn' : '';
+      badgeText = arrival ? Math.max(1, Math.round(arrival)) + t(' sn', ' s') : '';
     if (label.badge.textContent !== badgeText) {
       label.badge.textContent = badgeText;
       if (badgeText && !reducedMotion) {

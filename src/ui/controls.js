@@ -1,4 +1,5 @@
 // Buttons and menu.
+import { t } from '../language.js';
 import * as THREE from 'three';
 import { $, escapeHtml } from '../utils.js';
 import { state } from '../state.js';
@@ -8,7 +9,7 @@ import { camera, controls, uniforms } from '../scene/scene.js';
 import { catalogMaterial } from '../scene/catalog.js';
 import { OVERVIEW_END, showOverview } from '../modes/overview.js';
 import { zoomBy } from '../camera.js';
-import { setHazard, setPlayButton, updateSpeedButton } from './panel.js';
+import { detailsLabel, setHazard, setPlayButton, updateSpeedButton } from './panel.js';
 import { replayEarthquake, showEarthquake, toggleTerrainClose } from '../modes/earthquake.js';
 import { isStorySpeaking, setSound, soundOn } from '../film/sound.js';
 import { showTerrainStop, terrainStop } from '../modes/terrain.js';
@@ -43,7 +44,7 @@ $('yillar').onclick = (event) => {
 $('oyn').onclick = () => {
   if (state.mode === 'overview') {
     if (state.playing && state.overviewTime < OVERVIEW_END)
-      ((state.overviewTime = OVERVIEW_END), (state.playing = false), setPlayButton('Sırayla izle'));
+      ((state.overviewTime = OVERVIEW_END), (state.playing = false), setPlayButton('sequence'));
     else showEarthquake(EARTHQUAKES.findIndex(isMajor), true);
   } else if (state.mode === 'earthquake') {
     if (state.lossProgress >= 1 && !isStorySpeaking())
@@ -52,7 +53,7 @@ $('oyn').onclick = () => {
   } else if (state.mode === 'depth') {
     state.playing = !state.playing;
     if (state.playing && uniforms.uYear.value >= 2026.6) setCatalogYear(1990);
-    setPlayButton(state.playing ? 'Durdur' : 'Oynat');
+    setPlayButton(state.playing ? 'stop' : 'play');
   } else if (state.mode === 'trigger' && lastTrigger) {
     if (state.quake.time >= state.quake.end) triggerAt(...lastTrigger);
     else state.paused = !state.paused;
@@ -67,7 +68,7 @@ $('hiz').onclick = () => {
 $('yil').oninput = (event) => {
   state.playing = false;
   uniforms.uYear.value = +event.target.value;
-  setPlayButton('Oynat');
+  setPlayButton('play');
 };
 
 $('olculu').onchange = (event) => (catalogMaterial.uniforms.uO.value = event.target.checked ? 1 : 0);
@@ -120,7 +121,7 @@ const toggleMenu = (open) => {
   menu.classList.toggle('ac', open);
   menu.inert = !open;
   button.setAttribute('aria-expanded', open);
-  button.title = open ? 'Kapat' : 'Menü';
+  button.title = open ? t('Kapat', 'Close') : t('Menü', 'Menu');
   button.setAttribute('aria-label', button.title);
   if (open) {
     $('b-ev').setAttribute('aria-pressed', state.mode === 'overview');
@@ -185,7 +186,7 @@ $('kart').addEventListener('click', (event) => {
     state.detailsOpen = !state.detailsOpen;
     $('kart').querySelector('.ayr').hidden = !state.detailsOpen;
     button.setAttribute('aria-expanded', state.detailsOpen);
-    button.firstChild.textContent = state.detailsOpen ? 'Kısalt' : 'Ayrıntı';
+    button.firstChild.textContent = detailsLabel();
     return;
   }
   if ('district' in data) {
@@ -211,8 +212,13 @@ $('tam').onclick = () => {
 };
 
 document.addEventListener('fullscreenchange', () => {
-  $('tam').textContent = document.fullscreenElement ? 'Tam ekrandan çık' : 'Tam ekran';
+  $('tam').textContent = document.fullscreenElement
+    ? t('Tam ekrandan çık', 'Leave full screen')
+    : t('Tam ekran', 'Full screen');
 });
+
+// The other language opens the same earthquake.
+$('dil').onclick = () => ($('dil').hash = location.hash);
 
 $('b-yontem').onclick = () => $('yontem').showModal();
 

@@ -1,4 +1,5 @@
 // The address bar follows the open earthquake, so that a copied link opens it again.
+import { t } from './language.js';
 import { state } from './state.js';
 import { EARTHQUAKES } from './content/earthquakes.js';
 import { EARTHQUAKE_LINKS, findEarthquakeLink } from './content/links.js';
@@ -9,7 +10,7 @@ const siteTitle = document.title;
 
 let shown = null;
 
-const titleOf = (quake) => `${quake.year} ${quake.shortName || quake.name} depremi`;
+const titleOf = (quake) => `${quake.year} ${quake.shortName || quake.name} ${t('depremi', 'earthquake')}`;
 
 export const linkedEarthquake = () => findEarthquakeLink(location.hash);
 
@@ -50,8 +51,8 @@ export async function shareEarthquake() {
   }
   try {
     await navigator.clipboard.writeText(url);
-    return 'Bağlantı kopyalandı';
+    return t('Bağlantı kopyalandı', 'Link copied');
   } catch (error) {
-    return 'Kopyalanamadı, adres çubuğundan al';
+    return t('Kopyalanamadı, adres çubuğundan al', 'Could not copy, take it from the address bar');
   }
 }

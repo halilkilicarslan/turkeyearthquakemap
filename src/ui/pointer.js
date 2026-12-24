@@ -1,4 +1,5 @@
 // Mouse and touch on the map.
+import { englishFaultType, formatDate, t } from '../language.js';
 import * as THREE from 'three';
 import { $, clamp, formatNumber } from '../utils.js';
 import { BOUNDS, distanceKm, findPlace, latToZ, lonToX, xToLon, zToLat } from '../geo.js';
@@ -107,7 +108,7 @@ $('sahne').addEventListener('pointerup', (event) => {
     if (nearest >= 0) {
       const row = catalogRows[nearest],
         hint = $('ipucu');
-      hint.textContent = `M ${formatNumber(+row[3], 1)}, ${formatNumber(+row[2], 1)} km derinde${catalogFixedDepth[nearest] ? ' (varsayılan)' : ''}, ${row[4].split('-').reverse().join('.')}`;
+      hint.textContent = `M ${formatNumber(+row[3], 1)}, ${formatNumber(+row[2], 1)} ${t('km derinde', 'km deep')}${catalogFixedDepth[nearest] ? t(' (varsayılan)', ' (default value)') : ''}, ${formatDate(row[4])}`;
       hint.hidden = false;
       hint.style.transform = `translate(${clamp(x + 12, 8, state.width - hint.offsetWidth - 8)}px,${Math.max(8, y - 48)}px)`;
     }
@@ -166,6 +167,16 @@ $('sahne').addEventListener('pointerup', (event) => {
   showPlace(province);
 });
 
+const capitalize = (text) => text[0].toLocaleUpperCase(t('tr', 'en')) + text.slice(1);
+
+function faultText({ type, length, slipRate }) {
+  const name = !type
+      ? t('Fay', 'Fault')
+      : capitalize(t(`${type}${type.includes('yanal') ? ' atımlı' : ''} fay`, `${englishFaultType(type)} fault`)),
+    rate = slipRate && formatNumber(slipRate, 1);
+  return `${name}, ${formatNumber(Math.round(length))} km${rate ? t(`, yılda ${rate} mm`, `, ${rate} mm a year`) : ''}`;
+}
+
 let hoverQueued = 0;
 
 $('sahne').addEventListener('pointermove', (event) => {
@@ -202,7 +213,7 @@ $('sahne').addEventListener('pointermove', (event) => {
     if (quake) faultId = -1;
     faultUniforms.uF.value = faultId;
     if (quake) {
-      hint.textContent = `${quake.year} ${quake.name}, ${quake.magnitudeText} büyüklüğünde, ${formatNumber(deaths)} can kaybı`;
+      hint.textContent = `${quake.year} ${quake.name}, ${t(`${quake.magnitudeText} büyüklüğünde`, `magnitude ${quake.magnitudeText}`)}, ${formatNumber(deaths)} ${t('can kaybı', deaths === 1 ? 'death' : 'deaths')}`;
       hint.hidden = false;
       hint.style.transform = `translate(${clamp(x + 16, 8, state.width - hint.offsetWidth - 8)}px,${Math.max(8, y - 44)}px)`;
       return;
@@ -212,7 +223,7 @@ $('sahne').addEventListener('pointermove', (event) => {
       return;
     }
     const fault = faults[faultId];
-    hint.textContent = `${fault.type ? fault.type[0].toLocaleUpperCase('tr') + fault.type.slice(1) + (fault.type.includes('yanal') ? ' atımlı' : '') + ' fay' : 'Fay'}, ${formatNumber(Math.round(fault.length))} km${fault.slipRate ? `, yılda ${formatNumber(fault.slipRate, 1)} mm` : ''}`;
+    hint.textContent = faultText(fault);
     hint.hidden = false;
     hint.style.transform = `translate(${clamp(x + 16, 8, state.width - hint.offsetWidth - 8)}px,${Math.max(8, y - 44)}px)`;
   });

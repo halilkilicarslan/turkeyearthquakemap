@@ -1,4 +1,5 @@
 // Loads the data files. Modules that import this one wait until the first view is ready.
+import { t } from './language.js';
 import { preload, dataUrl } from './assets.js';
 import { $, formatNumber } from './utils.js';
 
@@ -18,7 +19,7 @@ export async function loadFile(path, type, countBytes = 1) {
     if (countBytes && $('yuk')) {
       loadedBytes += value.length;
       $('yuk').textContent =
-        `Harita yükleniyor, ${formatNumber(loadedBytes / 1e6, 1)} / ${formatNumber(FIRST_LOAD_BYTES / 1e6, 1)} MB`;
+        `${t('Harita yükleniyor', 'Loading the map')}, ${formatNumber(loadedBytes / 1e6, 1)} / ${formatNumber(FIRST_LOAD_BYTES / 1e6, 1)} MB`;
     }
   }
   const blob = new Blob(chunks, { type: type });

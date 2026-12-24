@@ -48,5 +48,5 @@ export function showOverview(animate = true, duration) {
   state.playing = animate && !reducedMotion;
   setBreadcrumb();
   flyHome(duration);
-  setPlayButton(state.playing ? 'Durdur' : 'Sırayla izle');
+  setPlayButton(state.playing ? 'stop' : 'sequence');
 }

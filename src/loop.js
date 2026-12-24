@@ -141,7 +141,7 @@ export function step(delta) {
       state.overviewTime = Math.min(OVERVIEW_END, state.overviewTime + delta);
       if (state.overviewTime >= OVERVIEW_END) {
         state.playing = false;
-        setPlayButton('Sırayla izle');
+        setPlayButton('sequence');
       }
     }
     EARTHQUAKES.forEach((quake, i) => {
@@ -173,8 +173,8 @@ export function step(delta) {
           state.mode === 'earthquake'
             ? state.lossProgress >= 1 && !isStorySpeaking()
             : state.quake.time >= state.quake.end,
-        label = finished ? 'Yeniden izle' : state.paused ? 'Sürdür' : 'Duraklat';
-      if ($('oyn').firstChild.textContent !== label) setPlayButton(label);
+        action = finished ? 'again' : state.paused ? 'resume' : 'pause';
+      if ($('oyn').dataset.action !== action) setPlayButton(action);
       if (state.mode === 'earthquake') EARTHQUAKES[state.selected].dust.material.uniforms.uE.value = state.quake.time;
     }
     uniforms.uT.value = state.quake.time;
@@ -216,7 +216,7 @@ export function step(delta) {
     setCatalogYear(year);
     if (year >= 2026.7) {
       state.playing = false;
-      setPlayButton('Oynat');
+      setPlayButton('play');
     }
   }
   if ((state.sinceRedraw += delta) > 0.05 || !delta) {

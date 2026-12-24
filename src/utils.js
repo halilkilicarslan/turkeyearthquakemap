@@ -1,4 +1,5 @@
 // Small helpers shared by every module.
+import { t } from './language.js';
 
 export const $ = (id) => document.getElementById(id);
 
@@ -9,7 +10,7 @@ export const isPhone = innerWidth < 760;
 export const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
 
 export const formatNumber = (value, digits = 0) =>
-  value.toLocaleString('tr-TR', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  value.toLocaleString(t('tr-TR', 'en-GB'), { minimumFractionDigits: digits, maximumFractionDigits: digits });
 
 export const escapeHtml = (text) => String(text).replace(/[&<>"']/g, (char) => '&#' + char.charCodeAt(0) + ';');
 

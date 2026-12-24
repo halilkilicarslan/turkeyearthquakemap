@@ -1,4 +1,5 @@
 // Virtual seismometer: arrival times and an illustrative motion curve.
+import { t } from './language.js';
 import { $, clamp } from './utils.js';
 import { S_WAVE_SPEED, distanceKm, latToZ, lonToX } from './geo.js';
 import { state } from './state.js';
@@ -18,7 +19,7 @@ export function placeStation(lon, lat, name) {
         nearest = city;
       }
     }
-    name = shortest < 6 ? nearest : `${nearest} yakını`;
+    name = shortest < 6 ? nearest : t(`${nearest} yakını`, `near ${nearest}`);
   }
   const x = lonToX(lon),
     z = latToZ(lat);

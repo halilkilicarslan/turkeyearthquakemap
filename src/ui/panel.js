@@ -1,4 +1,5 @@
 // Breadcrumb, play and speed buttons, card details.
+import { t } from '../language.js';
 import { $, formatNumber, reducedMotion } from '../utils.js';
 import { state } from '../state.js';
 import { showOverview } from '../modes/overview.js';
@@ -8,7 +9,7 @@ export function setBreadcrumb(...parts) {
   breadcrumb.replaceChildren();
   if (!parts.length) {
     const title = document.createElement('b');
-    title.textContent = "1900'den bugüne";
+    title.textContent = t("1900'den bugüne", 'From 1900 to today');
     breadcrumb.append(title);
     return;
   }
@@ -44,8 +45,8 @@ export const updateSpeedButton = () => {
   button.hidden = !(state.mode === 'earthquake' || state.mode === 'trigger');
   button.firstChild.textContent =
     state.speed === 0 ? '1×' : formatNumber(Math.round((state.quake?.playbackSpeed || 20) * state.speed)) + '×';
-  button.title = 'Oynatma hızı';
-  button.setAttribute('aria-label', 'Oynatma hızı ' + button.firstChild.textContent);
+  button.title = t('Oynatma hızı', 'Playback speed');
+  button.setAttribute('aria-label', button.title + ' ' + button.firstChild.textContent);
 };
 
 export function setHazard(on) {
@@ -54,25 +55,35 @@ export function setHazard(on) {
   $('olcek').classList.toggle('so', !on);
 }
 
-export const setPlayButton = (text) => {
-  const button = $('oyn');
-  button.firstChild.textContent = text;
-  button.title = text;
-  button.hidden = !text;
-  button
-    .querySelector('path')
-    .setAttribute(
-      'd',
-      /^Du/.test(text)
-        ? 'M8 5.5v13M16 5.5v13'
-        : /^Yen/.test(text)
-          ? 'M5 12a7 7 0 1 0 2.4-5.3M5 4.5v4h4'
-          : 'M8 5.2v13.6L19 12z',
-    );
-  button.classList.toggle('cz', /^(Du|Yen)/.test(text));
+const PLAY = 'M8 5.2v13.6L19 12z',
+  PAUSE = 'M8 5.5v13M16 5.5v13',
+  AGAIN = 'M5 12a7 7 0 1 0 2.4-5.3M5 4.5v4h4';
+
+/** What the round button does: label and icon */
+const PLAY_BUTTON = {
+  play: [t('Oynat', 'Play'), PLAY],
+  sequence: [t('Sırayla izle', 'Watch in order'), PLAY],
+  resume: [t('Sürdür', 'Continue'), PLAY],
+  pause: [t('Duraklat', 'Pause'), PAUSE],
+  stop: [t('Durdur', 'Stop'), PAUSE],
+  again: [t('Yeniden izle', 'Watch again'), AGAIN],
 };
 
+/** action: key of PLAY_BUTTON, empty without a button */
+export const setPlayButton = (action) => {
+  const button = $('oyn'),
+    [label, icon] = PLAY_BUTTON[action] ?? ['', PLAY];
+  button.dataset.action = action;
+  button.firstChild.textContent = label;
+  button.title = label;
+  button.hidden = !action;
+  button.querySelector('path').setAttribute('d', icon);
+  button.classList.toggle('cz', icon !== PLAY);
+};
+
+export const detailsLabel = () => (state.detailsOpen ? t('Kısalt', 'Less') : t('Ayrıntı', 'Details'));
+
 export const detailsButton = (content = '') =>
-  `<div class="dug">${content}<button class="lk" data-details aria-expanded="${state.detailsOpen}"><span>${state.detailsOpen ? 'Kısalt' : 'Ayrıntı'}</span></button></div>`;
+  `<div class="dug">${content}<button class="lk" data-details aria-expanded="${state.detailsOpen}"><span>${detailsLabel()}</span></button></div>`;
 
 export const detailsPanel = (ic) => `<div class="ayr"${state.detailsOpen ? '' : ' hidden'}>${ic}</div>`;

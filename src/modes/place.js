@@ -1,4 +1,5 @@
 // Province and district card.
+import { formatDate, placeName, t } from '../language.js';
 import { $, clamp, escapeHtml, formatNumber } from '../utils.js';
 import { LAT_SCALE, LON_SCALE } from '../geo.js';
 import { state } from '../state.js';
@@ -16,20 +17,22 @@ export function showPlace(place, fly = true) {
   state.mode = 'place';
   state.place = place;
   const province = isDistrict ? provinces.find((candidate) => candidate.name === place.province) : place;
-  setBreadcrumb(...(isDistrict ? [[province.name, () => showPlace(province)], [place.name]] : [[place.name]]));
+  setBreadcrumb(
+    ...(isDistrict ? [[province.name, () => showPlace(province)], [placeName(place.name)]] : [[place.name]]),
+  );
   outlinePlace(place, province.name);
   const mostQuakes = Math.max(1, ...place.quakesByPeriod),
     accelerationBar = (label, value) =>
       `<div><span>${label}<b>${formatNumber(value, 2)} g</b></span><u><i style="width:${clamp(value / 0.8) * 100}%"></i></u></div>`;
   $('kart').innerHTML =
-    `<h2>${escapeHtml(place.name)}</h2><div class="pu"><strong>${formatNumber(place.hazard, 2)} g</strong><span>beklenen yer ivmesi,<br>${isDistrict ? '973 ilçe' : '81 il'} içinde ${place.rank}. sırada</span></div>` +
+    `<h2>${escapeHtml(placeName(place.name))}</h2><div class="pu"><strong>${formatNumber(place.hazard, 2)} g</strong><span>${t(`beklenen yer ivmesi,<br>${isDistrict ? '973 ilçe' : '81 il'} içinde ${place.rank}. sırada`, `expected ground acceleration,<br>number ${place.rank} of ${isDistrict ? '973 districts' : '81 provinces'}`)}</span></div>` +
     (isDistrict
-      ? `<div class="lis" style="margin-top:14px"><div><span>En yakın fay</span><b>${place.faultDistance < 1 ? 'içinden geçiyor' : place.faultDistance + ' km'}</b></div></div>`
+      ? `<div class="lis" style="margin-top:14px"><div><span>${t('En yakın fay', 'Nearest fault')}</span><b>${place.faultDistance < 1 ? t('içinden geçiyor', 'runs through it') : place.faultDistance + ' km'}</b></div></div>`
       : '<div id="ilc"></div>') +
-    `<h3>Yer ivmesi</h3><div class="bina" style="margin-top:4px">${accelerationBar('Ortalama', place.hazard)}${accelerationBar('En yüksek yeri', place.highestHazard)}</div>` +
-    `<h3>1990'dan beri 4 ve üzeri ${formatNumber(place.quakeCount)} deprem</h3><div class="sut">${place.quakesByPeriod.map((count, i) => `<div><b>${count}</b><i style="height:${Math.max(1, (count / mostQuakes) * 30)}px"></i><em>${1990 + i * 5}</em></div>`).join('')}</div>` +
+    `<h3>${t('Yer ivmesi', 'Ground acceleration')}</h3><div class="bina" style="margin-top:4px">${accelerationBar(t('Ortalama', 'Average'), place.hazard)}${accelerationBar(t('En yüksek yeri', 'Highest value'), place.highestHazard)}</div>` +
+    `<h3>${t(`1990'dan beri 4 ve üzeri ${formatNumber(place.quakeCount)} deprem`, `Earthquakes of magnitude 4 or more since 1990: ${formatNumber(place.quakeCount)}`)}</h3><div class="sut">${place.quakesByPeriod.map((count, i) => `<div><b>${count}</b><i style="height:${Math.max(1, (count / mostQuakes) * 30)}px"></i><em>${1990 + i * 5}</em></div>`).join('')}</div>` +
     (place.strongestQuake
-      ? `<p class="s" style="font-size:13px">En büyüğü M ${formatNumber(place.strongestQuake[0], 1)}, ${place.strongestQuake[1].split('-').reverse().join('.')}. Sayım 30 km çevreyi de kapsar.</p>`
+      ? `<p class="s" style="font-size:13px">${t('En büyüğü', 'The largest:')} M ${formatNumber(place.strongestQuake[0], 1)}, ${formatDate(place.strongestQuake[1])}. ${t('Sayım 30 km çevreyi de kapsar.', 'The count includes the area within 30 km.')}</p>`
       : '');
   $('kart').hidden = false;
   $('kart').scrollTop = 0;
@@ -42,7 +45,7 @@ export function showPlace(place, fly = true) {
         .filter((district) => district.province === place.name)
         .sort((a, b) => b.hazard - a.hazard)
         .slice(0, 5);
-      districtList.innerHTML = `<h3>Tehlikesi en yüksek ilçeler</h3><div class="lis">${topDistricts.map((district) => `<button data-district="${districts.indexOf(district)}"><span>${escapeHtml(district.name)}</span><b>${formatNumber(district.hazard, 2)}</b></button>`).join('')}</div>`;
+      districtList.innerHTML = `<h3>${t('Tehlikesi en yüksek ilçeler', 'Districts with the highest hazard')}</h3><div class="lis">${topDistricts.map((district) => `<button data-district="${districts.indexOf(district)}"><span>${escapeHtml(placeName(district.name))}</span><b>${formatNumber(district.hazard, 2)}</b></button>`).join('')}</div>`;
     });
   if (fly) {
     let west = 1e9,

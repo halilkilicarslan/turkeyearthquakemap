@@ -2,7 +2,9 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { EARTHQUAKES } from '../../src/content/earthquakes.js';
+import { EARTHQUAKES, toEnglish } from '../../src/content/earthquakes.js';
+import { ENGLISH_EARTHQUAKES } from '../../src/content/en/earthquakes.js';
+import { ENGLISH_CAPTIONS } from '../../src/content/en/film.js';
 import { EARTHQUAKE_LINKS, findEarthquakeLink } from '../../src/content/links.js';
 import {
   CAMERA_KEYS,
@@ -186,4 +188,58 @@ test('film: the chain lights up in order of time', () => {
     if (i) assert.ok(indices[i] > indices[i - 1] && second > FILM_RECAP.quakes[i - 1][1], id);
     assert.ok(second > FILM_RECAP.start && second + FILM_RECAP.duration < FILM_RECAP.end, id);
   });
+});
+
+/** Numbers of a text without separators: "17.480" and "17,480" → "17480" */
+const numbersIn = (text) => new Set((text.match(/\d[\d.,:]*/g) ?? []).map((digits) => digits.replace(/\D/g, '')));
+
+test('the English texts have the same facts as the Turkish ones', () => {
+  assert.deepEqual(Object.keys(ENGLISH_EARTHQUAKES).sort(), EARTHQUAKES.map((quake) => quake.id).sort());
+  for (const quake of EARTHQUAKES) {
+    const english = toEnglish(quake);
+    assert.equal(english.story.length, quake.story.length, `${quake.id}: steps`);
+    for (const step of english.story) assert.ok(step.length < 260 && /[.]$/.test(step), `"${step}"`);
+    assert.match(english.date, /^\d{1,2} [A-Z][a-z]+ \d{4}$/);
+    assert.doesNotMatch(english.name, / ve /);
+    if (!quake.losses) continue;
+    assert.ok(english.losses.note, `${quake.id}: note`);
+    for (const [label] of english.losses.buildings) assert.ok(label, `${quake.id}: label of the buildings`);
+    assert.deepEqual(numbersIn(english.losses.note), numbersIn(quake.losses.note), `${quake.id}: numbers in the note`);
+    if (!quake.pointOnly) continue;
+    const text = english.story.join(' ').toLowerCase();
+    const words = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+    const { deaths, injured, buildings } = quake.losses;
+    assert.ok(text.includes(`on ${english.date.toLowerCase()}`), `${quake.id}: date`);
+    assert.ok(text.includes(`magnitude ${english.magnitudeText}`), `${quake.id}: magnitude`);
+    for (const count of [deaths, injured, ...buildings.map((row) => row[1])].filter(Boolean))
+      assert.ok(
+        text.includes(` ${words[count] ?? count.toLocaleString('en-GB')} `) ||
+          text.includes(` ${words[count] ?? count}.`),
+        `${quake.id}: ${count}`,
+      );
+  }
+});
+
+test('film: the English captions tell the same', () => {
+  const heading = ([, , title]) => title.replace('24.5 million', '24,5 milyon');
+  assert.deepEqual(
+    ENGLISH_CAPTIONS.map(heading),
+    CAPTIONS.map((caption) => caption[2]),
+  );
+  ENGLISH_CAPTIONS.forEach(([start, end], index) => {
+    assert.ok(start < end && end <= FILM_LENGTH, `caption at ${start}`);
+    if (index) assert.ok(start >= ENGLISH_CAPTIONS[index - 1][1], `caption at ${start} overlaps the previous one`);
+  });
+});
+
+test('both pages have the same elements', () => {
+  const elements = (file) =>
+    [...readFileSync(file, 'utf8').matchAll(/<([a-z][\w-]*)([^>]*)/g)].map(
+      ([, tag, attributes]) =>
+        tag + (attributes.match(/\bid="[^"]+"/)?.[0] ?? '') + (attributes.match(/\bclass="[^"]+"/)?.[0] ?? ''),
+    );
+  assert.deepEqual(elements('en/index.html'), elements('index.html'));
+  const links = (file) =>
+    [...readFileSync(file, 'utf8').matchAll(/<a[^>]*?href="(http[^"]+)"/g)].map((match) => match[1]);
+  assert.deepEqual(links('en/index.html'), links('index.html'));
 });

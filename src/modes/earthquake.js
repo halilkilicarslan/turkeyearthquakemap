@@ -1,4 +1,5 @@
 // One earthquake: card, losses and terrain close-up.
+import { t } from '../language.js';
 import { $, clamp, escapeHtml, formatNumber, reducedMotion, smoothstep } from '../utils.js';
 import { distanceKm } from '../geo.js';
 import { state } from '../state.js';
@@ -15,7 +16,7 @@ import { listenLabel, soundOn } from '../film/sound.js';
 import { loadStoryVoice, restartStoryVoice } from '../story-voice.js';
 import { canShare } from '../address.js';
 
-const SHARE_BUTTON = `<button class="ik" data-share aria-label="Bu depremin bağlantısını paylaş" title="Bağlantıyı paylaş"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500 12 3.500l4 4M6.500 11H5v9.500h14V11h-1.500" /></svg></button>`;
+const SHARE_BUTTON = `<button class="ik" data-share aria-label="${t('Bu depremin bağlantısını paylaş', 'Share a link to this earthquake')}" title="${t('Bağlantıyı paylaş', 'Share link')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500 12 3.500l4 4M6.500 11H5v9.500h14V11h-1.500" /></svg></button>`;
 
 function renderEarthquakeCard(quake) {
   const losses = quake.losses,
@@ -23,17 +24,21 @@ function renderEarthquakeCard(quake) {
       `<div><span>${escapeHtml(label)}<b id="kb${i}">0</b></span><u><i id="kc${i}" style="width:0"></i></u></div>`;
   $('kart').innerHTML =
     `<div class="bas"><h2>${escapeHtml(quake.name)}</h2>${canShare ? SHARE_BUTTON : ''}</div>` +
-    `<p id="tarih" aria-live="polite">${escapeHtml(quake.date)}, ${escapeHtml(quake.magnitudeText)} büyüklüğünde</p>` +
+    `<p id="tarih" aria-live="polite">${escapeHtml(quake.date)}, ${t(`${escapeHtml(quake.magnitudeText)} büyüklüğünde`, `magnitude ${escapeHtml(quake.magnitudeText)}`)}</p>` +
     `<div id="anlat">${quake.story.map((step) => `<p>${escapeHtml(step)}</p>`).join('')}</div>` +
     detailsButton(
       (quake.voice ? `<button class="lk" data-listen><span>${listenLabel()}</span></button>` : '') +
-        (quake.terrainView ? `<button class="lk" data-terrain><span>Araziye yaklaş</span></button>` : ''),
+        (quake.terrainView
+          ? `<button class="lk" data-terrain><span>${t('Araziye yaklaş', 'Closer to the terrain')}</span></button>`
+          : ''),
     ) +
     (losses
-      ? `<div id="kay" style="visibility:hidden"><div class="dev"><strong id="ko">0</strong><span>can kaybı</span></div>${losses.injured ? `<div class="yar"><span id="ky">0</span> yaralı</div>` : ''}<div class="bina">${losses.buildings.slice(0, 1).map(damageRow).join('')}</div></div>`
+      ? `<div id="kay" style="visibility:hidden"><div class="dev"><strong id="ko">0</strong><span>${t('can kaybı', losses.deaths === 1 ? 'death' : 'deaths')}</span></div>${losses.injured ? `<div class="yar"><span id="ky">0</span> ${t('yaralı', 'injured')}</div>` : ''}<div class="bina">${losses.buildings.slice(0, 1).map(damageRow).join('')}</div></div>`
       : '') +
     detailsPanel(
-      (quake.slip ? `<p>Yer, fay boyunca en çok ${formatNumber(quake.slip, 1)} metre kaydı.</p>` : '') +
+      (quake.slip
+        ? `<p>${t(`Yer, fay boyunca en çok ${formatNumber(quake.slip, 1)} metre kaydı.`, `Along the fault, the ground slipped by up to ${formatNumber(quake.slip, 1)} metres.`)}</p>`
+        : '') +
         (losses && losses.buildings.length > 1
           ? `<div class="bina">${losses.buildings
               .slice(1)
@@ -41,14 +46,16 @@ function renderEarthquakeCard(quake) {
               .join('')}</div>`
           : '') +
         (losses && losses.provinces.length > 1
-          ? `<h3>Can kaybı, illere göre</h3><div class="lis">${[...losses.provinces]
+          ? `<h3>${t('Can kaybı, illere göre', 'Deaths by province')}</h3><div class="lis">${[...losses.provinces]
               .sort((a, b) => b[3] - a[3])
               .slice(0, 5)
               .map((row) => `<div><span>${escapeHtml(row[0])}</span><b>${formatNumber(row[3])}</b></div>`)
               .join('')}</div>`
           : '') +
-        (losses ? `<p class="s">${escapeHtml(losses.note)} Her ışık on can.</p>` : '') +
-        `<p class="s">Haritaya dokun, o noktanın sarsıntısını gör.</p>`,
+        (losses
+          ? `<p class="s">${escapeHtml(losses.note)} ${t('Her ışık on can.', 'Each light is ten lives.')}</p>`
+          : '') +
+        `<p class="s">${t('Haritaya dokun, o noktanın sarsıntısını gör.', 'Choose a point on the map to see how it was shaken.')}</p>`,
     );
   $('kart').hidden = false;
   $('kart').scrollTop = 0;
@@ -61,20 +68,20 @@ export async function toggleTerrainClose(button) {
     label = button.firstChild;
   if (state.terrainClose) {
     state.terrainClose = false;
-    label.textContent = 'Araziye yaklaş';
+    label.textContent = t('Araziye yaklaş', 'Closer to the terrain');
     flyTo(quake.view[0], quake.view[1], quake.view[2], 0.74, 0, 2.4);
     return;
   }
-  if (!patch.heights) label.textContent = 'Arazi yükleniyor';
+  if (!patch.heights) label.textContent = t('Arazi yükleniyor', 'Loading the terrain');
   try {
     await loadPatch(patch);
   } catch (error) {
-    label.textContent = 'Yüklenemedi, yeniden dene';
+    label.textContent = t('Yüklenemedi, yeniden dene', 'Not loaded, try again');
     return;
   }
   if (state.mode !== 'earthquake' || state.selected !== index) return;
   state.terrainClose = true;
-  label.textContent = 'Uzaktan bak';
+  label.textContent = t('Uzaktan bak', 'Back to the overview');
   flyTo(
     quake.terrainView[0],
     quake.terrainView[1],
@@ -137,7 +144,9 @@ export function showEarthquake(index, playAll = false) {
     behavior: reducedMotion ? 'auto' : 'smooth',
   });
   setBreadcrumb([
-    quake.isFollowUp || quake.hasFollowUp ? '2023 depremleri' : `${quake.year} ${quake.shortName || quake.name}`,
+    quake.isFollowUp || quake.hasFollowUp
+      ? t('2023 depremleri', '2023 earthquakes')
+      : `${quake.year} ${quake.shortName || quake.name}`,
   ]);
   renderEarthquakeCard(quake);
   flyTo(quake.view[0], quake.view[1], quake.view[2], 0.74, ((index % 3) - 1) * 0.2, 2.6);
@@ -158,7 +167,7 @@ export function showEarthquake(index, playAll = false) {
     quake.aftershocks.material.uniforms.uDay.value = 0;
   }
   if (reducedMotion) showResult();
-  setPlayButton('Duraklat');
+  setPlayButton('pause');
   updateSpeedButton();
 }
 

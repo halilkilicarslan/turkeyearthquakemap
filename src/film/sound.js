@@ -1,4 +1,5 @@
 // Sound effects and narration.
+import { t } from '../language.js';
 import { createSound } from '../audio.js';
 import { NARRATION_URL } from '../assets.js';
 import { $, clamp } from '../utils.js';
@@ -16,7 +17,9 @@ import { filmFreeLook, filmTime } from './film.js';
 
 export let soundOn = false;
 
-export const listenLabel = () => (soundOn ? 'Sesi kapat' : 'Dinle');
+const SOUND_IS_ON = t('Ses açık', 'Sound is on');
+
+export const listenLabel = () => (soundOn ? t('Sesi kapat', 'Turn sound off') : t('Dinle', 'Listen'));
 
 /** The animation of an earthquake waits for its narrator: before the first word and after the last one. */
 export const isStoryAboutToSpeak = () => soundOn && isStoryVoiceLoading();
@@ -33,7 +36,7 @@ export function setSound(on) {
   soundOn = on;
   $('b-ses').setAttribute('aria-checked', on);
   $('f-ses').setAttribute('aria-pressed', on);
-  $('f-ses').lastElementChild.textContent = on ? 'Ses açık' : 'Sesi aç';
+  $('f-ses').lastElementChild.textContent = on ? SOUND_IS_ON : t('Sesi aç', 'Turn sound on');
   const listenButton = document.querySelector('[data-listen]');
   if (listenButton) listenButton.firstChild.textContent = listenLabel();
   if (on && !sound) {
@@ -71,14 +74,17 @@ export function loadNarration() {
   return narration.done;
 }
 
-const STATUS_TEXT = { loading: 'Ses yükleniyor', failed: 'Ses yüklenemedi' };
+const STATUS_TEXT = {
+  loading: t('Ses yükleniyor', 'Loading the voice'),
+  failed: t('Ses yüklenemedi', 'No voice available'),
+};
 
 /** Says on the sound buttons when a voice is still on its way or did not arrive. */
 function updateSoundLabels() {
   const set = (element, text) => {
     if (element && element.textContent !== text) element.textContent = text;
   };
-  if (state.mode === 'film') set($('f-ses').lastElementChild, STATUS_TEXT[narration?.status] ?? 'Ses açık');
+  if (state.mode === 'film') set($('f-ses').lastElementChild, STATUS_TEXT[narration?.status] ?? SOUND_IS_ON);
   if (state.mode === 'earthquake')
     set(document.querySelector('[data-listen]')?.firstChild, STATUS_TEXT[storyVoiceStatus()] ?? listenLabel());
 }

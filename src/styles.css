@@ -258,6 +258,22 @@ button {
   align-items: flex-start;
   filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.8));
 }
+#dil {
+  min-width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  opacity: 0.72;
+  transition: opacity 0.2s;
+}
+#dil:hover,
+#dil:focus-visible {
+  opacity: 1;
+}
 .ik {
   width: 44px;
   height: 44px;

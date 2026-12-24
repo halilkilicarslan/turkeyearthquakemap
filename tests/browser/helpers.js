@@ -1,10 +1,13 @@
 import { expect } from '@playwright/test';
 
+/** Path of the page in each language */
+export const PAGES = { tr: '/test/index.html', en: '/test/en/index.html' };
+
 /**
  * Opens the test build with a fixed random seed and a stopped frame loop, so that every run shows the same thing.
  * With draw: false nothing is painted, which makes tests that only read text and state much faster.
  */
-export async function openMap(page, { draw = false, path = '/test/index.html' } = {}) {
+export async function openMap(page, { draw = false, path = PAGES.tr } = {}) {
   const errors = collectErrors(page);
   await blockExternal(page);
   await page.addInitScript((shouldDraw) => {
@@ -26,7 +29,7 @@ export async function openMap(page, { draw = false, path = '/test/index.html' } 
 }
 
 // The narrator is not in the repository, everything works without it. See DATA_LICENSES.md.
-const OPTIONAL_FILES = /\/narration(\/\w+)?\.mp3$/;
+const OPTIONAL_FILES = /\/narration(\/[\w-]+)*\.mp3$/;
 
 export function collectErrors(page) {
   const errors = [];

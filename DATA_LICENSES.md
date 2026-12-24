@@ -12,7 +12,7 @@ The [MIT licence](LICENSE) covers only the **code** in this repository. The data
 | `public/data/base/color.webp`, `public/data/base/height.png`, `public/data/tiles/*`, `public/data/terrain/*` | Terrain: general map, whole country at 90 m, close-ups at 30 m | Built from several sources, see [below](#terrain)                                                                           | Per source, see below               |
 | `public/data/base/mask.png`                                                                                  | Red channel hazard, green land, blue the country               | Hazard ESHM20, land Copernicus DEM, lakes and country OpenStreetMap                                                         | Hazard CC BY 4.0, the rest as below |
 
-`public/cover.jpg` and `docs/*.jpg` are screenshots of the app (`npm run images`). The data and terrain in them come from the sources above, name the sources if you share them.
+`public/cover.jpg`, `public/cover-en.jpg` and `docs/*.jpg` are screenshots of the app (`npm run images`). The data and terrain in them come from the sources above, name the sources if you share them.
 
 ## Terrain
 

@@ -1,5 +1,8 @@
 // Film script: camera keys, chapters, captions and narration cues.
 
+import { isEnglish, t } from '../language.js';
+import { ENGLISH_CAPTIONS } from './en/film.js';
+
 /* Narration: [film second, start in the audio file, duration] */
 export const NARRATION_CUES = [
   [1.2, 227.6, 31.6],
@@ -81,20 +84,23 @@ export const FILM_LOSSES = [
   [['2023b'], [232.9], 247.1, 4],
 ];
 
+const BROKE = t('fay kırıldı', 'of the fault broke'),
+  BURIED = t('Kırık yüzeye çıkmadı', 'The rupture did not reach the surface');
+
 /*
  * Counter next to the caption: [id, second it leaves, text, how long it really took]. It starts with the rupture and
  * counts up to ruptureKm. An earthquake without that number only shows the text.
  * 1999: 45 s (USGS, in Barka et al. 2002). Pazarcık: 89 s (USGS) to about 100 s (Nature Communications Earth, 2023).
  */
 export const FILM_DISTANCES = [
-  ['1939', 69.2, 'fay kırıldı'],
-  ['1992', 116.9, 'Kırık yüzeye çıkmadı'],
-  ['1999a', 149.5, 'fay kırıldı', 'gerçekte yaklaşık 45 saniyede'],
-  ['1999b', 166.2, 'fay kırıldı'],
-  ['2011', 181, 'Kırık yüzeye çıkmadı'],
-  ['2020a', 207.6, 'fay kırıldı, yüzeye çıkmadan'],
-  ['2023a', 225.1, 'fay kırıldı', 'gerçekte yaklaşık bir buçuk dakikada'],
-  ['2023b', 232.6, 'fay kırıldı'],
+  ['1939', 69.2, BROKE],
+  ['1992', 116.9, BURIED],
+  ['1999a', 149.5, BROKE, t('gerçekte yaklaşık 45 saniyede', 'in reality in about 45 seconds')],
+  ['1999b', 166.2, BROKE],
+  ['2011', 181, BURIED],
+  ['2020a', 207.6, t('fay kırıldı, yüzeye çıkmadan', 'of the fault broke, below the surface')],
+  ['2023a', 225.1, BROKE, t('gerçekte yaklaşık bir buçuk dakikada', 'in reality in about one and a half minutes')],
+  ['2023b', 232.6, BROKE],
 ];
 
 /* The chain from 1939 to 1967 with its lengths on the map: [id, pixels above or below the fault] */
@@ -121,7 +127,7 @@ export const FILM_RECAP = {
   end: 263,
   duration: 1.1,
   kilometres: 1000,
-  text: 'sekiz depremde, yaklaşık',
+  text: t('sekiz depremde, yaklaşık', 'approximately, in eight earthquakes'),
   quakes: [
     ['1939', 250.2, -24],
     ['1942', 251.5, 24],
@@ -182,13 +188,13 @@ export const FILM_EPICENTRES = [
 
 /* Names of the opening: [text, longitude, latitude, second it appears, second it leaves, style] */
 export const OPENING_NAMES = [
-  ['Avrupa', 26.6, 41.75, 2.8, 7.4, 'kita'],
-  ['Asya', 35.2, 39.1, 1.9, 7.4, 'kita'],
-  ['Karadeniz', 34.6, 42.2, 8.4, 13.2, 'deniz'],
-  ['Ege Denizi', 25.9, 38.4, 10, 13.2, 'deniz'],
-  ['Akdeniz', 32.6, 35.85, 11.3, 13.2, 'deniz'],
-  ['Anadolu', 39.6, 39.3, 13.9, 16.8, 'kita'],
-  ['Anadolu', 33.8, 39.2, 22.4, 32.8, 'kita'],
+  [t('Avrupa', 'Europe'), 26.6, 41.75, 2.8, 7.4, 'kita'],
+  [t('Asya', 'Asia'), 35.2, 39.1, 1.9, 7.4, 'kita'],
+  [t('Karadeniz', 'Black Sea'), 34.6, 42.2, 8.4, 13.2, 'deniz'],
+  [t('Ege Denizi', 'Aegean Sea'), 25.9, 38.4, 10, 13.2, 'deniz'],
+  [t('Akdeniz', 'Mediterranean Sea'), 32.6, 35.85, 11.3, 13.2, 'deniz'],
+  [t('Anadolu', 'Anatolia'), 39.6, 39.3, 13.9, 16.8, 'kita'],
+  [t('Anadolu', 'Anatolia'), 33.8, 39.2, 22.4, 32.8, 'kita'],
 ];
 
 /*
@@ -196,9 +202,9 @@ export const OPENING_NAMES = [
  * The drift only shows that they move. It is not measured and not to scale.
  */
 export const OPENING_PLATES = [
-  ['Avrasya levhası', 35.4, 42, 26.3, 32.8, [0, -0.3], 0x7fb4ff],
-  ['Afrika levhası', 30, 35.8, 28.1, 32.8, [0.25, 0.35], 0x7fe0b4],
-  ['Arabistan levhası', 40.6, 36, 29.8, 36, [-0.2, 0.45], 0xffb35c],
+  [t('Avrasya levhası', 'Eurasian plate'), 35.4, 42, 26.3, 32.8, [0, -0.3], 0x7fb4ff],
+  [t('Afrika levhası', 'African plate'), 30, 35.8, 28.1, 32.8, [0.25, 0.35], 0x7fe0b4],
+  [t('Arabistan levhası', 'Arabian plate'), 40.6, 36, 29.8, 36, [-0.2, 0.45], 0xffb35c],
 ];
 
 /* second, longitude, latitude, distance, tilt, heading */
@@ -269,7 +275,7 @@ export const STILL_TIMES = [
   27.5, 49.5, 73.5, 93.5, 110, 121, 154.5, 167.5, 180.5, 195.5, 207.5, 245.1, 259.5, 276.1, 283, 297,
 ];
 
-export const CAPTIONS = [
+const TURKISH_CAPTIONS = [
   [1.2, 7.3, '', "Türkiye, Asya ile Avrupa'nın buluştuğu yerde, üç yanı denizlerle çevrili bir ülke."],
   [7.7, 12.4, '', 'Kuzeyinde Karadeniz, batısında Ege, güneyinde Akdeniz var.'],
   [12.7, 16.8, '', 'Doğuya gidildikçe Anadolu yükselir, dağlar sıklaşır.'],
@@ -364,12 +370,20 @@ export const CAPTIONS = [
   [285.6, 292.4, '', 'Ne zaman kırılacağını kimse bilmiyor. Ama o güne hazırlanmak bizim elimizde.'],
 ];
 
+export const CAPTIONS = isEnglish ? ENGLISH_CAPTIONS : TURKISH_CAPTIONS;
+
 /* Credits: [what, who] */
 export const CREDITS = [
-  ['Faylar', 'GEM, ESHM20'],
-  ['Depremler', 'AFAD, Kandilli Rasathanesi, USGS, NOAA'],
-  ['Arazi', 'Copernicus DEM, NOAA ETOPO, Natural Earth'],
-  ['Sınırlar ve göller', '© OpenStreetMap katkıcıları, Overture Maps'],
-  ['Nüfus', 'TÜİK'],
-  ['Anlatıcı', 'Yapay zekâ sesi, Google Gemini'],
+  [t('Faylar', 'Faults'), 'GEM, ESHM20'],
+  [
+    t('Depremler', 'Earthquakes'),
+    t('AFAD, Kandilli Rasathanesi, USGS, NOAA', 'AFAD, Kandilli Observatory, USGS, NOAA'),
+  ],
+  [t('Arazi', 'Terrain'), 'Copernicus DEM, NOAA ETOPO, Natural Earth'],
+  [
+    t('Sınırlar ve göller', 'Borders and lakes'),
+    t('© OpenStreetMap katkıcıları, Overture Maps', '© OpenStreetMap contributors, Overture Maps'),
+  ],
+  [t('Nüfus', 'Population'), 'TÜİK'],
+  [t('Anlatıcı', 'Narrator'), t('Yapay zekâ sesi, Google Gemini', 'AI voice, Google Gemini')],
 ];

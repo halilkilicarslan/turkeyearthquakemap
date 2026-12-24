@@ -455,3 +455,17 @@ test('production build: loads, plays the film and has no test access', async ({ 
   await expect(page.locator('#fm')).toContainText('Türkiye, Asya', { timeout: 180_000 });
   expectNoErrors(errors);
 });
+
+test('the language button opens the same earthquake in the other language', async ({ page }) => {
+  const errors = await openMap(page);
+  await page.evaluate(() => __test.showEarthquake('1999a'));
+  await settle(page);
+  await page.locator('#dil').click();
+  await page.waitForURL(/\/en\/#1999-izmit$/);
+  await page.waitForFunction(() => self.__test);
+  await expect(page).toHaveTitle('1999 İzmit earthquake · Türkiye Earthquake Map');
+  await page.locator('#dil').click();
+  await page.waitForURL(/test\/#1999-izmit$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
+  expectNoErrors(errors);
+});
