@@ -1,5 +1,7 @@
 // The earthquakes of the map: rupture, camera, text and losses. UI text is Turkish.
 
+import { englishDate, isEnglish } from '../language.js';
+import { ENGLISH_BUILDINGS, ENGLISH_EARTHQUAKES } from './en/earthquakes.js';
 import { POINT_EARTHQUAKES } from './point-earthquakes.js';
 
 const SINGLE_POINT_NOTE = 'İl dağılımı bulunamadı, ışıklar tek noktada.';
@@ -509,8 +511,26 @@ const timeOf = ({ date }) => {
   return +year + (MONTHS.indexOf(month) + (day - 1) / 31) / 12;
 };
 
+/** The same earthquake with its English texts. The voice belongs to the Turkish ones. */
+export function toEnglish(quake) {
+  const { name = quake.name, story, note, voice } = ENGLISH_EARTHQUAKES[quake.id];
+  return {
+    ...quake,
+    name,
+    story,
+    voice,
+    date: englishDate(quake.date),
+    magnitudeText: quake.magnitudeText.replaceAll(',', '.').replace(' ve ', ' and '),
+    losses: quake.losses && {
+      ...quake.losses,
+      note,
+      buildings: quake.losses.buildings.map(([label, count]) => [ENGLISH_BUILDINGS[label], count]),
+    },
+  };
+}
+
 /** All earthquakes in order of time. pointOnly: no rupture data, only an epicentre. */
-export const EARTHQUAKES = [
+export const TURKISH_EARTHQUAKES = [
   ...DETAILED_EARTHQUAKES,
   ...POINT_EARTHQUAKES.map((quake) => ({
     ...quake,
@@ -525,6 +545,9 @@ export const EARTHQUAKES = [
 ]
   .map((quake) => ({ ...quake, time: timeOf(quake) }))
   .sort((a, b) => a.time - b.time);
+
+/** In the language of the page. */
+export const EARTHQUAKES = isEnglish ? TURKISH_EARTHQUAKES.map(toEnglish) : TURKISH_EARTHQUAKES;
 
 /** Shown when all earthquakes are played in a row, the others would take half an hour. */
 export const isMajor = (quake) => !quake.pointOnly || quake.losses.deaths >= 500;

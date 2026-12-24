@@ -1,4 +1,5 @@
 // Underground view.
+import { t } from '../language.js';
 import { $, isPhone, reducedMotion } from '../utils.js';
 import { state } from '../state.js';
 import { uniforms } from '../scene/scene.js';
@@ -10,20 +11,23 @@ export function showDepth() {
   resetView();
   state.mode = 'depth';
   state.depthTarget = 1;
-  setBreadcrumb(['Derinlik']);
+  setBreadcrumb([t('Derinlik', 'Depth')]);
   flyTo(35.4, 38.3, isPhone ? 12 : 15, 1.2, -0.3, 2.6, -1.5);
   $('yil').hidden = $('olcl').hidden = false;
   $('b-derin').setAttribute('aria-pressed', 'true');
   $('kart').innerHTML =
-    '<h2>Derinlik</h2><p>14.220 deprem. Açık renk sığ, mor derin.</p>' +
+    t(
+      '<h2>Derinlik</h2><p>14.220 deprem. Açık renk sığ, mor derin.</p>',
+      '<h2>Depth</h2><p>14,220 earthquakes. Light is shallow, purple is deep.</p>',
+    ) +
     detailsButton() +
     detailsPanel(
-      '<p class="s">Noktalar depremin kaydedildiği derinlikte. Güneybatıda, Ege ve Akdeniz\'in altına dalan levhayla aşağı iner. Bir noktaya dokun.</p>',
+      `<p class="s">${t("Noktalar depremin kaydedildiği derinlikte. Güneybatıda, Ege ve Akdeniz'in altına dalan levhayla aşağı iner. Bir noktaya dokun.", 'Each point is at the depth recorded for the earthquake. In the southwest they go down with the plate that dives below the Aegean and the Mediterranean. Choose a point.')}</p>`,
     );
   $('kart').hidden = false;
   setCatalogYear(reducedMotion ? 2026.7 : 1990);
   state.playing = !reducedMotion;
-  setPlayButton(state.playing ? 'Durdur' : 'Oynat');
+  setPlayButton(state.playing ? 'stop' : 'play');
 }
 
 export const setCatalogYear = (year) => {

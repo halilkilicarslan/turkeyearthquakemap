@@ -1,4 +1,5 @@
 // The film: one camera, five minutes, cut to the narration. Everything depends on filmTime only, so it can be scrubbed.
+import { t } from '../language.js';
 import * as THREE from 'three';
 import { $, clamp, easeInOut, escapeHtml, formatNumber, isPhone, reducedMotion, smoothstep } from '../utils.js';
 import { latToZ, lonToX } from '../geo.js';
@@ -246,8 +247,8 @@ export function updateFilm(delta) {
         : clamp(1 - filmTime / 1.4) * (filmTime < 1.4 ? 1 : 0);
   blackout.style.opacity = blackoutOpacity;
   if (sinceCut > -5) {
-    blackout.firstElementChild.textContent = '6 Şubat 2023';
-    blackout.lastElementChild.textContent = '04.17';
+    blackout.firstElementChild.textContent = t('6 Şubat 2023', '6 February 2023');
+    blackout.lastElementChild.textContent = t('04.17', '4:17 a.m.');
   } else if (filmTime > 0) blackout.firstElementChild.textContent = blackout.lastElementChild.textContent = '';
   for (const line of blackout.children)
     line.style.opacity = sinceCut > -5 ? clamp(sinceCut / 0.6) * clamp((3.3 - sinceCut) / 0.5) : 1;
@@ -287,7 +288,7 @@ export function pauseFilm(pause = !state.paused) {
   }
   state.paused = pause;
   const button = $('f-oyn'),
-    label = pause ? 'Sürdür' : 'Duraklat';
+    label = pause ? t('Sürdür', 'Continue') : t('Duraklat', 'Pause');
   button.title = label;
   button.setAttribute('aria-label', label);
   button.querySelector('path').setAttribute('d', pause ? 'M8 5.2v13.6L19 12z' : 'M8 5.5v13M16 5.5v13');

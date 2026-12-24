@@ -1,5 +1,6 @@
 // Every other earthquake since 1900 that took lives in Türkiye. Only the epicentre is known here, not the rupture.
-// Sources: "Büyük Depremler" table of Kandilli Observatory, positions and injured from NOAA NCEI. UI text is Turkish.
+// Sources: "Büyük Depremler" table of Kandilli Observatory, positions and injured from NOAA NCEI.
+// The English texts are in en/earthquakes.js.
 
 const KANDILLI = "Can kaybı ve hasar Kandilli Rasathanesi'nin tablosundan.",
   NOAA = 'Sayılar NOAA veritabanından, Kandilli tablosunda can kaybı yok.',

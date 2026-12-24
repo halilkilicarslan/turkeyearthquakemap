@@ -1,4 +1,5 @@
 // Hypothetical earthquake on the nearest fault. Not a forecast.
+import { englishFaultType, t } from '../language.js';
 import { $, formatNumber } from '../utils.js';
 import { distanceKm, findPlace, nearestPoint, smoothLine } from '../geo.js';
 import { state } from '../state.js';
@@ -17,9 +18,9 @@ export function showTrigger() {
   state.mode = 'trigger';
   $('sahne').classList.add('dokun');
   $('b-tetik').setAttribute('aria-pressed', 'true');
-  setBreadcrumb(['Tetikle']);
+  setBreadcrumb([t('Tetikle', 'Trigger')]);
   $('kart').innerHTML =
-    '<h2 id="tm"></h2><label for="mag" class="giz">Büyüklük</label><input class="yatay" id="mag" type="range" min="5" max="7.8" step="0.1" value="7"><p>Haritaya dokun. Varsayımsaldır, tahmin değil.</p>' +
+    `<h2 id="tm"></h2><label for="mag" class="giz">${t('Büyüklük', 'Magnitude')}</label><input class="yatay" id="mag" type="range" min="5" max="7.8" step="0.1" value="7"><p>${t('Haritaya dokun. Varsayımsaldır, tahmin değil.', 'Choose a point on the map. This is hypothetical, not a forecast.')}</p>` +
     detailsButton() +
     detailsPanel('<p id="tb"></p><p class="s" id="tf"></p>');
   $('kart').hidden = false;
@@ -69,7 +70,7 @@ export function triggerAt(lon, lat) {
   ];
   state.station = null;
   startQuake(state.customRuptures, magnitude, 18);
-  setPlayButton('Duraklat');
+  setPlayButton('pause');
   {
     const nearestCity = [...CITIES]
       .map((city) => [distanceKm([city[1], city[2]], [lon, lat]), city])
@@ -80,11 +81,22 @@ export function triggerAt(lon, lat) {
   const province = findPlace(provinces, lon, lat);
   $('tm').textContent = 'M ' + formatNumber(magnitude, 1);
   $('tb').textContent =
-    `${province ? province.name + ', ' : ''}kırık yaklaşık ${formatNumber(Math.round(state.quake.length))} km`;
+    `${province ? province.name + ', ' : ''}${t('kırık yaklaşık', 'rupture of about')} ${formatNumber(Math.round(state.quake.length))} km`;
   $('tf').textContent = nearest
-    ? `En yakın fay ${nearest.fault.type || 'bilinmeyen'} atımlı${nearest.fault.slipRate ? `, yılda yaklaşık ${formatNumber(nearest.fault.slipRate, 1)} mm kayıyor` : ''}.` +
-      (state.quake.length < length * 0.8
-        ? ` Bu parça, bu büyüklüğün gerektirdiği ${formatNumber(Math.round(length))} km'den kısa.`
-        : '')
-    : 'Yakında haritalanmış fay yok, kırık temsilîdir.';
+    ? describeFault(nearest.fault, length)
+    : t(
+        'Yakında haritalanmış fay yok, kırık temsilîdir.',
+        'No mapped fault nearby, the rupture is only an illustration.',
+      );
+}
+
+function describeFault({ type, slipRate }, length) {
+  const rate = slipRate && formatNumber(slipRate, 1),
+    needed = state.quake.length < length * 0.8 && formatNumber(Math.round(length));
+  return t(
+    `En yakın fay ${type || 'bilinmeyen'} atımlı${rate ? `, yılda yaklaşık ${rate} mm kayıyor` : ''}.` +
+      (needed ? ` Bu parça, bu büyüklüğün gerektirdiği ${needed} km'den kısa.` : ''),
+    `The nearest fault is ${englishFaultType(type) || 'of unknown type'}${rate ? ` and slips about ${rate} mm a year` : ''}.` +
+      (needed ? ` This section is shorter than the ${needed} km that such a magnitude needs.` : ''),
+  );
 }

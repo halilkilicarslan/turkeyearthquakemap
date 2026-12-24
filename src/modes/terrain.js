@@ -1,4 +1,5 @@
 // Tour of the places where a fault shaped the land.
+import { t } from '../language.js';
 import { $, escapeHtml, reducedMotion } from '../utils.js';
 import { isTour, state } from '../state.js';
 import { groundY, patchAt, tileAt } from '../scene/height.js';
@@ -43,13 +44,14 @@ export async function showTerrainStop(index) {
   });
   $('kart').innerHTML =
     `<h2>${escapeHtml(name)}</h2><p id="bolm">${escapeHtml(text)}</p>` +
-    `<div class="dug"><button class="lk" data-stop="${index - 1}"><span>Önceki</span></button><button class="lk" data-stop="${index + 1}"><span>Sonraki durak</span></button></div>`;
+    `<div class="dug"><button class="lk" data-stop="${index - 1}"><span>${t('Önceki', 'Previous')}</span></button><button class="lk" data-stop="${index + 1}"><span>${t('Sonraki durak', 'Next stop')}</span></button></div>`;
   $('kart').hidden = false;
-  if (!ground.heights) $('bolm').textContent = 'Arazi yükleniyor';
+  if (!ground.heights) $('bolm').textContent = t('Arazi yükleniyor', 'Loading the terrain');
   try {
     await (patch ? loadPatch(patch) : loadTile(ground));
   } catch (error) {
-    if ($('bolm')) $('bolm').textContent = 'Arazi yüklenemedi. Yeniden dene.';
+    if ($('bolm'))
+      $('bolm').textContent = t('Arazi yüklenemedi. Yeniden dene.', 'The terrain was not loaded. Try again.');
     return;
   }
   if (!isTour() || terrainStop !== index) return;

@@ -1,4 +1,5 @@
 // Place search.
+import { placeName, t } from '../language.js';
 import { $, escapeHtml } from '../utils.js';
 import { districts, provinces } from '../data.js';
 import { EARTHQUAKES } from '../content/earthquakes.js';
@@ -42,7 +43,7 @@ const quakeMatches = (query) =>
   )
     .sort((a, b) => b.losses?.deaths - a.losses?.deaths)
     .slice(0, 4)
-    .map((quake) => ({ name: `${quake.year} ${quake.name}`, province: 'deprem', quake: quake.id }));
+    .map((quake) => ({ name: `${quake.year} ${quake.name}`, province: t('deprem', 'earthquake'), quake: quake.id }));
 
 $('ara').oninput = () => {
   const query = foldText($('ara').value.trim());
@@ -62,9 +63,9 @@ $('ara').oninput = () => {
     matches
       .map(
         (place, i) =>
-          `<li><button data-i="${i}">${escapeHtml(place.name)}<i>${escapeHtml(place.province || 'il')}</i></button></li>`,
+          `<li><button data-i="${i}">${escapeHtml(placeName(place.name))}<i>${escapeHtml(place.province || t('il', 'province'))}</i></button></li>`,
       )
-      .join('') || (query ? '<li style="padding:10px">Böyle bir yer yok</li>' : '');
+      .join('') || (query ? `<li style="padding:10px">${t('Böyle bir yer yok', 'No such place')}</li>` : '');
 };
 
 const selectMatch = (index) => {

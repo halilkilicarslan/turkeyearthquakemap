@@ -6,6 +6,10 @@ const [build] = process.argv.slice(2);
 if (!build) throw new Error('Usage: node scripts/share-images.mjs <test build>');
 
 const COVER = { width: 1200, height: 630 }; // the size link previews expect
+const COVERS = {
+  'public/cover.jpg': ['Türkiye Deprem Haritası', "Faylar, 1900'den bugüne 103 deprem ve sesli belgesel"],
+  'public/cover-en.jpg': ['Türkiye Earthquake Map', 'Faults, 103 earthquakes since 1900 and a film'],
+};
 const quake = (id) => `__test.showEarthquake('${id}');`;
 const README_SCENES = {
   map: `__test.showOverview(true, 0); __test.state.overviewTime = 99; __test.finishTransitions(); __test.step(.06); __test.finishHazardFade();`,
@@ -42,13 +46,16 @@ try {
       #cover span { display: block; margin-top: 12px; font-size: 29px; color: rgba(255, 255, 255, 0.78); }`,
   });
   await cover.evaluate(() =>
-    document.body.insertAdjacentHTML(
-      'beforeend',
-      `<div id="cover"><b>Türkiye Deprem Haritası</b><span>Faylar, 1900'den bugüne 103 deprem ve sesli belgesel</span></div>`,
-    ),
+    document.body.insertAdjacentHTML('beforeend', '<div id="cover"><b></b><span></span></div>'),
   );
-  await cover.evaluate(() => document.fonts.ready);
-  await save(cover, 'public/cover.jpg', COVER);
+  for (const [path, texts] of Object.entries(COVERS)) {
+    await cover.evaluate(([title, line]) => {
+      document.querySelector('#cover b').textContent = title;
+      document.querySelector('#cover span').textContent = line;
+    }, texts);
+    await cover.evaluate(() => document.fonts.ready);
+    await save(cover, path, COVER);
+  }
   await cover.close();
 
   const viewport = { width: 1280, height: 720 };

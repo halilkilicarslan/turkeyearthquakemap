@@ -1,10 +1,10 @@
 # Türkiye Deprem Haritası
 
-[![3D map of Türkiye, the North and East Anatolian faults glow orange](public/cover.jpg)](https://turkeyearthquakemap.app/)
+[![3D map of Türkiye, the North and East Anatolian faults glow orange](public/cover.jpg)](https://turkeyearthquakemap.app/en/)
 
-**Live: [turkeyearthquakemap.app](https://turkeyearthquakemap.app/)**
+**Live: [turkeyearthquakemap.app/en](https://turkeyearthquakemap.app/en/)** · Türkçe: [turkeyearthquakemap.app](https://turkeyearthquakemap.app/)
 
-An open source, interactive 3D map of earthquakes in Türkiye: the active faults, 103 deadly earthquakes since 1900, the seismic hazard of each province and district, and a five minute documentary with a narrator. Built with [three.js](https://threejs.org), runs in the browser. The user interface is in Turkish.
+An open source, interactive 3D map of earthquakes in Türkiye: the active faults, 103 deadly earthquakes since 1900, the seismic hazard of each province and district, and a five minute documentary with a narrator. Built with [three.js](https://threejs.org), runs in the browser. In Turkish and English.
 
 | Since 1900                                                          | One earthquake                                                           |
 | ------------------------------------------------------------------- | ------------------------------------------------------------------------ |
@@ -18,8 +18,8 @@ An open source, interactive 3D map of earthquakes in Türkiye: the active faults
 
 - **Overview.** Watch 103 deadly earthquakes appear in order of time on a map coloured by seismic hazard.
 - **One earthquake.** Each has a card with a short story, casualties and damage. For 14 of them the rupture runs along the fault while the waves spread and reach the cities. The other 89 show the epicentre.
-- **Links.** Every earthquake has its own address: [`#1999-izmit`](https://turkeyearthquakemap.app/#1999-izmit) or [`#2023-pazarcik`](https://turkeyearthquakemap.app/#2023-pazarcik) opens the map there.
-- **The film.** "Deprem Kuşağı: Türkiye" tells the chain of earthquakes from Erzincan 1939 to İzmit 1999, February 2023 and the silent fault below the Sea of Marmara.
+- **Links.** Every earthquake has its own address: [`#1999-izmit`](https://turkeyearthquakemap.app/en/#1999-izmit) or [`#2023-pazarcik`](https://turkeyearthquakemap.app/en/#2023-pazarcik) opens the map there. The links are the same in both languages.
+- **The film.** "Earthquake Belt: Türkiye" ("Deprem Kuşağı: Türkiye") tells the chain of earthquakes from Erzincan 1939 to İzmit 1999, February 2023 and the silent fault below the Sea of Marmara.
 - **Places shaped by the fault.** A tour of twelve lakes, valleys and plains, in the order of the faults.
 - **Provinces and districts.** Expected ground acceleration, distance to the nearest fault and the earthquakes since 1990 for 81 provinces and 973 districts.
 - **Below the ground.** 14,220 earthquakes since 1990 at their depth.
@@ -121,6 +121,8 @@ Plain JavaScript modules, [three.js](https://threejs.org) and [Vite](https://vit
 | `tests/`       | Data tests and browser tests                                       |
 
 The terrain loads in three steps: a small map of the whole country first, then detailed tiles where the visitor looks, then 30 m terrain in the close-ups. The film depends only on its current second, so it can be paused and scrubbed.
+
+**Languages.** `/` is the Turkish page (`index.html`), `/en/` the English one (`en/index.html`). Both run the same code, and [`src/language.js`](src/language.js) picks the text: short ones stand side by side as `t('Dinle', 'Listen')`, the stories and captions are in `src/content/en/`. The tests check that both pages have the same elements and that both texts have the same numbers.
 
 The app was ported from a working prototype. Names in the code and in the data files are English. Short names inside the GLSL shaders, HTML ids and CSS classes are still Turkish.
 

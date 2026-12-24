@@ -1,13 +1,16 @@
+import { isEnglish } from './language.js';
+
 // Data file locations. BASE_URL keeps the paths working when the site is served from a subfolder.
-const BASE = import.meta.env.BASE_URL;
+// The English page is one folder further down.
+const BASE = isEnglish ? '../' : import.meta.env.BASE_URL;
 
 export const dataUrl = (path) => `${BASE}data/${path}`;
 
 // Optional: not part of the repository, see DATA_LICENSES.md. Everything works without it.
-export const NARRATION_URL = `${BASE}narration.mp3`;
+export const NARRATION_URL = `${BASE}${isEnglish ? 'narration/en/film' : 'narration'}.mp3`;
 
 /** Optional in the same way: the story of one earthquake. */
-export const storyVoiceUrl = (id) => `${BASE}narration/${id}.mp3`;
+export const storyVoiceUrl = (id) => `${BASE}narration/${isEnglish ? 'en/' : ''}${id}.mp3`;
 
 // Everything the first view needs, requested once and in parallel.
 const FIRST_VIEW = [

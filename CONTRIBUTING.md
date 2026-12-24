@@ -14,7 +14,7 @@ Nobody pushes to `master` directly, not even the owner.
 
 ## Language
 
-Commit messages, pull requests, documents, code and comments are in English. The user interface is in Turkish. Issues can be in Turkish or English. If your English is not perfect, open the pull request anyway, we will fix the text together.
+Commit messages, pull requests, documents, code and comments are in English. The site itself is in Turkish and English. Issues can be in Turkish or English. If your English is not perfect, open the pull request anyway, we will fix the text together.
 
 ## Branch names
 
@@ -54,7 +54,7 @@ Example: `data(1999): use the AFAD number of injured`
 
 ## Rules for code
 
-- Files, variables, functions and comments in English, user interface text in Turkish.
+- Files, variables, functions and comments in English, user interface text in Turkish and English, see [Languages](README.md#how-it-works). A change to one text needs the same change to the other.
 - Prettier formats the code: `npm run format`
 - No files larger than 5 MB.
 - No keys, passwords or `.env` files.
