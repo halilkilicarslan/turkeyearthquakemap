@@ -15,6 +15,7 @@ import { showTerrainStop, terrainStop } from '../modes/terrain.js';
 import { setCatalogYear, showDepth } from '../modes/depth.js';
 import { lastTrigger, showTrigger, triggerAt } from '../modes/trigger.js';
 import { showPlace } from '../modes/place.js';
+import { shareEarthquake } from '../address.js';
 
 $('yillar').innerHTML = EARTHQUAKES.map((quake, i) => {
   if (quake.isFollowUp) return '';
@@ -168,6 +169,16 @@ $('kart').addEventListener('click', (event) => {
   }
   if ('listen' in data) {
     toggleSound();
+    return;
+  }
+  if ('share' in data) {
+    const line = $('tarih');
+    line.dataset.text ??= line.textContent;
+    shareEarthquake().then((message) => {
+      if (!message) return;
+      line.textContent = message;
+      setTimeout(() => (line.textContent = line.dataset.text), 2200);
+    });
     return;
   }
   if ('details' in data) {

@@ -49,6 +49,41 @@ test('the story of an earthquake follows the animation', async ({ page }) => {
   expectNoErrors(errors);
 });
 
+test('a link opens its earthquake and the address follows the map', async ({ page, context }) => {
+  const errors = await openMap(page, { path: '/test/index.html#1999-izmit' });
+  const selected = () => page.evaluate(() => __test.EARTHQUAKES[__test.state.selected].id);
+  const hash = () => new URL(page.url()).hash;
+  expect(await mode(page)).toBe('earthquake');
+  expect(await selected()).toBe('1999a');
+  await expect(page).toHaveTitle('1999 İzmit depremi · Türkiye Deprem Haritası');
+
+  await page.evaluate(() => __test.showEarthquake('2023b'));
+  await steps(page, 1);
+  expect(hash()).toBe('#2023-pazarcik-ve-elbistan');
+
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  await page.locator('#kart [data-share]').click();
+  await expect(page.locator('#tarih')).toHaveText('Bağlantı kopyalandı');
+  await expect(page.locator('#tarih')).toHaveText('6 Şubat 2023, 7,7 ve 7,6 büyüklüğünde');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(page.url());
+
+  await page.evaluate(() => (location.hash = '1966-varto-agustos'));
+  await expect.poll(selected).toBe('1966-08-19');
+
+  await page.evaluate(() => __test.showDepth());
+  await steps(page, 1);
+  expect(hash()).toBe('');
+  await expect(page).toHaveTitle('Türkiye Deprem Haritası');
+  expectNoErrors(errors);
+});
+
+test('a link to an unknown earthquake opens the overview', async ({ page }) => {
+  const errors = await openMap(page, { path: '/test/index.html#1999-nowhere' });
+  expect(await mode(page)).toBe('overview');
+  expect(new URL(page.url()).hash).toBe('');
+  expectNoErrors(errors);
+});
+
 /** One minute of silence stands in for the recordings. */
 function silence() {
   const samples = 60 * 8000,

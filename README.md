@@ -33,6 +33,7 @@ Anlatıcı sesi repoda yoktur ([nedeni](DATA_LICENSES.md#anlatıcı-sesi)). Film
 - 1900'den bugüne can kaybı olan 103 deprem: 14'ünün kırılma canlandırması, ötekilerin merkez üssü, can kaybı ve hasarı
 - Yerin altındaki 14 binden fazla deprem
 - Bütün ülkede 90 metre, sekiz bölgede 30 metre çözünürlüklü gerçek arazi, göller ve deniz tabanı
+- Her depremin kendi bağlantısı: adresin sonuna `#1999-izmit` ya da `#2023-pazarcik` yazınca harita o depremde açılır
 - Fayların şekillendirdiği yerlerde on iki duraklı arazi turu
 - "Deprem Kuşağı: Türkiye", 1939'dan Marmara'ya uzanan dört buçuk dakikalık belgesel
 

@@ -13,13 +13,17 @@ import { startQuake } from '../waves.js';
 import { placeStation } from '../station.js';
 import { listenLabel, soundOn } from '../film/sound.js';
 import { loadStoryVoice, restartStoryVoice } from '../story-voice.js';
+import { canShare } from '../address.js';
+
+const SHARE_BUTTON = `<button class="ik" data-share aria-label="Bu depremin bağlantısını paylaş" title="Bağlantıyı paylaş"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500 12 3.500l4 4M6.500 11H5v9.500h14V11h-1.500" /></svg></button>`;
 
 function renderEarthquakeCard(quake) {
   const losses = quake.losses,
     damageRow = ([label, count], i) =>
       `<div><span>${escapeHtml(label)}<b id="kb${i}">0</b></span><u><i id="kc${i}" style="width:0"></i></u></div>`;
   $('kart').innerHTML =
-    `<h2>${escapeHtml(quake.name)}</h2><p>${escapeHtml(quake.date)}, ${escapeHtml(quake.magnitudeText)} büyüklüğünde</p>` +
+    `<div class="bas"><h2>${escapeHtml(quake.name)}</h2>${canShare ? SHARE_BUTTON : ''}</div>` +
+    `<p id="tarih" aria-live="polite">${escapeHtml(quake.date)}, ${escapeHtml(quake.magnitudeText)} büyüklüğünde</p>` +
     `<div id="anlat">${quake.story.map((step) => `<p>${escapeHtml(step)}</p>`).join('')}</div>` +
     detailsButton(
       (quake.voice ? `<button class="lk" data-listen><span>${listenLabel()}</span></button>` : '') +
