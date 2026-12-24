@@ -18,6 +18,15 @@ test('every menu entry opens its view', async ({ page }) => {
   expectNoErrors(errors);
 });
 
+test('the menu links to the repository in a new tab', async ({ page }) => {
+  await openMap(page);
+  await page.locator('#b-menu').click();
+  const link = page.locator('#menu a', { hasText: 'GitHub' });
+  await expect(link).toBeVisible();
+  await expect(link).toHaveAttribute('href', 'https://github.com/halilkilicarslan/turkiye-earthquake-map');
+  await expect(link).toHaveAttribute('target', '_blank');
+});
+
 test('detailed terrain replaces the coarse height map', async ({ page }) => {
   const errors = await openMap(page);
   const height = () => page.evaluate(() => __test.groundY(29.95, 40.71) / 5e-5);
@@ -437,11 +446,12 @@ test('production build: loads, plays the film and has no test access', async ({ 
   const errors = collectErrors(page);
   await blockExternal(page);
   // The only test with the real frame loop. Without a graphics card a large window takes seconds per frame.
+  test.setTimeout(300_000);
   await page.setViewportSize({ width: 800, height: 450 });
   await page.goto('/site/index.html');
   await expect(page.locator('#yuk')).toHaveCount(0, { timeout: 60_000 });
   expect(await page.evaluate(() => '__test' in self)).toBe(false);
   await page.locator('#izle').click();
-  await expect(page.locator('#fm')).toContainText('Türkiye, Asya', { timeout: 60_000 });
+  await expect(page.locator('#fm')).toContainText('Türkiye, Asya', { timeout: 180_000 });
   expectNoErrors(errors);
 });
