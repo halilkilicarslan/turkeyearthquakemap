@@ -2,7 +2,7 @@
 
 ![3D map of Türkiye, the North and East Anatolian faults glow orange](public/cover.jpg)
 
-An open source, interactive 3D map of earthquakes in Türkiye: the active faults, 103 deadly earthquakes since 1900, and the seismic hazard of each province and district. Built with [three.js](https://threejs.org), runs in the browser. The user interface is in Turkish.
+An open source, interactive 3D map of earthquakes in Türkiye: the active faults, 103 deadly earthquakes since 1900, the seismic hazard of each province and district, and a five minute documentary with a narrator. Built with [three.js](https://threejs.org), runs in the browser. The user interface is in Turkish.
 
 | Since 1900                                                          | One earthquake                                                           |
 | ------------------------------------------------------------------- | ------------------------------------------------------------------------ |
@@ -10,17 +10,18 @@ An open source, interactive 3D map of earthquakes in Türkiye: the active faults
 | **Places shaped by the fault**                                      | **The film**                                                             |
 | ![İzmit Bay and Lake Sapanca lined up on a fault](docs/terrain.jpg) | ![The silent fault below the Sea of Marmara in the film](docs/film.jpg)  |
 
-Data and terrain in the pictures: GEM, ESHM20, USGS, Copernicus DEM, © OpenStreetMap contributors, Overture Maps, NOAA, Natural Earth. Details: [DATA_LICENSES.md](DATA_LICENSES.md).
+**Contents:** [What you can do](#what-you-can-do) · [Getting started](#getting-started) · [Data and sources](#data-and-sources) · [How the numbers are chosen](#how-the-numbers-are-chosen) · [Sound and narrator](#sound-and-narrator) · [How it works](#how-it-works) · [What this map is not](#what-this-map-is-not) · [Contributing](#contributing) · [License](#license)
 
-## Features
+## What you can do
 
-- Expected ground acceleration for 81 provinces and their districts
-- 103 deadly earthquakes since 1900: 14 with an animated rupture, the others with epicentre, casualties and damage
-- A link for every earthquake: add `#1999-izmit` or `#2023-pazarcik` to the address and the map opens there
-- More than 14,000 earthquakes below the ground
-- Real terrain, 90 m for the whole country and 30 m in eight regions, with lakes and the sea floor
-- A tour of twelve places shaped by a fault
-- "Deprem Kuşağı: Türkiye", a short documentary from the 1939 Erzincan earthquake to the Sea of Marmara
+- **Overview.** Watch 103 deadly earthquakes appear in order of time on a map coloured by seismic hazard.
+- **One earthquake.** Each has a card with a short story, casualties and damage. For 14 of them the rupture runs along the fault while the waves spread and reach the cities. The other 89 show the epicentre.
+- **Links.** Every earthquake has its own address: add `#1999-izmit` or `#2023-pazarcik` and the map opens there.
+- **The film.** "Deprem Kuşağı: Türkiye" tells the chain of earthquakes from Erzincan 1939 to İzmit 1999, February 2023 and the silent fault below the Sea of Marmara.
+- **Places shaped by the fault.** A tour of twelve lakes, valleys and plains, in the order of the faults.
+- **Provinces and districts.** Expected ground acceleration, distance to the nearest fault and the earthquakes since 1990 for 81 provinces and 973 districts.
+- **Below the ground.** 14,220 earthquakes since 1990 at their depth.
+- **Trigger an earthquake.** Choose a place and a magnitude and see when the waves would arrive. This is an illustration, not a forecast.
 
 ## Getting started
 
@@ -31,11 +32,95 @@ npm ci
 npm run dev
 ```
 
-`npm run build` writes the site to `dist/`. It runs on any static server, also in a subfolder.
+`npm run build` writes the site to `dist/`. It runs on any static server, also in a subfolder. There is no server code and no tracking. The font comes from Google Fonts, everything else from the site itself.
 
-The voice of the narrator is not in the repository ([why](DATA_LICENSES.md#anlatıcı-sesi), in Turkish). The film plays `public/narration.mp3` and the earthquake cards play `public/narration/<earthquake id>.mp3` if the files exist. Without them the narration stays on screen as text.
+The recordings of the narrator are not in the repository, see [Sound and narrator](#sound-and-narrator). Everything works without them.
 
-> **Status:** The app was ported from a working prototype. Names in the code and in the data files are English. Short names inside the GLSL shaders, HTML ids and CSS classes are still Turkish.
+## Data and sources
+
+Full list with licences and known limits: [DATA_LICENSES.md](DATA_LICENSES.md). The app shows the sources of single numbers under "Yöntem ve kaynaklar" (methods and sources).
+
+| What                       | Source                                                                                                                                                                                                                                             |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Active faults              | [GEM Global Active Faults Database](https://github.com/GEMScienceTools/gem-global-active-faults), Styron and Pagani 2020                                                                                                                           |
+| Seismic hazard             | [ESHM20](https://doi.org/10.12686/a15), the 2020 European Seismic Hazard Model, Danciu et al. 2021. Peak ground acceleration on rock, 475 year return period                                                                                       |
+| Earthquakes with deaths    | [Kandilli Observatory, Büyük Depremler](http://www.koeri.boun.edu.tr/sismo/2/deprem-bilgileri/buyuk-depremler/), [NOAA NCEI Significant Earthquake Database](https://doi.org/10.7289/V5TD9V7K)                                                     |
+| Magnitudes and casualties  | AFAD, the disaster agency of Türkiye, for the 14 earthquakes with a rupture where it has a number. [AFAD table in the 2023 earthquake report](https://www.sbb.gov.tr/wp-content/uploads/2023/03/2023-Kahramanmaras-ve-Hatay-Depremleri-Raporu.pdf) |
+| Earthquakes since 1990     | USGS ComCat, from the collection [turkiye-deprem-verisi](https://github.com/Ayberkrk/turkiye-deprem-verisi)                                                                                                                                        |
+| Terrain                    | [Copernicus DEM](https://registry.opendata.aws/copernicus-dem/), 90 m for the whole country, 30 m in eight regions                                                                                                                                 |
+| Sea floor                  | [NOAA ETOPO 2022](https://www.ncei.noaa.gov/products/etopo-global-relief-model)                                                                                                                                                                    |
+| Land cover                 | [Natural Earth II](https://www.naturalearthdata.com)                                                                                                                                                                                               |
+| Borders, lakes, reservoirs | © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, [Overture Maps](https://overturemaps.org)                                                                                                                                 |
+| Population                 | TÜİK, Address Based Population Registration System 2025                                                                                                                                                                                            |
+
+Papers behind the ruptures and the film:
+
+- **1939 to 1999, the chain on the North Anatolian Fault:** Barka 1996, [Zabcı et al. 2011](https://aj.tubitak.gov.tr/earth/issues/yer-11-20-4/yer-20-4-4-0910-48.pdf), [Hartleb et al. 2002](https://web.itu.edu.tr/~cakirz/papers/hartlebetal2002.pdf)
+- **1957 and 1967, length of the ruptures:** [Kandilli Observatory](http://www.koeri.boun.edu.tr/depremmuh/eqspecials/kocaeli/eqhistory.htm)
+- **İzmit 1999:** [Barka et al. 2002](https://web.itu.edu.tr/~cakirz/papers/barkaetal2002.pdf)
+- **Van 2011:** [Elliott et al. 2013](https://pubs.usgs.gov/publication/70047707)
+- **Pazarcık and Elbistan 2023:** [length and slip](https://link.springer.com/article/10.1038/s41598-024-55009-5), duration from [USGS](https://pubs.geoscienceworld.org/ssa/tsr/article/3/2/156/623590/Rapid-Characterization-of-the-February-2023) and [a 2023 rupture model](https://www.nature.com/articles/s43247-023-01030-x)
+- **Movement of the plates:** [Reilinger et al. 2006](https://doi.org/10.1029/2005JB004051)
+
+## How the numbers are chosen
+
+- Every number has a source. If sources disagree, the card or the methods page gives the second number too.
+- AFAD magnitudes take priority. International catalogues differ slightly: USGS lists 7.8 for Pazarcık, AFAD 7.7.
+- Province totals are often older counts than the national total, so they do not always add up to it.
+- Without a published rupture there is no line on the map, only an epicentre.
+- Heights are exaggerated five times and depths two times, otherwise neither would be visible.
+- Speeds are simplified: ruptures run at 3 km/s, S waves at 3.5 km/s, P waves at 6 km/s.
+
+## Sound and narrator
+
+**The narrator is not a real person.** The voice was generated with Google Gemini.
+
+|                    |                                                                                                                                                                                                                                                                                                     |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Tool               | Speech generation in [Google AI Studio](https://aistudio.google.com/generate-speech)                                                                                                                                                                                                                |
+| Voice character    | **Charon**, described there as "Informative, lower pitch"                                                                                                                                                                                                                                           |
+| Model              | Gemini text to speech. The last recording, 24 December 2026, used `gemini-3.8-flash-tts`. The model name of the recordings from the day before was not written down                                                                                                                                 |
+| Style instruction  | "Calm, serious documentary narrator. Measured, even pace, clear diction, restrained emotion, native Istanbul Turkish. A clear pause of one second between paragraphs."                                                                                                                              |
+| Language           | Turkish. In the film, dates and numbers were written out as words so that the voice reads them correctly                                                                                                                                                                                            |
+| Extent             | The film (about 4.5 minutes of recording) and one recording for each of the 103 earthquakes (about 28 minutes)                                                                                                                                                                                      |
+| Text               | Drafted with Claude, an AI assistant, then edited and approved by the owner of the project before it was recorded. The film and the cards show the same story as captions, see `src/content/`. The text as it was spoken is in [`data/spoken-text.json`](data/spoken-text.json) for most recordings |
+| Check              | Every recording was transcribed with Whisper and compared with its text. Place names that came out wrong, such as Kütahya, Varto or Pülümür, were recorded again                                                                                                                                    |
+| Finishing (ffmpeg) | High pass at 60 Hz, loudness matched to −17 LUFS, mono MP3, 96 kbit/s                                                                                                                                                                                                                               |
+
+**The recordings are not in this repository.** The terms for passing on generated speech under an open licence are not clear, so they stay out and are not covered by the MIT licence. The app looks for these files and shows the text alone if they are missing:
+
+- `public/narration.mp3` for the film. `NARRATION_CUES` in `src/content/film.js` says which part plays at which second
+- `public/narration/<earthquake id>.mp3` for the cards. `voice` in `src/content/earthquakes.js` and `src/content/point-earthquakes.js` holds the start and length of each sentence
+
+To use another voice, record the same text, put your files there and adjust these times.
+
+**All other sounds are synthesised in the browser** with the Web Audio API, in [`src/audio.js`](src/audio.js). No recording or sample is used:
+
+- a constant low hum
+- a rumble and a rattle that follow the wave on the screen: filtered noise, stronger when the S wave reaches the point in view
+- a low thud when the first strong wave arrives
+- a crackle while the fault ruptures
+
+They are not recordings of an earthquake. They fade down while the narrator speaks, and sound stays off until the visitor turns it on.
+
+## How it works
+
+Plain JavaScript modules, [three.js](https://threejs.org) and [Vite](https://vite.dev), no framework.
+
+| Folder         | Content                                                            |
+| -------------- | ------------------------------------------------------------------ |
+| `src/content/` | Earthquakes, cities, film script, tour stops. The text is here     |
+| `src/scene/`   | The 3D scene: terrain, faults, ruptures, lights, aftershocks       |
+| `src/modes/`   | The views: overview, earthquake, depth, trigger, tour, province    |
+| `src/film/`    | Film and sound                                                     |
+| `src/ui/`      | Labels, charts, buttons, search, keyboard                          |
+| `public/data/` | Data files, see [DATA_LICENSES.md](DATA_LICENSES.md)               |
+| `scripts/`     | Checks and the scripts that build the terrain and the hazard layer |
+| `tests/`       | Data tests and browser tests                                       |
+
+The terrain loads in three steps: a small map of the whole country first, then detailed tiles where the visitor looks, then 30 m terrain in the close-ups. The film depends only on its current second, so it can be paused and scrubbed.
+
+The app was ported from a working prototype. Names in the code and in the data files are English. Short names inside the GLSL shaders, HTML ids and CSS classes are still Turkish.
 
 ## What this map is not
 
@@ -43,12 +128,8 @@ The map shows past earthquakes and published scientific models. It does not pred
 
 ## Contributing
 
-To report a bug, correct data or write code, see [CONTRIBUTING.md](CONTRIBUTING.md#in-english). Direct pushes to `master` are disabled, every change arrives as a pull request.
+To report a bug, correct data or write code, see [CONTRIBUTING.md](CONTRIBUTING.md). A wrong number is as important as a bug. Issues in Turkish are welcome. Direct pushes to `master` are disabled, every change arrives as a pull request.
 
 ## License
 
-The code is licensed under [MIT](LICENSE). **The data is not**, each source has its own terms: [DATA_LICENSES.md](DATA_LICENSES.md).
-
-## Türkçe
-
-Türkiye'nin faylarını, 1900'den bugüne can kaybı olan 103 depremi ve deprem tehlikesini üç boyutlu gösteren açık kaynak bir harita. Deprem tahmini yapmaz, resmî bilgi için [AFAD](https://www.afad.gov.tr) kaynaklarını kullan. Hata bildirmek ya da katkı vermek için [katkı rehberine](CONTRIBUTING.md) bak, Türkçe issue açabilirsin.
+The code is licensed under [MIT](LICENSE). **The data is not**, each source has its own terms: [DATA_LICENSES.md](DATA_LICENSES.md). If you share a picture of the map, name its sources: GEM, ESHM20, USGS, Copernicus DEM, © OpenStreetMap contributors, Overture Maps, NOAA, Natural Earth.

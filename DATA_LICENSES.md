@@ -1,47 +1,49 @@
-# Veri lisansları
+# Data licences
 
-[MIT lisansı](LICENSE) yalnız bu repodaki **kodu** kapsar. Veriler aşağıdaki kaynaklardan gelir ve kendi lisanslarıyla dağıtılır. Bir veri dosyasını kullanırken o satırdaki koşula uyman gerekir.
+The [MIT licence](LICENSE) covers only the **code** in this repository. The data comes from the sources below and is distributed under their own licences. If you use a data file, you have to follow the terms in its row.
 
-| Dosya                                                                                                        | İçerik                                                     | Kaynak                                                                                                                       | Lisans                            |
-| ------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | --------------------------------- |
-| `public/data/faults.json`                                                                                    | Aktif faylar                                               | [GEM GAF-DB](https://github.com/GEMScienceTools/gem-global-active-faults), Styron ve Pagani 2020                             | CC BY-SA 4.0                      |
-| `public/data/ruptures.json`                                                                                  | Deprem kırıkları                                           | GEM fay çizgilerinden, yayımlanmış kırık uçlarına göre kesildi                                                               | CC BY-SA 4.0                      |
-| `public/data/provinces.json`, `public/data/districts.json`                                                   | İl ve ilçe sınırları                                       | © [OpenStreetMap](https://www.openstreetmap.org/copyright) katkıcıları, Overture Maps                                        | ODbL 1.0                          |
-| Aynı iki dosyadaki yer ivmesi değerleri, `data/eshm20_pga_475.csv`                                           | 475 yıllık deprem tehlikesi                                | [ESHM20](https://doi.org/10.12686/a15), Danciu ve diğ. 2021, [EFEHR servisi](https://efehr-services.ethz.ch/hazard/api/docs) | CC BY 4.0                         |
-| `public/data/earthquakes.csv`                                                                                | 1990 sonrası depremler                                     | USGS ComCat, [turkiye-deprem-verisi](https://github.com/Ayberkrk/turkiye-deprem-verisi) derlemesinden                        | Kamu malı (USGS)                  |
-| `public/data/base/color.webp`, `public/data/base/height.png`, `public/data/tiles/*`, `public/data/terrain/*` | Arazi: genel harita, 90 m ülke geneli, 30 m yakın bölgeler | Beş kaynaktan üretildi, [aşağıda](#arazi)                                                                                    | Kaynak başına, aşağıda            |
-| `public/data/base/mask.png`                                                                                  | Kırmızı kanal tehlike, yeşil kara, mavi ülke               | Tehlike ESHM20, kara Copernicus DEM, göller ve ülke OpenStreetMap                                                            | Tehlike CC BY 4.0, kalanı aşağıda |
+| File                                                                                                         | Content                                                        | Source                                                                                                                      | Licence                             |
+| ------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| `public/data/faults.json`                                                                                    | Active faults                                                  | [GEM GAF-DB](https://github.com/GEMScienceTools/gem-global-active-faults), Styron and Pagani 2020                           | CC BY-SA 4.0                        |
+| `public/data/ruptures.json`                                                                                  | Earthquake ruptures                                            | Cut from the GEM fault lines at the published ends of the ruptures                                                          | CC BY-SA 4.0                        |
+| `public/data/provinces.json`, `public/data/districts.json`                                                   | Borders of provinces and districts                             | © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, Overture Maps                                      | ODbL 1.0                            |
+| Ground acceleration in the same two files, `data/eshm20_pga_475.csv`                                         | Seismic hazard, 475 year return period                         | [ESHM20](https://doi.org/10.12686/a15), Danciu et al. 2021, [EFEHR service](https://efehr-services.ethz.ch/hazard/api/docs) | CC BY 4.0                           |
+| `public/data/earthquakes.csv`                                                                                | Earthquakes since 1990                                         | USGS ComCat, from the collection [turkiye-deprem-verisi](https://github.com/Ayberkrk/turkiye-deprem-verisi)                 | Public domain (USGS)                |
+| `public/data/base/color.webp`, `public/data/base/height.png`, `public/data/tiles/*`, `public/data/terrain/*` | Terrain: general map, whole country at 90 m, close-ups at 30 m | Built from several sources, see [below](#terrain)                                                                           | Per source, see below               |
+| `public/data/base/mask.png`                                                                                  | Red channel hazard, green land, blue the country               | Hazard ESHM20, land Copernicus DEM, lakes and country OpenStreetMap                                                         | Hazard CC BY 4.0, the rest as below |
 
-`public/cover.jpg` ve `docs/*.jpg` uygulamanın ekran görüntüleridir (`npm run images`). İçlerindeki veri ve arazi yukarıdaki kaynaklardan gelir, paylaşırken kaynakları belirt.
+`public/cover.jpg` and `docs/*.jpg` are screenshots of the app (`npm run images`). The data and terrain in them come from the sources above, name the sources if you share them.
 
-## Arazi
+## Terrain
 
-Arazi dosyaları `scripts/data/terrain` altındaki betiklerle şu kaynaklardan çizildi:
+The scripts in `scripts/data/terrain` draw the terrain files from these sources:
 
-| Kaynak                                                                                                                                                                                                     | Ne için                                        | Lisans                                 |
-| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------- | -------------------------------------- |
-| [Copernicus DEM](https://registry.opendata.aws/copernicus-dem/) GLO-90 ve GLO-30. © DLR e.V. 2010-2014, © Airbus Defence and Space GmbH 2014-2018, COPERNICUS kapsamında AB ve ESA tarafından sağlanmıştır | Yükseklik, ışık ve gölge                       | Copernicus DEM lisansı, kaynak zorunlu |
-| © [OpenStreetMap](https://www.openstreetmap.org/copyright) katkıcıları, [Overture Maps](https://overturemaps.org) 2026-12-16.0                                                                             | Göller, barajlar, geniş akarsular, ülke sınırı | ODbL 1.0                               |
-| [NOAA ETOPO 2022](https://www.ncei.noaa.gov/products/etopo-global-relief-model), 15 saniye                                                                                                                 | Deniz tabanı                                   | Kamu malı                              |
-| [Natural Earth II](https://www.naturalearthdata.com)                                                                                                                                                       | Bitki örtüsü ve zemin tonu                     | Kamu malı                              |
+| Source                                                                                                                                                                                                         | Used for                                          | Licence                                      |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------- | -------------------------------------------- |
+| [Copernicus DEM](https://registry.opendata.aws/copernicus-dem/) GLO-90 and GLO-30. © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA | Height, light and shadow                          | Copernicus DEM licence, attribution required |
+| © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, [Overture Maps](https://overturemaps.org) 2026-12-16.0                                                                                | Lakes, reservoirs, wide rivers, border of Türkiye | ODbL 1.0                                     |
+| [NOAA ETOPO 2022](https://www.ncei.noaa.gov/products/etopo-global-relief-model), 15 arc seconds                                                                                                                | Sea floor                                         | Public domain                                |
+| [Natural Earth II](https://www.naturalearthdata.com)                                                                                                                                                           | Land cover and the tone of the ground             | Public domain                                |
 
-## Bilinen veri sınırları
+## Known limits of the data
 
-- **Tehlike değerleri** EFEHR servisinden alınan ham ESHM20 ızgarasıdır (`data/eshm20_pga_475.csv`): kaya zemin (vs30 800 m/s), ortalama değer, yılda 0,002103 aşılma olasılığı. Izgara aralığı 0,1 derecedir, daha küçük ayrıntı ara değerdir. `hazard` alanı sınır içindeki ortalama, `highestHazard` en yüksek değerdir. Mühendislik hesabında kullanılamaz, resmî değer AFAD'ın Türkiye Deprem Tehlike Haritası'ndadır.
-- **1939'un il dağılımı** 32.741 kişilik bir dökümdendir, resmî toplam 32.968'dir.
-- **1942, 1943 ve 1944'te kaynaklar ayrışıyor.** 1942: AFAD 3.000, 25 Aralık 1942 tarihli arşiv belgesi 493. 1943: Meclis açıklaması 4.016, AFAD 2.824. 1944: AFAD 3.959, il dökümü 4.270.
-- **1957 ve 1967** AFAD'ın can kayıplı depremler tablosunda yok, sayıları ikincil kaynaklardandır.
-- **Hangi depremler var?** Kandilli Rasathanesi'nin [Büyük Depremler](http://www.koeri.boun.edu.tr/sismo/2/deprem-bilgileri/buyuk-depremler/) tablosunda can kaybı yazan bütün depremler. Tablonun can kaybı vermediği Temmuz 2004 sonrası için [NOAA NCEI](https://doi.org/10.7289/V5TD9V7K) kaydındaki 5,0 ve üzeri depremler, daha eskiler için yalnız NOAA'da olan ve en az 10 kişinin öldüğü depremler eklendi. Büyüklüğü bilinmeyenler alınmadı.
-- **89 depremin kırığı yok** (`src/content/point-earthquakes.js`): yalnız merkez üssü gösterilir. Konum ve yaralı sayısı NOAA'dan, can kaybı ve hasar Kandilli'dendir. On tanesinin merkez üssü bulunamadı, ilçe merkezine konuldu. Kaynaklar ayrışınca kart ikinci sayıyı da yazar.
-- **1930** can kaybı sınırın iki yanını kapsar, merkez üssü İran'dadır. **1988** kaydında yalnız Kars tarafının kaybı sayılır.
-- **Arazi rengi uydu görüntüsü değildir.** Yükseklik, eğim ve genel bitki örtüsünden hesaplanan bir çizimdir. Dağların yüksekliği haritada yatay ölçeğin beş katıdır.
-- **Göl kıyıları** OpenStreetMap'teki hâlidir. Tuz Gölü'nün yazın kuruyan bölümü tuz renginde çizilir. Yükseklik verisi 2011-2015 tarihlidir, sonradan dolan barajların (Ilısu gibi) yüzeyi kıyı yüksekliğine göre düzleştirildi.
-- Fay, kırık, sınır ve deprem dosyalarını üreten betikler henüz repoda değil.
+- **Hazard values** are the raw ESHM20 grid from the EFEHR service (`data/eshm20_pga_475.csv`): rock (vs30 800 m/s), mean value, annual probability of exceedance 0.002103. The grid has a step of 0.1 degrees, smaller details are interpolated. `hazard` is the mean inside the border, `highestHazard` the highest value. Do not use them for engineering. The official values are in AFAD's Turkish Earthquake Hazard Map.
+- **1939, deaths by province** come from a list of 32,741 people, the official total is 32,968.
+- **Sources disagree for 1942, 1943 and 1944.** 1942: AFAD 3,000, an archive document of 25 December 1942 says 493. 1943: 4,016 announced in parliament, AFAD 2,824. 1944: AFAD 3,959, the list by province adds up to 4,270.
+- **1957 and 1967** are not in AFAD's table of deadly earthquakes, their numbers come from secondary sources.
+- **Which earthquakes are included?** All earthquakes with deaths in the table [Büyük Depremler](http://www.koeri.boun.edu.tr/sismo/2/deprem-bilgileri/buyuk-depremler/) of the Kandilli Observatory. The table gives no deaths after July 2004, so earthquakes of 5.0 and above from the record of [NOAA NCEI](https://doi.org/10.7289/V5TD9V7K) were added for that time. For earlier years, earthquakes that only NOAA lists were added if at least 10 people died. Earthquakes without a known magnitude were left out.
+- **89 earthquakes have no rupture** (`src/content/point-earthquakes.js`), only their epicentre is shown. Position and number of injured come from NOAA, deaths and damage from Kandilli. For ten of them no epicentre was found, they are placed in the centre of the district. If the sources disagree, the card also gives the second number.
+- **1930**: the deaths cover both sides of the border, the epicentre is in Iran. **1988**: only the losses on the Kars side are counted.
+- **The colours of the terrain are not a satellite image.** They are a drawing, computed from height, slope and general land cover. Heights are exaggerated five times.
+- **Shores of lakes** are as in OpenStreetMap. The part of Lake Tuz that dries out in summer is drawn in the colour of salt. The height data is from 2011 to 2015, the surface of reservoirs that were filled later (such as Ilısu) was levelled to the height of their shore.
+- The scripts that built the files for faults, ruptures, borders and earthquakes are not in the repository yet.
 
-## Anlatıcı sesi
+## Narrator voice
 
-Filmin ve deprem kartlarının anlatıcısı Google Gemini ile üretildi. Yeniden dağıtım koşulları net olmadığı için ses dosyaları (`public/narration.mp3` ve `public/narration/`) bu repoda yer almaz ve MIT lisansına dahil değildir.
+The narrator of the film and of the earthquake cards was generated with Google Gemini, voice **Charon**, in Google AI Studio. The terms for passing on the recordings are not clear, so the audio files (`public/narration.mp3` and `public/narration/`) are not in this repository and not covered by the MIT licence. How they were made: [Sound and narrator](README.md#sound-and-narrator).
 
-## Yeni veri eklerken
+All other sounds are synthesised in the browser by `src/audio.js` and are part of the code.
 
-Dosyayı bu tabloya ekle. `npm run check`, `public/data` altındaki her dosyanın burada geçtiğini doğrular.
+## Adding data
+
+Add the file to the table above. `npm run check` makes sure that every file in `public/data` is mentioned here.
