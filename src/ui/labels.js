@@ -17,6 +17,7 @@ import { OVERVIEW_END } from '../modes/overview.js';
 import { FILM_MARKS, OPENING_NAMES } from '../content/film.js';
 import { plates } from '../scene/plates.js';
 import { filmLosses, filmTime } from '../film/film.js';
+import { chainLabels } from '../film/distance.js';
 
 const labelLayer = $('etiket');
 
@@ -78,6 +79,9 @@ const openingLabels = [
   })),
 ];
 
+/* Length of each rupture in the chain from 1939 to 1967 */
+const lengthLabels = chainLabels.map((entry) => ({ ...createLabel('', 'km', entry.position), entry }));
+
 export const stationLabel = createLabel('', 'f', stationMarker.position);
 
 stationLabel.width = 0;
@@ -107,6 +111,10 @@ export function updateLabels() {
     const box = card.getBoundingClientRect();
     taken.push([box.left, box.top, box.right, box.bottom]);
   }
+  if (state.mode === 'film' && +$('fkm').style.opacity) {
+    const box = $('fkm').getBoundingClientRect();
+    taken.push([box.left - 8, box.top, box.right, box.bottom]);
+  }
   const placeLabel = (label, visible, width, centred = 1, offsetY = 0, keepInside = false) => {
     if (visible) {
       scratch.copy(label.position).project(camera);
@@ -134,6 +142,13 @@ export function updateLabels() {
     const opacity = isOpening ? label.opacity() : 0;
     placeLabel(label, opacity > 0, label.text.length * (state.width < 700 ? 9.5 : 15), 1, 0, true);
     if (opacity > 0) label.element.style.opacity = opacity.toFixed(2);
+  }
+  for (const label of lengthLabels) {
+    const { text, opacity, offset } = label.entry,
+      visible = state.mode === 'film' && opacity > 0;
+    if (visible && label.element.textContent !== text) label.element.textContent = text;
+    placeLabel(label, visible, text.length * 8.2, 1, offset);
+    if (visible) label.element.style.opacity = opacity.toFixed(2);
   }
   const losses =
     state.mode === 'film'

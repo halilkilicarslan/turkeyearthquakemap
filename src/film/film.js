@@ -26,6 +26,8 @@ import {
   STILL_TIMES,
 } from '../content/film.js';
 import { loadNarration, setSound, soundOn } from './sound.js';
+import { hideAffected, prepareAffected, updateAffected } from '../scene/affected.js';
+import { updateDistances } from './distance.js';
 
 const indexOf = (id) => EARTHQUAKES.findIndex((quake) => quake.id === id);
 
@@ -198,6 +200,8 @@ export function updateFilm(delta) {
   }
   faultUniforms.uF.value = time > FILM_MARKS.marmara ? marmaraFault : -1;
   updatePlates(time);
+  updateAffected(time);
+  updateDistances(time);
   /* captions */
   let index = CAPTIONS.findIndex((caption) => filmTime >= caption[0] && filmTime < caption[1]);
   if (filmTime >= FILM_LENGTH) index = CAPTIONS.length - 1;
@@ -296,6 +300,7 @@ export function closeFilm() {
   $('film').hidden = $('son').hidden = true;
   faultUniforms.uF.value = -1;
   hidePlates();
+  hideAffected();
   filmFreeLook = false;
   filmReturn = null;
   filmQuake = -1;
@@ -322,29 +327,55 @@ export async function startFilm() {
   pauseFilm(false);
   state.paused = true;
   updateFilm(0);
-  const blackout = $('fkara');
-  blackout.style.opacity = 1;
-  blackout.lastElementChild.style.opacity = 1;
-  blackout.lastElementChild.textContent = 'Film hazırlanıyor';
+  prepareAffected();
+  $('fkara').style.opacity = 1;
+  const titleShown = showTitle();
   $('f-oyn').focus({ preventScroll: true });
+  const terrain = isPhone
+    ? [[29.95, 40.71]]
+    : [
+        [29.95, 40.71],
+        [36.95, 37.4],
+      ];
+  let ready = 0;
+  const steps = terrain.length + 1,
+    done = () => {
+      if (run === filmRun) drawTitle(++ready / steps);
+    };
   const terrainReady = (async () => {
-    for (const point of isPhone
-      ? [[29.95, 40.71]]
-      : [
-          [29.95, 40.71],
-          [36.95, 37.4],
-        ])
+    for (const point of terrain) {
       await loadPatch(patchAt(...point));
+      done();
+    }
   })().catch(() => {});
-  await Promise.race([
-    Promise.all([terrainReady, soundOn ? loadNarration() : 0]),
-    // The voice comes in later when it takes longer than this.
-    new Promise((resolve) => setTimeout(resolve, 12_000)),
+  const voiceReady = Promise.resolve(soundOn && loadNarration()).then(done);
+  await Promise.all([
+    titleShown,
+    Promise.race([
+      Promise.all([terrainReady, voiceReady]),
+      // The voice comes in later when it takes longer than this.
+      new Promise((resolve) => setTimeout(resolve, 12_000)),
+    ]),
   ]);
   if (state.mode !== 'film' || run !== filmRun) return;
-  blackout.lastElementChild.textContent = '';
+  $('acilis').classList.add('git');
   state.paused = false;
 }
+
+const TITLE_TIME = 2800;
+
+/** The title of the film. The line of the seismograph below it grows while the film loads. */
+function showTitle() {
+  const title = $('acilis');
+  title.classList.remove('git');
+  drawTitle(0);
+  // The browser has to see the empty line first, otherwise it does not animate from it.
+  title.getBoundingClientRect();
+  drawTitle(0.12);
+  return new Promise((resolve) => setTimeout(resolve, TITLE_TIME));
+}
+
+const drawTitle = (share) => $('acilis').style.setProperty('--dolu', share);
 
 function showEndCard() {
   $('son').hidden = false;

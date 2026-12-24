@@ -78,6 +78,68 @@ export const FILM_LOSSES = [
   [['2023b'], [232.9], 247.1, 4],
 ];
 
+/*
+ * Counter next to the caption: [id, second it leaves, text]. It starts with the rupture and counts up to ruptureKm.
+ * An earthquake without that number only shows the text.
+ */
+export const FILM_DISTANCES = [
+  ['1939', 69.2, 'fay kırıldı'],
+  ['1992', 116.9, 'Kırık yüzeye çıkmadı'],
+  ['1999a', 149.5, 'fay kırıldı'],
+  ['1999b', 166.2, 'fay kırıldı'],
+  ['2011', 181, 'Kırık yüzeye çıkmadı'],
+  ['2020a', 207.6, 'fay kırıldı, yüzeye çıkmadan'],
+  ['2023a', 225.1, 'fay kırıldı'],
+  ['2023b', 232.6, 'fay kırıldı'],
+];
+
+/* The chain from 1939 to 1967 with its lengths on the map: [id, pixels above or below the fault] */
+export const FILM_CHAIN = {
+  start: 80.6,
+  end: 95.9,
+  ids: [
+    ['1939', -24],
+    ['1942', 24],
+    ['1943', -24],
+    ['1944', -24],
+    ['1957', 24],
+    ['1967', -24],
+  ],
+};
+
+/*
+ * Outlines of the provinces an earthquake hit: [names, second at which the first one is drawn or one second for each,
+ * second they leave]. They are the provinces with recorded deaths, in today's borders. In August 1999 Düzce still
+ * belonged to Bolu. For 2023 they are the eleven provinces of the official disaster area.
+ */
+export const FILM_PROVINCES = [
+  [['Erzincan', 'Sivas', 'Tokat', 'Giresun', 'Amasya', 'Ordu', 'Gümüşhane'], 63.4, 76],
+  [['Muş', 'Kütahya', 'Bingöl', 'Diyarbakır', 'Van', 'Erzurum'], [102.2, 103.4, 104.5, 105.5, 106.4, 107.2], 111],
+  [['Erzincan'], 114.4, 122],
+  [['Kocaeli', 'Sakarya', 'Yalova', 'İstanbul', 'Bolu', 'Düzce', 'Bursa', 'Eskişehir'], 143.4, 156.7],
+  [['Düzce', 'Bolu'], 161, 168.9],
+  [['Van'], 175.6, 181.3],
+  [['İzmir'], 188.3, 196.5],
+  [['Elâzığ', 'Malatya'], 201.8, 208],
+  [
+    [
+      'Kahramanmaraş',
+      'Hatay',
+      'Adıyaman',
+      'Gaziantep',
+      'Malatya',
+      'Osmaniye',
+      'Adana',
+      'Diyarbakır',
+      'Şanlıurfa',
+      'Kilis',
+      'Elâzığ',
+    ],
+    232.8,
+    247.4,
+  ],
+];
+
 /* Epicentres without a rupture appear up to these earthquakes: [second, id] */
 export const FILM_EPICENTRES = [
   [96.9, null],

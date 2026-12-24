@@ -141,7 +141,7 @@ export function showEarthquake(index, playAll = false) {
   ]);
   renderEarthquakeCard(quake);
   flyTo(quake.view[0], quake.view[1], quake.view[2], 0.74, ((index % 3) - 1) * 0.2, 2.6);
-  startQuake(quake.ruptures, quake.magnitude);
+  startQuake(quake.ruptures, quake.magnitude, undefined, quake.ruptureKm);
   followStory(quake);
   if (quake.isFollowUp) EARTHQUAKES[index - 1].ruptures.forEach((rupture) => (rupture.uniforms.uSelected.value = 1));
   quake.dust.visible = true;

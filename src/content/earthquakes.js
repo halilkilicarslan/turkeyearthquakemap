@@ -12,6 +12,7 @@ const SINGLE_POINT_NOTE = 'İl dağılımı bulunamadı, ışıklar tek noktada.
  *   story            three steps: before the rupture, while it grows, afterwards. The narrator reads the same words.
  *   voice            start and duration of each step in the recording, seconds
  *   magnitudeText    as shown on the card, magnitude is derived from it below
+ *   ruptureKm        published length of the rupture, the line on the map can be a few km off
  *   blind            the rupture did not break the surface
  *   topDepth, bottomDepth, dip   rupture plane: km, km, horizontal km per km of depth
  *   catalogDate      day of the main shock, finds the aftershocks in the catalogue
@@ -26,6 +27,7 @@ const DETAILED_EARTHQUAKES = [
     name: 'Erzincan',
     magnitudeText: '7,9',
     epicentre: [39.5, 39.8],
+    ruptureKm: 360,
     date: '27 Aralık 1939',
     slip: 7.5, // largest measured slip in m
     story: [
@@ -62,6 +64,7 @@ const DETAILED_EARTHQUAKES = [
     shortName: 'Niksar',
     magnitudeText: '7,0',
     epicentre: [37.2, 40.55],
+    ruptureKm: 50,
     date: '20 Aralık 1942',
     story: [
       'Üç yıl sonra sıra, 1939 kırığının batısındaki kısa parçaya geldi.',
@@ -89,6 +92,7 @@ const DETAILED_EARTHQUAKES = [
     shortName: 'Ladik',
     magnitudeText: '7,2',
     epicentre: [33.3, 40.95],
+    ruptureKm: 280,
     date: '27 Kasım 1943',
     story: [
       "Aradan bir yıl bile geçmemişti. Gece saat 01.20'de, 7,2 büyüklüğündeki depremle zincirin 1939'dan sonraki en uzun kırığı oluştu.",
@@ -123,6 +127,7 @@ const DETAILED_EARTHQUAKES = [
     shortName: 'Gerede',
     magnitudeText: '7,3',
     epicentre: [33.1, 40.93],
+    ruptureKm: 180,
     date: '1 Şubat 1944',
     slip: 3.5,
     story: [
@@ -156,6 +161,7 @@ const DETAILED_EARTHQUAKES = [
     name: 'Abant',
     magnitudeText: '7,1',
     epicentre: [31.1, 40.57],
+    ruptureKm: 40,
     date: '26 Mayıs 1957',
     story: [
       'Zincir on üç yıl sessiz kaldı.',
@@ -184,6 +190,7 @@ const DETAILED_EARTHQUAKES = [
     shortName: 'Mudurnu',
     magnitudeText: '7,1',
     epicentre: [30.7, 40.6],
+    ruptureKm: 80,
     date: '22 Temmuz 1967',
     story: [
       "On yıl sonra sıra Mudurnu Vadisi'ndeydi.",
@@ -247,6 +254,7 @@ const DETAILED_EARTHQUAKES = [
     name: 'İzmit',
     magnitudeText: '7,6',
     epicentre: [29.86, 40.75],
+    ruptureKm: 145,
     date: '17 Ağustos 1999',
     slip: 5,
     catalogDate: '1999-08-17',
@@ -288,6 +296,7 @@ const DETAILED_EARTHQUAKES = [
     name: 'Düzce',
     magnitudeText: '7,1',
     epicentre: [31.2, 40.76],
+    ruptureKm: 40,
     date: '12 Kasım 1999',
     catalogDate: '1999-11-12',
     story: [
@@ -358,6 +367,7 @@ const DETAILED_EARTHQUAKES = [
     blind: 1,
     topDepth: 4,
     epicentre: [39.06, 38.36],
+    ruptureKm: 40,
     date: '24 Ocak 2020',
     catalogDate: '2020-01-24',
     story: [
@@ -430,6 +440,7 @@ const DETAILED_EARTHQUAKES = [
     name: 'Pazarcık',
     magnitudeText: '7,7',
     epicentre: [36.99, 37.445],
+    ruptureKm: 310,
     date: '6 Şubat 2023',
     slip: 7.5,
     hasFollowUp: 1,
@@ -452,6 +463,7 @@ const DETAILED_EARTHQUAKES = [
     name: 'Pazarcık ve Elbistan',
     magnitudeText: '7,7 ve 7,6',
     epicentre: [37.196, 38],
+    ruptureKm: 140,
     date: '6 Şubat 2023',
     slip: 8.7,
     catalogDate: '2023-02-06',

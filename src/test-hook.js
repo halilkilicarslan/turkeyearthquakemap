@@ -19,6 +19,7 @@ import { setCleanView } from './ui/controls.js';
 import { setSound, narrationInfo } from './film/sound.js';
 import { storyVoiceInfo } from './story-voice.js';
 import { filmQuakes, filmTime, startFilm, seekFilm, pauseFilm } from './film/film.js';
+import { affectedNow } from './scene/affected.js';
 import { step } from './loop.js';
 
 self.__test = {
@@ -35,6 +36,7 @@ self.__test = {
   patchGroups,
   groupOrder,
   filmQuakes,
+  affectedNow,
   get districts() {
     return districts;
   },
