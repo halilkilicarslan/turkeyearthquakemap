@@ -1,111 +1,102 @@
-# Katkı rehberi
+# Contributing
 
-Katkın için teşekkürler. Bu proje gerçek insanların kaybını anlatıyor, bu yüzden iki şey özellikle önemli: **her sayının kaynağı olmalı** ve **anlatım saygılı olmalı**.
+Thank you for helping. This project is about real people who lost their lives, so two things matter most: **every number needs a source**, and **the tone stays respectful**.
 
-## Akış
+## Workflow
 
-1. Küçük düzeltmeler dışında önce bir issue aç. Boşa emek harcamamış olursun.
-2. Repoyu fork'la, `master` dalından yeni bir dal aç.
-3. Değişikliğini yap, `npm run check` ile kontrol et.
-4. `master` dalına pull request aç ve şablonu doldur.
-5. Kontroller geçip konuşmalar çözülünce PR tek commit olarak (squash) birleştirilir.
+1. Open an issue first, unless it is a small fix. It saves you work that might not be merged.
+2. Fork the repository and create a branch from `master`.
+3. Make your change and run `npm run check`.
+4. Open a pull request to `master` and fill in the template.
+5. When the checks pass and all conversations are resolved, the pull request is squashed into one commit and merged.
 
-`master` dalına kimse doğrudan push yapamaz, proje sahibi de buna dahildir.
+Nobody pushes to `master` directly, not even the owner.
 
-## Dal adları
+## Language
 
-`tür/kısa-açıklama` biçiminde: `feat/district-scenario`, `fix/mobile-menu`, `data/1939-casualties`.
+Commit messages, pull requests, documents, code and comments are in English. The user interface is in Turkish. Issues can be in Turkish or English. If your English is not perfect, open the pull request anyway, we will fix the text together.
 
-## Commit ve PR başlığı
+## Branch names
 
-[Conventional Commits](https://www.conventionalcommits.org) kullanıyoruz. PR başlığı birleşince commit mesajı olur, bu yüzden otomatik kontrol edilir.
+`type/short-description`: `feat/district-scenario`, `fix/mobile-menu`, `data/1939-casualties`.
 
-| Tür                         | Ne zaman                               |
-| --------------------------- | -------------------------------------- |
-| `feat`                      | Yeni özellik                           |
-| `fix`                       | Hata düzeltmesi                        |
-| `data`                      | Veri ekleme, düzeltme, kaynak değişimi |
-| `docs`                      | Yalnız belge                           |
-| `perf`                      | Hız ve bellek iyileştirmesi            |
-| `refactor`, `style`, `test` | Davranışı değiştirmeyen kod işleri     |
-| `build`, `ci`, `chore`      | Araçlar ve bakım                       |
-| `revert`                    | Geri alma                              |
+## Commit messages and pull request titles
 
-Örnek: `data(1999): use the AFAD number of injured`
+We use [Conventional Commits](https://www.conventionalcommits.org). The title of a pull request becomes the commit message, so it is checked automatically.
 
-Commit mesajları, PR başlığı ve açıklaması ile README İngilizce yazılır. Issue'lar Türkçe ya da İngilizce olabilir. İngilizcen yeterli değilse PR'ı yine aç, metni birlikte düzeltiriz.
+| Type                        | When                                          |
+| --------------------------- | --------------------------------------------- |
+| `feat`                      | A new feature                                 |
+| `fix`                       | A bug fix                                     |
+| `data`                      | Data added or corrected, a source changed     |
+| `docs`                      | Documents only                                |
+| `perf`                      | Speed and memory                              |
+| `refactor`, `style`, `test` | Code changes that do not change the behaviour |
+| `build`, `ci`, `chore`      | Tools and maintenance                         |
+| `revert`                    | Undoes a change                               |
 
-## Veri kuralları
+Example: `data(1999): use the AFAD number of injured`
 
-- Her yeni ya da değişen sayı için PR'da kaynağın bağlantısını ver.
-- Büyüklüklerde öncelik AFAD'ındır. Başka bir kaynak kullanıyorsan nedenini yaz.
-- Kaynaklar çelişiyorsa birini sessizce seçme, aralığı ve kaynakları belirt.
-- **Büyüklük** ile **şiddet** ayrı şeylerdir. 7,7 bir büyüklüktür.
-- Yeni bir veri dosyası eklersen [DATA_LICENSES.md](DATA_LICENSES.md) dosyasına kaynağını ve lisansını yaz. Lisansı belirsiz veri kabul edilmez.
+## Rules for data
 
-## İçerik kuralları
+- Link a source in the pull request for every new or changed number.
+- AFAD magnitudes take priority. If you use another source, say why.
+- If sources disagree, do not pick one silently. Give the range and the sources.
+- **Magnitude** and **intensity** are different things. 7.7 is a magnitude.
+- Add the source and the licence of a new data file to [DATA_LICENSES.md](DATA_LICENSES.md). Data without a clear licence is not accepted.
 
-- Deprem tahmini ya da tarih veren içerik eklenmez.
-- Bir binanın, mahallenin ya da ilçenin "güvenli" olduğu söylenmez.
-- Temsilî ya da varsayımsal her görsel açıkça öyle etiketlenir.
-- Kayıplar eğlence unsuruna dönüştürülmez. Yıkılan binaları ve insanları canlandırmıyoruz.
+## Rules for content
 
-## Kod kuralları
+- No earthquake predictions and no dates for future earthquakes.
+- No claim that a building, a neighbourhood or a district is "safe".
+- Everything illustrative or hypothetical is clearly labelled.
+- Loss is not entertainment. We do not animate collapsing buildings or people.
 
-- Dosya, değişken ve fonksiyon adları ile kod yorumları İngilizce, arayüz metinleri Türkçe.
-- Biçim için Prettier: `npm run format`
-- 5 MB'den büyük dosya eklenmez.
-- Anahtar, parola, `.env` gibi gizli bilgiler repoya girmez.
-- Görsel değişikliklerde PR'a masaüstü ve telefon ekran görüntüsü ekle.
-- Yeni bağımlılık eklemeden önce issue'da konuşalım.
+## Rules for code
 
-## Yerelde çalıştırma
+- Files, variables, functions and comments in English, user interface text in Turkish.
+- Prettier formats the code: `npm run format`
+- No files larger than 5 MB.
+- No keys, passwords or `.env` files.
+- Add desktop and phone screenshots to the pull request if anything looks different.
+- Ask in an issue before you add a dependency.
 
-Node.js 22.12 ya da üzeri gerekir.
+## Running it locally
+
+You need Node.js 22.12 or newer.
 
 ```sh
 npm ci
-npm run dev      # geliştirme sunucusu
-npm run check    # biçim, veri ve lisans kontrolü
-npm run build    # yayın derlemesi
-npm test         # veri testleri ve tarayıcı testleri, Google Chrome gerekir
-npm run data:hazard  # tehlike verisini kaynağından indirir ve haritaya işler
+npm run dev          # development server
+npm run check        # format, data and licence checks
+npm run build        # production build
+npm test             # data tests and browser tests, needs Google Chrome
+npm run data:hazard  # downloads the hazard data and writes it into the map
 ```
 
-## Testler
+## Tests
 
-- **Veri testleri** (`tests/data/`): sayılar tutarlı mı, dosyalar eksiksiz mi. Tarayıcı istemez, `npm run test:data`.
-- **Tarayıcı testleri** (`tests/browser/`): menü, harita, arama, klavye, film.
-- **Metin dökümü** (`tests/browser/snapshots/`): bütün ekranlardaki yazılar. Bir metni ya da sayıyı bilerek değiştirdiysen `npm run test:update` çalıştır ve değişen dosyaları PR'a ekle.
-- **Görsel karşılaştırma**: her PR'da eski ve yeni sürüm yan yana çizilir. Sonuç, PR'ın "visual" kontrolünün özetindedir. Birleştirmeyi engellemez, yalnız neyin değiştiğini gösterir.
+- **Data tests** (`tests/data/`): are the numbers consistent, are the files complete. No browser needed, `npm run test:data`.
+- **Browser tests** (`tests/browser/`): menu, map, search, keyboard, film.
+- **Text snapshots** (`tests/browser/snapshots/`): the text of every view. If you changed a text or a number on purpose, run `npm run test:update` and add the changed files to the pull request.
+- **Visual comparison**: every pull request draws the old and the new version side by side. The result is in the summary of the "visual" check. It does not block the merge, it only shows what changed.
 
-## Kod düzeni
+## Structure of the code
 
-| Klasör         | İçerik                                                                  |
-| -------------- | ----------------------------------------------------------------------- |
-| `src/content/` | Depremler, şehirler, film metni ve arazi durakları. Yazı burada değişir |
-| `src/scene/`   | three.js sahnesi: harita, faylar, kırıklar, ışıklar, artçılar           |
-| `src/modes/`   | Ekranlar: genel bakış, deprem, derinlik, tetikleme, arazi turu, il      |
-| `src/ui/`      | Etiketler, grafik, düğmeler, arama, fare ve klavye                      |
-| `src/film/`    | Film ve ses                                                             |
-| `src/state.js` | Birden çok modülün değiştirdiği durum                                   |
-| `src/app.js`   | Başlangıç. Buradaki import sırası sahnenin kuruluş sırasıdır            |
+| Folder         | Content                                                                      |
+| -------------- | ---------------------------------------------------------------------------- |
+| `src/content/` | Earthquakes, cities, film script and tour stops. Text is changed here        |
+| `src/scene/`   | The three.js scene: map, faults, ruptures, lights, aftershocks               |
+| `src/modes/`   | The views: overview, earthquake, depth, trigger, terrain tour, province      |
+| `src/ui/`      | Labels, charts, buttons, search, mouse and keyboard                          |
+| `src/film/`    | Film and sound                                                               |
+| `src/state.js` | State that several modules change                                            |
+| `src/app.js`   | The start. The order of the imports is the order in which the scene is built |
 
-## Yapay zekâ ile yazılan katkılar
+## Contributions written with AI
 
-Kabul edilir. Ne gönderdiğini anladığından ve verileri kaynağından doğruladığından emin ol, kullandığını PR'da belirt.
+They are welcome. Make sure that you understand what you submit, check the data against its source, and say in the pull request that you used AI.
 
-## Lisans
+## License
 
-Gönderdiğin kod [MIT](LICENSE) lisansıyla yayımlanır. Göndermeye hakkın olmayan kod, veri, görsel ya da ses ekleme.
-
-## In English
-
-Commit messages, pull requests and the README are in English. Issues can be in Turkish or English.
-
-- Never push to `master`. Fork, branch off `master`, open a pull request.
-- PR titles follow Conventional Commits, plus a `data` type for data changes.
-- Every number needs a linked source. AFAD magnitudes take priority. If sources disagree, say so.
-- No earthquake prediction, and no claim that a building or district is safe.
-- Identifiers and comments in English, user interface text in Turkish.
-- Run `npm run check` before you open the pull request.
+Your code is published under the [MIT](LICENSE) licence. Do not add code, data, images or sound that you have no right to submit.

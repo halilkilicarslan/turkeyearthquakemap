@@ -1,20 +1,20 @@
-# Arazi verisi
+# Terrain data
 
-`public/data/base`, `public/data/tiles` ve `public/data/terrain` altındaki arazi dosyalarını üretir. Yalnız araziyi değiştirmek isteyen çalıştırır, siteyi geliştirmek için gerekmez.
+Builds the terrain files in `public/data/base`, `public/data/tiles` and `public/data/terrain`. You only need this if you want to change the terrain, not to work on the site.
 
 ```sh
 pip install -r scripts/data/terrain/requirements.txt
-python3 scripts/data/terrain/fetch.py          # 1,7 GB indirir, .cache/terrain içine
-python3 scripts/data/terrain/build.py preview  # üç bölgeyi .cache/terrain/preview içine çizer, yarım dakika
-python3 scripts/data/terrain/build.py          # hepsini üretir, iki çekirdekte yaklaşık 10 dakika, 6 GB bellek
+python3 scripts/data/terrain/fetch.py          # downloads 1.7 GB to .cache/terrain
+python3 scripts/data/terrain/build.py preview  # draws three regions to .cache/terrain/preview, half a minute
+python3 scripts/data/terrain/build.py          # builds everything, about 10 minutes on two cores, 6 GB of memory
 ```
 
-Bütün ülke tek yöntemle çizilir. Genel harita bu resmin küçültülmüşüdür, 30 metrelik yakın bölgelerin kenarı da ona karışır. Bu yüzden yaklaşırken renk değişmez.
+The whole country is drawn with one method. The general map is a smaller copy of the same picture, and the edges of the 30 m close-ups blend into it. That is why the colours stay the same while you zoom in.
 
-| Düzey                            | Renk          | Yükseklik    | Ne zaman görünür          |
-| -------------------------------- | ------------- | ------------ | ------------------------- |
-| Genel harita (`base`)            | derecede 180  | derecede 75  | her zaman, ilk açılışta   |
-| Ülke geneli (`tiles`, 58 kare)   | derecede 1200 | derecede 200 | yaklaşınca, bakılan yerde |
-| Yakın bölge (`terrain`, 9 parça) | derecede 2400 | derecede 400 | bölgeye girince           |
+| Level                             | Colour          | Height         | When it is visible              |
+| --------------------------------- | --------------- | -------------- | ------------------------------- |
+| General map (`base`)              | 180 per degree  | 75 per degree  | always, from the first moment   |
+| Whole country (`tiles`, 58 tiles) | 1200 per degree | 200 per degree | close to the ground, where seen |
+| Close-ups (`terrain`, 9 pieces)   | 2400 per degree | 400 per degree | inside the region               |
 
-Kare ızgarası `common.py` ve `src/scene/height.js` içinde aynı olmalıdır, `npm run test:data` bunu dosyalar üzerinden denetler. `mask.png` dosyasının kırmızı kanalı tehlikedir, onu `npm run data:hazard` yazar.
+The grid of the tiles must be the same in `common.py` and in `src/scene/height.js`, `npm run test:data` checks it on the files. The red channel of `mask.png` is the hazard, `npm run data:hazard` writes it.

@@ -1,31 +1,31 @@
-name: Veri düzeltme
-description: Bir sayı, tarih, yer adı ya da fay bilgisi yanlış
+name: Data correction
+description: A number, date, place name or fault is wrong (Türkçe yazabilirsin)
 title: 'data: '
 labels: [data]
 body:
   - type: input
     id: where
     attributes:
-      label: Hangi bilgi?
-      placeholder: 1999 İzmit depremi, yaralı sayısı
+      label: Which information?
+      placeholder: İzmit earthquake 1999, number of injured
     validations:
       required: true
   - type: input
     id: current
     attributes:
-      label: Haritada ne yazıyor?
+      label: What does the map say?
     validations:
       required: true
   - type: input
     id: correct
     attributes:
-      label: Doğrusu ne olmalı?
+      label: What should it say?
     validations:
       required: true
   - type: textarea
     id: source
     attributes:
-      label: Kaynak
-      description: Bağlantı ver. AFAD, Kandilli, TBMM raporları ve hakemli makaleler önceliklidir.
+      label: Source
+      description: Please add a link. AFAD, Kandilli, reports of the parliament and peer-reviewed papers are preferred.
     validations:
       required: true
