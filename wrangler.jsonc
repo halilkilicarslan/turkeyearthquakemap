@@ -4,7 +4,11 @@
   "name": "turkiye-earthquake-map",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./dist" },
-  "routes": [{ "pattern": "earthquake.halilkilicarslan.com", "custom_domain": true }],
+  // The second one is the first address of the site. It stays so that old links work, Cloudflare redirects it.
+  "routes": [
+    { "pattern": "turkeyearthquakemap.app", "custom_domain": true },
+    { "pattern": "earthquake.halilkilicarslan.com", "custom_domain": true },
+  ],
   "workers_dev": false,
   "preview_urls": true,
   // "wrangler preview" needs this block, also when it is empty. It gives every pull request its own address.
