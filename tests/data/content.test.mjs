@@ -14,6 +14,7 @@ import {
   FILM_MARKS,
   FILM_PROVINCES,
   FILM_QUAKES,
+  FILM_RECAP,
   NARRATION_CUES,
   OPENING_NAMES,
   OPENING_PLATES,
@@ -157,7 +158,8 @@ test('film: outlined provinces exist and match the losses', () => {
     assert.ok(start >= last && end > start);
     last = end;
   }
-  assert.equal(FILM_PROVINCES.at(-1)[0].length, 11);
+  assert.equal(FILM_PROVINCES.at(-2)[0].length, 11);
+  assert.equal(FILM_PROVINCES.at(-1)[0].length, 7);
 });
 
 test('the story and the counter name the same length', () => {
@@ -174,4 +176,14 @@ test('the story and the counter name the same length', () => {
     assert.equal(`${quake.ruptureKm} kilometre`, text);
     assert.ok(quake.story.join(' ').includes(text), id);
   }
+});
+
+test('film: the chain lights up in order of time', () => {
+  const indices = FILM_RECAP.quakes.map(([id]) => EARTHQUAKES.findIndex((quake) => quake.id === id));
+  assert.equal(indices.length, 8);
+  FILM_RECAP.quakes.forEach(([id, second], i) => {
+    assert.ok(indices[i] >= 0, id);
+    if (i) assert.ok(indices[i] > indices[i - 1] && second > FILM_RECAP.quakes[i - 1][1], id);
+    assert.ok(second > FILM_RECAP.start && second + FILM_RECAP.duration < FILM_RECAP.end, id);
+  });
 });

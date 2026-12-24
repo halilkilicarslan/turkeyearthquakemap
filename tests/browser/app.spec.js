@@ -366,6 +366,25 @@ test('the film counts the broken kilometres and outlines the provinces that were
   });
   expect((await at(116)).counter).toBe('Kırık yüzeye çıkmadı');
   expect((await at(240)).provinces).toHaveLength(11);
+  // Before the last chapter only the northern chain is lit.
+  const brightness = () =>
+    page.evaluate(() =>
+      Object.fromEntries(
+        ['1939', '1999a', '2023a'].map((id) => [
+          id,
+          __test.EARTHQUAKES.find((quake) => quake.id === id).ruptures[0].uniforms.uSelected.value,
+        ]),
+      ),
+    );
+  expect((await at(252)).counter).toMatch(/km.*yaklaşık$/);
+  expect(await brightness()).toEqual({ 1939: 1, '1999a': -1.5, '2023a': -1.5 });
+  expect((await at(259)).counter).toContain('1.000 km');
+  expect((await at(283)).provinces).toHaveLength(7);
+  await at(296);
+  await expect(page.locator('#jenerik')).toContainText('OpenStreetMap');
+  expect(await page.locator('#jenerik').evaluate((element) => element.style.opacity)).toBe('1');
+  await at(66);
+  expect(await brightness(), 'after going back').toEqual({ 1939: 1, '1999a': 0, '2023a': 0 });
   await page.evaluate(() => __test.showOverview(false));
   await steps(page, 1);
   expect(await page.evaluate(() => __test.affectedNow())).toEqual([]);

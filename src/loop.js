@@ -23,7 +23,7 @@ import { updateAddress } from './address.js';
 import { updateLabels } from './ui/labels.js';
 import { updateTimeline } from './ui/timeline.js';
 import { isStoryAboutToSpeak, isStorySpeaking, soundOn, updateSound } from './film/sound.js';
-import { filmEpicentres, filmFreeLook, filmTime, updateFilm } from './film/film.js';
+import { filmEpicentreOpacity, filmEpicentres, filmFreeLook, filmTime, updateFilm } from './film/film.js';
 
 let patchCooldown = 0;
 
@@ -122,7 +122,8 @@ export function step(delta) {
         : state.mode === 'film'
           ? filmEpicentres
           : EARTHQUAKES.length;
-  epicentreUniforms.uOpacity.value = (state.mode === 'place' ? 0.45 : 1) * uniforms.uFade.value;
+  epicentreUniforms.uOpacity.value =
+    (state.mode === 'place' ? 0.45 : state.mode === 'film' ? filmEpicentreOpacity : 1) * uniforms.uFade.value;
   if (state.flight) {
     state.flight.progress += delta / state.flight.duration;
     const progress = easeInOut(clamp(state.flight.progress));
