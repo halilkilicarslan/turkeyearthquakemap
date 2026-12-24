@@ -706,6 +706,16 @@ h1 {
 #kart p {
   margin: 6px 0 0;
 }
+.bas {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+}
+.bas .ik {
+  flex: none;
+  /* Centred on the first line of the name, without making the line taller. */
+  margin: -2px 0;
+}
 #anlat {
   max-width: 34ch;
 }
@@ -1301,6 +1311,9 @@ dialog button {
   #kart h2 {
     font-size: 30px;
   }
+  .bas .ik {
+    margin: -6px 0;
+  }
   .dev strong {
     font-size: 36px;
   }
@@ -1384,6 +1397,9 @@ dialog button {
   }
   #kart h2 {
     font-size: 26px;
+  }
+  .bas .ik {
+    margin: -8px 0;
   }
   .dev {
     margin-top: 8px;

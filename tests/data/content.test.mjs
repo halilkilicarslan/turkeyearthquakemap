@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { EARTHQUAKES } from '../../src/content/earthquakes.js';
+import { EARTHQUAKE_LINKS, findEarthquakeLink } from '../../src/content/links.js';
 import {
   CAMERA_KEYS,
   CAPTIONS,
@@ -24,6 +25,28 @@ test('earthquakes are in order of time and have unique ids', () => {
     if (i) assert.ok(quake.time >= EARTHQUAKES[i - 1].time, `${quake.id} follows ${EARTHQUAKES[i - 1].id}`);
     if (quake.pointOnly) assert.ok(quake.id.startsWith(`${quake.year}-`), quake.id);
   });
+});
+
+test('every earthquake has a link of its own', () => {
+  assert.equal(new Set(EARTHQUAKE_LINKS).size, EARTHQUAKES.length);
+  EARTHQUAKE_LINKS.forEach((link, i) => {
+    assert.match(link, /^\d{4}(-[a-z0-9]+)+$/);
+    assert.equal(findEarthquakeLink('#' + link), i);
+  });
+  assert.equal(findEarthquakeLink(''), -1);
+  assert.equal(findEarthquakeLink('#1999-nowhere'), -1);
+});
+
+test('links that people may have shared still work', () => {
+  for (const [link, id] of [
+    ['1939-erzincan', '1939'],
+    ['1999-izmit', '1999a'],
+    ['1976-caldiran', '1976-11-24'],
+    ['1966-varto-agustos', '1966-08-19'],
+    ['2011-van', '2011'],
+    ['2023-pazarcik', '2023a'],
+  ])
+    assert.equal(EARTHQUAKES[findEarthquakeLink('#' + link)]?.id, id, link);
 });
 
 for (const quake of EARTHQUAKES)

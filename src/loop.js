@@ -19,6 +19,7 @@ import { OVERVIEW_END, OVERVIEW_STEP, overviewStarts, showOverview } from './mod
 import { setPlayButton } from './ui/panel.js';
 import { FOLLOW_UP_DELAY, showEarthquake, updateLosses, updateStory } from './modes/earthquake.js';
 import { setCatalogYear } from './modes/depth.js';
+import { updateAddress } from './address.js';
 import { updateLabels } from './ui/labels.js';
 import { updateTimeline } from './ui/timeline.js';
 import { isStoryAboutToSpeak, isStorySpeaking, soundOn, updateSound } from './film/sound.js';
@@ -280,6 +281,7 @@ export function step(delta) {
     camera.position.z += amount * 0.6 * Math.sin(time * 37 + 4);
     camera.updateMatrixWorld();
   }
+  updateAddress();
   updateLabels();
   if (state.composer) state.composer.render();
   else renderer.render(scene, camera);
