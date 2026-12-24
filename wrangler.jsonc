@@ -1,0 +1,10 @@
+// Hosting on Cloudflare: the built site as static files, without server code. Cloudflare builds and deploys every
+// commit on master. The recordings of the narrator are not part of it, a second Worker serves /narration*.
+{
+  "name": "turkiye-earthquake-map",
+  "compatibility_date": "2026-12-01",
+  "assets": { "directory": "./dist" },
+  "routes": [{ "pattern": "deprem.halilkilicarslan.com", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": true,
+}
