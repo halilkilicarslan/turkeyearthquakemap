@@ -341,6 +341,37 @@ test('the film opens with the three plates, without cities and faults', async ({
   expectNoErrors(errors);
 });
 
+test('the film counts the broken kilometres and outlines the provinces that were hit', async ({ page }) => {
+  const errors = await openMap(page);
+  const started = page.evaluate(() => __test.startFilm());
+  await expect(page.locator('#acilis')).toBeVisible();
+  await expect(page.locator('#acilis')).not.toHaveClass('git');
+  await started;
+  await expect(page.locator('#acilis')).toHaveClass('git');
+  const at = async (second) => {
+    await page.evaluate((time) => __test.seekFilm(time), second);
+    await steps(page, 1, 0.01);
+    return page.evaluate(() => ({
+      counter: +document.getElementById('fkm').style.opacity ? document.getElementById('fkm').textContent : '',
+      provinces: __test.affectedNow(),
+    }));
+  };
+  const during = await at(60);
+  expect(parseInt(during.counter)).toBeGreaterThan(20);
+  expect(parseInt(during.counter)).toBeLessThan(360);
+  expect(during.provinces).toEqual([]);
+  expect(await at(66)).toEqual({
+    counter: '360 kmfay kırıldı',
+    provinces: ['Erzincan', 'Sivas', 'Tokat', 'Giresun', 'Amasya', 'Ordu', 'Gümüşhane'],
+  });
+  expect((await at(116)).counter).toBe('Kırık yüzeye çıkmadı');
+  expect((await at(240)).provinces).toHaveLength(11);
+  await page.evaluate(() => __test.showOverview(false));
+  await steps(page, 1);
+  expect(await page.evaluate(() => __test.affectedNow())).toEqual([]);
+  expectNoErrors(errors);
+});
+
 test('the film can be paused, skipped and left', async ({ page }) => {
   const errors = await openMap(page);
   await page.evaluate(() => __test.startFilm());

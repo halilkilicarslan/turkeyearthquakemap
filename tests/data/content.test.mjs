@@ -8,8 +8,12 @@ import {
   CAMERA_KEYS,
   CAPTIONS,
   CHAPTERS,
+  FILM_CHAIN,
+  FILM_DISTANCES,
   FILM_LENGTH,
   FILM_MARKS,
+  FILM_PROVINCES,
+  FILM_QUAKES,
   NARRATION_CUES,
   OPENING_NAMES,
   OPENING_PLATES,
@@ -126,5 +130,48 @@ test('film: numbers in the captions match the earthquake cards', () => {
     const quake = find(id);
     const line = `${quake.shortName ?? quake.name}, ${quake.magnitudeText}`;
     assert.ok(text.includes(line), `"${line}" is not in the film`);
+  }
+});
+
+test('film: every counter belongs to an earthquake of the film', () => {
+  for (const id of [...FILM_DISTANCES.map(([id]) => id), ...FILM_CHAIN.ids.map(([id]) => id)])
+    assert.ok(
+      FILM_QUAKES.some(([filmId]) => filmId === id),
+      id,
+    );
+  for (const [id, end, text] of FILM_DISTANCES) {
+    const [, start, duration] = FILM_QUAKES.find(([filmId]) => filmId === id);
+    assert.ok(end > start + duration, `${id} leaves before the rupture ends`);
+    // A number that is not known must not look like a measured one.
+    assert.equal(/^fay/.test(text), !!EARTHQUAKES.find((quake) => quake.id === id).ruptureKm, id);
+  }
+});
+
+test('film: outlined provinces exist and match the losses', () => {
+  const names = JSON.parse(readFileSync('public/data/provinces.json', 'utf8')).map((province) => province.name);
+  let last = 0;
+  for (const [list, starts, end] of FILM_PROVINCES) {
+    for (const name of list) assert.ok(names.includes(name), name);
+    if (Array.isArray(starts)) assert.equal(starts.length, list.length);
+    const start = [starts].flat()[0];
+    assert.ok(start >= last && end > start);
+    last = end;
+  }
+  assert.equal(FILM_PROVINCES.at(-1)[0].length, 11);
+});
+
+test('the story and the counter name the same length', () => {
+  for (const [id, text] of [
+    ['1939', '360 kilometre'],
+    ['1942', '50 kilometre'],
+    ['1943', '280 kilometre'],
+    ['1944', '180 kilometre'],
+    ['1999a', '145 kilometre'],
+    ['1999b', '40 kilometre'],
+    ['2020a', '40 kilometre'],
+  ]) {
+    const quake = EARTHQUAKES.find((entry) => entry.id === id);
+    assert.equal(`${quake.ruptureKm} kilometre`, text);
+    assert.ok(quake.story.join(' ').includes(text), id);
   }
 });
