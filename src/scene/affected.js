@@ -1,4 +1,4 @@
-// Film: outlines of the provinces an earthquake hit, drawn while the narrator names them.
+// Film: outlines of the provinces the narrator talks about, most of them hit by an earthquake.
 import * as THREE from 'three';
 import { clamp, smoothstep } from '../utils.js';
 import { densify } from '../geo.js';
@@ -13,9 +13,12 @@ const DRAWING_TIME = 1.6;
 
 const STAGGER = 0.22;
 
+/** hit: an earthquake struck here, home: people live here */
+const COLORS = { hit: new THREE.Color(1, 0.84, 0.62), home: new THREE.Color(0.62, 0.89, 0.96) };
+
 const VERTEX = `attribute vec2 aN;attribute float aY,aS;uniform float uW;varying float vY,vS;void main(){vY=aY;vS=aS;vec3 p=position;p.xz+=aN*aY*uW*.62;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`;
 
-const FRAGMENT = `uniform float uDrawn,uOpacity;varying float vY,vS;void main(){if(vS>uDrawn)discard;float y=abs(vY),tip=uDrawn<1.?exp(-(uDrawn-vS)*26.):0.;gl_FragColor=vec4(mix(vec3(1.,.84,.62),vec3(1.),tip),((1.-smoothstep(.13,.3,y))*.92+exp(-y*y*6.)*(.24+.5*tip))*uOpacity);}`;
+const FRAGMENT = `uniform float uDrawn,uOpacity;uniform vec3 uColor;varying float vY,vS;void main(){if(vS>uDrawn)discard;float y=abs(vY),tip=uDrawn<1.?exp(-(uDrawn-vS)*26.):0.;gl_FragColor=vec4(mix(uColor,vec3(1.),tip),((1.-smoothstep(.13,.3,y))*.92+exp(-y*y*6.)*(.24+.5*tip))*uOpacity);}`;
 
 const group = new THREE.Group();
 
@@ -56,10 +59,15 @@ function createOutlines() {
       );
     return shapes.get(name);
   };
-  outlines = FILM_PROVINCES.flatMap(([names, starts, end]) =>
+  outlines = FILM_PROVINCES.flatMap(([names, starts, end, style]) =>
     names.map((name, i) => {
       const material = new THREE.ShaderMaterial({
-          uniforms: { ...uniforms, uDrawn: { value: 0 }, uOpacity: { value: 0 } },
+          uniforms: {
+            ...uniforms,
+            uDrawn: { value: 0 },
+            uOpacity: { value: 0 },
+            uColor: { value: COLORS[style ?? 'hit'] },
+          },
           transparent: true,
           depthTest: false,
           depthWrite: false,

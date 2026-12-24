@@ -22,11 +22,11 @@ export const NARRATION_CUES = [
   [216.14, 90.24, 8.57],
   [225.5, 99.32, 5.18],
   [232.7, 105.35, 13.28],
-  [250.1, 118.92, 17.29],
-  [268.5, 137.11, 5.63],
+  [261.1, 118.92, 17.29],
+  [285.7, 137.11, 5.63],
 ];
 
-export const FILM_LENGTH = 275.1;
+export const FILM_LENGTH = 300;
 
 /* Seconds at which something other than a caption changes */
 export const FILM_MARKS = {
@@ -34,9 +34,10 @@ export const FILM_MARKS = {
   faultsRise: 18.9,
   platesMove: 31.2,
   faultNames: [37.5, 52.5],
-  dimmedFaults: [52.5, 252.1],
+  dimmedFaults: [52.5, 263.1],
   blackout: 209,
-  marmara: 254.1,
+  marmara: 265.1,
+  credits: 292.6,
 };
 
 /*
@@ -79,17 +80,18 @@ export const FILM_LOSSES = [
 ];
 
 /*
- * Counter next to the caption: [id, second it leaves, text]. It starts with the rupture and counts up to ruptureKm.
- * An earthquake without that number only shows the text.
+ * Counter next to the caption: [id, second it leaves, text, how long it really took]. It starts with the rupture and
+ * counts up to ruptureKm. An earthquake without that number only shows the text.
+ * 1999: 45 s (USGS, in Barka et al. 2002). Pazarcık: 89 s (USGS) to about 100 s (Nature Communications Earth, 2023).
  */
 export const FILM_DISTANCES = [
   ['1939', 69.2, 'fay kırıldı'],
   ['1992', 116.9, 'Kırık yüzeye çıkmadı'],
-  ['1999a', 149.5, 'fay kırıldı'],
+  ['1999a', 149.5, 'fay kırıldı', 'gerçekte yaklaşık 45 saniyede'],
   ['1999b', 166.2, 'fay kırıldı'],
   ['2011', 181, 'Kırık yüzeye çıkmadı'],
   ['2020a', 207.6, 'fay kırıldı, yüzeye çıkmadan'],
-  ['2023a', 225.1, 'fay kırıldı'],
+  ['2023a', 225.1, 'fay kırıldı', 'gerçekte yaklaşık bir buçuk dakikada'],
   ['2023b', 232.6, 'fay kırıldı'],
 ];
 
@@ -108,9 +110,33 @@ export const FILM_CHAIN = {
 };
 
 /*
+ * Before the last chapter the ruptures of the northern chain light up again, one after the other:
+ * [id, second, pixels above or below the fault, name instead of the year]. All other ruptures and the epicentres fade out before.
+ * 1,000 km: Zabcı et al. 2011, eight large earthquakes along about 1,000 km between 1939 and 1999.
+ */
+export const FILM_RECAP = {
+  start: 247.4,
+  end: 263,
+  duration: 1.1,
+  kilometres: 1000,
+  text: 'sekiz depremde, yaklaşık',
+  quakes: [
+    ['1939', 250.2, -24],
+    ['1942', 251.5, 24],
+    ['1943', 252.3, -24],
+    ['1944', 253.3, -24],
+    ['1957', 254.3, 22],
+    ['1967', 255, 42],
+    ['1999a', 256, 24, '1999 İzmit'],
+    ['1999b', 257, -24, '1999 Düzce'],
+  ],
+};
+
+/*
  * Outlines of the provinces an earthquake hit: [names, second at which the first one is drawn or one second for each,
  * second they leave]. They are the provinces with recorded deaths, in today's borders. In August 1999 Düzce still
  * belonged to Bolu. For 2023 they are the eleven provinces of the official disaster area.
+ * The last entry is not about an earthquake that happened: the seven provinces on the Sea of Marmara, in another colour.
  */
 export const FILM_PROVINCES = [
   [['Erzincan', 'Sivas', 'Tokat', 'Giresun', 'Amasya', 'Ordu', 'Gümüşhane'], 63.4, 76],
@@ -138,6 +164,7 @@ export const FILM_PROVINCES = [
     232.8,
     247.4,
   ],
+  [['Kocaeli', 'İstanbul', 'Tekirdağ', 'Çanakkale', 'Balıkesir', 'Bursa', 'Yalova'], 279, 285.6, 'home'],
 ];
 
 /* Epicentres without a rupture appear up to these earthquakes: [second, id] */
@@ -148,7 +175,7 @@ export const FILM_EPICENTRES = [
   [169.5, '2003-05-01'],
   [182.5, '2011-11-09'],
   [212.5, '2022-11-23'],
-  [248.5, '2025-08-10'],
+  [246, '2025-08-10'],
 ];
 
 /* Names of the opening: [text, longitude, latitude, second it appears, second it leaves, style] */
@@ -221,15 +248,24 @@ export const CAMERA_KEYS = [
   [227.6, 36.9, 37.6, 4.4, 0.82, 0.05],
   [233.1, 36.3, 37, 4.5, 0.86, 0.1],
   [247.1, 36.2, 37, 4.8, 0.84, 0.22],
-  [252.6, 31.6, 39.4, 6.4, 0.8, 0.05],
-  [257.1, 28.75, 40.78, 2.4, 1, 0],
-  [265.1, 28.65, 40.82, 1.8, 1.04, -0.07],
-  [275.1, 28.6, 40.82, 1.5, 1.07, -0.14],
+  [250.6, 36.6, 39.7, 6.8, 0.8, 0.06],
+  [254, 34.4, 39.9, 6.8, 0.8, 0],
+  [257.4, 31.6, 39.95, 6, 0.82, -0.02],
+  [261.2, 31, 40, 5.6, 0.84, 0],
+  [268.1, 28.75, 40.78, 2.4, 1, 0],
+  [276.1, 28.65, 40.82, 1.8, 1.04, -0.07],
+  [281.1, 28.5, 40.2, 5.2, 0.7, 0],
+  [285.1, 28.5, 40.2, 5.1, 0.7, 0],
+  [300, 28.6, 40.82, 1.5, 1.07, -0.14],
 ];
 
-export const CHAPTERS = [0, 33.5, 52.7, 76.4, 96.1, 111.5, 122.9, 157.3, 169.7, 181.9, 197.3, 211.7, 247.7];
+export const CHAPTERS = [
+  0, 33.5, 52.7, 76.4, 96.1, 111.5, 122.9, 157.3, 169.7, 181.9, 197.3, 211.7, 247.7, 260.8, 279, 292.5,
+];
 
-export const STILL_TIMES = [27.5, 49.5, 73.5, 93.5, 110, 121, 154.5, 167.5, 180.5, 195.5, 207.5, 245.1, 271.1];
+export const STILL_TIMES = [
+  27.5, 49.5, 73.5, 93.5, 110, 121, 154.5, 167.5, 180.5, 195.5, 207.5, 245.1, 259.5, 276.1, 283, 297,
+];
 
 export const CAPTIONS = [
   [1.2, 7.3, '', "Türkiye, Asya ile Avrupa'nın buluştuğu yerde, üç yanı denizlerle çevrili bir ülke."],
@@ -307,8 +343,31 @@ export const CAPTIONS = [
   [225.4, 232.5, '2023', 'Dokuz saat sonra Elbistan, 7,6 büyüklüğünde'],
   [232.7, 240, '2023', 'Kahramanmaraş, Hatay, Adıyaman, Gaziantep ve Malatya başta, 11 il ağır yıkım yaşadı.'],
   [240, 247.5, '*', 'can kaybı, 2023. 107.213 yaralı.', 'AFAD, Şubat 2024. Yalnız Türkiye.'],
-  [250.1, 254.5, '', 'Kuzeydeki zincirde ise hâlâ kırılmayı bekleyen bir halka var:'],
-  [254.5, 259.5, '', "İstanbul'un güneyinde, Marmara Denizi'nin altından geçen fay."],
-  [259.8, 267.9, '', "Burada son büyük deprem 1766'da oldu. 260 yıldır gerilim birikiyor."],
-  [268.4, 275.1, '', 'Ne zaman kırılacağını kimse bilmiyor. Ama o güne hazırlanmak bizim elimizde.'],
+  [
+    249,
+    260.4,
+    '1939–1999',
+    "Sekiz büyük deprem, kuzeydeki fayı Erzincan'dan İzmit Körfezi'ne kadar yaklaşık bin kilometre boyunca kırdı.",
+  ],
+  [261.1, 265.5, '', 'Kuzeydeki zincirde ise hâlâ kırılmayı bekleyen bir halka var:'],
+  [265.5, 270.5, '', "İstanbul'un güneyinde, Marmara Denizi'nin altından geçen fay."],
+  [270.8, 278.9, '', "Burada son büyük deprem 1766'da oldu. 260 yıldır gerilim birikiyor."],
+  [
+    279.2,
+    285.4,
+    '24,5 milyon',
+    "kişi, Marmara Denizi'ne kıyısı olan yedi ilde yaşıyor.",
+    'TÜİK, 2025 sonu. İllerin bütün nüfusu.',
+  ],
+  [285.6, 292.4, '', 'Ne zaman kırılacağını kimse bilmiyor. Ama o güne hazırlanmak bizim elimizde.'],
+];
+
+/* Credits: [what, who] */
+export const CREDITS = [
+  ['Faylar', 'GEM, ESHM20'],
+  ['Depremler', 'AFAD, Kandilli Rasathanesi, USGS, NOAA'],
+  ['Arazi', 'Copernicus DEM, NOAA ETOPO, Natural Earth'],
+  ['Sınırlar ve göller', '© OpenStreetMap katkıcıları, Overture Maps'],
+  ['Nüfus', 'TÜİK'],
+  ['Anlatıcı', 'Yapay zekâ sesi, Google Gemini'],
 ];

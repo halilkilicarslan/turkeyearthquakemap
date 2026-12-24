@@ -1,6 +1,6 @@
-// The film: one camera, four and a half minutes, cut to the narration. Everything depends on filmTime only, so it can be scrubbed.
+// The film: one camera, five minutes, cut to the narration. Everything depends on filmTime only, so it can be scrubbed.
 import * as THREE from 'three';
-import { $, clamp, easeInOut, formatNumber, isPhone, reducedMotion, smoothstep } from '../utils.js';
+import { $, clamp, easeInOut, escapeHtml, formatNumber, isPhone, reducedMotion, smoothstep } from '../utils.js';
 import { latToZ, lonToX } from '../geo.js';
 import { state } from '../state.js';
 import { EARTHQUAKES } from '../content/earthquakes.js';
@@ -18,11 +18,13 @@ import {
   CAMERA_KEYS,
   CAPTIONS,
   CHAPTERS,
+  CREDITS,
   FILM_EPICENTRES,
   FILM_LENGTH,
   FILM_LOSSES,
   FILM_MARKS,
   FILM_QUAKES,
+  FILM_RECAP,
   STILL_TIMES,
 } from '../content/film.js';
 import { loadNarration, setSound, soundOn } from './sound.js';
@@ -55,6 +57,11 @@ export let filmTime = 0;
 
 /** Epicentres without a rupture show up to this earthquake. */
 export let filmEpicentres = -1;
+
+/** Fades out before the last chapters. */
+export let filmEpicentreOpacity = 1;
+
+const recapStarts = new Map(FILM_RECAP.quakes.map(([id, second]) => [indexOf(id), second]));
 
 let filmQuake = -1;
 
@@ -154,17 +161,20 @@ export function updateFilm(delta) {
     }
     state.paused = wasPaused;
   }
-  for (const quake of EARTHQUAKES) {
-    const entry = filmQuakes.find((candidate) => candidate.quake === quake);
-    for (const rupture of quake.ruptures)
-      rupture.uniforms.uE.value = entry
-        ? time < entry.time
-          ? -1
-          : (time - entry.time) * entry.speed > rupture.end + 60
-            ? 1e6
-            : (time - entry.time) * entry.speed
-        : -1;
-  }
+  // uSelected 1 is bright, 0 normal, -1.5 invisible.
+  const faded = -1.5 * clamp((time - FILM_RECAP.start) / 1.2);
+  filmEpicentreOpacity = 1 + faded / 1.5;
+  EARTHQUAKES.forEach((quake, i) => {
+    const entry = filmQuakes.find((candidate) => candidate.quake === quake),
+      relit = time >= recapStarts.get(i);
+    for (const rupture of quake.ruptures) {
+      const start = relit ? recapStarts.get(i) : entry?.time,
+        speed = relit ? Math.max(...quake.ruptures.map(({ end }) => end)) / FILM_RECAP.duration : entry?.speed,
+        elapsed = (time - start) * speed;
+      rupture.uniforms.uE.value = !entry || time < start ? -1 : elapsed > rupture.end + 60 ? 1e6 : elapsed;
+      rupture.uniforms.uSelected.value = relit ? 1 : faded || (quake === filmQuakes[current]?.quake ? 1 : 0);
+    }
+  });
   if (state.quake) {
     const entry = filmQuakes[current],
       nextStart = current < filmQuakes.length - 1 ? filmQuakes[current + 1].time : 1e9;
@@ -204,7 +214,6 @@ export function updateFilm(delta) {
   updateDistances(time);
   /* captions */
   let index = CAPTIONS.findIndex((caption) => filmTime >= caption[0] && filmTime < caption[1]);
-  if (filmTime >= FILM_LENGTH) index = CAPTIONS.length - 1;
   const captionBox = $('fyaz');
   if (index !== captionIndex) {
     captionIndex = index;
@@ -221,17 +230,14 @@ export function updateFilm(delta) {
       ? 1
       : Math.min(
           caption[2] && CAPTIONS[index - 1]?.[1] === caption[0] ? 1 : clamp((filmTime - caption[0]) / 0.5),
-          filmTime >= FILM_LENGTH
-            ? 1
-            : caption[2] && CAPTIONS[index + 1]?.[0] === caption[1]
-              ? 1
-              : clamp((caption[1] - filmTime) / 0.4),
+          caption[2] && CAPTIONS[index + 1]?.[0] === caption[1] ? 1 : clamp((caption[1] - filmTime) / 0.4),
         );
     if (caption[2] === '*')
       $('fh').textContent = formatNumber(
         Math.round(EARTHQUAKES[state.selected].losses.deaths * smoothstep(clamp(state.lossProgress))),
       );
   } else captionBox.style.opacity = 0;
+  $('jenerik').style.opacity = clamp((filmTime - FILM_MARKS.credits) / 0.9);
   const blackout = $('fkara'),
     sinceCut = filmTime - FILM_MARKS.blackout,
     blackoutOpacity =
@@ -384,6 +390,9 @@ function showEndCard() {
 }
 
 export function bindFilmControls() {
+  $('jenerik').lastElementChild.innerHTML = CREDITS.map(
+    ([what, who]) => `<dt>${escapeHtml(what)}</dt><dd>${escapeHtml(who)}</dd>`,
+  ).join('');
   $('f-sur').max = FILM_LENGTH;
   $('izle').onclick =
     $('b-film').onclick =

@@ -17,7 +17,7 @@ import { OVERVIEW_END } from '../modes/overview.js';
 import { FILM_MARKS, OPENING_NAMES } from '../content/film.js';
 import { plates } from '../scene/plates.js';
 import { filmLosses, filmTime } from '../film/film.js';
-import { chainLabels } from '../film/distance.js';
+import { mapLabels } from '../film/distance.js';
 
 const labelLayer = $('etiket');
 
@@ -79,8 +79,8 @@ const openingLabels = [
   })),
 ];
 
-/* Length of each rupture in the chain from 1939 to 1967 */
-const lengthLabels = chainLabels.map((entry) => ({ ...createLabel('', 'km', entry.position), entry }));
+/* Year and length of the ruptures in the film */
+const lengthLabels = mapLabels.map((entry) => ({ ...createLabel('', 'km', entry.position), entry }));
 
 export const stationLabel = createLabel('', 'f', stationMarker.position);
 
