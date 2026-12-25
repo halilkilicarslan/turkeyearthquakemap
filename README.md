@@ -102,11 +102,12 @@ To use another voice, record the same text, put your files there and adjust thes
 **All other sounds are synthesised in the browser** with the Web Audio API, in [`src/audio.js`](src/audio.js). No recording or sample is used:
 
 - a constant low hum
-- a rumble and a rattle that follow the wave on the screen: filtered noise, stronger when the S wave reaches the point in view
+- a light, quick tremor when the P wave reaches the point in view, before the strong wave
+- a rumble, a rattle and middle tones that follow the wave on the screen: filtered noise, stronger when the S wave arrives. The middle tones are there for the loudspeakers of phones, which play little of the rumble
 - a low thud when the first strong wave arrives
 - a crackle while the fault ruptures
 
-They are not recordings of an earthquake. They fade down while the narrator speaks, and sound starts only when the visitor chooses an earthquake or the film. Once turned off, it stays off. An iPhone on silent plays it too (iOS 17 or newer), because the visitor started it.
+A larger earthquake sounds deeper and longer. The camera moves with the same two waves, see [`src/shaking.js`](src/shaking.js). The sounds are not recordings of an earthquake. They fade down while the narrator speaks, and sound starts only when the visitor chooses an earthquake or the film. Once turned off, it stays off. An iPhone on silent plays it too (iOS 17 or newer), because the visitor started it.
 
 ## How it works
 

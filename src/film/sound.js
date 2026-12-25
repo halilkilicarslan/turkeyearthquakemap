@@ -26,11 +26,14 @@ export const isStoryAboutToSpeak = () => soundOn && isStoryVoiceLoading();
 
 export const isStorySpeaking = () => soundOn && isStoryVoiceBusy();
 
+const FULL_SHAKING = 1.5; // the shaking at which the sound is at its loudest
+
 let sound = null;
 
 let lastSoundUpdate = 0;
 
-let lastShaking = 0;
+/** The thud belongs to the first strong wave, once for each shaking. */
+let thudReady = true;
 
 export function setSound(on) {
   soundOn = on;
@@ -153,24 +156,29 @@ document.addEventListener('visibilitychange', () => {
   if (sound && soundOn) document.hidden ? sound.context.suspend() : sound.context.resume();
 });
 
-export function updateSound(shaking, rupturing, quiet) {
-  if (!sound || !soundOn) {
-    lastShaking = shaking;
-    return;
+/** Called for every frame: the ground motion at the point in view, see shaking.js, and what else is going on. */
+export function updateSound({ tremor, shaking, peak, size, rupturing, quiet }) {
+  const running = !state.paused && !state.scrubbing;
+  if (running) {
+    if (shaking / FULL_SHAKING > 0.04) {
+      if (thudReady && !quiet && sound && soundOn) sound.mixer.hit(clamp(peak / FULL_SHAKING), size);
+      thudReady = false;
+    } else if (shaking / FULL_SHAKING <= 0.012) thudReady = true;
   }
-  shaking = state.paused || state.scrubbing ? 0 : clamp(shaking);
-  if (shaking > 0.04 && lastShaking <= 0.012 && !quiet) sound.mixer.hit(clamp(0.45 + shaking));
-  lastShaking = shaking;
+  if (!sound || !soundOn) return;
   const now = performance.now();
   if (now - lastSoundUpdate < 45) return;
   lastSoundUpdate = now;
   updateSoundLabels();
   const narrating = updateNarration() || updateStoryVoice(state.mode === 'earthquake', state.storyStep);
   sound.mixer.update({
-    shaking: shaking * (1 - 0.45 * narrating),
-    rupturing: rupturing && !state.paused ? 1 - 0.6 * narrating : 0,
+    tremor: running ? clamp(tremor / FULL_SHAKING) : 0,
+    shaking: running ? clamp(shaking / FULL_SHAKING) : 0,
+    size,
+    rupturing: rupturing && !state.paused ? 1 : 0,
     quiet: quiet && !state.paused ? 1 : 0,
-    volume: (state.mode === 'film' && filmTime >= FILM_LENGTH ? 0.5 : 1) * (1 - 0.55 * narrating),
+    speaking: narrating,
+    volume: state.mode === 'film' && filmTime >= FILM_LENGTH ? 0.5 : 1,
   });
 }
 

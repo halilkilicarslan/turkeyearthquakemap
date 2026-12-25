@@ -317,6 +317,38 @@ test('the narrator plays on a silent iPhone only while the sound is on', async (
   expectNoErrors(errors);
 });
 
+test('the first strong wave sounds once, also when the animation runs slowly', async ({ page }) => {
+  await page.route('**/narration/*.mp3', (route) => route.fulfill({ status: 404 }));
+  const errors = await openMap(page);
+  const thuds = await page.evaluate(() => {
+    // 1992 shakes slowly on the screen, its shaking grows over many frames.
+    __test.showEarthquake('1992');
+    __test.finishTransitions();
+    __test.setSound(true);
+    const { createOscillator } = AudioContext.prototype;
+    let count = 0;
+    AudioContext.prototype.createOscillator = function () {
+      count++;
+      return createOscillator.call(this);
+    };
+    const { quake } = __test.state;
+    quake.time = 0.1;
+    const run = (seconds) => {
+      for (let i = 0; i < seconds * 60; i++) __test.step(1 / 60);
+      return count;
+    };
+    const before = run(1);
+    while (quake.time < 25) run(0.1);
+    const during = count;
+    __test.state.paused = true;
+    run(0.1);
+    __test.state.paused = false;
+    return [before, during, run(0.1)];
+  });
+  expect(thuds, 'before, during and after a pause').toEqual([0, 1, 1]);
+  expectNoErrors(errors);
+});
+
 test('the terrain tour has one list of places and leaves the hazard colours as they were', async ({ page }) => {
   const errors = await openMap(page);
   const heading = page.locator('#card h2');
