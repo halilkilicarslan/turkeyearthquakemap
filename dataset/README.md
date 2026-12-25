@@ -53,7 +53,7 @@ Images, waveforms and the hazard grid are not copied here. They are in `public/d
 
 ## Known limits
 
-- The site shows a different magnitude than AFAD for eight earthquakes: 1935 Digor, 1941 Erciş, 1976 Çaldıran, 1983 Horasan, 1995 Dinar, 2003 Bingöl, 2022 Gölyaka and 2023 Hatay. Both values are in `event_values.csv`.
+- The site shows a different magnitude than AFAD for eight earthquakes: 1935 Digor, 1941 Erciş, 1976 Çaldıran, 1983 Horasan, 1995 Dinar, 2003 Bingöl, 2022 Gölyaka and 2023 Hatay. Both values are in `event_values.csv` and on the card.
 - The number of deaths differs from the table of AFAD for eleven, most of all for 1924 Horasan (60, AFAD 161), 1935 Digor (540, AFAD 200) and 1943 Ladik (4,016, AFAD 2,824).
 - The source of the epicentre is not recorded for 15 earthquakes.
 - NOAA gives 9,111 injured for Bingöl 1971. That is doubtful, it is the number of damaged buildings in the table of Kandilli.

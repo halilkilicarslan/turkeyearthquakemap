@@ -160,7 +160,7 @@ speed: 9×
 
 ## 1976-11-24, before the waves
 path: Türkiye | / | 1976 Çaldıran
-card: Çaldıran and Muradiye | 24 November 1976, magnitude 7.5 | On 24 November 1976, at 2:22 p.m., a magnitude 7.5 earthquake struck Çaldıran and Muradiye, in Van. | It killed 3,840 people and damaged 9,232 buildings. In Çaldıran, 95 percent of the houses were destroyed. | Listen | Less | 0 | deaths | Damaged buildings | 0 | Deaths and damage from the table of Kandilli Observatory. NOAA gives 5,000 deaths. The share of destroyed houses in Çaldıran is from press reports. The position of the rupture is not known, only the epicentre is shown. Each light is ten lives. | Shaking colours: USGS ShakeMap. A model, corrected with 1 station and 68 reports of the intensity on site. | Choose a point on the map to see how it was shaken.
+card: Çaldıran and Muradiye | 24 November 1976, magnitude 7.5 | AFAD: 7.0 Mw, here 7.5 Ms | On 24 November 1976, at 2:22 p.m., a magnitude 7.5 earthquake struck Çaldıran and Muradiye, in Van. | It killed 3,840 people and damaged 9,232 buildings. In Çaldıran, 95 percent of the houses were destroyed. | Listen | Less | 0 | deaths | Damaged buildings | 0 | Deaths and damage from the table of Kandilli Observatory. NOAA gives 5,000 deaths. The share of destroyed houses in Çaldıran is from press reports. The position of the rupture is not known, only the epicentre is shown. Ms and Mw are two magnitude scales, they can give different numbers for the same earthquake. Each light is ten lives. | Shaking colours: USGS ShakeMap. A model, corrected with 1 station and 68 reports of the intensity on site. | Choose a point on the map to see how it was shaken.
 counter: 0 seconds
 detail: Destructive wave at 0 km
 station: Van, wave 85 km away
@@ -170,7 +170,7 @@ speed: 4×
 
 ## 1976-11-24, losses
 path: Türkiye | / | 1976 Çaldıran
-card: Çaldıran and Muradiye | 24 November 1976, magnitude 7.5 | On 24 November 1976, at 2:22 p.m., a magnitude 7.5 earthquake struck Çaldıran and Muradiye, in Van. | It killed 3,840 people and damaged 9,232 buildings. In Çaldıran, 95 percent of the houses were destroyed. | Listen | Less | 3,840 | deaths | Damaged buildings | 9,232 | Deaths and damage from the table of Kandilli Observatory. NOAA gives 5,000 deaths. The share of destroyed houses in Çaldıran is from press reports. The position of the rupture is not known, only the epicentre is shown. Each light is ten lives. | Shaking colours: USGS ShakeMap. A model, corrected with 1 station and 68 reports of the intensity on site. | Choose a point on the map to see how it was shaken.
+card: Çaldıran and Muradiye | 24 November 1976, magnitude 7.5 | AFAD: 7.0 Mw, here 7.5 Ms | On 24 November 1976, at 2:22 p.m., a magnitude 7.5 earthquake struck Çaldıran and Muradiye, in Van. | It killed 3,840 people and damaged 9,232 buildings. In Çaldıran, 95 percent of the houses were destroyed. | Listen | Less | 3,840 | deaths | Damaged buildings | 9,232 | Deaths and damage from the table of Kandilli Observatory. NOAA gives 5,000 deaths. The share of destroyed houses in Çaldıran is from press reports. The position of the rupture is not known, only the epicentre is shown. Ms and Mw are two magnitude scales, they can give different numbers for the same earthquake. Each light is ten lives. | Shaking colours: USGS ShakeMap. A model, corrected with 1 station and 68 reports of the intensity on site. | Choose a point on the map to see how it was shaken.
 counter: 82 seconds
 detail: Destructive wave at 287 km
 station: Van, shaken after 24 s
@@ -280,7 +280,7 @@ speed: 21×
 
 ## 2003-05-01, before the waves
 path: Türkiye | / | 2003 Bingöl
-card: Bingöl | 1 May 2003, magnitude 6.4 | On 1 May 2003, at 3:27 a.m., a magnitude 6.4 earthquake struck Bingöl. | It killed 176 people, injured 521 and damaged 6,000 buildings. Of those who died, 84 were in the dormitory of a boarding school that collapsed in Çeltiksuyu. | Listen | Less | 0 | deaths | 0 | injured | Damaged buildings | 0 | Deaths and damage from the table of Kandilli Observatory. The deaths at the school are from press reports. The position of the rupture is not known, only the epicentre is shown. Each light is ten lives. | Shaking colours: USGS ShakeMap. A model, corrected with 5 stations and 35 reports of the intensity on site. | Choose a point on the map to see how it was shaken.
+card: Bingöl | 1 May 2003, magnitude 6.4 | AFAD: 6.3 Mw, here 6.4 Ms | On 1 May 2003, at 3:27 a.m., a magnitude 6.4 earthquake struck Bingöl. | It killed 176 people, injured 521 and damaged 6,000 buildings. Of those who died, 84 were in the dormitory of a boarding school that collapsed in Çeltiksuyu. | Listen | Less | 0 | deaths | AFAD: 184 | 0 | injured | Damaged buildings | 0 | Deaths and damage from the table of Kandilli Observatory. The deaths at the school are from press reports. The position of the rupture is not known, only the epicentre is shown. Ms and Mw are two magnitude scales, they can give different numbers for the same earthquake. Each light is ten lives. | Shaking colours: USGS ShakeMap. A model, corrected with 5 stations and 35 reports of the intensity on site. | Choose a point on the map to see how it was shaken.
 counter: 0 seconds
 detail: Destructive wave at 0 km
 station: Elazığ, wave 114 km away
@@ -290,7 +290,7 @@ speed: 5×
 
 ## 2003-05-01, losses
 path: Türkiye | / | 2003 Bingöl
-card: Bingöl | 1 May 2003, magnitude 6.4 | On 1 May 2003, at 3:27 a.m., a magnitude 6.4 earthquake struck Bingöl. | It killed 176 people, injured 521 and damaged 6,000 buildings. Of those who died, 84 were in the dormitory of a boarding school that collapsed in Çeltiksuyu. | Listen | Less | 176 | deaths | 521 | injured | Damaged buildings | 6,000 | Deaths and damage from the table of Kandilli Observatory. The deaths at the school are from press reports. The position of the rupture is not known, only the epicentre is shown. Each light is ten lives. | Shaking colours: USGS ShakeMap. A model, corrected with 5 stations and 35 reports of the intensity on site. | Choose a point on the map to see how it was shaken.
+card: Bingöl | 1 May 2003, magnitude 6.4 | AFAD: 6.3 Mw, here 6.4 Ms | On 1 May 2003, at 3:27 a.m., a magnitude 6.4 earthquake struck Bingöl. | It killed 176 people, injured 521 and damaged 6,000 buildings. Of those who died, 84 were in the dormitory of a boarding school that collapsed in Çeltiksuyu. | Listen | Less | 176 | deaths | AFAD: 184 | 521 | injured | Damaged buildings | 6,000 | Deaths and damage from the table of Kandilli Observatory. The deaths at the school are from press reports. The position of the rupture is not known, only the epicentre is shown. Ms and Mw are two magnitude scales, they can give different numbers for the same earthquake. Each light is ten lives. | Shaking colours: USGS ShakeMap. A model, corrected with 5 stations and 35 reports of the intensity on site. | Choose a point on the map to see how it was shaken.
 counter: Day 30
 detail: 12 aftershocks
 station: Elazığ, shaken after 33 s

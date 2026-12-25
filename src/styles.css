@@ -905,8 +905,13 @@ h1 {
     transition: none;
   }
 }
-#card .note {
+#card .note,
+#card .afad {
   color: var(--soft);
+}
+#card .afad {
+  margin-top: 2px;
+  font-size: 14px;
 }
 .deaths {
   display: flex;

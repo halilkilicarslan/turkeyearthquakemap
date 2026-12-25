@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { buildDataset } from '../../scripts/data/dataset/build.mjs';
+import { AFAD_VALUES } from '../../src/content/afad.js';
 import { TOTAL_DEATHS, TURKISH_EARTHQUAKES } from '../../src/content/earthquakes.js';
 
 const files = buildDataset();
@@ -93,4 +94,19 @@ test('dataset: values of Kandilli carry their terms', () => {
         event[`${field}_source`].startsWith('kandilli'),
         `${event_id}: ${field}`,
       );
+});
+
+test('cards: AFAD is named wherever it has another number', () => {
+  const sourceValues = JSON.parse(readFileSync('scripts/data/dataset/source-values.json', 'utf8')),
+    expected = {};
+  for (const quake of TURKISH_EARTHQUAKES.filter(({ pointOnly }) => pointOnly)) {
+    const afad = sourceValues[quake.id]['afad-tbmm-table'] ?? sourceValues[quake.id]['afad-golyaka-2022'];
+    if (!afad) continue;
+    const event = events.find((row) => row.site_id === quake.id),
+      line = {};
+    if (afad.magnitude !== +event.magnitude) line.magnitude = [afad.magnitude, afad.type, event.magnitude_type];
+    if (afad.deaths && afad.deaths !== quake.losses.deaths) line.deaths = afad.deaths;
+    if (Object.keys(line).length) expected[quake.id] = line;
+  }
+  assert.deepEqual(AFAD_VALUES, expected);
 });
