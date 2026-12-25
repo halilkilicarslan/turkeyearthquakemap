@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- An epicentre and its wave, cut by a fault. The far side has moved to the right, as on the North Anatolian Fault. -->
+  <!-- Waves leaving an epicentre, above ground that has cracked open. Original artwork made for this project. -->
   <rect width="64" height="64" rx="14" fill="#0b0a0a" />
-  <g transform="rotate(18 32 32)" fill="#ff8a45">
-    <path d="M14.5 30.2a21 21 0 0 1 42 0" fill="none" stroke="#ff8a45" stroke-width="6" />
-    <path d="M7.5 33.8a21 21 0 0 0 42 0" fill="none" stroke="#ff8a45" stroke-width="6" />
-    <path d="M26.5 30.2a9 9 0 0 1 18 0z" />
-    <path d="M19.5 33.8a9 9 0 0 0 18 0z" />
+  <g transform="translate(5.05 5.05) scale(.055)" fill="none" stroke="#ff8a45" stroke-width="68" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M81.65 432.85A408.35 408.35 0 0 1 898.35 432.85" />
+    <path d="M224.8 432.85A265.2 265.4 0 0 1 755.2 432.85" />
+    <path d="M382.6 432.85A107.4 107.6 0 0 1 597.4 432.85" />
+    <path d="M24.7 518.5H383.55L468.15 678.45 425.55 767 490 955.3 497.7 788.2 563.2 711.2 517.3 614.55 596.55 518.5H955.3" />
   </g>
 </svg>
