@@ -14,6 +14,7 @@ import { OVERVIEW_END, overviewTimeAt, overviewYear } from '../modes/overview.js
 import { setPlayButton } from './panel.js';
 import { stationMotion } from '../station.js';
 import { updateLosses } from '../modes/earthquake.js';
+import { updateIntensityScale } from './intensity-scale.js';
 
 const quarterCounts = new Array(Math.ceil((CATALOG_END - CATALOG_START) * 4)).fill(0);
 
@@ -200,6 +201,7 @@ export function updateTimeline() {
           ? waveComingText(formatNumber(Math.ceil(state.station.sArrival - time)))
           : shakenText(formatNumber(Math.max(1, Math.round(state.station.sArrival)))));
     if ($('station-text').textContent !== text) $('station-text').textContent = text;
+    updateIntensityScale();
   }
 }
 
