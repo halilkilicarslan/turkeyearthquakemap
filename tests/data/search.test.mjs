@@ -4,6 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
 const PAGES = ['index.html', 'en/index.html'];
+const SITEMAPS = ['sitemap-tr.xml', 'sitemap-en.xml'];
 const read = (file) => readFileSync(file, 'utf8');
 const canonical = (file) => read(file).match(/<link rel="canonical" href="([^"]+)"/)[1];
 const addresses = PAGES.map(canonical);
@@ -11,13 +12,15 @@ const graph = (file) =>
   JSON.parse(read(file).match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1])['@graph'];
 const find = (file, type) => graph(file).find((item) => item['@type'] === type);
 
-test('the sitemap lists the canonical address of each page with the links of the page', () => {
-  const entries = [...read('public/sitemap.xml').matchAll(/<url>([\s\S]+?)<\/url>/g)].map((match) => match[1]);
+test('each domain has a sitemap with its own pages and their language links', () => {
   const links = (text) =>
     [...text.matchAll(/rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map((match) => match.slice(1));
   for (const [index, file] of PAGES.entries()) {
-    const entry = entries.find((text) => text.includes(`<loc>${addresses[index]}</loc>`));
-    assert.ok(entry, `${addresses[index]} is missing`);
+    const sitemap = read(`public/${SITEMAPS[index]}`);
+    const listed = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+    assert.ok(listed.includes(addresses[index]), `${addresses[index]} is missing`);
+    for (const address of listed) assert.equal(new URL(address).host, new URL(addresses[index]).host);
+    const entry = sitemap.split('<url>').find((text) => text.includes(`<loc>${addresses[index]}</loc>`));
     assert.deepEqual(links(entry), links(read(file)));
   }
 });
@@ -27,7 +30,7 @@ test('robots.txt blocks nothing and names the sitemap of each domain', () => {
   assert.ok(!lines.some((line) => /^disallow:\s*\S/i.test(line)));
   assert.deepEqual(
     lines.filter((line) => line.startsWith('Sitemap: ')),
-    addresses.map((address) => `Sitemap: ${address}sitemap.xml`),
+    addresses.map((address, index) => `Sitemap: ${address}${SITEMAPS[index]}`),
   );
 });
 

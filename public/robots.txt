@@ -1,7 +1,7 @@
 # Both domains serve this file. Everything is open to search engines and assistants.
-# The sitemap lists the pages of both domains, that is allowed because each of them names it here.
+# Each domain has its own sitemap, because a sitemap may only list pages of its own domain.
 User-agent: *
 Allow: /
 
-Sitemap: https://turkiyedepremharitasi.com/sitemap.xml
-Sitemap: https://turkeyearthquakemap.app/sitemap.xml
+Sitemap: https://turkiyedepremharitasi.com/sitemap-tr.xml
+Sitemap: https://turkeyearthquakemap.app/sitemap-en.xml
