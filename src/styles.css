@@ -1122,6 +1122,7 @@ input[type='range']::-moz-range-thumb {
 /* Under the zoom buttons, in one column with the depth slider. */
 #settings {
   position: absolute;
+  z-index: 1; /* its message lies over the play button */
   right: 16px;
   top: calc(174px + var(--depth-height));
   display: grid;
