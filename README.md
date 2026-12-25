@@ -1,8 +1,8 @@
 # Türkiye Deprem Haritası
 
-[![3D map of Türkiye, the North and East Anatolian faults glow orange](public/cover.jpg)](https://turkeyearthquakemap.app/en/)
+[![3D map of Türkiye, the North and East Anatolian faults glow orange](public/cover.jpg)](https://turkeyearthquakemap.app/)
 
-**Live: [turkeyearthquakemap.app/en](https://turkeyearthquakemap.app/en/)** · Türkçe: [turkiyedepremharitasi.com](https://turkiyedepremharitasi.com/)
+**Live: [turkeyearthquakemap.app](https://turkeyearthquakemap.app/)** · Türkçe: [turkiyedepremharitasi.com](https://turkiyedepremharitasi.com/)
 
 An open source, interactive 3D map of earthquakes in Türkiye: the active faults, 103 deadly earthquakes since 1900, the seismic hazard of each province and district, and a five minute documentary with a narrator. Built with [three.js](https://threejs.org), runs in the browser. In Turkish and English.
 
@@ -17,16 +17,16 @@ An open source, interactive 3D map of earthquakes in Türkiye: the active faults
 ## What you can do
 
 - **Overview.** Watch 103 deadly earthquakes appear in order of time on a map coloured by seismic hazard.
-- **Anniversaries.** On the day of the year an earthquake happened, a small card on the opening view remembers the people who died and leads to that earthquake. [`?day=2026-12-27`](https://turkeyearthquakemap.app/en/?day=2026-12-27) shows the card of another day.
+- **Anniversaries.** On the day of the year an earthquake happened, a small card on the opening view remembers the people who died and leads to that earthquake. [`?day=2026-12-27`](https://turkeyearthquakemap.app/?day=2026-12-27) shows the card of another day.
 - **One earthquake.** Each has a card with a short story, casualties and damage. For 14 of them the rupture runs along the fault while the waves spread and reach the cities. The other 89 show the epicentre.
 - **Shaking map.** For 60 earthquakes the estimated intensity of USGS ShakeMap spreads over the terrain with the wave. Choose a point to read it.
-- **Links.** Every earthquake has its own address: [`#1999-izmit`](https://turkeyearthquakemap.app/en/#1999-izmit) or [`#2023-pazarcik`](https://turkeyearthquakemap.app/en/#2023-pazarcik) opens the map there. So does every province, [`#izmir`](https://turkeyearthquakemap.app/en/#izmir), and every district, together with its province: [`#ankara-golbasi`](https://turkeyearthquakemap.app/en/#ankara-golbasi). The links are the same in both languages.
+- **Links.** Every earthquake has its own address: [`#1999-izmit`](https://turkeyearthquakemap.app/#1999-izmit) or [`#2023-pazarcik`](https://turkeyearthquakemap.app/#2023-pazarcik) opens the map there. So does every province, [`#izmir`](https://turkeyearthquakemap.app/#izmir), and every district, together with its province: [`#ankara-golbasi`](https://turkeyearthquakemap.app/#ankara-golbasi). The links are the same in both languages.
 - **The film.** "Earthquake Belt: Türkiye" ("Deprem Kuşağı: Türkiye") tells the chain of earthquakes from Erzincan 1939 to İzmit 1999, February 2023 and the silent fault below the Sea of Marmara.
 - **Places shaped by the fault.** A tour of twelve lakes, valleys and plains, in the order of the faults.
 - **Provinces and districts.** Expected ground acceleration, distance to the nearest fault and the earthquakes since 1990 for 81 provinces and 973 districts.
-- **Recent earthquakes.** The last 24 hours or 7 days in and around Türkiye, magnitude 2 and above with a filter, read live from EMSC: [`#son-depremler`](https://turkeyearthquakemap.app/en/#son-depremler). If EMSC does not answer, the card says so and the rest of the map works as before.
-- **How the ground moved in 2023.** Satellite measurements of the February 2023 earthquakes move the ground of the map, enlarged 2,000 times. Choose a point to see how many metres it really moved: [`#2023-yer-hareketi`](https://turkeyearthquakemap.app/en/#2023-yer-hareketi).
-- **Satellite images.** Six places before and after the earthquakes of 6 February 2023, up to September 2026, with a line to drag between two dates: [`#uydu-antakya`](https://turkeyearthquakemap.app/en/#uydu-antakya). The images are from Sentinel-2, 10 m per pixel, and lie on the relief.
+- **Recent earthquakes.** The last 24 hours or 7 days in and around Türkiye, magnitude 2 and above with a filter, read live from EMSC: [`#son-depremler`](https://turkeyearthquakemap.app/#son-depremler). If EMSC does not answer, the card says so and the rest of the map works as before.
+- **How the ground moved in 2023.** Satellite measurements of the February 2023 earthquakes move the ground of the map, enlarged 2,000 times. Choose a point to see how many metres it really moved: [`#2023-yer-hareketi`](https://turkeyearthquakemap.app/#2023-yer-hareketi).
+- **Satellite images.** Six places before and after the earthquakes of 6 February 2023, up to September 2026, with a line to drag between two dates: [`#uydu-antakya`](https://turkeyearthquakemap.app/#uydu-antakya). The images are from Sentinel-2, 10 m per pixel, and lie on the relief.
 - **Below the ground.** 14,295 earthquakes since 1990 at their depth.
 
 ## Getting started
@@ -134,7 +134,7 @@ Plain JavaScript modules, [three.js](https://threejs.org) and [Vite](https://vit
 
 The terrain loads in three steps: a small map of the whole country first, then detailed tiles where the visitor looks, then 30 m terrain in the close-ups. The film depends only on its current second, so it can be paused and scrubbed.
 
-**Languages.** `/` is the Turkish page (`index.html`), `/en/` the English one (`en/index.html`). Both run the same code, and [`src/language.js`](src/language.js) picks the text: short ones stand side by side as `t('Dinle', 'Listen')`, the stories and captions are in `src/content/en/`. The tests check that both pages have the same elements and that both texts have the same numbers.
+**Languages.** `index.html` is the Turkish page, `en/index.html` the English one. Both run the same code, and [`src/language.js`](src/language.js) picks the text: short ones stand side by side as `t('Dinle', 'Listen')`, the stories and captions are in `src/content/en/`. The tests check that both pages have the same elements and that both texts have the same numbers.
 
 The app was ported from a working prototype. Names in the code and in the data files are English. Short names inside the GLSL shaders, HTML ids and CSS classes are still Turkish.
 
@@ -145,7 +145,9 @@ The live site runs on [Cloudflare Workers static assets](https://developers.clou
 - Cloudflare builds every commit on `master` with `npm run build` and deploys `dist/`. Headers are in `public/_headers`.
 - Every pull request from this repository gets its own preview address, without the recordings of the narrator.
 - The recordings of the narrator are not in the repository, so a second Worker, `earthquake-audio`, serves `/narration*` on the same address. New recordings are uploaded there by hand. It needs a route for each domain, `turkiyedepremharitasi.com/narration*` and `turkeyearthquakemap.app/narration*`.
-- Each language has its own domain, and both domains serve the same files. Two redirect rules in Cloudflare send visitors to the right one: `turkeyearthquakemap.app/` to `turkiyedepremharitasi.com/`, and `turkiyedepremharitasi.com/en/` to `turkeyearthquakemap.app/en/`. The language button uses these rules too. Browsers keep the part after `#`, so old links open the same earthquake. The rules are not in `wrangler.jsonc` because a Worker script in front of the page would count towards the daily request limit, and static files do not.
+- Each language has its own domain, and both domains serve the same files. `turkiyedepremharitasi.com/` is the Turkish page. `turkeyearthquakemap.app/` is the English one: a URL rewrite rule in Cloudflare serves the files of `/en/` there, without changing the address.
+- Redirect rules in Cloudflare lead `/en/` of both domains to `turkeyearthquakemap.app/`, and `turkeyearthquakemap.app/tr/` to `turkiyedepremharitasi.com/`. Cloudflare runs redirects before rewrites, so the two do not loop. Browsers keep the part after `#`.
+- These rules are not in `wrangler.jsonc` because a Worker script in front of the page would count towards the daily request limit, and static files do not. Previews and local copies have no such rules, the English page is at `/en/` there.
 
 For a copy of your own, change `name` and `routes` in `wrangler.jsonc`, and the address in the `canonical`, `alternate`, `og:url` and `og:image` tags of `index.html` and `en/index.html`.
 

@@ -395,7 +395,7 @@ export function buildDataset() {
         name: 'turkiye-earthquake-dataset',
         title: 'Türkiye Earthquake Dataset',
         version: VERSION,
-        homepage: 'https://turkeyearthquakemap.app/en/',
+        homepage: 'https://turkeyearthquakemap.app/',
         resources: Object.entries(tables).map(([name, [description, rows]]) => ({
           name,
           path: `${name}.csv`,
