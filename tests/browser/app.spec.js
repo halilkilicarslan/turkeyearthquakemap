@@ -33,7 +33,7 @@ for (const [language, path] of Object.entries(PAGES))
     await page.locator('#b-menu').click();
     const link = page.locator('#menu a').last();
     await expect(link).toHaveText('Halil Kılıçarslan');
-    await expect(link).toHaveAttribute('href', 'https://github.com/halilkilicarslan');
+    await expect(link).toHaveAttribute('href', 'https://halilkilicarslan.com');
     await expect(page.locator('#jenerik > p')).toHaveText('Halil Kılıçarslan');
   });
 
