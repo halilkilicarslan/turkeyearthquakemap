@@ -9,7 +9,7 @@ import { TURKISH_EARTHQUAKES, toEnglish } from '../../src/content/earthquakes.js
 import { ENGLISH_BUILDINGS } from '../../src/content/en/earthquakes.js';
 import { EARTHQUAKE_LINKS } from '../../src/content/links.js';
 import { DAMAGE, NOTES, OTHER_NAMES, PAGE_IDS, ROMAN, RUPTURE_SOURCES, SOURCE_NAMES, STRENGTH } from './content.mjs';
-import { drawMap } from './map.mjs';
+import { PICTURE, epicentreIn, placeNames } from './map.mjs';
 
 const readJson = (file) => JSON.parse(readFileSync(file, 'utf8'));
 const events = Object.fromEntries(readJson('dataset/events.json').map((event) => [event.site_id, event]));
@@ -125,7 +125,11 @@ export function earthquakePage(id, language) {
     event.max_slip_m && [`${number(event.max_slip_m)} m`, t('En büyük kayma', 'Largest slip')],
   ].filter(Boolean);
 
-  const map = drawMap(quake);
+  const [epicentreLeft, epicentreTop] = epicentreIn(linkOf(quake));
+  const pictureText = t(
+    `${title}, üç boyutlu arazi haritası: merkez üssü${quake.pointOnly ? '' : ', kırılan fay'} ve çevredeki şehirler`,
+    `${title}, 3D terrain map: the epicentre${quake.pointOnly ? '' : ', the rupture'} and the cities around it`,
+  );
   const key = (kind, label) => `<span class="key"><i class="${kind}"></i>${label}</span>`;
 
   // One province means that the site gathers all lights in one place, there is no count by province.
@@ -233,6 +237,13 @@ ${shaking
     ),
   );
   const mapSources = [
+    source(
+      ['Copernicus DEM', 'https://registry.opendata.aws/copernicus-dem/'],
+      t(
+        'Haritadaki arazi. Deniz tabanı NOAA ETOPO 2022, arazi örtüsü Natural Earth II. © DLR e.V. 2010-2014 ve © Airbus Defence and Space GmbH 2014-2018, COPERNICUS kapsamında Avrupa Birliği ve ESA tarafından sağlandı',
+        'Terrain on the map. Sea floor NOAA ETOPO 2022, land cover Natural Earth II. © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA',
+      ),
+    ),
     ...(shaking.length
       ? [source(['USGS ShakeMap', sources['usgs-shakemap'].url], t('Tahmini şiddet', 'Estimated intensity'))]
       : []),
@@ -245,7 +256,7 @@ ${shaking
     ),
     source(
       [t('© OpenStreetMap katkıcıları', '© OpenStreetMap contributors'), 'https://www.openstreetmap.org/copyright'],
-      t('İl sınırları, Overture Maps, ODbL 1.0', 'Borders, Overture Maps, ODbL 1.0'),
+      t('İl sınırları ve göller, Overture Maps, ODbL 1.0', 'Borders and lakes, Overture Maps, ODbL 1.0'),
     ),
   ];
 
@@ -289,17 +300,17 @@ ${shaking
 ${names.length ? `<p class="names">${t('Diğer adları', 'Also known as')}: ${names.join(', ')}</p>` : ''}
 <dl class="facts">${facts.map(([value, label]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>
 <figure>
-<div class="map"><svg viewBox="${map.viewBox}" role="img" aria-label="${escape(
-    t(`${title}: merkez üssü, kırılan fay ve etkilenen iller`, `${title}: epicentre, rupture and affected provinces`),
-  )}">${map.svg}</svg>${map.names
+<div class="map"><img src="../../earthquakes/${linkOf(quake)}.webp" srcset="../../earthquakes/${linkOf(quake)}-small.webp 800w, ../../earthquakes/${linkOf(quake)}.webp ${PICTURE.width}w" sizes="(max-width: 1040px) 100vw, 1000px" width="${PICTURE.width}" height="${PICTURE.height}" fetchpriority="high" alt="${escape(pictureText)}"><i style="left:${epicentreLeft};top:${epicentreTop}"></i>${placeNames(
+    linkOf(quake),
+  )
     .map(
       ({ name, side, left, top }) =>
-        `<span class="${side}" style="left:${left.toFixed(1)}%;top:${top.toFixed(1)}%" aria-hidden="true">${name}</span>`,
+        `<span class="${side}" style="left:${left.toFixed(1)}%;top:${top.toFixed(1)}%" aria-hidden="true"><b>${name}</b></span>`,
     )
     .join('')}</div>
 <figcaption>${key('is-epicentre', t('Merkez üssü, yaklaşık', 'Epicentre, approximate'))}${
     quake.pointOnly ? '' : key('is-rupture', t('Bu depremde kırılan fay', 'Fault that broke in this earthquake'))
-  }${key('', t('Diğer aktif faylar', 'Other active faults'))}</figcaption>
+  }${key('', t('Diğer aktif faylar', 'Other active faults'))}<span>${t('Yükseklikler beş kat abartılı', 'Heights exaggerated five times')}</span></figcaption>
 </figure>
 <a class="open-map" ${toMap(language, linkOf(quake))}>${t('Depremi 3B haritada izle', 'Watch it on the 3D map')}</a>
 <h2>${t('Ne oldu?', 'What happened')}</h2>

@@ -6,6 +6,9 @@ import { PATCHES, TILES, groundY } from './scene/height.js';
 import { intensityAt, intensityReady } from './scene/intensity.js';
 import { patchGroups, groupOrder, loadPatch } from './scene/patches.js';
 import { tilesLoaded } from './scene/tiles.js';
+import { epicentres } from './scene/epicentres.js';
+import { stationMarker } from './scene/station-marker.js';
+import { latToZ, lonToX } from './geo.js';
 import { camera, controls } from './scene/scene.js';
 import { flyTo } from './camera.js';
 import { heardSecond, showRecord } from './recorded-stations.js';
@@ -30,6 +33,10 @@ self.__test = {
   state,
   camera,
   controls,
+  epicentres,
+  stationMarker,
+  lonToX,
+  latToZ,
   provinces,
   districtsReady,
   EARTHQUAKES,

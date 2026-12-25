@@ -135,7 +135,7 @@ Plain JavaScript modules, [three.js](https://threejs.org) and [Vite](https://vit
 
 The terrain loads in three steps: a small map of the whole country first, then detailed tiles where the visitor looks, then 30 m terrain in the close-ups. The film depends only on its current second, so it can be paused and scrubbed.
 
-**Pages of the earthquakes.** `scripts/pages/` writes them with every build, from `src/content/` and `dataset/`. Which earthquakes have one is in `PAGE_IDS` in [`scripts/pages/content.mjs`](scripts/pages/content.mjs). Both domains serve the pages of both languages, their `canonical` address names the right domain.
+**Pages of the earthquakes.** `scripts/pages/` writes them with every build, from `src/content/` and `dataset/`. Which earthquakes have one is in `PAGE_IDS` in [`scripts/pages/content.mjs`](scripts/pages/content.mjs). `npm run images:pages` draws their pictures from the 3D map into `public/earthquakes/`, the names of the towns lie on top as text. Both domains serve the pages of both languages, their `canonical` address names the right domain.
 
 **Languages.** `index.html` is the Turkish page, `en/index.html` the English one. Both run the same code, and [`src/language.js`](src/language.js) picks the text: short ones stand side by side as `t('Dinle', 'Listen')`, the stories and captions are in `src/content/en/`. The tests check that both pages have the same elements and that both texts have the same numbers.
 
