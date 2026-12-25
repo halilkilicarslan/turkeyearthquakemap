@@ -8,7 +8,14 @@ import { CITIES } from '../content/cities.js';
 import { groundY, patchAt } from '../scene/height.js';
 import { loadPatch } from '../scene/patches.js';
 import { flyTo } from '../camera.js';
-import { detailsButton, detailsPanel, setBreadcrumb, setPlayButton, updateSpeedButton } from '../ui/panel.js';
+import {
+  detailsButton,
+  detailsPanel,
+  setBreadcrumb,
+  setPlayButton,
+  shareButton,
+  updateSpeedButton,
+} from '../ui/panel.js';
 import { resetView } from './reset.js';
 import { startQuake } from '../waves.js';
 import { placeStation } from '../station.js';
@@ -16,7 +23,7 @@ import { listenLabel, soundOn, turnSoundOn } from '../film/sound.js';
 import { loadStoryVoice, restartStoryVoice } from '../story-voice.js';
 import { canShare } from '../address.js';
 
-const SHARE_BUTTON = `<button class="ik" data-share aria-label="${t('Bu depremin bağlantısını paylaş', 'Share a link to this earthquake')}" title="${t('Bağlantıyı paylaş', 'Share link')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500 12 3.500l4 4M6.500 11H5v9.500h14V11h-1.500" /></svg></button>`;
+const SHARE_BUTTON = shareButton(t('Bu depremin bağlantısını paylaş', 'Share a link to this earthquake'));
 
 function renderEarthquakeCard(quake) {
   const losses = quake.losses,
@@ -24,7 +31,7 @@ function renderEarthquakeCard(quake) {
       `<div><span>${escapeHtml(label)}<b id="kb${i}">0</b></span><u><i id="kc${i}" style="width:0"></i></u></div>`;
   $('kart').innerHTML =
     `<div class="bas"><h2>${escapeHtml(quake.name)}</h2>${canShare ? SHARE_BUTTON : ''}</div>` +
-    `<p id="tarih" aria-live="polite">${escapeHtml(quake.date)}, ${t(`${escapeHtml(quake.magnitudeText)} büyüklüğünde`, `magnitude ${escapeHtml(quake.magnitudeText)}`)}</p>` +
+    `<p id="tarih" data-message aria-live="polite">${escapeHtml(quake.date)}, ${t(`${escapeHtml(quake.magnitudeText)} büyüklüğünde`, `magnitude ${escapeHtml(quake.magnitudeText)}`)}</p>` +
     `<div id="anlat">${quake.story.map((step) => `<p>${escapeHtml(step)}</p>`).join('')}</div>` +
     detailsButton(
       (quake.voice ? `<button class="lk" data-listen><span>${listenLabel()}</span></button>` : '') +

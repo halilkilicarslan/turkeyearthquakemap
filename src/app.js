@@ -43,8 +43,7 @@ import { state } from './state.js';
 import { camera } from './scene/scene.js';
 import { showOverview } from './modes/overview.js';
 import { flyTo } from './camera.js';
-import { showEarthquake } from './modes/earthquake.js';
-import { linkedEarthquake } from './address.js';
+import { openLink } from './address.js';
 import { bindFilmControls } from './film/film.js';
 import { loop } from './loop.js';
 
@@ -53,9 +52,7 @@ state.height = document.body.clientHeight;
 camera.aspect = state.width / state.height;
 $('yuk').remove();
 flyTo(35.15, 37.2, 19, 0.28, 0, 0);
-const linked = linkedEarthquake();
-if (linked >= 0) showEarthquake(linked);
-else showOverview(true, 4);
+if (!openLink()) showOverview(true, 4);
 bindFilmControls();
 requestAnimationFrame(loop);
 
