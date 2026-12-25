@@ -1,6 +1,6 @@
 // What a visitor can do: buttons, map, search, keyboard, film.
 import { expect, test } from '@playwright/test';
-import { blockExternal, collectErrors, expectNoErrors, mode, openMap, press, settle, steps } from './helpers.js';
+import { PAGES, blockExternal, collectErrors, expectNoErrors, mode, openMap, press, settle, steps } from './helpers.js';
 
 test('every menu entry opens its view', async ({ page }) => {
   const errors = await openMap(page);
@@ -26,6 +26,16 @@ test('the menu links to the repository in a new tab', async ({ page }) => {
   await expect(link).toHaveAttribute('href', 'https://github.com/halilkilicarslan/turkeyearthquakemap');
   await expect(link).toHaveAttribute('target', '_blank');
 });
+
+for (const [language, path] of Object.entries(PAGES))
+  test(`the name of the author is in the menu and in the credits (${language})`, async ({ page }) => {
+    await openMap(page, { path });
+    await page.locator('#b-menu').click();
+    const link = page.locator('#menu a').last();
+    await expect(link).toHaveText('Halil Kılıçarslan');
+    await expect(link).toHaveAttribute('href', 'https://halilkilicarslan.com');
+    await expect(page.locator('#jenerik > p')).toHaveText('Halil Kılıçarslan');
+  });
 
 test('detailed terrain replaces the coarse height map', async ({ page }) => {
   const errors = await openMap(page);
