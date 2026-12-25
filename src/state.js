@@ -16,7 +16,6 @@ export const state = {
   hazardBefore: null,
   /** The visitor turned the colours on, they no longer wait for the end of the opening. */
   hazardChosen: false,
-  customRuptures: null,
   flight: null,
   waited: 0,
   overviewTime: 0,

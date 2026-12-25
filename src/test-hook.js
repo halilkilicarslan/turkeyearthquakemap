@@ -14,7 +14,6 @@ import { showOverview } from './modes/overview.js';
 import { showEarthquake, toggleTerrainClose } from './modes/earthquake.js';
 import { showTerrainStop } from './modes/terrain.js';
 import { showDepth, setCatalogYear } from './modes/depth.js';
-import { showTrigger, triggerAt } from './modes/trigger.js';
 import { showPlace } from './modes/place.js';
 import { choosePeriod, recentQuakes, refreshRecent, showRecent } from './modes/recent.js';
 import { setCleanView } from './ui/controls.js';
@@ -59,8 +58,6 @@ self.__test = {
   showTerrainStop,
   showDepth,
   setCatalogYear,
-  showTrigger,
-  triggerAt,
   showPlace,
   showRecent,
   choosePeriod,

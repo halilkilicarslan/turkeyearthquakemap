@@ -26,7 +26,6 @@ An open source, interactive 3D map of earthquakes in Türkiye: the active faults
 - **Provinces and districts.** Expected ground acceleration, distance to the nearest fault and the earthquakes since 1990 for 81 provinces and 973 districts.
 - **Recent earthquakes.** The last 24 hours or 7 days in and around Türkiye, magnitude 2 and above with a filter, read live from EMSC: [`#son-depremler`](https://turkeyearthquakemap.app/en/#son-depremler). If EMSC does not answer, the card says so and the rest of the map works as before.
 - **Below the ground.** 14,295 earthquakes since 1990 at their depth.
-- **Trigger an earthquake.** Choose a place and a magnitude and see when the waves would arrive. This is an illustration, not a forecast.
 
 ## Getting started
 
@@ -119,7 +118,7 @@ Plain JavaScript modules, [three.js](https://threejs.org) and [Vite](https://vit
 | -------------- | -------------------------------------------------------------------------------------------- |
 | `src/content/` | Earthquakes, cities, film script, tour stops. The text is here                               |
 | `src/scene/`   | The 3D scene: terrain, faults, ruptures, lights, aftershocks                                 |
-| `src/modes/`   | The views: overview, earthquake, recent, depth, trigger, tour, province                      |
+| `src/modes/`   | The views: overview, earthquake, recent, depth, tour, province                               |
 | `src/film/`    | Film and sound                                                                               |
 | `src/ui/`      | Labels, charts, buttons, search, keyboard                                                    |
 | `public/data/` | Data files, see [DATA_LICENSES.md](DATA_LICENSES.md)                                         |

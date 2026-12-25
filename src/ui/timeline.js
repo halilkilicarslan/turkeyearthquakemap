@@ -159,10 +159,7 @@ export function updateTimeline() {
   const axisLabels = $('chart-axis').children;
   axisLabels[0].textContent = startLabel;
   axisLabels[1].textContent = endLabel;
-  canvas.classList.toggle(
-    'scrubbable',
-    state.mode === 'earthquake' || state.mode === 'trigger' || state.mode === 'overview',
-  );
+  canvas.classList.toggle('scrubbable', state.mode === 'earthquake' || state.mode === 'overview');
   if (state.station && state.quake && !$('seismogram').hidden) {
     const canvas = $('seismogram-chart'),
       width = canvas.clientWidth,

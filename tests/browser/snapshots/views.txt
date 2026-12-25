@@ -10,24 +10,6 @@ card: Derinlik | 14.295 deprem. Açık renk sığ, mor derin. | Kısalt | Noktal
 counter: 1990
 play: Durdur
 
-## Trigger, default
-path: Türkiye | / | Tetikle
-card: M 7,0 | Büyüklük | Haritaya dokun. Varsayımsaldır, tahmin değil. | Kısalt | Bolu, kırık yaklaşık 40 km | En yakın fay sağ yanal atımlı.
-counter: 2. saniye
-detail: 11 km kırıldı
-station: Düzce, dalga 49 km ötede
-play: Duraklat
-speed: 18×
-
-## Trigger, no fault nearby
-path: Türkiye | / | Tetikle
-card: M 7,0 | Büyüklük | Haritaya dokun. Varsayımsaldır, tahmin değil. | Kısalt | Aksaray, kırık yaklaşık 39 km | Yakında haritalanmış fay yok, kırık temsilîdir.
-counter: 68. saniye
-detail: 39 km kırıldı
-station: Konya, 32. saniyede sarsıldı
-play: Yeniden izle
-speed: 18×
-
 ## Terrain 1
 path: Türkiye | / | İstanbul
 card: İstanbul | Ana fay kentin güneyinde, Marmara'nın altından geçiyor. Bu parça 1766'dan beri sessiz. | Önceki | Sonraki durak
