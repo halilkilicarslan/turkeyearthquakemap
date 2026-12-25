@@ -16,6 +16,7 @@ import { showEarthquake, toggleTerrainClose } from './modes/earthquake.js';
 import { showTerrainStop } from './modes/terrain.js';
 import { showDepth, setCatalogYear } from './modes/depth.js';
 import { showPlace } from './modes/place.js';
+import { chooseMovementAt, showDisplacement } from './modes/displacement.js';
 import { choosePeriod, recentQuakes, refreshRecent, showRecent } from './modes/recent.js';
 import { chooseSatelliteDate, showSatellite } from './modes/satellite.js';
 import { setCleanView } from './ui/controls.js';
@@ -64,6 +65,8 @@ self.__test = {
   setCatalogYear,
   showPlace,
   showRecent,
+  showDisplacement,
+  chooseMovementAt,
   choosePeriod,
   refreshRecent,
   get recentQuakes() {

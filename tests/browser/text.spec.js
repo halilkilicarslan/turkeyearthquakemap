@@ -60,6 +60,12 @@ for (const [language, path] of Object.entries(PAGES)) {
     await settle(page);
     await add('Depth');
 
+    await page.evaluate(() => __test.showDisplacement());
+    await settle(page);
+    await steps(page, 30, 0.2);
+    await press(page, '[data-movement="0"]');
+    await add('Ground movement of 2023');
+
     for (let stop = 0; stop < 12; stop++) {
       await page.evaluate((index) => __test.showTerrainStop(index), stop);
       await settle(page);

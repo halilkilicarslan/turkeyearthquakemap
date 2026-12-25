@@ -3,6 +3,7 @@ import { t } from '../language.js';
 import { $, clamp, formatNumber } from '../utils.js';
 import { S_WAVE_SPEED, distanceKm } from '../geo.js';
 import { isTour, state } from '../state.js';
+import { EXAGGERATION } from '../displacement.js';
 import { TERRAIN_STOPS } from '../content/terrain-stops.js';
 import { terrainStop } from '../modes/terrain.js';
 import { satelliteCredit } from '../modes/satellite.js';
@@ -59,7 +60,7 @@ function updateRecordTexts(record, heard) {
 
 export function updateTimeline() {
   if (state.mode === 'film') return;
-  $('timeline').hidden = ['place', 'recent', 'satellite'].includes(state.mode);
+  $('timeline').hidden = ['place', 'recent', 'displacement', 'satellite'].includes(state.mode);
   const canvas = $('chart'),
     pixelRatio = Math.min(devicePixelRatio || 1, 2),
     width = canvas.clientWidth,
@@ -174,6 +175,10 @@ export function updateTimeline() {
   } else if (state.mode === 'place') {
     title = '';
     subtitle = '';
+  }
+  if (state.mode === 'displacement') {
+    title = `${formatNumber(EXAGGERATION)}×`;
+    subtitle = t('Hareket bu kadar büyütüldü', 'The movement is enlarged this much');
   }
   if ($('counter').textContent !== title) $('counter').textContent = title;
   if ($('counter-detail').textContent !== subtitle) $('counter-detail').textContent = subtitle;

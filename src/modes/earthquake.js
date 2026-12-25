@@ -42,6 +42,9 @@ function renderEarthquakeCard(quake) {
         (quake.terrainView
           ? `<button class="link-button" data-terrain><span>${t('Araziye yaklaş', 'Closer to the terrain')}</span></button>`
           : '') +
+        (quake.hasFollowUp || quake.isFollowUp
+          ? `<button class="link-button" data-displacement><span>${t('Yer nasıl kaydı', 'How the ground moved')}</span></button>`
+          : '') +
         (SATELLITE_QUAKES.includes(quake.id)
           ? `<button class="link-button" data-satellite><span>${t('Uydu görüntüleri', 'Satellite images')}</span></button>`
           : ''),

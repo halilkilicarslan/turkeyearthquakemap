@@ -15,6 +15,7 @@ import { isStorySpeaking, setSound, soundOn } from '../film/sound.js';
 import { showTerrainStop, terrainStop } from '../modes/terrain.js';
 import { setCatalogYear, showDepth } from '../modes/depth.js';
 import { showPlace } from '../modes/place.js';
+import { chooseMovementPlace, showDisplacement, toggleMovement } from '../modes/displacement.js';
 import { chooseMagnitude, choosePeriod, refreshRecent, selectRecentById, showRecent } from '../modes/recent.js';
 import { chooseSatelliteDate, showSatellite } from '../modes/satellite.js';
 import { shareView } from '../address.js';
@@ -57,6 +58,8 @@ $('play-button').onclick = () => {
     state.playing = !state.playing;
     if (state.playing && uniforms.uYear.value >= CATALOG_END - 0.1) setCatalogYear(CATALOG_START);
     setPlayButton(state.playing ? 'stop' : 'play');
+  } else if (state.mode === 'displacement') {
+    toggleMovement();
   }
 };
 
@@ -177,6 +180,8 @@ $('scene').addEventListener('pointerdown', () => toggleMenu(false));
 
 $('open-depth').onclick = () => showDepth();
 
+$('open-displacement').onclick = () => showDisplacement();
+
 $('open-recent').onclick = () => showRecent();
 
 for (const button of $('menu').querySelectorAll('[data-period]'))
@@ -232,6 +237,14 @@ $('card').addEventListener('click', (event) => {
   }
   if ('magnitude' in data) {
     chooseMagnitude(+data.magnitude);
+    return;
+  }
+  if ('displacement' in data) {
+    showDisplacement();
+    return;
+  }
+  if ('movement' in data) {
+    chooseMovementPlace(+data.movement);
     return;
   }
   if ('recent' in data) {

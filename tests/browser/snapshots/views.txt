@@ -10,6 +10,13 @@ card: Derinlik | 14.295 deprem. Açık renk sığ, mor derin. | Kısalt | Noktal
 counter: 1990
 play: Durdur
 
+## Ground movement of 2023
+path: Türkiye | / | 2023'te yer nasıl kaydı
+card: 2023'te yer nasıl kaydı | 6 Şubat depremlerinde fayın iki yanındaki zemin ters yönlere kaydı. Uydular bunu ölçtü. | Önce | Sonra | 0,5 m | gerçek kayma | 5 m | Ekinözü: 4,7 metre batıya kaydı. | Bazı yerler | Ekinözü | 4,7 metre batıya | İslahiye | 2,3 metre kuzeye | Pazarcık | 2,3 metre kuzeydoğuya | Çelikhan | 2,3 metre güneybatıya | Nurdağı | 1,9 metre kuzeydoğuya | Elbistan | 1,8 metre batıya | Kısalt | Kayma miktarı ölçümdür, haritadaki hareket görünsün diye 2.000 kat büyütüldü. Gerçekte her şey saniyeler içinde oldu. Çizgiler 10 km aralıklıdır, oklar zeminin gittiği yolu gösterir. | Ocak ile Mart 2023 başı arasındaki uydu geçişleri karşılaştırıldı. Bu yüzden iki deprem ve sonraki haftaların küçük hareketleri birlikte görünür. Hata payı yaklaşık 0,3 metredir. Yarım metreden küçük kaymalar çizilmez, mavinin içindeki renksiz lekelerde güvenilir ölçüm yok. Her değer yaklaşık 1 km genişliğinde bir alanın ortancasıdır. | Kaynak: | Nergizci ve diğ. 2025 | , Sentinel-1, CC BY 4.0.
+counter: 2.000×
+detail: Hareket bu kadar büyütüldü
+play: Yeniden izle
+
 ## Terrain 1
 path: Türkiye | / | İstanbul
 card: İstanbul | Ana fay kentin güneyinde, Marmara'nın altından geçiyor. Bu parça 1766'dan beri sessiz. | Önceki | Sonraki durak
