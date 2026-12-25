@@ -2,7 +2,7 @@
   "name": "turkiye-earthquake-dataset",
   "title": "Türkiye Earthquake Dataset",
   "version": "0.1.0",
-  "homepage": "https://turkeyearthquakemap.app",
+  "homepage": "https://turkeyearthquakemap.app/en/",
   "resources": [
     {
       "name": "events",
