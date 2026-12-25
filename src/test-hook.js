@@ -15,6 +15,7 @@ import { showTerrainStop } from './modes/terrain.js';
 import { showDepth, setCatalogYear } from './modes/depth.js';
 import { showPlace } from './modes/place.js';
 import { choosePeriod, recentQuakes, refreshRecent, showRecent } from './modes/recent.js';
+import { chooseSatelliteDate, showSatellite } from './modes/satellite.js';
 import { setCleanView } from './ui/controls.js';
 import { setSound, narrationInfo } from './film/sound.js';
 import { storyVoiceInfo } from './story-voice.js';
@@ -60,6 +61,8 @@ self.__test = {
   get recentQuakes() {
     return recentQuakes;
   },
+  showSatellite,
+  chooseSatelliteDate,
   setCleanView,
   setSound,
   narrationInfo,

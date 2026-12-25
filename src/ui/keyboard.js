@@ -4,6 +4,7 @@ import { isTour, state } from '../state.js';
 import { EARTHQUAKES } from '../content/earthquakes.js';
 import { showOverview } from '../modes/overview.js';
 import { showTerrainStop, terrainStop } from '../modes/terrain.js';
+import { satellitePlace, showSatellite } from '../modes/satellite.js';
 import { selectEarthquake } from '../modes/earthquake.js';
 import { setCleanView } from './controls.js';
 import { CHAPTERS } from '../content/film.js';
@@ -37,6 +38,9 @@ addEventListener('keydown', (event) => {
   }
   if (isTour() && (event.key === 'ArrowRight' || event.key === 'ArrowLeft')) {
     showTerrainStop(terrainStop + (event.key === 'ArrowRight' ? 1 : -1));
+    event.preventDefault();
+  } else if (state.mode === 'satellite' && (event.key === 'ArrowRight' || event.key === 'ArrowLeft')) {
+    showSatellite(satellitePlace + (event.key === 'ArrowRight' ? 1 : -1));
     event.preventDefault();
   } else if (event.key === 'ArrowRight' || event.key === 'ArrowLeft') {
     const shown = EARTHQUAKES.map((quake, i) => (quake.isFollowUp ? -1 : i)).filter((i) => i >= 0),

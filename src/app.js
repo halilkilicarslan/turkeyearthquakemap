@@ -29,6 +29,7 @@ import './modes/terrain.js';
 import './modes/depth.js';
 import './modes/place.js';
 import './modes/recent.js';
+import './modes/satellite.js';
 import './ui/labels.js';
 import './ui/timeline.js';
 import './ui/controls.js';

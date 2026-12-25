@@ -1250,7 +1250,7 @@ input[type='range']::-moz-range-thumb {
   color: var(--soft);
   min-height: 20px;
 }
-:is(#quake-list, #stop-list) {
+:is(#quake-list, #stop-list, #satellite-list) {
   display: flex;
   gap: 0 12px;
   margin-top: 4px;
@@ -1261,10 +1261,10 @@ input[type='range']::-moz-range-thumb {
   -webkit-mask-image: linear-gradient(90deg, #000 90%, transparent);
   mask-image: linear-gradient(90deg, #000 90%, transparent);
 }
-:is(#quake-list, #stop-list) .small-quake span {
+:is(#quake-list, #stop-list, #satellite-list) .small-quake span {
   color: var(--soft);
 }
-:is(#quake-list, #stop-list) button {
+:is(#quake-list, #stop-list, #satellite-list) button {
   flex: none;
   min-width: 40px;
   min-height: 44px;
@@ -1274,30 +1274,30 @@ input[type='range']::-moz-range-thumb {
   text-align: left;
   transition: color 0.2s;
 }
-:is(#quake-list, #stop-list) span {
+:is(#quake-list, #stop-list, #satellite-list) span {
   display: block;
 }
-:is(#quake-list, #stop-list) small {
+:is(#quake-list, #stop-list, #satellite-list) small {
   display: block;
   font-size: 12px;
   letter-spacing: -0.01em;
   color: var(--soft);
   white-space: nowrap;
 }
-:is(#quake-list, #stop-list) button:hover,
-:is(#quake-list, #stop-list) button:focus-visible {
+:is(#quake-list, #stop-list, #satellite-list) button:hover,
+:is(#quake-list, #stop-list, #satellite-list) button:focus-visible {
   color: #ffd9b0;
 }
-:is(#quake-list, #stop-list) button[aria-current='true'],
-:is(#quake-list, #stop-list) button[aria-current='true'] :is(span, small) {
+:is(#quake-list, #stop-list, #satellite-list) button[aria-current='true'],
+:is(#quake-list, #stop-list, #satellite-list) button[aria-current='true'] :is(span, small) {
   color: var(--hot);
   font-weight: 700;
 }
 @media (max-width: 1330px) {
-  :is(#quake-list, #stop-list) button {
+  :is(#quake-list, #stop-list, #satellite-list) button {
     font-size: 13px;
   }
-  :is(#quake-list, #stop-list) small {
+  :is(#quake-list, #stop-list, #satellite-list) small {
     font-size: 11px;
   }
 }
@@ -1451,6 +1451,133 @@ input[type='range']::-moz-range-thumb {
 }
 #recent-selected:empty {
   display: none;
+}
+/* Satellite images: the line between before and after. Only its handle takes the pointer, the map stays movable. */
+#swipe {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  --split: 50%;
+  --handle: 64%;
+}
+#swipe.underground {
+  visibility: hidden;
+}
+#swipe i {
+  position: absolute;
+  top: 0;
+  bottom: 118px;
+  left: calc(var(--split) - 1px);
+  width: 2px;
+  background: #fff;
+  box-shadow: 0 0 6px rgba(0, 0, 0, 0.7);
+}
+#swipe span {
+  position: absolute;
+  top: calc(var(--handle) + 30px);
+  padding: 5px 9px;
+  background: rgba(0, 0, 0, 0.72);
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--soft);
+  white-space: nowrap;
+}
+#swipe b {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+}
+#swipe-before {
+  right: calc(100% - var(--split) + 8px);
+  text-align: right;
+}
+#swipe-after {
+  left: calc(var(--split) + 8px);
+}
+#swipe-slider {
+  position: absolute;
+  left: 0;
+  top: calc(var(--handle) - 22px);
+  width: 100%;
+  height: 44px;
+  pointer-events: none;
+}
+#swipe-slider::-webkit-slider-runnable-track {
+  background: none;
+}
+#swipe-slider::-moz-range-track {
+  background: none;
+}
+#swipe-slider::-webkit-slider-thumb {
+  width: 44px;
+  height: 44px;
+  pointer-events: auto;
+  cursor: ew-resize;
+  background: #fff
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E")
+    center / 26px no-repeat;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.6);
+}
+#swipe-slider::-moz-range-thumb {
+  width: 44px;
+  height: 44px;
+  pointer-events: auto;
+  cursor: ew-resize;
+  background: #fff
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E")
+    center / 26px no-repeat;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.6);
+}
+/* Neither the depth nor sound and shaking have a meaning here. */
+.satellite :is(#depth-control, #settings) {
+  display: none;
+}
+.satellite #zoom {
+  top: 66px;
+}
+#swipe-slider:focus-visible {
+  outline: none;
+}
+#swipe-slider:focus-visible::-webkit-slider-thumb {
+  outline: 3px solid var(--cool);
+}
+#swipe-slider:focus-visible::-moz-range-thumb {
+  outline: 3px solid var(--cool);
+}
+.satellite-dates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  max-width: 250px;
+  margin-top: 10px;
+}
+.satellite-dates button {
+  padding: 0 6px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 14px;
+}
+.satellite-dates button[aria-pressed='true'] {
+  border-color: #fff;
+  background: #fff;
+  color: #000;
+  font-weight: 650;
+  text-shadow: none;
+}
+#card .satellite-head h2 {
+  font-size: clamp(24px, 2.4vw, 34px);
+}
+.clean-view #swipe {
+  display: none;
+}
+/* The shade must not make one of the two images darker than the other. */
+.satellite #shade {
+  background:
+    linear-gradient(90deg, rgba(0, 0, 0, 0.86), rgba(0, 0, 0, 0.6) 300px, transparent 380px),
+    linear-gradient(0deg, rgba(0, 0, 0, 0.9) 40px, transparent 170px),
+    linear-gradient(180deg, rgba(0, 0, 0, 0.6), transparent 90px);
 }
 #card a {
   color: var(--cool);
@@ -1760,13 +1887,13 @@ dialog button {
   #chart {
     height: 30px;
   }
-  :is(#quake-list, #stop-list) {
+  :is(#quake-list, #stop-list, #satellite-list) {
     scrollbar-width: none;
   }
-  :is(#quake-list, #stop-list) button {
+  :is(#quake-list, #stop-list, #satellite-list) button {
     font-size: 14px;
   }
-  :is(#quake-list, #stop-list) small {
+  :is(#quake-list, #stop-list, #satellite-list) small {
     font-size: 12px;
   }
   #bottom-right {
@@ -1891,7 +2018,7 @@ dialog button {
   #chart {
     height: 26px;
   }
-  :is(#quake-list, #stop-list) {
+  :is(#quake-list, #stop-list, #satellite-list) {
     margin-top: 0;
     scrollbar-width: none;
   }
@@ -1948,5 +2075,40 @@ dialog button {
       linear-gradient(90deg, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0.66) 26%, transparent 46%),
       radial-gradient(ellipse 66% 84% at 76% 100%, rgba(0, 0, 0, 0.84) 45%, transparent),
       linear-gradient(180deg, rgba(0, 0, 0, 0.7), transparent 24%);
+  }
+}
+/* Satellite images on an upright phone: the card above, the picture below. */
+@media (max-width: 700px) {
+  .satellite #card {
+    width: calc(100% - 32px);
+    max-height: 41%;
+  }
+  .satellite-dates {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: none;
+  }
+  .satellite-dates button {
+    padding: 0;
+    font-size: 12px;
+  }
+  .satellite #shade {
+    background:
+      linear-gradient(0deg, rgba(0, 0, 0, 0.9) 90px, transparent 170px),
+      linear-gradient(180deg, rgba(0, 0, 0, 0.94) 36%, transparent 50%);
+  }
+  #swipe {
+    --handle: 74%;
+  }
+  #swipe i {
+    top: 44%;
+  }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  #swipe {
+    --handle: 38%;
+  }
+  #swipe i {
+    top: 44px;
+    bottom: 100px;
   }
 }

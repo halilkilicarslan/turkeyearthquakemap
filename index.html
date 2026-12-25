@@ -51,6 +51,17 @@
     ></canvas>
     <div id="shade"></div>
     <div id="labels" aria-hidden="true"></div>
+    <div id="swipe" hidden
+      ><i></i><span id="swipe-before"></span><span id="swipe-after"></span
+      ><input
+        id="swipe-slider"
+        type="range"
+        min="0"
+        max="100"
+        step="0.1"
+        value="50"
+        aria-label="Önceki ve sonraki görüntü arasındaki sınır"
+    /></div>
     <div id="ruler" aria-hidden="true"><i></i></div>
     <button
       class="icon-button"
@@ -78,6 +89,9 @@
       >
       <button data-closes-menu id="open-terrain"
         ><b>Fayın şekillendirdiği yerler</b><small>Göller, vadiler, ovalar: 12 durak</small></button
+      >
+      <button data-closes-menu id="open-satellite"
+        ><b>Uydu görüntüleri</b><small>2023 depremlerinin öncesi ve sonrası</small></button
       >
       <button data-closes-menu id="open-depth"><b>Derinlik</b><small>14.295 deprem yerin altında</small></button>
       <hr />
@@ -192,6 +206,7 @@
       </div>
       <div id="quake-list"></div>
       <nav id="stop-list" aria-label="Duraklar" hidden></nav>
+      <nav id="satellite-list" aria-label="Yerler" hidden></nav>
     </div>
     <div id="hint" hidden></div>
     <div id="crossfade"></div>
@@ -361,12 +376,33 @@
         merkez üssünün içinde kaldığı ya da en yakın olduğu ilçedir. Bu bir uyarı sistemi değildir, resmî bilgi
         AFAD'dadır.</p
       >
+      <h3>Uydu görüntüleri</h3>
+      <p
+        >Görüntüler Avrupa'nın Copernicus programındaki Sentinel-2 uydularından, bir noktası 10 metredir. Tek tek
+        binalar seçilmez, bu yüzden hasar tespiti yerine geçmez. Depremden sonraki her görüntü, aynı mevsimden bir
+        önceki görüntüyle karşılaştırılır: kış için 25 Ocak 2023, sonbahar için 12 Eylül 2022. Hepsi aynı renk ayarıyla
+        işlendi, tek bir tarihe özel düzeltme yapılmadı. Yazılar yalnız görüntüde görüneni ya da bir kaynağın
+        söylediğini anlatır. Contains modified Copernicus Sentinel data 2022, 2023, 2024, 2026. Kaynaklar:
+        <a
+          href="https://www.memurlar.net/haber/1055771/vali-duyurdu-felaket-orayi-yerle-bir-etti-o-ilcemizi-tamamen-yikip-kaldiriyoruz.html"
+          >Nurdağı, vali</a
+        >,
+        <a href="https://ensonhaber.com/adiyamanda-deprem-konutlariyla-yeni-bir-sehir-insa-edildi-h1558784"
+          >İndere konutları</a
+        >, İskenderun yangınının
+        <a
+          href="https://www.dailysabah.com/business/transportation/fire-extinguished-at-turkiyes-quake-hit-iskenderun-port"
+          >başlangıcı</a
+        >
+        ve <a href="https://www.marinelink.com/news/iskenderun-port-resumes-operations-large-502829">sonu</a>,
+        <a href="https://dergipark.org.tr/tr/download/article-file/4110875">İslahiye heyelanı</a>.</p
+      >
       <h3>Görüntü</h3>
       <p
         >Kabartma gerçek yükseklik verisidir ve 5 kat abartılıdır; derinlik 2 kat abartılıdır. Çözünürlük uzaktan
-        yaklaşık 1 km'dir, yaklaşınca bütün ülkede 90 m olur. Renkler uydu fotoğrafı değildir: orman, ova, kayalık ve
-        kar, eğimden, yükseklikten ve arazi örtüsünden türetildi. Zemindeki ince pürüz temsilîdir. Işık ve gölge
-        araziden hesaplandı.</p
+        yaklaşık 1 km'dir, yaklaşınca bütün ülkede 90 m olur. Uydu görüntüleri dışında renkler uydu fotoğrafı değildir:
+        orman, ova, kayalık ve kar, eğimden, yükseklikten ve arazi örtüsünden türetildi. Zemindeki ince pürüz
+        temsilîdir. Işık ve gölge araziden hesaplandı.</p
       >
       <p
         >"Araziye yaklaş" görünümü 30 m çözünürlüklüdür: İstanbul'dan Bolu'ya, Maraş ve Hatay, Erzincan, Elazığ, Van ve
