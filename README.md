@@ -26,7 +26,6 @@ An open source, interactive 3D map of earthquakes in Türkiye: the active faults
 - **Recent earthquakes.** The last 24 hours or 7 days in and around Türkiye, magnitude 2 and above with a filter, read live from EMSC: [`#son-depremler`](https://turkeyearthquakemap.app/en/#son-depremler). If EMSC does not answer, the card says so and the rest of the map works as before.
 - **Satellite images.** Six places before and after the earthquakes of 6 February 2023, up to September 2026, with a line to drag between two dates: [`#uydu-antakya`](https://turkeyearthquakemap.app/en/#uydu-antakya). The images are from Sentinel-2, 10 m per pixel, and lie on the relief.
 - **Below the ground.** 14,295 earthquakes since 1990 at their depth.
-- **Trigger an earthquake.** Choose a place and a magnitude and see when the waves would arrive. This is an illustration, not a forecast.
 
 ## Getting started
 
@@ -119,7 +118,7 @@ Plain JavaScript modules, [three.js](https://threejs.org) and [Vite](https://vit
 | -------------- | -------------------------------------------------------------------------------------------- |
 | `src/content/` | Earthquakes, cities, film script, tour stops. The text is here                               |
 | `src/scene/`   | The 3D scene: terrain, faults, ruptures, lights, aftershocks                                 |
-| `src/modes/`   | The views: overview, earthquake, recent, satellite, depth, trigger, tour, province           |
+| `src/modes/`   | The views: overview, earthquake, recent, satellite, depth, tour, province                    |
 | `src/film/`    | Film and sound                                                                               |
 | `src/ui/`      | Labels, charts, buttons, search, keyboard                                                    |
 | `public/data/` | Data files, see [DATA_LICENSES.md](DATA_LICENSES.md)                                         |

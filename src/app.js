@@ -27,7 +27,6 @@ import './station.js';
 import './modes/earthquake.js';
 import './modes/terrain.js';
 import './modes/depth.js';
-import './modes/trigger.js';
 import './modes/place.js';
 import './modes/recent.js';
 import './modes/satellite.js';

@@ -63,7 +63,6 @@ export function step(delta) {
     (((state.mode === 'film' && filmTime < FILM_MARKS.faultsRise) || fromSpace
       ? 0
       : state.mode === 'earthquake' ||
-          state.mode === 'trigger' ||
           (state.mode === 'film' && filmTime > FILM_MARKS.dimmedFaults[0] && filmTime < FILM_MARKS.dimmedFaults[1])
         ? 0.3
         : 1) -
@@ -119,7 +118,7 @@ export function step(delta) {
     EARTHQUAKES[state.selected].aftershocks.visible = state.depthView < 0.4;
   for (const quake of EARTHQUAKES)
     for (const rupture of quake.ruptures) rupture.curtain.visible = state.depthView > 0.05;
-  epicentres.visible = state.depthView < 0.3 && state.mode !== 'trigger' && state.mode !== 'recent' && !fromSpace;
+  epicentres.visible = state.depthView < 0.3 && state.mode !== 'recent' && !fromSpace;
   recentPoints.visible = state.depthView < 0.3 && state.mode === 'recent';
   epicentreUniforms.uSelected.value = state.mode === 'earthquake' ? state.selected : -1;
   epicentreUniforms.uShown.value =
