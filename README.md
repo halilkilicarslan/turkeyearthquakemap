@@ -22,7 +22,7 @@ An open source, interactive 3D map of earthquakes in Türkiye: the active faults
 - **The film.** "Earthquake Belt: Türkiye" ("Deprem Kuşağı: Türkiye") tells the chain of earthquakes from Erzincan 1939 to İzmit 1999, February 2023 and the silent fault below the Sea of Marmara.
 - **Places shaped by the fault.** A tour of twelve lakes, valleys and plains, in the order of the faults.
 - **Provinces and districts.** Expected ground acceleration, distance to the nearest fault and the earthquakes since 1990 for 81 provinces and 973 districts.
-- **Recent earthquakes.** The last 7 days in and around Türkiye, magnitude 2 and above, read live from EMSC: [`#son-depremler`](https://turkeyearthquakemap.app/en/#son-depremler). If EMSC does not answer, the card says so and the rest of the map works as before.
+- **Recent earthquakes.** The last 24 hours or 7 days in and around Türkiye, magnitude 2 and above with a filter, read live from EMSC: [`#son-depremler`](https://turkeyearthquakemap.app/en/#son-depremler). If EMSC does not answer, the card says so and the rest of the map works as before.
 - **Below the ground.** 14,295 earthquakes since 1990 at their depth.
 - **Trigger an earthquake.** Choose a place and a magnitude and see when the waves would arrive. This is an illustration, not a forecast.
 

@@ -16,7 +16,7 @@ import { showTerrainStop, terrainStop } from '../modes/terrain.js';
 import { setCatalogYear, showDepth } from '../modes/depth.js';
 import { lastTrigger, showTrigger, triggerAt } from '../modes/trigger.js';
 import { showPlace } from '../modes/place.js';
-import { choosePeriod, refreshRecent, selectRecentById, showRecent } from '../modes/recent.js';
+import { chooseMagnitude, choosePeriod, refreshRecent, selectRecentById, showRecent } from '../modes/recent.js';
 import { shareView } from '../address.js';
 
 $('quake-list').innerHTML = EARTHQUAKES.map((quake, i) => {
@@ -198,6 +198,10 @@ $('card').addEventListener('click', (event) => {
   }
   if ('period' in data) {
     choosePeriod(data.period);
+    return;
+  }
+  if ('magnitude' in data) {
+    chooseMagnitude(+data.magnitude);
     return;
   }
   if ('recent' in data) {

@@ -1317,17 +1317,32 @@ input[type='range']::-moz-range-thumb {
 #menu .menu-period button[aria-pressed='true'] {
   color: var(--hot);
 }
+/* One row on a wide card, two on a phone. */
+.recent-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.magnitude-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+.magnitude-filter .period button {
+  padding: 0 10px;
+}
 .period {
   display: flex;
   width: max-content;
-  margin-top: 10px;
   border: 1px solid var(--line);
   border-radius: 8px;
   overflow: hidden;
 }
 .period button {
   min-height: 40px;
-  padding: 0 16px;
+  padding: 0 12px;
   font-size: 14px;
   color: #fff;
 }
@@ -1353,7 +1368,8 @@ input[type='range']::-moz-range-thumb {
   height: 10px;
   margin-right: 6px;
   border-radius: 50%;
-  background: #2a9fcc;
+  background: #ffa314;
+  box-shadow: 0 0 0 2px #000;
 }
 .recent-key .new::before {
   background: #ff1a33;

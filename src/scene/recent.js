@@ -1,5 +1,5 @@
 // Points of the recent earthquakes. Those of the last 24 hours are red with a white rim and send out a ring, the older
-// ones are blue. Both stand out from the orange faults, and the rim tells them apart without the colour.
+// ones are amber with a black rim. The rims set both apart from the orange faults, also without the colours.
 import * as THREE from 'three';
 import { latToZ, lonToX } from '../geo.js';
 import { reducedMotion } from '../utils.js';
@@ -30,10 +30,9 @@ export const recentPoints = new THREE.Points(
       float s=clamp(uW*pow(max(aA.y-1.,.6),1.35)*.62*uB/-p.z,mix(6.,11.,vNew),46.);gl_PointSize=s*(1.+max(vNew,vS)*1.6);}`,
     fragmentShader: `uniform float uZ,uFade,uRing;varying float vNew,vS,vAge,vPhase;
       void main(){float big=max(vNew,vS),r=length(gl_PointCoord-.5)*2.*(1.+big*1.6);
-      float dot_=1.-smoothstep(.62,.78,r),edge=(1.-smoothstep(.86,1.,r))*.8;
-      vec3 c=mix(vec3(.16,.62,.80),vec3(1.,.10,.20),vNew);
-      float a=mix(mix(.85,.6,smoothstep(1.,7.,vAge)),1.,max(vNew,vS));
-      vec4 old=vec4(c*dot_,1.)*edge*a,fresh=vec4(mix(vec3(1.),c,dot_),1.)*(1.-smoothstep(.88,1.,r)),point=mix(old,fresh,vNew);
+      float dot_=1.-smoothstep(.62,.78,r),edge=1.-smoothstep(.88,1.,r);
+      vec3 c=mix(vec3(1.,.64,.08),vec3(1.,.10,.20),vNew);
+      vec4 old=vec4(c*dot_,1.)*edge,fresh=vec4(mix(vec3(1.),c,dot_),1.)*(1.-smoothstep(.88,1.,r)),point=mix(old,fresh,vNew);
       float h=fract(uZ*.4+vPhase),ring=(1.-smoothstep(.0,.12,abs(r-1.-h*1.5)))*(1.-h)*vNew*uRing;
       float mark=(1.-smoothstep(.06,.16,abs(r-1.5)))*vS;
       vec4 glow=mix(vec4(c,1.)*ring,vec4(1.),clamp(mark,0.,1.));

@@ -33,7 +33,9 @@ for (const [language, path] of Object.entries(PAGES))
     await page.evaluate(() => (__test.state.detailsOpen = true));
     await page.evaluate(() => __test.showRecent());
     await settle(page);
-    const text = [`## List\n${await visibleText(page)}`];
+    const text = [`## 24 hours\n${await visibleText(page)}`];
+    await press(page, '#card [data-period="week"]');
+    text.push(`## 7 days\n${await visibleText(page)}`);
     await press(page, '[data-recent="van"]');
     await settle(page);
     text.push(`## Selected\n${await visibleText(page)}`);
@@ -48,6 +50,8 @@ test('EMSC is asked only when the view is opened, and a click on a point selects
   await settle(page);
   expect(source.requests).toBe(0);
   await press(page, '#open-recent');
+  await expect(page.locator('#card [data-recent]'), 'opens with the last 24 hours').toHaveCount(2);
+  await press(page, '#card [data-period="week"]');
   await expect(page.locator('#card [data-recent]')).toHaveCount(6);
   await settle(page);
   expect(source.requests).toBe(1);
@@ -78,12 +82,12 @@ test('without EMSC the card says so, the map goes on and a second try works', as
   await expect(card).toContainText('Son depremler şu an alınamıyor');
   source.features = FEATURES;
   await card.locator('[data-retry]').click();
-  await expect(card.locator('[data-recent]')).toHaveCount(6);
+  await expect(card.locator('[data-recent]')).toHaveCount(2);
   // A list that is already there stays when the next request fails.
   source.features = null;
   await page.evaluate(() => __test.refreshRecent());
   await expect(card).toContainText('Yenilenemedi, liste 13:00 itibarıyla');
-  await expect(card.locator('[data-recent]')).toHaveCount(6);
+  await expect(card.locator('[data-recent]')).toHaveCount(2);
 });
 
 test('24 hours or 7 days: chosen in the card and in the menu, the map follows', async ({ page }) => {
@@ -109,6 +113,25 @@ test('24 hours or 7 days: chosen in the card and in the menu, the map follows', 
   expectNoErrors(errors);
 });
 
+test('the magnitude filter changes the map and works together with the period', async ({ page }) => {
+  const { errors, source } = await openWith(page, FEATURES);
+  const card = page.locator('#card');
+  const shown = () => page.evaluate(() => __test.recentQuakes.map(({ id }) => id));
+  await press(page, '#menu [data-period="week"]');
+  await expect(card.locator('[data-recent]')).toHaveCount(6);
+  await card.locator('[data-magnitude="3"]').click();
+  expect(await shown()).toEqual(['konya', 'van']);
+  await card.locator('[data-magnitude="5"]').click();
+  expect(await shown()).toEqual(['van']);
+  await card.locator('[data-period="day"]').click();
+  await expect(card).toContainText('Son 24 saatte 5 ve üzeri deprem yok');
+  expect(await shown()).toEqual([]);
+  await card.locator('[data-magnitude="2"]').click();
+  expect(await shown()).toEqual(['aegean']);
+  expect(source.requests).toBe(1);
+  expectNoErrors(errors);
+});
+
 test('a slow answer does not interrupt a visitor who has moved on', async ({ page }) => {
   const errors = await openMap(page);
   let release;
@@ -122,7 +145,7 @@ test('a slow answer does not interrupt a visitor who has moved on', async ({ pag
   await expect(page.locator('#card')).toContainText('Son depremler yükleniyor');
   await page.evaluate(() => __test.showEarthquake('1999a'));
   release();
-  await expect.poll(() => page.evaluate(() => __test.recentQuakes.length)).toBe(3);
+  await expect.poll(() => page.evaluate(() => __test.recentQuakes.length)).toBe(1);
   await expect(page.locator('#card h2')).toHaveText('İzmit');
   expectNoErrors(errors);
 });

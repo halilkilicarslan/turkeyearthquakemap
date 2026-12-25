@@ -20,10 +20,14 @@ const LIST_LENGTH = 5;
 /** The seven days, newest first, each with its place and its position in the scene. */
 let allQuakes = [];
 
-/** Those that the map shows: all of them or the last 24 hours. */
+/** Those that the map shows, after the choice of period and magnitude. */
 export let recentQuakes = [];
 
-let onlyNew = false;
+let onlyNew = true;
+
+const MAGNITUDES = [RECENT_MAGNITUDE, 3, 4, 5];
+
+let smallest = RECENT_MAGNITUDE;
 
 export let selectedRecent = null;
 
@@ -96,12 +100,21 @@ function cardText() {
       : `<p role="status">${t('Son depremler yükleniyor', 'Loading the recent earthquakes')}</p>`;
   const strongest = recentQuakes.toSorted((a, b) => b.magnitude - a.magnitude).slice(0, LIST_LENGTH),
     count = formatNumber(recentQuakes.length),
-    magnitude = formatNumber(RECENT_MAGNITUDE);
+    magnitude = formatNumber(smallest),
+    turkishPeriod = onlyNew ? '24 saatte' : `${RECENT_DAYS} günde`,
+    englishPeriod = onlyNew ? '24 hours' : `${RECENT_DAYS} days`;
   return (
-    `<p data-message aria-live="polite">${t(
-      `Son ${onlyNew ? '24 saatte' : `${RECENT_DAYS} günde`} ${magnitude} ve üzeri ${count} deprem.`,
-      `Earthquakes of magnitude ${magnitude} or more in the last ${onlyNew ? '24 hours' : `${RECENT_DAYS} days`}: ${count}.`,
-    )}</p>` +
+    `<p data-message aria-live="polite">${
+      recentQuakes.length
+        ? t(
+            `Son ${turkishPeriod} ${magnitude} ve üzeri ${count} deprem.`,
+            `Earthquakes of magnitude ${magnitude} or more in the last ${englishPeriod}: ${count}.`,
+          )
+        : t(
+            `Son ${turkishPeriod} ${magnitude} ve üzeri deprem yok.`,
+            `No earthquakes of magnitude ${magnitude} or more in the last ${englishPeriod}.`,
+          )
+    }</p>` +
     (onlyNew
       ? ''
       : `<p class="recent-key"><span class="new">${t('Son 24 saat', 'Last 24 hours')}</span><span>${t('Daha eski', 'Older')}</span></p>`) +
@@ -123,32 +136,45 @@ function cardText() {
   );
 }
 
-const periodSwitch = () =>
-  `<div class="period" role="group" aria-label="${t('Dönem', 'Period')}">${[
-    ['day', t('24 saat', '24 hours')],
-    ['week', t('7 gün', '7 days')],
-  ]
+const choice = (label, name, options, chosen) =>
+  `<div class="period" role="group" aria-label="${label}">${options
     .map(
-      ([period, label]) =>
-        `<button data-period="${period}" aria-pressed="${(period === 'day') === onlyNew}">${label}</button>`,
+      ([value, text, spoken = text]) =>
+        `<button data-${name}="${value}" aria-label="${spoken}" aria-pressed="${value === chosen}">${text}</button>`,
     )
     .join('')}</div>`;
+
+const filters = () =>
+  `<div class="recent-filters">${choice(
+    t('Dönem', 'Period'),
+    'period',
+    [
+      ['day', t('24 saat', '24 hours')],
+      ['week', t('7 gün', '7 days')],
+    ],
+    onlyNew ? 'day' : 'week',
+  )}<div class="magnitude-filter"><span aria-hidden="true">${t('Büyüklük', 'Magnitude')}</span>${choice(
+    t('Büyüklük', 'Magnitude'),
+    'magnitude',
+    MAGNITUDES.map((value) => [value, `${value}+`, t(`Büyüklük ${value} ve üzeri`, `Magnitude ${value} or more`)]),
+    smallest,
+  )}</div></div>`;
 
 function renderCard() {
   const card = $('card'),
     scroll = card.scrollTop;
   card.innerHTML =
     `<div class="card-head recent-head"><h2>${RECENT_TITLE}</h2>${canShare && updated ? shareButton(t('Son depremlerin bağlantısını paylaş', 'Share a link to the recent earthquakes')) : ''}</div>` +
-    periodSwitch() +
+    filters() +
     cardText();
   card.hidden = false;
   card.scrollTop = scroll;
 }
 
-/** Puts the chosen period on the map. */
-function showPeriod() {
+/** Puts the chosen period and magnitudes on the map. */
+function applyFilters() {
   const now = Date.now();
-  recentQuakes = onlyNew ? allQuakes.filter((quake) => isNew(quake, now)) : allQuakes;
+  recentQuakes = allQuakes.filter((quake) => quake.magnitude >= smallest && (!onlyNew || isNew(quake, now)));
   selectedRecent = recentQuakes.find((quake) => quake.id === selectedRecent?.id) ?? null;
   setRecentPoints(recentQuakes);
   for (const button of $('menu').querySelectorAll('[data-period]'))
@@ -172,7 +198,7 @@ export function refreshRecent() {
       });
       updated = Date.now();
       failed = false;
-      showPeriod();
+      applyFilters();
     })
     .catch((error) => {
       console.warn('Recent earthquakes:', error);
@@ -202,7 +228,7 @@ export function showRecent() {
     updated = 0;
     allQuakes = [];
   }
-  showPeriod();
+  applyFilters();
   failed = false;
   setBreadcrumb([RECENT_TITLE]);
   setPlayButton('');
@@ -215,13 +241,23 @@ export function showRecent() {
   return Date.now() - updated >= REFRESH_MS ? refreshRecent() : Promise.resolve();
 }
 
+/** Draws the new choice and keeps the focus on its button. */
+function updateFilters(button) {
+  applyFilters();
+  renderCard();
+  $('card').querySelector(button).focus({ preventScroll: true });
+}
+
 /** The buttons in the menu and in the card. Opens the view if another one is shown. */
 export function choosePeriod(period) {
   onlyNew = period === 'day';
-  if (state.mode !== 'recent') return showRecent();
-  showPeriod();
-  renderCard();
-  $('card').querySelector(`[data-period="${period}"]`).focus({ preventScroll: true });
+  if (state.mode === 'recent') updateFilters(`[data-period="${period}"]`);
+  else showRecent();
+}
+
+export function chooseMagnitude(magnitude) {
+  smallest = magnitude;
+  updateFilters(`[data-magnitude="${magnitude}"]`);
 }
 
 export function selectRecent(quake, fly = true) {
