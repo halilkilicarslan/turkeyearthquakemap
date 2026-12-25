@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { EARTHQUAKES, toEnglish } from '../../src/content/earthquakes.js';
+import { anniversariesOn } from '../../src/content/anniversaries.js';
 import { ENGLISH_EARTHQUAKES } from '../../src/content/en/earthquakes.js';
 import { ENGLISH_CAPTIONS, ENGLISH_NARRATION_CUES } from '../../src/content/en/film.js';
 import {
@@ -51,6 +52,32 @@ test('every earthquake has a link of its own', () => {
   });
   assert.equal(findEarthquakeLink(''), -1);
   assert.equal(findEarthquakeLink('#1999-nowhere'), -1);
+});
+
+test('every earthquake is remembered on its day', () => {
+  const remembered = new Set();
+  for (let day = Date.UTC(2032, 0, 1, 9); day < Date.UTC(2033, 0, 1); day += 86_400_000)
+    for (const { index } of anniversariesOn(new Date(day))) remembered.add(EARTHQUAKES[index].id);
+  assert.deepEqual(
+    EARTHQUAKES.filter((quake) => !remembered.has(quake.id)).map((quake) => quake.id),
+    ['2023b'], // together with the first one of that day
+  );
+});
+
+test('the card of an anniversary', () => {
+  const cards = (date) => anniversariesOn(new Date(date)).map(({ when, title, deaths }) => [when, title, deaths]);
+  assert.deepEqual(cards('2026-12-27T12:00+03:00'), [
+    ['87 yıl önce bugün', '1939 Erzincan depremi', '32.968 kişi hayatını kaybetti'],
+  ]);
+  assert.deepEqual(cards('2026-12-28T12:00+03:00'), []);
+  assert.deepEqual(cards('2027-02-06T12:00+03:00'), [
+    ['4 yıl önce bugün', '2023 Kahramanmaraş depremleri', '53.537 kişi hayatını kaybetti'],
+  ]);
+  assert.equal(cards('2027-08-17T12:00+03:00').length, 2, '1949 and 1999');
+  assert.deepEqual(cards('1939-12-27T12:00+03:00'), [], 'not on the day itself');
+  // The day begins at midnight in Türkiye.
+  assert.equal(cards('2026-12-26T23:59+03:00').length, 0);
+  assert.equal(cards('2026-12-27T00:01+03:00').length, 1);
 });
 
 test('links that people may have shared still work', () => {
