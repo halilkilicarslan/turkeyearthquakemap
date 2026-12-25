@@ -1,0 +1,113 @@
+## 1.1
+path: Türkiye | / | Satellite images
+card: Antakya | Before and after the earthquakes of 6 February 2023. | 9 Feb 2023 | 17 Sept 2023 | 26 Sept 2024 | 3 Sept 2026 | Three days after the earthquakes. One dot of this image is 10 metres wide, single collapsed buildings cannot be made out. That little seems to have changed does not mean that little was lost. | Less | Both images are from the same season and were processed with the same colour settings. One dot is 10 metres. The relief is exaggerated 5 times. These images are not a damage assessment.
+detail: Sentinel-2. Contains modified Copernicus Sentinel data 2023
+line: Before 25 January 2023 After 9 February 2023
+
+## 1.2
+path: Türkiye | / | Satellite images
+card: Antakya | Before and after the earthquakes of 6 February 2023. | 9 Feb 2023 | 17 Sept 2023 | 26 Sept 2024 | 3 Sept 2026 | Seven months later. The pale areas are where collapsed and demolished buildings have been cleared. | Less | Both images are from the same season and were processed with the same colour settings. One dot is 10 metres. The relief is exaggerated 5 times. These images are not a damage assessment.
+detail: Sentinel-2. Contains modified Copernicus Sentinel data 2022, 2023
+line: Before 12 September 2022 After 17 September 2023
+
+## 1.3
+path: Türkiye | / | Satellite images
+card: Antakya | Before and after the earthquakes of 6 February 2023. | 9 Feb 2023 | 17 Sept 2023 | 26 Sept 2024 | 3 Sept 2026 | Much of the city is still empty, in some places building has begun. | Less | Both images are from the same season and were processed with the same colour settings. One dot is 10 metres. The relief is exaggerated 5 times. These images are not a damage assessment.
+detail: Sentinel-2. Contains modified Copernicus Sentinel data 2022, 2024
+line: Before 12 September 2022 After 26 September 2024
+
+## 1.4
+path: Türkiye | / | Satellite images
+card: Antakya | Before and after the earthquakes of 6 February 2023. | 9 Feb 2023 | 17 Sept 2023 | 26 Sept 2024 | 3 Sept 2026 | New buildings and streets stand on most of the empty ground. The image does not show whether the homes are finished or lived in. | Less | Both images are from the same season and were processed with the same colour settings. One dot is 10 metres. The relief is exaggerated 5 times. These images are not a damage assessment.
+detail: Sentinel-2. Contains modified Copernicus Sentinel data 2022, 2026
+line: Before 12 September 2022 After 3 September 2026
+
+## 2.1
+path: Türkiye | / | Satellite images
+card: Kahramanmaraş | Before and after the earthquakes of 6 February 2023. | 9 Feb 2023 | 17 Sept 2023 | 6 Sept 2024 | 3 Sept 2026 | Three days after the earthquakes. One dot of this image is 10 metres wide, single collapsed buildings cannot be made out. That little seems to have changed does not mean that little was lost. | Less | Both images are from the same season and were processed with the same colour settings. One dot is 10 metres. The relief is exaggerated 5 times. These images are not a damage assessment.
+detail: Sentinel-2. Contains modified Copernicus Sentinel data 2023
+line: Before 25 January 2023 After 9 February 2023
+
+## 2.2
+path: Türkiye | / | Satellite images
+card: Kahramanmaraş | Before and after the earthquakes of 6 February 2023. | 9 Feb 2023 | 17 Sept 2023 | 6 Sept 2024 | 3 Sept 2026 | Seven months later. The wide pale area in the centre is where buildings have been cleared. | Less | Both images are from the same season and were processed with the same colour settings. One dot is 10 metres. The relief is exaggerated 5 times. These images are not a damage assessment.
+detail: Sentinel-2. Contains modified Copernicus Sentinel data 2022, 2023
+line: Before 12 September 2022 After 17 September 2023
+
+## 2.3
+path: Türkiye | / | Satellite images
+card: Kahramanmaraş | Before and after the earthquakes of 6 February 2023. | 9 Feb 2023 | 17 Sept 2023 | 6 Sept 2024 | 3 Sept 2026 | New buildings are going up in the same area. | Less | Both images are from the same season and were processed with the same colour settings. One dot is 10 metres. The relief is exaggerated 5 times. These images are not a damage assessment.
+detail: Sentinel-2. Contains modified Copernicus Sentinel data 2022, 2024
+line: Before 12 September 2022 After 6 September 2024
+
+## 2.4
+path: Türkiye | / | Satellite images
+card: Kahramanmaraş | Before and after the earthquakes of 6 February 2023. | 9 Feb 2023 | 17 Sept 2023 | 6 Sept 2024 | 3 Sept 2026 | New buildings cover most of the area. | Less | Both images are from the same season and were processed with the same colour settings. One dot is 10 metres. The relief is exaggerated 5 times. These images are not a damage assessment.
+detail: Sentinel-2. Contains modified Copernicus Sentinel data 2022, 2026
+line: Before 12 September 2022 After 3 September 2026
+
+## 3.1
+path: Türkiye | / | Satellite images
+card: Nurdağı | Before and after the earthquakes of 6 February 2023. | 9 Feb 2023 | 17 Sept 2023 | 26 Sept 2024 | 3 Sept 2026 | Three days after the earthquakes. One dot of this image is 10 metres wide, single collapsed buildings cannot be made out. That little seems to have changed does not mean that little was lost. | Less | Both images are from the same season and were processed with the same colour settings. One dot is 10 metres. The relief is exaggerated 5 times. These images are not a damage assessment.
+detail: Sentinel-2. Contains modified Copernicus Sentinel data 2023
+line: Before 25 January 2023 After 9 February 2023
+
+## 3.2
+path: Türkiye | / | Satellite images
+card: Nurdağı | Before and after the earthquakes of 6 February 2023. | 9 Feb 2023 | 17 Sept 2023 | 26 Sept 2024 | 3 Sept 2026 | Much of the centre has been cleared. On 14 February 2023 the governor had said that the whole town would be demolished and rebuilt. A new neighbourhood is under construction in the north. | Less | Both images are from the same season and were processed with the same colour settings. One dot is 10 metres. The relief is exaggerated 5 times. These images are not a damage assessment.
+detail: Sentinel-2. Contains modified Copernicus Sentinel data 2022, 2023
+line: Before 12 September 2022 After 17 September 2023
+
+## 3.3
+path: Türkiye | / | Satellite images
+card: Nurdağı | Before and after the earthquakes of 6 February 2023. | 9 Feb 2023 | 17 Sept 2023 | 26 Sept 2024 | 3 Sept 2026 | The new neighbourhood in the north has grown, most of the centre is still empty. | Less | Both images are from the same season and were processed with the same colour settings. One dot is 10 metres. The relief is exaggerated 5 times. These images are not a damage assessment.
+detail: Sentinel-2. Contains modified Copernicus Sentinel data 2022, 2024
+line: Before 12 September 2022 After 26 September 2024
+
+## 3.4
+path: Türkiye | / | Satellite images
+card: Nurdağı | Before and after the earthquakes of 6 February 2023. | 9 Feb 2023 | 17 Sept 2023 | 26 Sept 2024 | 3 Sept 2026 | There are new buildings in the centre too. | Less | Both images are from the same season and were processed with the same colour settings. One dot is 10 metres. The relief is exaggerated 5 times. These images are not a damage assessment.
+detail: Sentinel-2. Contains modified Copernicus Sentinel data 2022, 2026
+line: Before 12 September 2022 After 3 September 2026
+
+## 4.1
+path: Türkiye | / | Satellite images
+card: Adıyaman | Before and after the earthquakes of 6 February 2023. | 9 Feb 2023 | 14 Sept 2023 | 8 Sept 2024 | 3 Sept 2026 | Three days after the earthquakes. One dot of this image is 10 metres wide, single collapsed buildings cannot be made out. That little seems to have changed does not mean that little was lost. | Less | Both images are from the same season and were processed with the same colour settings. One dot is 10 metres. The relief is exaggerated 5 times. These images are not a damage assessment.
+detail: Sentinel-2. Contains modified Copernicus Sentinel data 2023
+line: Before 25 January 2023 After 9 February 2023
+
+## 4.2
+path: Türkiye | / | Satellite images
+card: Adıyaman | Before and after the earthquakes of 6 February 2023. | 9 Feb 2023 | 14 Sept 2023 | 8 Sept 2024 | 3 Sept 2026 | On the slope north of the city, in İndere, the construction of a new settlement has begun. | Less | Both images are from the same season and were processed with the same colour settings. One dot is 10 metres. The relief is exaggerated 5 times. These images are not a damage assessment.
+detail: Sentinel-2. Contains modified Copernicus Sentinel data 2022, 2023
+line: Before 12 September 2022 After 14 September 2023
+
+## 4.3
+path: Türkiye | / | Satellite images
+card: Adıyaman | Before and after the earthquakes of 6 February 2023. | 9 Feb 2023 | 14 Sept 2023 | 8 Sept 2024 | 3 Sept 2026 | The streets and buildings of İndere have appeared. | Less | Both images are from the same season and were processed with the same colour settings. One dot is 10 metres. The relief is exaggerated 5 times. These images are not a damage assessment.
+detail: Sentinel-2. Contains modified Copernicus Sentinel data 2022, 2024
+line: Before 12 September 2022 After 8 September 2024
+
+## 4.4
+path: Türkiye | / | Satellite images
+card: Adıyaman | Before and after the earthquakes of 6 February 2023. | 9 Feb 2023 | 14 Sept 2023 | 8 Sept 2024 | 3 Sept 2026 | İndere has become a new part of the city. According to a news report of August 2026, 16,467 homes and 355 shops and workplaces were built here. | Less | Both images are from the same season and were processed with the same colour settings. One dot is 10 metres. The relief is exaggerated 5 times. These images are not a damage assessment.
+detail: Sentinel-2. Contains modified Copernicus Sentinel data 2022, 2026
+line: Before 12 September 2022 After 3 September 2026
+
+## 5.1
+path: Türkiye | / | Satellite images
+card: İskenderun | Before and after the earthquakes of 6 February 2023. | 9 Feb 2023 | Three days after the earthquakes, smoke rises from the port. The fire began among toppled containers on 6 February and was declared extinguished on 10 February. | Less | Both images are from the same season and were processed with the same colour settings. One dot is 10 metres. The relief is exaggerated 5 times. These images are not a damage assessment.
+detail: Sentinel-2. Contains modified Copernicus Sentinel data 2023
+line: Before 25 January 2023 After 9 February 2023
+
+## 6.1
+path: Türkiye | / | Satellite images
+card: İslahiye | Before and after the earthquakes of 6 February 2023. | 17 Sept 2023 | 3 Sept 2026 | The pale scar in the middle is a landslide triggered by the earthquake, about 480 metres long. The 1.9 million cubic metres of soil and rock blocked the stream, and a lake formed behind them. | Less | Both images are from the same season and were processed with the same colour settings. One dot is 10 metres. The relief is exaggerated 5 times. These images are not a damage assessment.
+detail: Sentinel-2. Contains modified Copernicus Sentinel data 2022, 2023
+line: Before 12 September 2022 After 17 September 2023
+
+## 6.2
+path: Türkiye | / | Satellite images
+card: İslahiye | Before and after the earthquakes of 6 February 2023. | 17 Sept 2023 | 3 Sept 2026 | Three and a half years later the scar of the landslide is still bare. | Less | Both images are from the same season and were processed with the same colour settings. One dot is 10 metres. The relief is exaggerated 5 times. These images are not a damage assessment.
+detail: Sentinel-2. Contains modified Copernicus Sentinel data 2022, 2026
+line: Before 12 September 2022 After 3 September 2026

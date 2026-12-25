@@ -4,6 +4,7 @@ import { state } from '../state.js';
 import { EARTHQUAKES } from '../content/earthquakes.js';
 import { controls, uniforms } from '../scene/scene.js';
 import { outlinePlace } from '../scene/borders.js';
+import { hideSatellite } from '../scene/satellite.js';
 import { stationMarker } from '../scene/station-marker.js';
 import { setHazard } from '../ui/panel.js';
 import { closeFilm } from '../film/film.js';
@@ -26,6 +27,10 @@ export function resetView() {
   state.aftershockDay = 0;
   state.waited = 0;
   uniforms.uT.value = -1;
+  hideSatellite();
+  document.body.classList.remove('satellite');
+  $('swipe').hidden = true;
+  $('open-satellite').setAttribute('aria-pressed', 'false');
   $('card').hidden = true;
   $('hint').hidden = true;
   $('year-slider').hidden = $('measured-only-label').hidden = true;

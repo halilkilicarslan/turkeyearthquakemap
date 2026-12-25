@@ -148,6 +148,8 @@ $('scene').addEventListener('pointerup', (event) => {
     if (recent) selectRecent(recent, false);
     return;
   }
+  // A tap would leave the images. The faults and places are not drawn here.
+  if (state.mode === 'satellite') return;
   const closeQuake = state.mode === 'overview' && nearestQuake(x, y);
   if (closeQuake) {
     selectEarthquake(closeQuake.quake.id);
@@ -182,7 +184,14 @@ function faultText({ type, length, slipRate }) {
 let hoverQueued = 0;
 
 $('scene').addEventListener('pointermove', (event) => {
-  if (event.pointerType === 'touch' || event.buttons || state.mode === 'film' || state.depthView > 0.3 || hoverQueued)
+  if (
+    event.pointerType === 'touch' ||
+    event.buttons ||
+    state.mode === 'film' ||
+    state.mode === 'satellite' ||
+    state.depthView > 0.3 ||
+    hoverQueued
+  )
     return;
   hoverQueued = 1;
   requestAnimationFrame(() => {

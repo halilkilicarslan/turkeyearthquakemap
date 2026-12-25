@@ -1,0 +1,113 @@
+## 1.1
+path: Türkiye | / | Uydu görüntüleri
+card: Antakya | 6 Şubat 2023 depremlerinin öncesi ve sonrası. | 9 Şub 2023 | 17 Eyl 2023 | 26 Eyl 2024 | 3 Eyl 2026 | Depremden üç gün sonra. Bu görüntüde bir nokta 10 metredir, yıkılan binalar tek tek seçilmez. Az değişmiş görünmesi, kaybın az olduğu anlamına gelmez. | Kısalt | İki görüntü aynı mevsimden seçildi ve aynı renk ayarıyla işlendi. Bir nokta 10 metredir. Kabartma 5 kat abartılıdır. Bu görüntüler hasar tespiti değildir.
+detail: Sentinel-2. Contains modified Copernicus Sentinel data 2023
+line: Önce 25 Ocak 2023 Sonra 9 Şubat 2023
+
+## 1.2
+path: Türkiye | / | Uydu görüntüleri
+card: Antakya | 6 Şubat 2023 depremlerinin öncesi ve sonrası. | 9 Şub 2023 | 17 Eyl 2023 | 26 Eyl 2024 | 3 Eyl 2026 | Yedi ay sonra. Açık renkli alanlar, yıkılan ve yıktırılan binaların kaldırıldığı yerler. | Kısalt | İki görüntü aynı mevsimden seçildi ve aynı renk ayarıyla işlendi. Bir nokta 10 metredir. Kabartma 5 kat abartılıdır. Bu görüntüler hasar tespiti değildir.
+detail: Sentinel-2. Contains modified Copernicus Sentinel data 2022, 2023
+line: Önce 12 Eylül 2022 Sonra 17 Eylül 2023
+
+## 1.3
+path: Türkiye | / | Uydu görüntüleri
+card: Antakya | 6 Şubat 2023 depremlerinin öncesi ve sonrası. | 9 Şub 2023 | 17 Eyl 2023 | 26 Eyl 2024 | 3 Eyl 2026 | Kentin büyük bölümü hâlâ boş, bazı yerlerde inşaat başlamış. | Kısalt | İki görüntü aynı mevsimden seçildi ve aynı renk ayarıyla işlendi. Bir nokta 10 metredir. Kabartma 5 kat abartılıdır. Bu görüntüler hasar tespiti değildir.
+detail: Sentinel-2. Contains modified Copernicus Sentinel data 2022, 2024
+line: Önce 12 Eylül 2022 Sonra 26 Eylül 2024
+
+## 1.4
+path: Türkiye | / | Uydu görüntüleri
+card: Antakya | 6 Şubat 2023 depremlerinin öncesi ve sonrası. | 9 Şub 2023 | 17 Eyl 2023 | 26 Eyl 2024 | 3 Eyl 2026 | Boş alanların çoğunda yeni yapılar ve yollar var. Görüntü, evlerin bitip bitmediğini ya da içinde yaşayan olup olmadığını göstermez. | Kısalt | İki görüntü aynı mevsimden seçildi ve aynı renk ayarıyla işlendi. Bir nokta 10 metredir. Kabartma 5 kat abartılıdır. Bu görüntüler hasar tespiti değildir.
+detail: Sentinel-2. Contains modified Copernicus Sentinel data 2022, 2026
+line: Önce 12 Eylül 2022 Sonra 3 Eylül 2026
+
+## 2.1
+path: Türkiye | / | Uydu görüntüleri
+card: Kahramanmaraş | 6 Şubat 2023 depremlerinin öncesi ve sonrası. | 9 Şub 2023 | 17 Eyl 2023 | 6 Eyl 2024 | 3 Eyl 2026 | Depremden üç gün sonra. Bu görüntüde bir nokta 10 metredir, yıkılan binalar tek tek seçilmez. Az değişmiş görünmesi, kaybın az olduğu anlamına gelmez. | Kısalt | İki görüntü aynı mevsimden seçildi ve aynı renk ayarıyla işlendi. Bir nokta 10 metredir. Kabartma 5 kat abartılıdır. Bu görüntüler hasar tespiti değildir.
+detail: Sentinel-2. Contains modified Copernicus Sentinel data 2023
+line: Önce 25 Ocak 2023 Sonra 9 Şubat 2023
+
+## 2.2
+path: Türkiye | / | Uydu görüntüleri
+card: Kahramanmaraş | 6 Şubat 2023 depremlerinin öncesi ve sonrası. | 9 Şub 2023 | 17 Eyl 2023 | 6 Eyl 2024 | 3 Eyl 2026 | Yedi ay sonra. Merkezdeki geniş, açık renkli alan binaların kaldırıldığı yer. | Kısalt | İki görüntü aynı mevsimden seçildi ve aynı renk ayarıyla işlendi. Bir nokta 10 metredir. Kabartma 5 kat abartılıdır. Bu görüntüler hasar tespiti değildir.
+detail: Sentinel-2. Contains modified Copernicus Sentinel data 2022, 2023
+line: Önce 12 Eylül 2022 Sonra 17 Eylül 2023
+
+## 2.3
+path: Türkiye | / | Uydu görüntüleri
+card: Kahramanmaraş | 6 Şubat 2023 depremlerinin öncesi ve sonrası. | 9 Şub 2023 | 17 Eyl 2023 | 6 Eyl 2024 | 3 Eyl 2026 | Aynı alanda yeni yapılar yükseliyor. | Kısalt | İki görüntü aynı mevsimden seçildi ve aynı renk ayarıyla işlendi. Bir nokta 10 metredir. Kabartma 5 kat abartılıdır. Bu görüntüler hasar tespiti değildir.
+detail: Sentinel-2. Contains modified Copernicus Sentinel data 2022, 2024
+line: Önce 12 Eylül 2022 Sonra 6 Eylül 2024
+
+## 2.4
+path: Türkiye | / | Uydu görüntüleri
+card: Kahramanmaraş | 6 Şubat 2023 depremlerinin öncesi ve sonrası. | 9 Şub 2023 | 17 Eyl 2023 | 6 Eyl 2024 | 3 Eyl 2026 | Alanın büyük bölümünde yeni yapılar var. | Kısalt | İki görüntü aynı mevsimden seçildi ve aynı renk ayarıyla işlendi. Bir nokta 10 metredir. Kabartma 5 kat abartılıdır. Bu görüntüler hasar tespiti değildir.
+detail: Sentinel-2. Contains modified Copernicus Sentinel data 2022, 2026
+line: Önce 12 Eylül 2022 Sonra 3 Eylül 2026
+
+## 3.1
+path: Türkiye | / | Uydu görüntüleri
+card: Nurdağı | 6 Şubat 2023 depremlerinin öncesi ve sonrası. | 9 Şub 2023 | 17 Eyl 2023 | 26 Eyl 2024 | 3 Eyl 2026 | Depremden üç gün sonra. Bu görüntüde bir nokta 10 metredir, yıkılan binalar tek tek seçilmez. Az değişmiş görünmesi, kaybın az olduğu anlamına gelmez. | Kısalt | İki görüntü aynı mevsimden seçildi ve aynı renk ayarıyla işlendi. Bir nokta 10 metredir. Kabartma 5 kat abartılıdır. Bu görüntüler hasar tespiti değildir.
+detail: Sentinel-2. Contains modified Copernicus Sentinel data 2023
+line: Önce 25 Ocak 2023 Sonra 9 Şubat 2023
+
+## 3.2
+path: Türkiye | / | Uydu görüntüleri
+card: Nurdağı | 6 Şubat 2023 depremlerinin öncesi ve sonrası. | 9 Şub 2023 | 17 Eyl 2023 | 26 Eyl 2024 | 3 Eyl 2026 | Merkezin büyük bölümü kaldırılmış. Vali, 14 Şubat 2023'te ilçenin tamamının yıkılıp yeniden yapılacağını söylemişti. Kuzeyde yeni bir mahallenin inşaatı görülüyor. | Kısalt | İki görüntü aynı mevsimden seçildi ve aynı renk ayarıyla işlendi. Bir nokta 10 metredir. Kabartma 5 kat abartılıdır. Bu görüntüler hasar tespiti değildir.
+detail: Sentinel-2. Contains modified Copernicus Sentinel data 2022, 2023
+line: Önce 12 Eylül 2022 Sonra 17 Eylül 2023
+
+## 3.3
+path: Türkiye | / | Uydu görüntüleri
+card: Nurdağı | 6 Şubat 2023 depremlerinin öncesi ve sonrası. | 9 Şub 2023 | 17 Eyl 2023 | 26 Eyl 2024 | 3 Eyl 2026 | Kuzeydeki yeni mahalle büyümüş, merkezin çoğu hâlâ boş. | Kısalt | İki görüntü aynı mevsimden seçildi ve aynı renk ayarıyla işlendi. Bir nokta 10 metredir. Kabartma 5 kat abartılıdır. Bu görüntüler hasar tespiti değildir.
+detail: Sentinel-2. Contains modified Copernicus Sentinel data 2022, 2024
+line: Önce 12 Eylül 2022 Sonra 26 Eylül 2024
+
+## 3.4
+path: Türkiye | / | Uydu görüntüleri
+card: Nurdağı | 6 Şubat 2023 depremlerinin öncesi ve sonrası. | 9 Şub 2023 | 17 Eyl 2023 | 26 Eyl 2024 | 3 Eyl 2026 | Merkezde de yeni yapılar var. | Kısalt | İki görüntü aynı mevsimden seçildi ve aynı renk ayarıyla işlendi. Bir nokta 10 metredir. Kabartma 5 kat abartılıdır. Bu görüntüler hasar tespiti değildir.
+detail: Sentinel-2. Contains modified Copernicus Sentinel data 2022, 2026
+line: Önce 12 Eylül 2022 Sonra 3 Eylül 2026
+
+## 4.1
+path: Türkiye | / | Uydu görüntüleri
+card: Adıyaman | 6 Şubat 2023 depremlerinin öncesi ve sonrası. | 9 Şub 2023 | 14 Eyl 2023 | 8 Eyl 2024 | 3 Eyl 2026 | Depremden üç gün sonra. Bu görüntüde bir nokta 10 metredir, yıkılan binalar tek tek seçilmez. Az değişmiş görünmesi, kaybın az olduğu anlamına gelmez. | Kısalt | İki görüntü aynı mevsimden seçildi ve aynı renk ayarıyla işlendi. Bir nokta 10 metredir. Kabartma 5 kat abartılıdır. Bu görüntüler hasar tespiti değildir.
+detail: Sentinel-2. Contains modified Copernicus Sentinel data 2023
+line: Önce 25 Ocak 2023 Sonra 9 Şubat 2023
+
+## 4.2
+path: Türkiye | / | Uydu görüntüleri
+card: Adıyaman | 6 Şubat 2023 depremlerinin öncesi ve sonrası. | 9 Şub 2023 | 14 Eyl 2023 | 8 Eyl 2024 | 3 Eyl 2026 | Kentin kuzeyindeki yamaçta, İndere'de, yeni yerleşimin inşaatı başlamış. | Kısalt | İki görüntü aynı mevsimden seçildi ve aynı renk ayarıyla işlendi. Bir nokta 10 metredir. Kabartma 5 kat abartılıdır. Bu görüntüler hasar tespiti değildir.
+detail: Sentinel-2. Contains modified Copernicus Sentinel data 2022, 2023
+line: Önce 12 Eylül 2022 Sonra 14 Eylül 2023
+
+## 4.3
+path: Türkiye | / | Uydu görüntüleri
+card: Adıyaman | 6 Şubat 2023 depremlerinin öncesi ve sonrası. | 9 Şub 2023 | 14 Eyl 2023 | 8 Eyl 2024 | 3 Eyl 2026 | İndere'nin yolları ve yapıları ortaya çıkmış. | Kısalt | İki görüntü aynı mevsimden seçildi ve aynı renk ayarıyla işlendi. Bir nokta 10 metredir. Kabartma 5 kat abartılıdır. Bu görüntüler hasar tespiti değildir.
+detail: Sentinel-2. Contains modified Copernicus Sentinel data 2022, 2024
+line: Önce 12 Eylül 2022 Sonra 8 Eylül 2024
+
+## 4.4
+path: Türkiye | / | Uydu görüntüleri
+card: Adıyaman | 6 Şubat 2023 depremlerinin öncesi ve sonrası. | 9 Şub 2023 | 14 Eyl 2023 | 8 Eyl 2024 | 3 Eyl 2026 | İndere kentin yeni bir parçası. Ağustos 2026'daki bir habere göre burada 16.467 konut ve 355 iş yeri yapıldı. | Kısalt | İki görüntü aynı mevsimden seçildi ve aynı renk ayarıyla işlendi. Bir nokta 10 metredir. Kabartma 5 kat abartılıdır. Bu görüntüler hasar tespiti değildir.
+detail: Sentinel-2. Contains modified Copernicus Sentinel data 2022, 2026
+line: Önce 12 Eylül 2022 Sonra 3 Eylül 2026
+
+## 5.1
+path: Türkiye | / | Uydu görüntüleri
+card: İskenderun | 6 Şubat 2023 depremlerinin öncesi ve sonrası. | 9 Şub 2023 | Depremden üç gün sonra limandan duman yükseliyor. Devrilen konteynerlerde 6 Şubat'ta başlayan yangının söndüğü 10 Şubat'ta açıklandı. | Kısalt | İki görüntü aynı mevsimden seçildi ve aynı renk ayarıyla işlendi. Bir nokta 10 metredir. Kabartma 5 kat abartılıdır. Bu görüntüler hasar tespiti değildir.
+detail: Sentinel-2. Contains modified Copernicus Sentinel data 2023
+line: Önce 25 Ocak 2023 Sonra 9 Şubat 2023
+
+## 6.1
+path: Türkiye | / | Uydu görüntüleri
+card: İslahiye | 6 Şubat 2023 depremlerinin öncesi ve sonrası. | 17 Eyl 2023 | 3 Eyl 2026 | Ortadaki açık renkli iz, depremin tetiklediği heyelan. Yaklaşık 480 metre uzunluğunda. Kayan 1,9 milyon metreküp toprak ve kaya dereyi kapattı, arkasında bir göl oluştu. | Kısalt | İki görüntü aynı mevsimden seçildi ve aynı renk ayarıyla işlendi. Bir nokta 10 metredir. Kabartma 5 kat abartılıdır. Bu görüntüler hasar tespiti değildir.
+detail: Sentinel-2. Contains modified Copernicus Sentinel data 2022, 2023
+line: Önce 12 Eylül 2022 Sonra 17 Eylül 2023
+
+## 6.2
+path: Türkiye | / | Uydu görüntüleri
+card: İslahiye | 6 Şubat 2023 depremlerinin öncesi ve sonrası. | 17 Eyl 2023 | 3 Eyl 2026 | Üç buçuk yıl sonra heyelanın izi hâlâ çıplak. | Kısalt | İki görüntü aynı mevsimden seçildi ve aynı renk ayarıyla işlendi. Bir nokta 10 metredir. Kabartma 5 kat abartılıdır. Bu görüntüler hasar tespiti değildir.
+detail: Sentinel-2. Contains modified Copernicus Sentinel data 2022, 2026
+line: Önce 12 Eylül 2022 Sonra 3 Eylül 2026

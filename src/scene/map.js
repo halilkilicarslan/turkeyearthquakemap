@@ -70,7 +70,7 @@ export const mapMaterial = new THREE.ShaderMaterial({
  vS=aSkirt;p.y-=aSkirt*.02;
  #endif
  vec4 q=modelViewMatrix*vec4(p,1.);vD=-q.z;gl_Position=projectionMatrix*q;}`,
-  fragmentShader: `${isPhone ? '' : WAVE_GLSL}uniform sampler2D uD,uM;uniform float uU,uHazard,uCloseness,uFade,uW;
+  fragmentShader: `${isPhone ? '' : WAVE_GLSL}uniform sampler2D uD,uM,uSatelliteBefore,uSatelliteAfter;uniform vec4 uSatelliteBox;uniform float uSatellite,uSplit;uniform float uU,uHazard,uCloseness,uFade,uW;
  #ifdef DETAIL
  uniform vec4 uPatch;uniform sampler2D uBase;uniform float uReveal;varying float vS;
  #else
@@ -85,7 +85,7 @@ export const mapMaterial = new THREE.ShaderMaterial({
  #endif
  varying vec2 vU,vP;varying float vH,vW,vD,vArrival;
  ${INTENSITY_GLSL}
- float contourLine(float h,float a){float f=abs(fract(h/a-.5)-.5)/fwidth(h/a);return 1.-min(f,1.);}
+ float contourLine(float h,float a){float f=abs(fract(h/a-.5)-.5)/max(fwidth(h/a),1e-6);return 1.-min(f,1.);}
  float hs(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
  float gr(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
  void main(){float w=${isPhone ? 'vW' : 'wave(vP)'};
@@ -114,12 +114,19 @@ export const mapMaterial = new THREE.ShaderMaterial({
   vec3 hazard=mix(vec3(.92,.36,.17),vec3(.66,.035,.03),smoothstep(.35,.95,a))*(.10+l*1.9);
   k=mix(k,hazard,a*.88*uHazard*tk*land);
   k=mix(k,shaken(k,vU,l,vArrival),land);
+  /* satellite images: the older one left of the line. They fade into the map at their edges. */
+  float satellite=0.;
+  if(uSatellite>0.){
+   vec2 s=(vU-uSatelliteBox.xy)*uSatelliteBox.zw,edge=smoothstep(0.,.05,min(s,1.-s));satellite=edge.x*edge.y*uSatellite;
+   vec3 older=texture2D(uSatelliteBefore,s).rgb,newer=texture2D(uSatelliteAfter,s).rgb;
+   k=mix(k,min(gl_FragCoord.x<uSplit?older:newer,.92),satellite);
+  }
   k*=mix(.0,1.,uFade);
   ${isPhone ? '' : 'vec2 gd=vec2(dFdx(w),dFdy(w))/max(fwidth(vP.x)+fwidth(vP.y),1e-5);k*=1.+clamp((gd.x*.8-gd.y)*.055,-.5,.7);'}
   k=k*(1.-clamp(-w*.34,0.,.45))+max(w,0.)*vec3(1.,.44,.14)*(.24+l*1.25)*.72;
   k=mix(k,vec3(.02,.045,.065)*uFade,smoothstep(uW*95.,uW*250.,vD)*.55);
   vec2 q=min(vU,1.-vU);float ken=smoothstep(.0,.07,q.x)*smoothstep(.0,.11,q.y);
-  float contour=contourLine(vH,250.)*land*(.2+.8*tk),coast=1.-smoothstep(0.,1.5,abs(m.g-.5)/fwidth(m.g)),border=1.-smoothstep(0.,1.4,abs(m.b-.5)/max(fwidth(m.b),1e-4));
+  float contour=contourLine(vH,250.)*land*(.2+.8*tk),coast=1.-smoothstep(0.,1.5,abs(m.g-.5)/max(fwidth(m.g),1e-4)),border=1.-smoothstep(0.,1.4,abs(m.b-.5)/max(fwidth(m.b),1e-4));
   float ga=clamp(contour*.26+coast*.5+border*.5+.13*land*tk+abs(w)*.6,0.,1.);
   vec3 ge=vec3(.95,.80,.68)*(contour*.30+coast*.5+border*.55)+k*.22*land*tk+max(w,0.)*vec3(1.,.42,.2)*.9;
   float u=smoothstep(0.,.75,uU);
