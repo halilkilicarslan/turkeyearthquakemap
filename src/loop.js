@@ -33,6 +33,7 @@ export function step(delta) {
   $('watch-film').hidden = $('anniversary').hidden = state.mode !== 'overview';
   const onTour = isTour();
   $('hazard-scale').hidden = (state.mode !== 'overview' && state.mode !== 'place') || (onTour && !state.hazardOn);
+  $('toggle-hazard').hidden = state.mode !== 'overview' && state.mode !== 'place';
   $('quake-list').hidden = $('timeline').hidden = onTour;
   $('stop-list').hidden = !onTour;
   uniforms.uZ.value += delta;
@@ -48,7 +49,7 @@ export function step(delta) {
     : state.mode === 'place'
       ? 0.55
       : state.mode === 'overview'
-        ? state.overviewTime >= OVERVIEW_END
+        ? state.overviewTime >= OVERVIEW_END || state.hazardChosen
           ? 1
           : 0.12
         : 0;

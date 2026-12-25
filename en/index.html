@@ -81,10 +81,6 @@
         ><b>Trigger an earthquake</b><small>You choose the place and the magnitude</small></button
       >
       <hr />
-      <button class="switch" id="toggle-hazard" role="switch" aria-checked="true">Hazard colours<i></i></button>
-      <button class="switch" id="toggle-sound" role="switch" aria-checked="false">Sound<i></i></button>
-      <button class="switch" id="toggle-shake" role="switch" aria-checked="true">Camera shake<i></i></button>
-      <hr />
       <button data-closes-menu class="secondary" id="open-end-card">What can you do?</button>
       <button data-closes-menu class="secondary" id="open-methods">Methods and sources</button>
       <a class="secondary" href="https://github.com/halilkilicarslan/turkeyearthquakemap" target="_blank" rel="noopener"
@@ -133,6 +129,37 @@
       ><button id="zoom-in" aria-label="Zoom in" title="Zoom in">+</button
       ><button id="zoom-out" aria-label="Zoom out" title="Zoom out">−</button></div
     >
+    <div id="settings" role="group" aria-label="Settings"
+      ><button class="icon-button" id="toggle-sound" role="switch" aria-checked="false" aria-label="Sound" title="Sound"
+        ><svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.5z" />
+          <path class="when-on" d="M15.500 9.200a4 4 0 0 1 0 5.600M18 6.700a7.500 7.500 0 0 1 0 10.600" />
+          <path class="when-off" d="M16 9.500l5 5M21 9.500l-5 5" /></svg></button
+      ><button
+        class="icon-button"
+        id="toggle-shake"
+        role="switch"
+        aria-checked="true"
+        aria-label="Camera shake"
+        title="Camera shake"
+        ><svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M7 8.500h2l1-1.500h4l1 1.500h2v8H7z" />
+          <circle cx="12" cy="12.300" r="2" />
+          <path class="when-on" d="M4 9.500v5M1.500 11v2M20 9.500v5M22.500 11v2" />
+          <path class="when-off" d="M4 4l16 16" /></svg></button
+      ><button
+        class="icon-button"
+        id="toggle-hazard"
+        role="switch"
+        aria-checked="true"
+        aria-label="Hazard colours"
+        title="Hazard colours"
+        ><svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="layer" d="M12 4 3.500 8.500 12 13l8.500-4.500z" />
+          <path d="M3.500 12.200 12 16.700l8.500-4.500M3.500 15.900 12 20.400l8.500-4.500" />
+          <path class="when-off" d="M4 4l16 16" /></svg></button
+      ><span id="setting-message" aria-hidden="true" hidden></span
+    ></div>
     <div id="depth-control"
       ><span>Surface</span
       ><input id="depth-slider" type="range" min="0" max="100" value="0" aria-label="Go below the ground" /><span
