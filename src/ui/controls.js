@@ -1,5 +1,5 @@
 // Buttons and menu.
-import { t } from '../language.js';
+import { isEnglish, t } from '../language.js';
 import * as THREE from 'three';
 import { $, escapeHtml } from '../utils.js';
 import { state } from '../state.js';
@@ -292,6 +292,12 @@ document.addEventListener('fullscreenchange', () => {
     ? t('Tam ekrandan çık', 'Leave full screen')
     : t('Tam ekran', 'Full screen');
 });
+
+// On the live site each language has its own domain, named in the head of the page. The English page is served at the
+// root of its domain, where "../" would lead back to itself. Previews and local copies have both languages side by side.
+const linkInHead = (selector) => document.querySelector(`head link${selector}`).href;
+if (isEnglish && location.host === new URL(linkInHead('[rel=canonical]')).host)
+  $('language').href = linkInHead('[hreflang=tr]');
 
 // The other language opens the same earthquake, province or district.
 $('language').onclick = () => ($('language').hash = location.hash);

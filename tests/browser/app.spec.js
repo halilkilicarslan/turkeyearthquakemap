@@ -925,6 +925,33 @@ test('the language button opens the same district in the other language', async 
   expectNoErrors(errors);
 });
 
+test('on its own domain the English page works at the root and leads to the Turkish domain', async ({ page }) => {
+  // The rules in Cloudflare are not part of the repository. This does the same as the rewrite of / to /en/.
+  const pages = {
+    'https://turkeyearthquakemap.app/': '/test/en/index.html',
+    'https://turkiyedepremharitasi.com/': '/test/index.html',
+  };
+  const errors = collectErrors(page);
+  await blockExternal(page);
+  await page.route(/^https:\/\/(turkeyearthquakemap\.app|turkiyedepremharitasi\.com)\//, async (route) => {
+    const { origin, pathname } = new URL(route.request().url());
+    const path = pathname === '/' ? pages[origin + '/'] : '/test' + pathname;
+    await route.fulfill({ response: await page.request.get(path) });
+  });
+  await page.addInitScript(() => (self.__manualSteps = true));
+  await page.goto('https://turkeyearthquakemap.app/#1999-izmit');
+  await page.waitForFunction(() => self.__test);
+  await steps(page, 1);
+  await expect(page).toHaveTitle('1999 İzmit earthquake · Türkiye Earthquake Map');
+  await expect(page).toHaveURL('https://turkeyearthquakemap.app/#1999-izmit');
+  await page.locator('#language').click();
+  await page.waitForURL('https://turkiyedepremharitasi.com/#1999-izmit');
+  await page.waitForFunction(() => self.__test);
+  await steps(page, 1);
+  await expect(page).toHaveTitle('1999 İzmit depremi · Türkiye Deprem Haritası');
+  expectNoErrors(errors);
+});
+
 test('the timeline ends in the year of the newest earthquake', async ({ page }) => {
   await page.route('**/data/earthquakes.csv', async (route) => {
     const response = await route.fetch();
