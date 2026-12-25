@@ -9,6 +9,7 @@ import { CITIES } from '../content/cities.js';
 import { groundY, patchAt } from '../scene/height.js';
 import { intensityInfo, loadIntensity } from '../scene/intensity.js';
 import { intensityNote } from '../content/intensity.js';
+import { AFAD_VALUES } from '../content/afad.js';
 import { loadPatch } from '../scene/patches.js';
 import { flyTo } from '../camera.js';
 import {
@@ -29,13 +30,41 @@ import { canShare } from '../address.js';
 
 const SHARE_BUTTON = shareButton(t('Bu depremin bağlantısını paylaş', 'Share a link to this earthquake'));
 
+/** Line below the magnitude of the card, empty if AFAD has the same number. */
+function afadMagnitudeText({ id, magnitudeText }) {
+  const [magnitude, scale, cardScale] = AFAD_VALUES[id]?.magnitude ?? [];
+  if (!magnitude) return '';
+  const value = `${formatNumber(magnitude, 1)} ${scale}`,
+    onCard = `${magnitudeText} ${cardScale}`;
+  return t(`AFAD: ${value}, burada ${onCard}`, `AFAD: ${value}, here ${onCard}`);
+}
+
+/** Line below the number of deaths, empty if AFAD has the same number. */
+function afadDeathsText({ id }) {
+  const deaths = AFAD_VALUES[id]?.deaths;
+  return deaths ? `AFAD: ${formatNumber(deaths)}` : '';
+}
+
+/** Sentence in the details if the two magnitudes are on different scales. */
+function scaleNote({ id }) {
+  const [, scale, cardScale] = AFAD_VALUES[id]?.magnitude ?? [];
+  return scale === cardScale
+    ? ''
+    : t(
+        'Ms ve Mw iki ayrı büyüklük ölçeğidir, aynı deprem için farklı sayı verebilir.',
+        'Ms and Mw are two magnitude scales, they can give different numbers for the same earthquake.',
+      );
+}
+
 function renderEarthquakeCard(quake) {
   const losses = quake.losses,
+    afadLine = (text) => (text ? `<p class="afad">${escapeHtml(text)}</p>` : ''),
     damageRow = ([label], i) =>
       `<div><span>${escapeHtml(label)}<b id="loss-count-${i}">0</b></span><u><i id="loss-bar-${i}" style="width:0"></i></u></div>`;
   $('card').innerHTML =
     `<div class="card-head"><h2>${escapeHtml(quake.name)}</h2>${canShare ? SHARE_BUTTON : ''}</div>` +
     `<p id="quake-date" data-message aria-live="polite">${escapeHtml(quake.date)}, ${t(`${escapeHtml(quake.magnitudeText)} büyüklüğünde`, `magnitude ${escapeHtml(quake.magnitudeText)}`)}</p>` +
+    afadLine(afadMagnitudeText(quake)) +
     `<div id="story">${quake.story.map((step) => `<p>${escapeHtml(step)}</p>`).join('')}</div>` +
     detailsButton(
       (quake.voice ? `<button class="link-button" data-listen><span>${listenLabel()}</span></button>` : '') +
@@ -50,7 +79,7 @@ function renderEarthquakeCard(quake) {
           : ''),
     ) +
     (losses
-      ? `<div id="losses" style="visibility:hidden"><div class="deaths"><strong id="loss-deaths">0</strong><span>${t('can kaybı', losses.deaths === 1 ? 'death' : 'deaths')}</span></div>${losses.injured ? `<div class="injured"><span id="loss-injured">0</span> ${t('yaralı', 'injured')}</div>` : ''}<div class="bars">${losses.buildings.slice(0, 1).map(damageRow).join('')}</div></div>`
+      ? `<div id="losses" style="visibility:hidden"><div class="deaths"><strong id="loss-deaths">0</strong><span>${t('can kaybı', losses.deaths === 1 ? 'death' : 'deaths')}</span></div>${afadLine(afadDeathsText(quake))}${losses.injured ? `<div class="injured"><span id="loss-injured">0</span> ${t('yaralı', 'injured')}</div>` : ''}<div class="bars">${losses.buildings.slice(0, 1).map(damageRow).join('')}</div></div>`
       : '') +
     detailsPanel(
       (quake.slip
@@ -70,7 +99,7 @@ function renderEarthquakeCard(quake) {
               .join('')}</div>`
           : '') +
         (losses
-          ? `<p class="note">${escapeHtml(losses.note)} ${t('Her ışık on can.', 'Each light is ten lives.')}</p>`
+          ? `<p class="note">${escapeHtml([losses.note, scaleNote(quake)].filter(Boolean).join(' '))} ${t('Her ışık on can.', 'Each light is ten lives.')}</p>`
           : '') +
         `<p class="note">${escapeHtml(intensityNote(intensityInfo(quake)))}</p>` +
         `<p class="note">${t('Haritaya dokun, o noktanın sarsıntısını gör.', 'Choose a point on the map to see how it was shaken.')}</p>`,

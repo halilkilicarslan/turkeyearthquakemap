@@ -160,7 +160,7 @@ speed: 9×
 
 ## 1976-11-24, before the waves
 path: Türkiye | / | 1976 Çaldıran
-card: Çaldıran ve Muradiye | 24 Kasım 1976, 7,5 büyüklüğünde | 24 Kasım 1976 günü, saat 14.22'de, Van'ın Çaldıran ve Muradiye ilçelerinde 7,5 büyüklüğünde bir deprem oldu. | 3.840 kişi hayatını kaybetti, 9.232 bina hasar gördü. Çaldıran'daki evlerin yüzde 95'i yıkıldı. | Dinle | Kısalt | 0 | can kaybı | Hasarlı bina | 0 | Can kaybı ve hasar Kandilli Rasathanesi'nin tablosundan. NOAA can kaybını 5.000 veriyor. Çaldıran'daki yıkım oranı basın derlemelerinden. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Her ışık on can. | Sarsıntı renkleri: USGS ShakeMap. Model hesabıdır, 1 istasyonun ölçümüyle ve sahadan 68 şiddet bilgisiyle düzeltildi. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Çaldıran ve Muradiye | 24 Kasım 1976, 7,5 büyüklüğünde | AFAD: 7,0 Mw, burada 7,5 Ms | 24 Kasım 1976 günü, saat 14.22'de, Van'ın Çaldıran ve Muradiye ilçelerinde 7,5 büyüklüğünde bir deprem oldu. | 3.840 kişi hayatını kaybetti, 9.232 bina hasar gördü. Çaldıran'daki evlerin yüzde 95'i yıkıldı. | Dinle | Kısalt | 0 | can kaybı | Hasarlı bina | 0 | Can kaybı ve hasar Kandilli Rasathanesi'nin tablosundan. NOAA can kaybını 5.000 veriyor. Çaldıran'daki yıkım oranı basın derlemelerinden. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Ms ve Mw iki ayrı büyüklük ölçeğidir, aynı deprem için farklı sayı verebilir. Her ışık on can. | Sarsıntı renkleri: USGS ShakeMap. Model hesabıdır, 1 istasyonun ölçümüyle ve sahadan 68 şiddet bilgisiyle düzeltildi. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 0. saniye
 detail: Yıkıcı dalga 0 km'de
 station: Van, dalga 85 km ötede
@@ -170,7 +170,7 @@ speed: 4×
 
 ## 1976-11-24, losses
 path: Türkiye | / | 1976 Çaldıran
-card: Çaldıran ve Muradiye | 24 Kasım 1976, 7,5 büyüklüğünde | 24 Kasım 1976 günü, saat 14.22'de, Van'ın Çaldıran ve Muradiye ilçelerinde 7,5 büyüklüğünde bir deprem oldu. | 3.840 kişi hayatını kaybetti, 9.232 bina hasar gördü. Çaldıran'daki evlerin yüzde 95'i yıkıldı. | Dinle | Kısalt | 3.840 | can kaybı | Hasarlı bina | 9.232 | Can kaybı ve hasar Kandilli Rasathanesi'nin tablosundan. NOAA can kaybını 5.000 veriyor. Çaldıran'daki yıkım oranı basın derlemelerinden. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Her ışık on can. | Sarsıntı renkleri: USGS ShakeMap. Model hesabıdır, 1 istasyonun ölçümüyle ve sahadan 68 şiddet bilgisiyle düzeltildi. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Çaldıran ve Muradiye | 24 Kasım 1976, 7,5 büyüklüğünde | AFAD: 7,0 Mw, burada 7,5 Ms | 24 Kasım 1976 günü, saat 14.22'de, Van'ın Çaldıran ve Muradiye ilçelerinde 7,5 büyüklüğünde bir deprem oldu. | 3.840 kişi hayatını kaybetti, 9.232 bina hasar gördü. Çaldıran'daki evlerin yüzde 95'i yıkıldı. | Dinle | Kısalt | 3.840 | can kaybı | Hasarlı bina | 9.232 | Can kaybı ve hasar Kandilli Rasathanesi'nin tablosundan. NOAA can kaybını 5.000 veriyor. Çaldıran'daki yıkım oranı basın derlemelerinden. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Ms ve Mw iki ayrı büyüklük ölçeğidir, aynı deprem için farklı sayı verebilir. Her ışık on can. | Sarsıntı renkleri: USGS ShakeMap. Model hesabıdır, 1 istasyonun ölçümüyle ve sahadan 68 şiddet bilgisiyle düzeltildi. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 82. saniye
 detail: Yıkıcı dalga 287 km'de
 station: Van, 24. saniyede sarsıldı
@@ -280,7 +280,7 @@ speed: 21×
 
 ## 2003-05-01, before the waves
 path: Türkiye | / | 2003 Bingöl
-card: Bingöl | 1 Mayıs 2003, 6,4 büyüklüğünde | 1 Mayıs 2003 gecesi, saat 03.27'de, Bingöl'de 6,4 büyüklüğünde bir deprem oldu. | 176 kişi hayatını kaybetti, 521 kişi yaralandı, 6.000 bina hasar gördü. Ölenlerden 84'ü, Çeltiksuyu'ndaki yatılı okulun çöken yatakhanesindeydi. | Dinle | Kısalt | 0 | can kaybı | 0 | yaralı | Hasarlı bina | 0 | Can kaybı ve hasar Kandilli Rasathanesi'nin tablosundan. Okuldaki can kaybı basın derlemelerinden. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Her ışık on can. | Sarsıntı renkleri: USGS ShakeMap. Model hesabıdır, 5 istasyonun ölçümüyle ve sahadan 35 şiddet bilgisiyle düzeltildi. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Bingöl | 1 Mayıs 2003, 6,4 büyüklüğünde | AFAD: 6,3 Mw, burada 6,4 Ms | 1 Mayıs 2003 gecesi, saat 03.27'de, Bingöl'de 6,4 büyüklüğünde bir deprem oldu. | 176 kişi hayatını kaybetti, 521 kişi yaralandı, 6.000 bina hasar gördü. Ölenlerden 84'ü, Çeltiksuyu'ndaki yatılı okulun çöken yatakhanesindeydi. | Dinle | Kısalt | 0 | can kaybı | AFAD: 184 | 0 | yaralı | Hasarlı bina | 0 | Can kaybı ve hasar Kandilli Rasathanesi'nin tablosundan. Okuldaki can kaybı basın derlemelerinden. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Ms ve Mw iki ayrı büyüklük ölçeğidir, aynı deprem için farklı sayı verebilir. Her ışık on can. | Sarsıntı renkleri: USGS ShakeMap. Model hesabıdır, 5 istasyonun ölçümüyle ve sahadan 35 şiddet bilgisiyle düzeltildi. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 0. saniye
 detail: Yıkıcı dalga 0 km'de
 station: Elazığ, dalga 114 km ötede
@@ -290,7 +290,7 @@ speed: 5×
 
 ## 2003-05-01, losses
 path: Türkiye | / | 2003 Bingöl
-card: Bingöl | 1 Mayıs 2003, 6,4 büyüklüğünde | 1 Mayıs 2003 gecesi, saat 03.27'de, Bingöl'de 6,4 büyüklüğünde bir deprem oldu. | 176 kişi hayatını kaybetti, 521 kişi yaralandı, 6.000 bina hasar gördü. Ölenlerden 84'ü, Çeltiksuyu'ndaki yatılı okulun çöken yatakhanesindeydi. | Dinle | Kısalt | 176 | can kaybı | 521 | yaralı | Hasarlı bina | 6.000 | Can kaybı ve hasar Kandilli Rasathanesi'nin tablosundan. Okuldaki can kaybı basın derlemelerinden. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Her ışık on can. | Sarsıntı renkleri: USGS ShakeMap. Model hesabıdır, 5 istasyonun ölçümüyle ve sahadan 35 şiddet bilgisiyle düzeltildi. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Bingöl | 1 Mayıs 2003, 6,4 büyüklüğünde | AFAD: 6,3 Mw, burada 6,4 Ms | 1 Mayıs 2003 gecesi, saat 03.27'de, Bingöl'de 6,4 büyüklüğünde bir deprem oldu. | 176 kişi hayatını kaybetti, 521 kişi yaralandı, 6.000 bina hasar gördü. Ölenlerden 84'ü, Çeltiksuyu'ndaki yatılı okulun çöken yatakhanesindeydi. | Dinle | Kısalt | 176 | can kaybı | AFAD: 184 | 521 | yaralı | Hasarlı bina | 6.000 | Can kaybı ve hasar Kandilli Rasathanesi'nin tablosundan. Okuldaki can kaybı basın derlemelerinden. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Ms ve Mw iki ayrı büyüklük ölçeğidir, aynı deprem için farklı sayı verebilir. Her ışık on can. | Sarsıntı renkleri: USGS ShakeMap. Model hesabıdır, 5 istasyonun ölçümüyle ve sahadan 35 şiddet bilgisiyle düzeltildi. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 30. gün
 detail: 12 artçı
 station: Elazığ, 33. saniyede sarsıldı
