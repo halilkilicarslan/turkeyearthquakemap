@@ -573,6 +573,31 @@ test('the film can be paused, skipped and left', async ({ page }) => {
   expectNoErrors(errors);
 });
 
+test.describe('phone held sideways', () => {
+  // The space that Chrome on an iPhone leaves for the page.
+  test.use({ viewport: { width: 780, height: 330 }, hasTouch: true });
+
+  test('the card, the film button and the timeline do not cover each other', async ({ page }) => {
+    const errors = await openMap(page);
+    const box = (selector) => page.locator(selector).boundingBox();
+    const right = ({ x, width }) => x + width;
+    await page.evaluate('__test.showOverview(false, 0)');
+    await settle(page);
+    expect(right(await box('#watch-film'))).toBeLessThan((await box('#bottom-right')).x);
+    for (const id of ['1999a', '2023b', '1976-11-24']) {
+      await page.evaluate((quake) => __test.showEarthquake(quake), id);
+      await settle(page);
+      const card = await box('#card');
+      expect(right(card), id).toBeLessThan((await box('#bottom-right')).x);
+      const listen = await box('#card [data-listen]');
+      expect(listen.y + listen.height, `${id}: the sound button is visible without scrolling`).toBeLessThanOrEqual(
+        card.y + card.height,
+      );
+    }
+    expectNoErrors(errors);
+  });
+});
+
 test.describe('phone', () => {
   test.use({ viewport: { width: 390, height: 800 }, hasTouch: true });
 

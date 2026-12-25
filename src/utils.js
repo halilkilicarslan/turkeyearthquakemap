@@ -5,7 +5,8 @@ export const $ = (id) => document.getElementById(id);
 
 export const reducedMotion = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
-export const isPhone = innerWidth < 760;
+/** Also when it is held sideways. */
+export const isPhone = innerWidth < 760 || (innerHeight < 480 && matchMedia('(pointer: coarse)').matches);
 
 export const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
 

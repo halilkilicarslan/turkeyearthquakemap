@@ -10,10 +10,15 @@
   box-sizing: border-box;
   min-width: 0;
 }
-html,
+html {
+  height: 100%;
+  background: #000;
+}
+/* The page reaches the edges of the screen, its content stays clear of the notch and the rounded corners. */
 body {
   height: 100%;
-  margin: 0;
+  height: 100dvh;
+  margin: 0 env(safe-area-inset-right) 0 env(safe-area-inset-left);
 }
 body {
   background: #000;
@@ -1600,5 +1605,156 @@ dialog button {
     background:
       linear-gradient(0deg, rgba(0, 0, 0, 0.9), transparent 40%),
       linear-gradient(180deg, rgba(0, 0, 0, 0.92), rgba(0, 0, 0, 0.62) 34%, transparent 58%);
+  }
+}
+/* Clear of the bar at the bottom edge of an iPhone. */
+#bottom-left,
+#bottom-right,
+#film-caption,
+#film-distance,
+#film-controls,
+#show-interface {
+  margin-bottom: env(safe-area-inset-bottom);
+}
+/* A phone held sideways: the card on the left, the timeline on the right, both over the full height. */
+@media (max-height: 480px) and (orientation: landscape) {
+  #menu-button {
+    left: 6px;
+    top: 2px;
+  }
+  #menu {
+    padding-top: 52px;
+  }
+  #header {
+    left: 52px;
+    top: 9px;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+  }
+  h1 {
+    font-size: 19px;
+  }
+  #tools {
+    right: 4px;
+    top: 0;
+  }
+  #watch-film {
+    left: 16px;
+    top: 58px;
+    gap: 10px;
+  }
+  #watch-film svg {
+    width: 40px;
+    height: 40px;
+  }
+  #watch-film b {
+    font-size: 16px;
+  }
+  #watch-film small {
+    font-size: 13px;
+  }
+  #card {
+    left: 16px;
+    top: 50px;
+    width: min(250px, 33vw);
+    max-height: calc(100% - 54px - env(safe-area-inset-bottom));
+    font-size: 14px;
+  }
+  #card h2 {
+    font-size: 24px;
+  }
+  .card-head .icon-button {
+    margin: -9px 0;
+  }
+  #card:has(.card-details[hidden]) #story {
+    min-height: 0;
+  }
+  .deaths {
+    margin-top: 6px;
+  }
+  .deaths strong {
+    font-size: 28px;
+  }
+  .injured {
+    font-size: 15px;
+  }
+  .bars {
+    margin-top: 6px;
+  }
+  .hazard-value strong {
+    flex: none;
+    font-size: 26px;
+  }
+  #bottom-left {
+    left: 16px;
+    bottom: 10px;
+  }
+  body:has(#card:not([hidden])) #bottom-left {
+    display: none;
+  }
+  #bottom-right {
+    left: auto;
+    right: 60px;
+    bottom: 8px;
+    width: 50%;
+    padding-right: 0;
+  }
+  #counter-row strong {
+    font-size: 22px;
+  }
+  #chart {
+    height: 26px;
+  }
+  :is(#quake-list, #stop-list) {
+    margin-top: 0;
+    scrollbar-width: none;
+  }
+  #depth-control {
+    right: -4px;
+    top: 48px;
+    height: 46vh;
+  }
+  /* Two fingers do the same. */
+  #zoom {
+    display: none;
+  }
+  #film-caption {
+    bottom: 58px;
+  }
+  #caption-headline {
+    font-size: 40px;
+  }
+  #film-distance {
+    top: auto;
+    bottom: 62px;
+  }
+  #film-controls {
+    flex-wrap: nowrap;
+    bottom: 6px;
+  }
+  #film-controls .slider {
+    order: 0;
+    flex: 1;
+  }
+  #film-credits {
+    gap: 6px;
+    padding-bottom: 50px;
+  }
+  #film-credits p {
+    font-size: 14px;
+  }
+  #film-credits strong {
+    font-size: 20px;
+  }
+  #film-credits dl {
+    gap: 2px 24px;
+    font-size: 14px;
+  }
+  #shade {
+    background:
+      linear-gradient(90deg, rgba(0, 0, 0, 0.88), rgba(0, 0, 0, 0.66) 26%, transparent 46%),
+      radial-gradient(ellipse 66% 84% at 76% 100%, rgba(0, 0, 0, 0.84) 45%, transparent),
+      linear-gradient(180deg, rgba(0, 0, 0, 0.7), transparent 24%);
   }
 }
