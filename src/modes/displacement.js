@@ -10,6 +10,7 @@ import { EXAGGERATION, SMALLEST, directionIndex } from '../displacement.js';
 import { camera, uniforms } from '../scene/scene.js';
 import {
   arrows,
+  faultTrace,
   groundPointAt,
   loadDisplacement,
   measuredAt,
@@ -99,14 +100,14 @@ function cardText() {
     detailsButton() +
     detailsPanel(
       `<p class="note">${t(
-        `Kayma miktarı ölçümdür, haritadaki hareket görünsün diye ${exaggeration} kat büyütüldü. Gerçekte her şey saniyeler içinde oldu. Çizgiler 10 km aralıklıdır, oklar zeminin gittiği yolu gösterir.`,
-        `The distances are measured. The movement on the map is enlarged ${exaggeration} times so that it can be seen. In reality it took seconds. The lines are 10 km apart, the arrows show the way the ground went.`,
+        `Kayma miktarı ölçümdür, haritadaki hareket görünsün diye ${exaggeration} kat büyütüldü. Gerçekte her şey saniyeler içinde oldu. Çizgiler 10 km aralıklıdır, oklar zeminin gittiği yolu, turuncu çizgi yüzeye çıkan kırığı gösterir. Yarık ve içindeki ışık temsilîdir: zemin böyle açılmadı, esas olarak yana kaydı. İki yan birbirine göre en çok nerede kaydıysa yarık orada en geniş ve en parlaktır.`,
+        `The distances are measured. The movement on the map is enlarged ${exaggeration} times so that it can be seen. In reality it took seconds. The lines are 10 km apart, the arrows show the way the ground went, the orange line where the fault broke. The crack and the light in it are an illustration: the ground did not open like this, it mainly slid sideways. The crack is widest and brightest where the two sides slid furthest past each other.`,
       )}</p>` +
         `<p class="note">${t(
-          'Ocak ile Mart 2023 başı arasındaki uydu geçişleri karşılaştırıldı. Bu yüzden iki deprem ve sonraki haftaların küçük hareketleri birlikte görünür. Hata payı yaklaşık 0,3 metredir. Yarım metreden küçük kaymalar çizilmez, mavinin içindeki renksiz lekelerde güvenilir ölçüm yok. Her değer yaklaşık 1 km genişliğinde bir alanın ortancasıdır.',
-          'The satellite passes between January and early March 2023 were compared. That is why both earthquakes and the small movements of the following weeks appear together. The error is about 0.3 metres. Movements below half a metre are not drawn, and the spots without colour inside the blue have no reliable measurement. Each value is the median of an area about 1 km wide.',
+          'Ocak ile Mart 2023 başı arasındaki uydu geçişleri karşılaştırıldı. Bu yüzden iki deprem ve sonraki haftaların küçük hareketleri birlikte görünür. Hata payı yaklaşık 0,3 metredir. Yarım metreden küçük kaymalar çizilmez, mavinin içindeki soluk gri lekelerde güvenilir ölçüm yok, oradaki renk ve hareket çevresinden alındı. Her değer yaklaşık 1 km genişliğinde bir alanın ortancasıdır.',
+          'The satellite passes between January and early March 2023 were compared. That is why both earthquakes and the small movements of the following weeks appear together. The error is about 0.3 metres. Movements below half a metre are not drawn, and the pale grey spots inside the blue have no reliable measurement, their colour and movement come from the ground around them. Each value is the median of an area about 1 km wide.',
         )}</p>` +
-        `<p class="note">${t('Kaynak', 'Source')}: <a href="https://doi.org/10.5281/zenodo.14927371" target="_blank" rel="noopener">Nergizci ${t('ve diğ.', 'et al.')} 2025</a>, Sentinel-1, CC BY 4.0.</p>`,
+        `<p class="note">${t('Kaynak', 'Source')}: <a href="https://doi.org/10.5281/zenodo.14927371" target="_blank" rel="noopener">Nergizci ${t('ve diğ.', 'et al.')} 2025</a>, Sentinel-1, CC BY 4.0. ${t('Kırık', 'Fault')}: <a href="https://doi.org/10.5066/P985I7U2" target="_blank" rel="noopener">USGS</a>.</p>`,
     )
   );
 }
@@ -198,7 +199,7 @@ export function updateDisplacement(delta) {
   const active = state.mode === 'displacement' && loaded,
     shown = clamp(uniforms.uMoveShown.value + (active ? delta : -delta) / 0.8);
   uniforms.uMoveShown.value = shown;
-  arrows.visible = shown > 0;
+  arrows.visible = faultTrace.visible = shown > 0;
   if (!active) {
     if (!shown) setDisplacement(0);
     return;
