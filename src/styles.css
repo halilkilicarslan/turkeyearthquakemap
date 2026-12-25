@@ -187,6 +187,10 @@ button {
   stroke-linejoin: round;
   opacity: 0.7;
 }
+#menu #ad {
+  font-size: 14px;
+  color: var(--soft);
+}
 #menu > button[data-k]:not(.kc) {
   padding: 9px 0;
 }
@@ -207,6 +211,7 @@ button {
 }
 #menu button:hover b,
 #menu .kc:hover,
+#menu #ad:hover,
 #menu .an:hover {
   color: #ffd9b0;
 }
@@ -486,6 +491,11 @@ button {
   padding: 0 16px 80px;
   background: rgba(0, 0, 0, 0.86);
   opacity: 0;
+}
+#jenerik p {
+  margin: 0;
+  font-size: clamp(17px, 1.7vw, 22px);
+  font-weight: 600;
 }
 #jenerik strong {
   font-size: clamp(26px, 3vw, 40px);
