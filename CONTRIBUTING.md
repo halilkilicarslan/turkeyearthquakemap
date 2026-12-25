@@ -87,6 +87,8 @@ The catalogue also refreshes itself: on the first day of a month `.github/workfl
 - **Text snapshots** (`tests/browser/snapshots/`): the text of every view. If you changed a text or a number on purpose, run `npm run test:update` and add the changed files to the pull request.
 - **Visual comparison**: every pull request draws the old and the new version side by side. The result is in the summary of the "visual" check. It does not block the merge, it only shows what changed.
 
+On GitHub the browser tests run in three parts at the same time, and `check` turns green when every part and the other checks have passed.
+
 ## Structure of the code
 
 | Folder         | Content                                                                      |
