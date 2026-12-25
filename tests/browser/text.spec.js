@@ -18,6 +18,8 @@ for (const [language, path] of Object.entries(PAGES)) {
     const text = [];
     for (const id of ids) {
       await page.evaluate((quake) => __test.showEarthquake(quake), id);
+      // The recordings of the stations load after the card.
+      if (['2020a', '2023a', '2023b'].includes(id)) await page.waitForFunction(() => __test.state.records.length);
       await settle(page);
       text.push(`## ${id}, before the waves\n${await visibleText(page)}`);
       await page.evaluate(() => (__test.state.quake.time = __test.state.quake.end));

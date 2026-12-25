@@ -1,7 +1,7 @@
 // Counter and chart at the bottom.
 import { t } from '../language.js';
 import { $, clamp, formatNumber } from '../utils.js';
-import { S_WAVE_SPEED } from '../geo.js';
+import { S_WAVE_SPEED, distanceKm } from '../geo.js';
 import { isTour, state } from '../state.js';
 import { TERRAIN_STOPS } from '../content/terrain-stops.js';
 import { terrainStop } from '../modes/terrain.js';
@@ -11,6 +11,8 @@ import { uniforms } from '../scene/scene.js';
 import { CATALOG_END, CATALOG_START, CURRENT_YEAR, catalogMagnitudes, catalogYears } from '../scene/catalog.js';
 import { OVERVIEW_END, overviewTimeAt, overviewYear } from '../modes/overview.js';
 import { setPlayButton } from './panel.js';
+import { heardSecond } from '../recorded-stations.js';
+import { motionRange } from '../seismic-records.js';
 import { stationMotion } from '../station.js';
 import { updateLosses } from '../modes/earthquake.js';
 import { updateIntensityScale } from './intensity-scale.js';
@@ -28,6 +30,8 @@ const dayText = (day) => t(`${day}. gün`, `Day ${day}`);
 
 const secondText = (second) => t(`${second}. saniye`, `${second} ${second === 1 ? 'second' : 'seconds'}`);
 
+const epicentreDistanceText = (km) => t(`merkez üssüne ${km} km`, `${km} km from the epicentre`);
+
 const waveDistanceText = (km) => t(`dalga ${km} km ötede`, `wave ${km} km away`);
 
 const waveComingText = (seconds) => t(`güçlü dalgaya ${seconds} saniye`, `strong wave in ${seconds} s`);
@@ -38,6 +42,20 @@ const brokenText = (length) => `${formatNumber(Math.round(length))} ${t('km kır
 
 const deathsUntil = (year) =>
   EARTHQUAKES.reduce((sum, quake) => sum + (quake.time <= year ? (quake.losses?.deaths ?? 0) : 0), 0);
+
+const NETWORKS = { TK: 'AFAD', GE: 'GEOFON' };
+
+/** Says whether the line was measured, and by whom. */
+function updateRecordTexts(record, heard) {
+  const source = record
+      ? `${t('Gerçek kayıt', 'Real recording')}, ${NETWORKS[record.network]} ${record.code}, ${t('en çok', 'peak')} ${formatNumber(record.peak, 2)} g`
+      : t('Temsilî eğri, kayıt değil', 'Illustration, not a recording'),
+    button = $('play-record'),
+    label = heard === null ? t('Kaydı dinle', 'Hear it') : t('Durdur', 'Stop');
+  if ($('station-source').textContent !== source) $('station-source').textContent = source;
+  if (button.hidden !== !record) button.hidden = !record;
+  if (button.firstChild.textContent !== label) button.firstChild.textContent = label;
+}
 
 export function updateTimeline() {
   if (state.mode === 'film') return;
@@ -179,22 +197,45 @@ export function updateTimeline() {
       time = Math.min(state.quake.time, state.quake.end);
     context.fillStyle = 'rgba(255,255,255,.16)';
     context.fillRect(0, middle - 0.5, width, 1);
-    context.beginPath();
-    for (let x = 0; x <= (width * Math.max(0, time)) / state.quake.end; x += 0.5) {
-      const y = middle - stationMotion((x / width) * state.quake.end) * (middle - 2);
-      x ? context.lineTo(x, y) : context.moveTo(x, y);
+    const { record } = state.station,
+      heard = record && heardSecond();
+    context.fillStyle = context.strokeStyle = '#9fe3f5';
+    if (record) {
+      // Whoever listens sees the whole recording, with a line that follows the sound.
+      const secondsPerStep = state.quake.end / width / 2;
+      for (let x = 0; x < (heard === null ? (width * time) / state.quake.end : width); x += 0.5) {
+        const second = (x / width) * state.quake.end,
+          range = motionRange(record, second, second + secondsPerStep);
+        if (!range) continue;
+        const top = middle - range[1] * (middle - 1);
+        context.fillRect(x, top - 0.4, 0.6, (range[1] - range[0]) * (middle - 1) + 0.8);
+      }
+      if (heard !== null) {
+        context.fillStyle = '#fff';
+        context.fillRect((heard / state.quake.end) * width - 0.75, 0, 1.5, height);
+      }
+    } else {
+      context.beginPath();
+      for (let x = 0; x <= (width * Math.max(0, time)) / state.quake.end; x += 0.5) {
+        const y = middle - stationMotion((x / width) * state.quake.end) * (middle - 2);
+        x ? context.lineTo(x, y) : context.moveTo(x, y);
+      }
+      context.lineWidth = 1.1;
+      context.stroke();
     }
-    context.strokeStyle = '#9fe3f5';
-    context.lineWidth = 1.1;
-    context.stroke();
+    updateRecordTexts(record, heard);
     const text =
       state.station.name +
       ', ' +
-      (time < state.station.pArrival
-        ? waveDistanceText(formatNumber(Math.round(state.station.distance)))
-        : time < state.station.sArrival
-          ? waveComingText(formatNumber(Math.ceil(state.station.sArrival - time)))
-          : shakenText(formatNumber(Math.max(1, Math.round(state.station.sArrival)))));
+      (record
+        ? epicentreDistanceText(
+            formatNumber(Math.round(distanceKm([record.lon, record.lat], EARTHQUAKES[state.selected].epicentre))),
+          )
+        : time < state.station.pArrival
+          ? waveDistanceText(formatNumber(Math.round(state.station.distance)))
+          : time < state.station.sArrival
+            ? waveComingText(formatNumber(Math.ceil(state.station.sArrival - time)))
+            : shakenText(formatNumber(Math.max(1, Math.round(state.station.sArrival)))));
     if ($('station-text').textContent !== text) $('station-text').textContent = text;
     updateIntensityScale();
   }

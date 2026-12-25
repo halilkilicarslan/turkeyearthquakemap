@@ -29,6 +29,8 @@ export const state = {
   paused: false,
   speed: 1,
   station: null,
+  /** The real recordings of the earthquake in view */
+  records: [],
   shakeOn: !reducedMotion,
   scrubbing: false,
   detailsOpen: false,

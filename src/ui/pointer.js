@@ -18,6 +18,7 @@ import {
   catalogSize,
   catalogYears,
 } from '../scene/catalog.js';
+import { showRecord, stopRecord } from '../recorded-stations.js';
 import { placeStation } from '../station.js';
 import { showPlace } from '../modes/place.js';
 import { recentQuakes, recentText, selectRecent } from '../modes/recent.js';
@@ -131,13 +132,19 @@ $('scene').addEventListener('pointerup', (event) => {
     lon = xToLon(point.x),
     lat = zToLat(point.z);
   if (state.mode === 'earthquake') {
-    if (
+    const record = state.quake && nearestOnScreen(state.records, x, y);
+    if (record) {
+      stopRecord();
+      showRecord(record);
+      updateTimeline();
+    } else if (
       state.quake &&
       lon > BOUNDS.west + 0.3 &&
       lon < BOUNDS.east - 0.3 &&
       lat > BOUNDS.south + 0.2 &&
       lat < BOUNDS.north - 0.2
     ) {
+      stopRecord();
       placeStation(lon, lat);
       updateTimeline();
     }

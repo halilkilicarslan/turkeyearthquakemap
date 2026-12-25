@@ -8,6 +8,7 @@ import { patchGroups, groupOrder, loadPatch } from './scene/patches.js';
 import { tilesLoaded } from './scene/tiles.js';
 import { camera, controls } from './scene/scene.js';
 import { flyTo } from './camera.js';
+import { heardSecond, showRecord } from './recorded-stations.js';
 import { placeStation } from './station.js';
 import { state } from './state.js';
 import { showOverview } from './modes/overview.js';
@@ -53,6 +54,8 @@ self.__test = {
   loadPatch,
   flyTo,
   placeStation,
+  showRecord,
+  heardSecond,
   showOverview,
   showEarthquake,
   toggleTerrainClose,
