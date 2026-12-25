@@ -47,7 +47,7 @@ import { openLink } from './address.js';
 import { bindFilmControls } from './film/film.js';
 import { loop } from './loop.js';
 
-state.width = innerWidth;
+state.width = document.body.clientWidth;
 state.height = document.body.clientHeight;
 camera.aspect = state.width / state.height;
 $('loading').remove();

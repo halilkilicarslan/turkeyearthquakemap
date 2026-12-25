@@ -300,6 +300,22 @@ test('choosing an earthquake starts its narrator, unless the sound was turned of
   expectNoErrors(errors);
 });
 
+test('the narrator plays on a silent iPhone only while the sound is on', async ({ page }) => {
+  // Only Safari has an audio session, the test brings its own.
+  await page.addInitScript(() =>
+    Object.defineProperty(navigator, 'audioSession', { value: { type: 'auto' }, configurable: true }),
+  );
+  await page.route('**/narration/*.mp3', (route) => route.fulfill(silence()));
+  const errors = await openMap(page);
+  const session = () => page.evaluate(() => navigator.audioSession.type);
+  expect(await session()).toBe('auto');
+  await press(page, '#quake-1');
+  expect(await session()).toBe('playback');
+  await page.locator('#card [data-listen]').click();
+  expect(await session()).toBe('auto');
+  expectNoErrors(errors);
+});
+
 test('the terrain tour has one list of places and leaves the hazard colours as they were', async ({ page }) => {
   const errors = await openMap(page);
   const heading = page.locator('#card h2');
@@ -555,6 +571,31 @@ test('the film can be paused, skipped and left', async ({ page }) => {
   await page.keyboard.press('Escape');
   expect(await mode(page)).toBe('overview');
   expectNoErrors(errors);
+});
+
+test.describe('phone held sideways', () => {
+  // The space that Chrome on an iPhone leaves for the page.
+  test.use({ viewport: { width: 780, height: 330 }, hasTouch: true });
+
+  test('the card, the film button and the timeline do not cover each other', async ({ page }) => {
+    const errors = await openMap(page);
+    const box = (selector) => page.locator(selector).boundingBox();
+    const right = ({ x, width }) => x + width;
+    await page.evaluate('__test.showOverview(false, 0)');
+    await settle(page);
+    expect(right(await box('#watch-film'))).toBeLessThan((await box('#bottom-right')).x);
+    for (const id of ['1999a', '2023b', '1976-11-24']) {
+      await page.evaluate((quake) => __test.showEarthquake(quake), id);
+      await settle(page);
+      const card = await box('#card');
+      expect(right(card), id).toBeLessThan((await box('#bottom-right')).x);
+      const listen = await box('#card [data-listen]');
+      expect(listen.y + listen.height, `${id}: the sound button is visible without scrolling`).toBeLessThanOrEqual(
+        card.y + card.height,
+      );
+    }
+    expectNoErrors(errors);
+  });
 });
 
 test.describe('phone', () => {

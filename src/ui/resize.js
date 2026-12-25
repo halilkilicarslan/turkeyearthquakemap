@@ -30,7 +30,7 @@ const measurePanels = () => {
 }
 
 const resizeObserver = new ResizeObserver(() => {
-  state.width = innerWidth;
+  state.width = document.body.clientWidth;
   state.height = document.body.clientHeight;
   camera.aspect = state.width / state.height;
   camera.updateProjectionMatrix();

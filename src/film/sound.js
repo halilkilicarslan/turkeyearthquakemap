@@ -34,6 +34,8 @@ let lastShaking = 0;
 
 export function setSound(on) {
   soundOn = on;
+  // An iPhone on silent mutes a page unless it says that it plays media. The visitor turned this sound on.
+  if (navigator.audioSession) navigator.audioSession.type = on ? 'playback' : 'auto';
   $('toggle-sound').setAttribute('aria-checked', on);
   $('film-sound').setAttribute('aria-pressed', on);
   $('film-sound').lastElementChild.textContent = on ? SOUND_IS_ON : t('Sesi aç', 'Turn sound on');
