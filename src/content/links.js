@@ -1,4 +1,4 @@
-// The name of each earthquake in a link: #1999-izmit. Both languages use the same links.
+// The names in links: #1999-izmit, #ankara, #ankara-golbasi. Both languages use the same links.
 import { TURKISH_EARTHQUAKES as EARTHQUAKES } from './earthquakes.js'; // in the same order
 
 /** Plain letters, digits and hyphens: "Çaldıran" becomes "caldiran". */
@@ -30,3 +30,24 @@ export function findEarthquakeLink(hash) {
   const exact = EARTHQUAKE_LINKS.indexOf(link);
   return exact >= 0 ? exact : names.indexOf(link);
 }
+
+/**
+ * The link of a province or a district. A district always comes with its province: 24 names exist more than once, and a
+ * link must not change its meaning when another district gets the same name.
+ */
+export function placeLink({ name, province }) {
+  const own = plain(name);
+  if (!province) return own;
+  const start = `${plain(province)}-`;
+  // "Adıyaman Merkez" is adiyaman-merkez, not adiyaman-adiyaman-merkez.
+  return own.startsWith(start) ? own : start + own;
+}
+
+/** The province or district for the part of an address after #, or undefined. */
+export function findPlaceLink(hash, places) {
+  const link = hash.replace(/^#/, '').toLowerCase();
+  return link ? places.find((place) => placeLink(place) === link) : undefined;
+}
+
+/** The province for the link of one of its districts. Works before the districts are loaded. */
+export const findProvinceOfLink = (hash, provinces) => findPlaceLink(hash.split('-')[0], provinces);

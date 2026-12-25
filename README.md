@@ -18,7 +18,7 @@ An open source, interactive 3D map of earthquakes in Türkiye: the active faults
 
 - **Overview.** Watch 103 deadly earthquakes appear in order of time on a map coloured by seismic hazard.
 - **One earthquake.** Each has a card with a short story, casualties and damage. For 14 of them the rupture runs along the fault while the waves spread and reach the cities. The other 89 show the epicentre.
-- **Links.** Every earthquake has its own address: [`#1999-izmit`](https://turkeyearthquakemap.app/en/#1999-izmit) or [`#2023-pazarcik`](https://turkeyearthquakemap.app/en/#2023-pazarcik) opens the map there. The links are the same in both languages.
+- **Links.** Every earthquake has its own address: [`#1999-izmit`](https://turkeyearthquakemap.app/en/#1999-izmit) or [`#2023-pazarcik`](https://turkeyearthquakemap.app/en/#2023-pazarcik) opens the map there. So does every province, [`#izmir`](https://turkeyearthquakemap.app/en/#izmir), and every district, together with its province: [`#ankara-golbasi`](https://turkeyearthquakemap.app/en/#ankara-golbasi). The links are the same in both languages.
 - **The film.** "Earthquake Belt: Türkiye" ("Deprem Kuşağı: Türkiye") tells the chain of earthquakes from Erzincan 1939 to İzmit 1999, February 2023 and the silent fault below the Sea of Marmara.
 - **Places shaped by the fault.** A tour of twelve lakes, valleys and plains, in the order of the faults.
 - **Provinces and districts.** Expected ground acceleration, distance to the nearest fault and the earthquakes since 1990 for 81 provinces and 973 districts.

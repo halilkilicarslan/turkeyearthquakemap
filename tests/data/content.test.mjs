@@ -5,7 +5,13 @@ import { test } from 'node:test';
 import { EARTHQUAKES, toEnglish } from '../../src/content/earthquakes.js';
 import { ENGLISH_EARTHQUAKES } from '../../src/content/en/earthquakes.js';
 import { ENGLISH_CAPTIONS, ENGLISH_NARRATION_CUES } from '../../src/content/en/film.js';
-import { EARTHQUAKE_LINKS, findEarthquakeLink } from '../../src/content/links.js';
+import {
+  EARTHQUAKE_LINKS,
+  findEarthquakeLink,
+  findPlaceLink,
+  findProvinceOfLink,
+  placeLink,
+} from '../../src/content/links.js';
 import {
   CAMERA_KEYS,
   CAPTIONS,
@@ -24,6 +30,9 @@ import {
 import { distanceKm, insideMap } from './helpers.mjs';
 
 const ruptures = JSON.parse(readFileSync('public/data/ruptures.json', 'utf8'));
+const provinces = JSON.parse(readFileSync('public/data/provinces.json', 'utf8'));
+const districts = JSON.parse(readFileSync('public/data/districts.json', 'utf8'));
+const places = [...provinces, ...districts];
 const number = (value) => value.toLocaleString('tr-TR');
 
 test('earthquakes are in order of time and have unique ids', () => {
@@ -54,6 +63,35 @@ test('links that people may have shared still work', () => {
     ['2023-pazarcik', '2023a'],
   ])
     assert.equal(EARTHQUAKES[findEarthquakeLink('#' + link)]?.id, id, link);
+});
+
+test('every province and district has a link of its own', () => {
+  assert.equal(new Set([...EARTHQUAKE_LINKS, ...places.map(placeLink)]).size, EARTHQUAKES.length + 81 + 973);
+  for (const place of places) {
+    const link = '#' + placeLink(place);
+    assert.match(link, place.province ? /^#[a-z]+(-[a-z0-9]+)+$/ : /^#[a-z]+$/);
+    assert.equal(findPlaceLink(link, places), place);
+    assert.equal(findEarthquakeLink(link), -1);
+    assert.equal(findProvinceOfLink(link, provinces).name, place.province ?? place.name);
+  }
+  for (const link of ['', '#', '#nowhere', '#ankara-nowhere', '#golbasi', '#%'])
+    assert.equal(findPlaceLink(link, places), undefined, link);
+});
+
+test('links of places that people may have shared still work', () => {
+  for (const [link, name, province] of [
+    ['istanbul', 'İstanbul'],
+    ['ankara-golbasi', 'Gölbaşı', 'Ankara'],
+    ['adiyaman-golbasi', 'Gölbaşı', 'Adıyaman'],
+    ['adiyaman-merkez', 'Adıyaman Merkez', 'Adıyaman'],
+    ['hakkari-merkez', 'Hakkari Merkez', 'Hakkâri'],
+    ['istanbul-kagithane', 'Kâğıthane', 'İstanbul'],
+    ['samsun-19-mayis', '19 Mayıs', 'Samsun'],
+    ['Izmir-Konak', 'Konak', 'İzmir'],
+  ]) {
+    const place = findPlaceLink('#' + link, places);
+    assert.deepEqual([place?.name, place?.province], [name, province], link);
+  }
 });
 
 for (const quake of EARTHQUAKES)

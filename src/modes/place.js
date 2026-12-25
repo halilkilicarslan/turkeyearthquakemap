@@ -8,8 +8,9 @@ import { patchAt } from '../scene/height.js';
 import { loadPatch } from '../scene/patches.js';
 import { outlinePlace } from '../scene/borders.js';
 import { flyTo } from '../camera.js';
-import { setBreadcrumb, setPlayButton } from '../ui/panel.js';
+import { setBreadcrumb, setPlayButton, shareButton } from '../ui/panel.js';
 import { resetView } from './reset.js';
+import { canShare } from '../address.js';
 
 export function showPlace(place, fly = true) {
   const isDistrict = !!place.province;
@@ -25,7 +26,8 @@ export function showPlace(place, fly = true) {
     accelerationBar = (label, value) =>
       `<div><span>${label}<b>${formatNumber(value, 2)} g</b></span><u><i style="width:${clamp(value / 0.8) * 100}%"></i></u></div>`;
   $('kart').innerHTML =
-    `<h2>${escapeHtml(placeName(place.name))}</h2><div class="pu"><strong>${formatNumber(place.hazard, 2)} g</strong><span>${t(`beklenen yer ivmesi,<br>${isDistrict ? '973 ilçe' : '81 il'} içinde ${place.rank}. sırada`, `expected ground acceleration,<br>number ${place.rank} of ${isDistrict ? '973 districts' : '81 provinces'}`)}</span></div>` +
+    `<div class="bas"><h2>${escapeHtml(placeName(place.name))}</h2>${canShare ? shareButton(isDistrict ? t('Bu ilçenin bağlantısını paylaş', 'Share a link to this district') : t('Bu ilin bağlantısını paylaş', 'Share a link to this province')) : ''}</div>` +
+    `<div class="pu"><strong>${formatNumber(place.hazard, 2)} g</strong><span data-message aria-live="polite">${t(`beklenen yer ivmesi,<br>${isDistrict ? '973 ilçe' : '81 il'} içinde ${place.rank}. sırada`, `expected ground acceleration,<br>number ${place.rank} of ${isDistrict ? '973 districts' : '81 provinces'}`)}</span></div>` +
     (isDistrict
       ? `<div class="lis" style="margin-top:14px"><div><span>${t('En yakın fay', 'Nearest fault')}</span><b>${place.faultDistance < 1 ? t('içinden geçiyor', 'runs through it') : place.faultDistance + ' km'}</b></div></div>`
       : '<div id="ilc"></div>') +
