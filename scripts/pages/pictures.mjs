@@ -6,7 +6,6 @@ import { launch, openPage, serve, showScene } from '../lib/render.mjs';
 import { TURKISH_EARTHQUAKES } from '../../src/content/earthquakes.js';
 import { CITIES } from '../../src/content/cities.js';
 import { EARTHQUAKE_LINKS } from '../../src/content/links.js';
-import { PAGE_IDS } from './content.mjs';
 
 const [build, ...only] = process.argv.slice(2);
 if (!build) throw new Error('Usage: node scripts/pages/pictures.mjs <test build> [id of an earthquake ...]');
@@ -17,6 +16,16 @@ const VIEW = { width: 1000, height: 600 };
 const WIDTHS = { '': 1400, '-small': 800 };
 const ruptures = JSON.parse(readFileSync('public/data/ruptures.json', 'utf8'));
 
+// Close to the border the land around fades to black: degrees by which the camera moves towards Türkiye.
+const ASIDE = {
+  '1926-10-22': [-1.2, 0],
+  '1930-05-07': [-1.8, 0],
+  '1968-09-03': [0, -0.5],
+  '1988-12-07': [-1.6, 0],
+  '2004-07-02': [-1, 0],
+  '2020-02-23': [-1.3, 0],
+};
+
 /** Middle of the points and the distance of the camera, so that the rupture fills about half of the picture. */
 function cameraFor({ id, epicentre, view }) {
   const points = [epicentre, ...(ruptures.find((rupture) => rupture.id === id)?.paths.flat() ?? [])],
@@ -24,7 +33,8 @@ function cameraFor({ id, epicentre, view }) {
       const values = points.map((point) => point[axis]);
       return (Math.min(...values) + Math.max(...values)) / 2;
     };
-  return [middle(0), middle(1), view[2] * 0.72];
+  const [east, north] = ASIDE[id] ?? [0, 0];
+  return [middle(0) + east, middle(1) + north, view[2] * 0.72];
 }
 
 /** The places with deaths, which get their name first, and the cities of the map. İzmit is both, as a city and as the capital of Kocaeli. */
@@ -87,7 +97,7 @@ try {
       #marks { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 9; }`,
   });
   const converter = await browser.newPage();
-  for (const id of only.length ? only : PAGE_IDS) {
+  for (const id of only.length ? only : TURKISH_EARTHQUAKES.map((quake) => quake.id)) {
     const quake = TURKISH_EARTHQUAKES.find((entry) => entry.id === id),
       link = EARTHQUAKE_LINKS[TURKISH_EARTHQUAKES.indexOf(quake)],
       camera = cameraFor(quake);

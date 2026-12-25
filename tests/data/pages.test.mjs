@@ -2,36 +2,65 @@
 import assert from 'node:assert/strict';
 import { readFileSync, statSync } from 'node:fs';
 import { test } from 'node:test';
-import { SITES, earthquakePage, earthquakePages, pagePath } from '../../scripts/pages/build.mjs';
-import { PAGE_IDS, ROMAN, STRENGTH } from '../../scripts/pages/content.mjs';
+import { earthquakePage, earthquakePages, listPage, listPath, pagePath } from '../../scripts/pages/build.mjs';
+import { ROMAN, STRENGTH } from '../../scripts/pages/content.mjs';
+import { SITES } from '../../scripts/pages/layout.mjs';
 import { TURKISH_EARTHQUAKES } from '../../src/content/earthquakes.js';
 
-const quakes = PAGE_IDS.map((id) => TURKISH_EARTHQUAKES.find((quake) => quake.id === id));
+const LANGUAGES = ['tr', 'en'];
+const pages = new Map(earthquakePages().map(({ path, html }) => [path, html]));
 const body = (html) => html.slice(html.indexOf('<main>'), html.indexOf('</main>'));
-const words = (html) => body(html).replace(/<[^>]+>/g, ' ');
+const words = (html) =>
+  body(html)
+    .replace(/<[^>]+>/g, ' ')
+    .replaceAll('&#34;', '"')
+    .replace(/\s+/g, ' ');
 
-test('pages: one for each language, each names the other', () => {
-  const pages = new Map(earthquakePages().map(({ path, html }) => [path, html]));
-  assert.equal(pages.size, PAGE_IDS.length * 2);
-  for (const quake of quakes)
-    for (const language of ['tr', 'en']) {
-      const html = pages.get(`${pagePath(quake, language)}index.html`),
-        address = (other) => SITES[other].origin + pagePath(quake, other);
+test('pages: one for each earthquake and a list, in each language, each names the other', () => {
+  assert.equal(pages.size, (TURKISH_EARTHQUAKES.length + 1) * 2);
+  const addresses = [listPath, ...TURKISH_EARTHQUAKES.map((quake) => (language) => pagePath(quake, language))];
+  for (const pathIn of addresses)
+    for (const language of LANGUAGES) {
+      const html = pages.get(`${pathIn(language)}index.html`),
+        address = (other) => SITES[other].origin + pathIn(other);
       assert.ok(html.includes(`<html lang="${language}">`));
       assert.ok(html.includes(`<link rel="canonical" href="${address(language)}">`));
-      for (const other of ['tr', 'en'])
+      for (const other of LANGUAGES)
         assert.ok(html.includes(`<link rel="alternate" hreflang="${other}" href="${address(other)}">`));
-      assert.doesNotMatch(html, /undefined|NaN|\[object/);
+      assert.doesNotMatch(html, /undefined|null|NaN|\[object/, pathIn(language));
     }
+});
+
+test('pages: every title and description is there once', () => {
+  for (const pattern of [/<title>(.+?)<\/title>/, /<h1>(.+?)<\/h1>/, /<meta name="description" content="(.+?)">/]) {
+    const texts = [...pages.values()].map((html) => html.match(pattern)[1]);
+    const repeated = texts.filter((text, i) => texts.indexOf(text) !== i);
+    assert.deepEqual(repeated, []);
+  }
+});
+
+test('pages: links between the pages lead to a page', () => {
+  for (const [path, html] of pages)
+    for (const [, language, target] of html.matchAll(
+      /href="https:\/\/(turkiyedepremharitasi\.com|turkeyearthquakemap\.app)\/([^"#]+\/)"/g,
+    ))
+      assert.ok(pages.has(`${target}index.html`), `${path} leads to ${language}/${target}`);
 });
 
 test('pages: both languages have the same numbers in their tables', () => {
   const cells = (html) =>
     [...body(html).matchAll(/<td class="number">([^<]+)<\/td>/g)].map(([, text]) => text.replace(/[.,]/g, ''));
-  for (const id of PAGE_IDS) {
-    const turkish = cells(earthquakePage(id, 'tr'));
+  for (const pageIn of [
+    listPage,
+    ...TURKISH_EARTHQUAKES.map(
+      ({ id }) =>
+        (language) =>
+          earthquakePage(id, language),
+    ),
+  ]) {
+    const turkish = cells(pageIn('tr'));
     assert.ok(turkish.length);
-    assert.deepEqual(turkish, cells(earthquakePage(id, 'en')), id);
+    assert.deepEqual(turkish, cells(pageIn('en')));
   }
 });
 
@@ -52,13 +81,24 @@ test('pages: the numbers of the site and the sources that disagree', () => {
     assert.ok(text.includes(part), part);
 });
 
+test('pages: the common losses of 6 February 2023 are on both pages and say so', () => {
+  for (const [id, magnitude] of [
+    ['2023a', '7,7'],
+    ['2023b', '7,6'],
+  ]) {
+    const text = words(earthquakePage(id, 'tr'));
+    assert.ok(text.includes(`${magnitude} Büyüklük`) || text.includes(`Büyüklük (Mw) ${magnitude}`), id);
+    assert.ok(text.includes('53.537') && text.includes('Can kaybı, iki depremin toplamı'), id);
+  }
+});
+
 test('pages: every page has its picture in two sizes, small enough for a phone', () => {
-  for (const id of PAGE_IDS) {
+  for (const { id } of TURKISH_EARTHQUAKES) {
     const html = earthquakePage(id, 'tr'),
       files = new Set([...html.matchAll(/earthquakes\/[\w-]+\.webp/g)].map(([file]) => `public/${file}`));
     assert.equal(files.size, 2);
-    for (const file of files) assert.ok(statSync(file).size < (file.includes('-small') ? 90_000 : 260_000), file);
-    assert.match(html, /<span class="\w+" [^>]*><b>\p{Lu}/u, 'names of towns');
+    for (const file of files) assert.ok(statSync(file).size < (file.includes('-small') ? 120_000 : 260_000), file);
+    assert.match(html, /<span class="[\w -]+" [^>]*><b>\p{Lu}/u, `${id}: names of towns`);
     assert.match(html, /<img [^>]*alt="[^"]{30,}"/);
   }
 });

@@ -144,6 +144,14 @@ figure {
     0 0 5px #000,
     0 0 9px #000;
 }
+/* The name of the earthquake beside the ring of its epicentre. */
+.map .at-epicentre {
+  background: none;
+  box-shadow: none;
+}
+.at-epicentre b {
+  margin: 0 5px;
+}
 .right b {
   left: 10px;
   top: -5px;
@@ -279,6 +287,11 @@ li {
 }
 .nearby small,
 .sources small {
+  display: block;
+  color: var(--soft);
+  font-size: 15px;
+}
+th small {
   display: block;
   color: var(--soft);
   font-size: 15px;
