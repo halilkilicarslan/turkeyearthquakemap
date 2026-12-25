@@ -1540,10 +1540,11 @@ input[type='range']::-moz-range-thumb {
 #swipe i {
   position: absolute;
   top: 0;
-  bottom: 118px;
+  bottom: 0;
   left: calc(var(--split) - 1px);
   width: 2px;
-  background: #fff;
+  /* Down to the edge of the page, softer behind the names of the places. */
+  background: linear-gradient(0deg, rgba(255, 255, 255, 0.5) 60px, #fff 110px);
   box-shadow: 0 0 6px rgba(0, 0, 0, 0.7);
 }
 #swipe span {
@@ -2183,9 +2184,5 @@ dialog button {
 @media (max-height: 480px) and (orientation: landscape) {
   #swipe {
     --handle: 38%;
-  }
-  #swipe i {
-    top: 44px;
-    bottom: 100px;
   }
 }
