@@ -42,7 +42,7 @@ export const crossfade = (action) => {
 
 export const updateSpeedButton = () => {
   const button = $('speed-button');
-  button.hidden = !(state.mode === 'earthquake' || state.mode === 'trigger');
+  button.hidden = state.mode !== 'earthquake';
   button.firstChild.textContent =
     state.speed === 0 ? '1×' : formatNumber(Math.round((state.quake?.playbackSpeed || 20) * state.speed)) + '×';
   button.title = t('Oynatma hızı', 'Playback speed');

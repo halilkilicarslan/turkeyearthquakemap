@@ -14,9 +14,9 @@ import {
 } from '../geo.js';
 import { EARTHQUAKES } from '../content/earthquakes.js';
 import { ruptures } from '../data.js';
-import { PATCHES, groundY } from './height.js';
+import { groundY } from './height.js';
 import { NOISE_GLSL, floatAttribute, scene, uniforms } from './scene.js';
-import { settleOnGround, settledGeometries } from './patches.js';
+import { settledGeometries } from './patches.js';
 
 const RIBBON_VERTEX = `attribute vec2 aN;attribute float aS,aY;uniform float uW;varying float vS,vY;void main(){vS=aS;vY=aY;vec3 p=position;p.xz+=aN*aY*uW;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`;
 
@@ -67,17 +67,14 @@ export function createRibbon(line) {
   return geometry;
 }
 
-export function createRupture(path, start, delay = 0, maxDistance = 1e9, options = {}) {
+export function createRupture(path, start, delay = 0, options = {}) {
   const depth = options.bottomDepth || 18,
     dip = options.dip || 0;
-  const allPoints = smoothLine(path, 2);
-  const [startIndex] = nearestPoint(allPoints, start),
+  const points = smoothLine(path, 2);
+  const [startIndex] = nearestPoint(points, start),
     distances = [0];
-  for (let i = 1; i < allPoints.length; i++)
-    distances.push(distances[i - 1] + distanceKm(allPoints[i - 1], allPoints[i]));
-  const kept = [...allPoints.keys()].filter((i) => Math.abs(distances[i] - distances[startIndex]) <= maxDistance),
-    points = kept.map((i) => allPoints[i]),
-    along = kept.map((i) => distances[i] - distances[startIndex]);
+  for (let i = 1; i < points.length; i++) distances.push(distances[i - 1] + distanceKm(points[i - 1], points[i]));
+  const along = distances.map((distance) => distance - distances[startIndex]);
   const ruptureUniforms = {
       ...uniforms,
       uE: { value: -1 },
@@ -115,13 +112,7 @@ export function createRupture(path, start, delay = 0, maxDistance = 1e9, options
   curtainGeometry.setAttribute('aY', floatAttribute(curtainDepths, 1));
   curtainGeometry.setIndex(ribbonGeometry.index.clone());
   curtainGeometry.userData.isCurtain = 1;
-  if (maxDistance > 1e8) settledGeometries.push([ribbonGeometry, 0.002], [curtainGeometry, 0]);
-  else
-    settleOnGround(
-      ribbonGeometry,
-      0.002,
-      PATCHES.filter((patch) => patch.heights),
-    );
+  settledGeometries.push([ribbonGeometry, 0.002], [curtainGeometry, 0]);
   const materialOptions = { uniforms: ruptureUniforms, transparent: true, depthWrite: false, side: THREE.DoubleSide };
   const ribbon = new THREE.Mesh(
       ribbonGeometry,
@@ -155,17 +146,6 @@ export function createRupture(path, start, delay = 0, maxDistance = 1e9, options
   };
 }
 
-/** Takes ruptures of the "Trigger" view off the map and frees their memory. */
-export function removeRuptures(parts) {
-  for (const { group } of parts) {
-    scene.remove(group);
-    for (const mesh of group.children) {
-      mesh.geometry.dispose();
-      mesh.material.dispose();
-    }
-  }
-}
-
 /** Stands in where the rupture is unknown: waves start at the epicentre, nothing is drawn on the ground. */
 const createPointSource = (epicentre) => ({
   group: new THREE.Group(),
@@ -190,7 +170,7 @@ for (const quake of EARTHQUAKES) {
     quake.ruptures.push(branchRupture);
     delay = branchRupture.end;
   }
-  quake.ruptures.unshift(createRupture(main, quake.epicentre, delay, 1e9, quake));
+  quake.ruptures.unshift(createRupture(main, quake.epicentre, delay, quake));
 }
 
 export function waveSources(parts) {

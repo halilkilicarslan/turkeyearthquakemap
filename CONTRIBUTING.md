@@ -90,7 +90,7 @@ The catalogue also refreshes itself: on the first day of a month `.github/workfl
 | -------------- | ---------------------------------------------------------------------------- |
 | `src/content/` | Earthquakes, cities, film script and tour stops. Text is changed here        |
 | `src/scene/`   | The three.js scene: map, faults, ruptures, lights, aftershocks               |
-| `src/modes/`   | The views: overview, earthquake, depth, trigger, terrain tour, province      |
+| `src/modes/`   | The views: overview, earthquake, depth, terrain tour, province               |
 | `src/ui/`      | Labels, charts, buttons, search, mouse and keyboard                          |
 | `src/film/`    | Film and sound                                                               |
 | `src/state.js` | State that several modules change                                            |
