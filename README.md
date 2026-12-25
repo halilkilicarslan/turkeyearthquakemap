@@ -2,7 +2,7 @@
 
 [![3D map of Türkiye, the North and East Anatolian faults glow orange](public/cover.jpg)](https://turkeyearthquakemap.app/en/)
 
-**Live: [turkeyearthquakemap.app/en](https://turkeyearthquakemap.app/en/)** · Türkçe: [turkeyearthquakemap.app](https://turkeyearthquakemap.app/)
+**Live: [turkeyearthquakemap.app/en](https://turkeyearthquakemap.app/en/)** · Türkçe: [turkiyedepremharitasi.com](https://turkiyedepremharitasi.com/)
 
 An open source, interactive 3D map of earthquakes in Türkiye: the active faults, 103 deadly earthquakes since 1900, the seismic hazard of each province and district, and a five minute documentary with a narrator. Built with [three.js](https://threejs.org), runs in the browser. In Turkish and English.
 
@@ -144,9 +144,10 @@ The live site runs on [Cloudflare Workers static assets](https://developers.clou
 
 - Cloudflare builds every commit on `master` with `npm run build` and deploys `dist/`. Headers are in `public/_headers`.
 - Every pull request from this repository gets its own preview address, without the recordings of the narrator.
-- The recordings of the narrator are not in the repository, so a second Worker, `earthquake-audio`, serves `/narration*` on the same address. New recordings are uploaded there by hand.
+- The recordings of the narrator are not in the repository, so a second Worker, `earthquake-audio`, serves `/narration*` on the same address. New recordings are uploaded there by hand. It needs a route for each domain, `turkiyedepremharitasi.com/narration*` and `turkeyearthquakemap.app/narration*`.
+- Each language has its own domain, and both domains serve the same files. Two redirect rules in Cloudflare send visitors to the right one: `turkeyearthquakemap.app/` to `turkiyedepremharitasi.com/`, and `turkiyedepremharitasi.com/en/` to `turkeyearthquakemap.app/en/`. The language button uses these rules too. Browsers keep the part after `#`, so old links open the same earthquake. The rules are not in `wrangler.jsonc` because a Worker script in front of the page would count towards the daily request limit, and static files do not.
 
-For a copy of your own, change `name` and `routes` in `wrangler.jsonc`, and the address in the `canonical`, `og:url` and `og:image` tags of `index.html`.
+For a copy of your own, change `name` and `routes` in `wrangler.jsonc`, and the address in the `canonical`, `alternate`, `og:url` and `og:image` tags of `index.html` and `en/index.html`.
 
 ## What this map is not
 

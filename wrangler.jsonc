@@ -5,8 +5,10 @@
   "name": "turkiye-earthquake-map",
   "compatibility_date": "2026-12-01",
   "assets": { "directory": "./dist" },
-  // The second one is the first address of the site. It stays so that old links work, Cloudflare redirects it.
+  // One address for each language. Redirect rules in Cloudflare lead each language to its own address, see README.md.
+  // The last one is the first address of the site. It stays so that old links work, Cloudflare redirects it.
   "routes": [
+    { "pattern": "turkiyedepremharitasi.com", "custom_domain": true },
     { "pattern": "turkeyearthquakemap.app", "custom_domain": true },
     { "pattern": "earthquake.halilkilicarslan.com", "custom_domain": true },
   ],
