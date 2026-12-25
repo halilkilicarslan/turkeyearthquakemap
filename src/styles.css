@@ -1219,9 +1219,39 @@ input[type='range']::-moz-range-thumb {
   color: var(--soft);
   margin: 0;
 }
+/* As large for a finger as every button, without making the row higher. */
 #play-record {
+  position: relative;
   flex: none;
+  margin: -13px 0;
   color: #fff;
+}
+#intensity p {
+  font-size: 13px;
+  color: var(--soft);
+  margin: 4px 0 0;
+}
+#intensity u {
+  position: relative;
+  display: block;
+  height: 4px;
+  margin: 5px 0 3px;
+}
+#intensity i {
+  position: absolute;
+  top: -3px;
+  width: 3px;
+  height: 10px;
+  margin-left: -1.5px;
+  background: #fff;
+  box-shadow: 0 0 0 1px #000;
+}
+#intensity-steps {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  line-height: 1.2;
+  color: var(--soft);
 }
 #playback {
   display: flex;
@@ -1776,6 +1806,10 @@ dialog button {
   }
 }
 @media (max-width: 700px) {
+  /* Room for three settings above the panel of an earthquake on a small phone. */
+  :root {
+    --depth-height: clamp(70px, 100dvh - 490px, min(210px, 30vh));
+  }
   #watch-film {
     left: 16px;
     top: 84px;

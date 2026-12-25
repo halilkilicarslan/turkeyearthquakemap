@@ -72,6 +72,7 @@ npm run check             # format, lint, data and licence checks
 npm run build             # production build
 npm test                  # data tests and browser tests, needs Google Chrome
 npm run data:hazard       # downloads the hazard data and writes it into the map
+npm run data:intensity    # downloads the shaking maps of USGS
 npm run data:earthquakes  # downloads the earthquakes since 1990, updates the counts and the texts
 python3 scripts/data/recordings/build.py  # downloads what the seismic stations recorded
 ```

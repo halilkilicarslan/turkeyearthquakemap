@@ -167,6 +167,20 @@
           <path class="layer" d="M12 4 3.500 8.500 12 13l8.500-4.500z" />
           <path d="M3.500 12.200 12 16.700l8.500-4.500M3.500 15.900 12 20.400l8.500-4.500" />
           <path class="when-off" d="M4 4l16 16" /></svg></button
+      ><button
+        class="icon-button"
+        id="toggle-intensity"
+        role="switch"
+        aria-checked="true"
+        aria-label="Sarsıntı şiddeti"
+        title="Sarsıntı şiddeti"
+        hidden
+        ><svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle class="layer" cx="12" cy="12" r="2.500" />
+          <path
+            d="M7.800 7.800a6 6 0 0 0 0 8.400M16.200 7.800a6 6 0 0 1 0 8.400M4.900 4.900a10 10 0 0 0 0 14.200M19.100 4.900a10 10 0 0 1 0 14.200"
+          />
+          <path class="when-off" d="M4 4l16 16" /></svg></button
       ><span id="setting-message" aria-hidden="true" hidden></span
     ></div>
     <div id="depth-control"
@@ -202,6 +216,8 @@
             ><p id="station-text"></p
             ><button class="link-button" id="play-record" hidden><span>Kaydı dinle</span></button></div
           ><canvas id="seismogram-chart"></canvas><p id="station-source"></p
+          ><div id="intensity" hidden
+            ><p id="intensity-text"></p><u><i></i></u><div id="intensity-steps" aria-hidden="true"></div></div
         ></div>
         <label class="checkbox" id="measured-only-label" hidden
           ><input type="checkbox" id="measured-only" />Yalnız ölçülmüş derinlikler</label
@@ -333,7 +349,7 @@
       <p
         >6 Şubat 2023'ün iki depreminde ve 2020 Elazığ depreminde haritadaki açık mavi noktalar gerçek istasyonlardır.
         Birine dokununca o istasyonun ölçtüğü ivme çizilir. Zaman ekseni depremin başlangıcına göre gerçek saniyelerdir.
-        Her çizgi kendi en büyük değerine göre büyütülür, bu yüzden iki istasyonun şiddetini çizginin boyu değil
+        Her çizgi kendi en büyük değerine göre büyütülür, bu yüzden iki istasyonun sarsıntısını çizginin boyu değil
         yanındaki sayı karşılaştırır: 1 g, yer çekimi ivmesidir. İki yatay yönden ivmesi büyük olan gösterilir, saniyede
         50 değere indirilmiştir. "Kaydı dinle" aynı kaydı 40 kat hızlı çalar ve sessiz bölümlerini yükseltir, çünkü
         yerin hareketi kulağın duyamayacağı kadar yavaştır.</p
@@ -342,6 +358,19 @@
         >Öteki depremlerde ve haritada seçtiğin başka noktalarda çizgi kayıt değildir, altında "temsilî" yazar: noktanın
         uzaklığından ve dalga hızlarından üretilir. 1999 İzmit gibi eski depremlerin kayıtları var, ama açık lisansları
         belli olmadığı için burada yok.</p
+      >
+      <h3>Sarsıntı şiddeti</h3>
+      <p
+        >Büyüklük depremin kendisini, şiddet ise bir yerin ne kadar sarsıldığını anlatır. Bir deprem seçince yayılan
+        renkler, USGS ShakeMap'in Değiştirilmiş Mercalli ölçeğindeki şiddet haritasıdır. Bu bir model hesabıdır:
+        büyüklük, uzaklık ve zemin türünden bulunur, varsa istasyon ölçümleri ve sahadan gelen şiddet bilgisiyle
+        düzeltilir. Tek bir mahalle ya da bina için okunmaz. Hangi depremde kaç ölçüm kullanıldığı kartın ayrıntısında
+        yazar.</p
+      >
+      <p
+        >103 depremin 60'ında harita var. USGS 24 deprem için harita yayımlamadı. 19 haritayı yanıltıcı olacağı için
+        koymadık: 12'sinde uzun bir fay kırıldığı hâlde hesap tek noktadan yapılmış (1939 Erzincan bunlardan biri),
+        6'sında haritanın merkezi buradaki merkez üssünden 25 km'den uzak, birinde büyüklük çok farklı.</p
       >
       <h3>Fay çizgileri</h3>
       <p
@@ -433,6 +462,8 @@
         Faylar: <a href="https://github.com/GEMScienceTools/gem-global-active-faults">GEM GAF-DB</a>, Styron ve Pagani
         2020, CC BY-SA 4.0. MTA'nın 2026 haritası değildir.<br />
         Depremler: <a href="https://earthquake.usgs.gov/data/comcat/">USGS ComCat</a>.<br />
+        Sarsıntı şiddeti:
+        <a href="https://doi.org/10.5066/P98ATOGZ">USGS ShakeMap Atlas v4</a> ve 2020'den sonrası için USGS ShakeMap.<br />
         Son depremler: <a href="https://www.seismicportal.eu">EMSC</a>, CC BY 4.0.<br />
         Sismogramlar: <a href="https://doi.org/10.7914/SN/TK">AFAD Türkiye Ulusal Kuvvetli Yer Hareketi Ağı</a>, işleyen
         <a href="https://doi.org/10.13127/esm.3">ESM</a>, ve <a href="https://doi.org/10.14470/TR560404">GEOFON</a>, CC

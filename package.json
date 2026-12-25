@@ -21,6 +21,7 @@
     "visual": "node scripts/visual-diff.mjs",
     "images": "vite build --mode test --outDir dist-test && node scripts/share-images.mjs dist-test",
     "data:earthquakes": "node scripts/data/refresh-earthquakes.mjs",
+    "data:intensity": "node scripts/data/build-intensity.mjs && prettier --write src/content/intensity.json",
     "data:hazard": "node scripts/data/fetch-hazard.mjs && node scripts/data/build-hazard.mjs"
   },
   "devDependencies": {

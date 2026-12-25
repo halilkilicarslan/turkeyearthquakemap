@@ -5,6 +5,7 @@ import { BOUNDS, HEIGHT_SCALE, latToZ, lonToX } from '../geo.js';
 import { colorImage, maskImage } from '../data.js';
 import { TILE_GRID, baseHeight } from './height.js';
 import { WAVE_GLSL, createTexture, scene, uniforms } from './scene.js';
+import { ARRIVAL_GLSL, INTENSITY_GLSL, intensityUniforms } from './intensity-shader.js';
 
 const segmentsX = isPhone ? 520 : 900;
 
@@ -53,17 +54,18 @@ const TILE_GLSL = `uniform sampler2D uCoverage;
 export const mapMaterial = new THREE.ShaderMaterial({
   uniforms: {
     ...uniforms,
+    ...intensityUniforms,
     uD: { value: createTexture(colorImage) },
     uM: { value: createTexture(maskImage) },
     uCoverage: { value: tileCoverage },
   },
   transparent: true,
   side: THREE.DoubleSide,
-  vertexShader: `${WAVE_GLSL}uniform float uBy; varying vec2 vU,vP;varying float vH,vW,vD;
+  vertexShader: `${WAVE_GLSL}${ARRIVAL_GLSL}uniform float uBy; varying vec2 vU,vP;varying float vH,vW,vD,vArrival;
  #ifdef DETAIL
  attribute float aSkirt;varying float vS;
  #endif
- void main(){vU=uv;vec3 p=position;vP=p.xz;vH=p.y/${HEIGHT_SCALE};vW=wave(p.xz);p.y+=vW*.05*uBy;
+ void main(){vU=uv;vec3 p=position;vP=p.xz;vH=p.y/${HEIGHT_SCALE};vW=wave(p.xz);vArrival=arrival(p.xz);p.y+=vW*.05*uBy;
  #ifdef DETAIL
  vS=aSkirt;p.y-=aSkirt*.02;
  #endif
@@ -81,7 +83,8 @@ export const mapMaterial = new THREE.ShaderMaterial({
  uniform vec4 uHoles[8];
  #define HOLES uHoles
  #endif
- varying vec2 vU,vP;varying float vH,vW,vD;
+ varying vec2 vU,vP;varying float vH,vW,vD,vArrival;
+ ${INTENSITY_GLSL}
  float contourLine(float h,float a){float f=abs(fract(h/a-.5)-.5)/max(fwidth(h/a),1e-6);return 1.-min(f,1.);}
  float hs(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
  float gr(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
@@ -110,6 +113,7 @@ export const mapMaterial = new THREE.ShaderMaterial({
   float l=dot(k,vec3(.3,.5,.2)),a=smoothstep(.40,.84,m.r);
   vec3 hazard=mix(vec3(.92,.36,.17),vec3(.66,.035,.03),smoothstep(.35,.95,a))*(.10+l*1.9);
   k=mix(k,hazard,a*.88*uHazard*tk*land);
+  k=mix(k,shaken(k,vU,l,vArrival),land);
   /* satellite images: the older one left of the line. They fade into the map at their edges. */
   float satellite=0.;
   if(uSatellite>0.){
