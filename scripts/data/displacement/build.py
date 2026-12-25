@@ -130,7 +130,7 @@ def main():
     horizontal = np.where(measured, np.hypot(movement[0], movement[1]), 0)
     at = np.unravel_index(horizontal.argmax(), horizontal.shape)
     print(f"{OUT.relative_to(ROOT)}: {OUT.stat().st_size / 1000:.0f} kB, {measured.mean():.0%} of the area measured")
-    print(f"largest movement {horizontal[at]:.2f} m at {longitude[at[1]]:.3f}, {latitude[at[0]]:.3f}")
+    print(f"largest movement {horizontal[at]:.2f} m in row {at[0]}, column {at[1]}")
 
 
 if __name__ == "__main__":
