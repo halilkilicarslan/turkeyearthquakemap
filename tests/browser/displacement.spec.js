@@ -32,6 +32,22 @@ test('the ground moves, and a click finds the point that was moved there', async
   expectNoErrors(errors);
 });
 
+// At 60 frames a second, unlike the long steps of the other tests, not every frame redraws the timeline.
+test('the counter does not jump from frame to frame', async ({ page }) => {
+  await openMap(page);
+  for (const show of ['showDisplacement()', 'showRecent()', 'showPlace(__test.provinces[0])']) {
+    await page.evaluate(`void __test.${show}`);
+    await settle(page);
+    const heights = await page.evaluate(() =>
+      Array.from({ length: 12 }, () => {
+        __test.step(1 / 60);
+        return document.getElementById('bottom-right').getBoundingClientRect().height;
+      }),
+    );
+    expect(new Set(heights).size, `${show}: ${heights}`).toBe(1);
+  }
+});
+
 test('the cards of 2023 lead there, a link too, and a failed download can be tried again', async ({ page }) => {
   await openMap(page);
   await page.route('**/displacement-2023.png', (route) => route.abort());

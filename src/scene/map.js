@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { isPhone } from '../utils.js';
 import { BOUNDS, HEIGHT_SCALE, latToZ, lonToX } from '../geo.js';
 import { colorImage, maskImage } from '../data.js';
-import { AREA, CELLS_PER_DEGREE, EXAGGERATION, SMALLEST } from '../displacement.js';
+import { AREA, EXAGGERATION, SMALLEST } from '../displacement.js';
 import { TILE_GRID, baseHeight } from './height.js';
 import { WAVE_GLSL, createTexture, scene, uniforms } from './scene.js';
 import { ARRIVAL_GLSL, INTENSITY_GLSL, intensityUniforms } from './intensity-shader.js';
@@ -52,13 +52,11 @@ const TILE_GLSL = `uniform sampler2D uCoverage;
   vec4 c=texture2D(uCoverage,(floor(p)+.5)/n)*255.;vec2 f=fract(p);if(c.x<.5)return false;
   vec4 o=step(1.5,c)*.004;return f.x>=o.x&&f.x<=1.-o.y&&f.y>=o.z&&f.y<=1.-o.w;}`;
 
-/* Measured movement of the ground: east, north, up in metres and whether it was measured. */
+/* Movement of the ground: east, north, up in metres. The last number: 0 outside the measured area, 1 in a gap, 2 measured. */
 const MOVEMENT_GLSL = `uniform sampler2D uMovement;uniform float uMove,uMoveShown;
  vec4 movement(vec2 u){vec2 p=(u*vec2(20.,7.3)-vec2(${float(AREA.west - BOUNDS.west)},${float(BOUNDS.north - AREA.north)}))/vec2(${float(AREA.east - AREA.west)},${float(AREA.north - AREA.south)});
   return p.x<0.||p.y<0.||p.x>1.||p.y>1.?vec4(0.):texture2D(uMovement,p);}
  `;
-
-const CELL_GLSL = `vec2(${float(1 / CELLS_PER_DEGREE / 20)},${float(1 / CELLS_PER_DEGREE / 7.3)})`;
 
 export const mapMaterial = new THREE.ShaderMaterial({
   uniforms: {
@@ -135,14 +133,14 @@ export const mapMaterial = new THREE.ShaderMaterial({
   ${isPhone ? '' : 'vec2 gd=vec2(dFdx(w),dFdy(w))/max(fwidth(vP.x)+fwidth(vP.y),1e-5);k*=1.+clamp((gd.x*.8-gd.y)*.055,-.5,.7);'}
   k=k*(1.-clamp(-w*.34,0.,.45))+max(w,0.)*vec3(1.,.44,.14)*(.24+l*1.25)*.72;
   if(uMoveShown>0.){
-   vec4 mv=movement(vU);float far=length(mv.xy),seen=smoothstep(.4,.6,mv.a)*uMoveShown,now=min(1.,uMove*${float(1e5 / EXAGGERATION)});
-   vec2 cell=${CELL_GLSL},line=abs(fract(vP*10.-.5)-.5)/max(fwidth(vP*10.),1e-5);
+   vec4 mv=movement(vU);float far=length(mv.xy),inside=smoothstep(.1,.9,mv.a)*uMoveShown,sure=smoothstep(1.,1.9,mv.a),now=min(1.,uMove*${float(1e5 / EXAGGERATION)});
+   vec2 line=abs(fract(vP*10.-.5)-.5)/max(fwidth(vP*10.),1e-5);
    k*=mix(1.,.62,uMoveShown);
-   k=mix(k,mix(vec3(.10,.42,.62),vec3(.72,.97,1.),smoothstep(1.,5.,far))*(.22+l*2.1),smoothstep(${float(SMALLEST)},2.5,far)*.78*now*seen);
-   k+=(1.-min(min(line.x,line.y),1.))*.26*seen;
-   /* The fault shows itself where neighbouring cells moved apart. */
-   float split=length(movement(vU+cell*vec2(.4,0.)).xy-movement(vU-cell*vec2(.4,0.)).xy)+length(movement(vU+cell*vec2(0.,.4)).xy-movement(vU-cell*vec2(0.,.4)).xy);
-   k=mix(k,vec3(1.,.46,.14)*(.35+l*1.9),smoothstep(1.3,2.6,split)*.85*uMoveShown);
+   vec3 blue=mix(vec3(.10,.42,.62),vec3(.72,.97,1.),smoothstep(1.,5.,far));
+   /* Without a measurement the colour comes from around the gap and is paler. */
+   blue=mix(mix(blue,vec3(dot(blue,vec3(.3,.5,.2))),.6)*.72,blue,sure);
+   k=mix(k,blue*(.22+l*2.1),smoothstep(${float(SMALLEST)},2.5,far)*mix(.86,.78,sure)*now*inside);
+   k+=(1.-min(min(line.x,line.y),1.))*.26*inside;
   }
   k=mix(k,vec3(.02,.045,.065)*uFade,smoothstep(uW*95.,uW*250.,vD)*.55);
   vec2 q=min(vU,1.-vU);float ken=smoothstep(.0,.07,q.x)*smoothstep(.0,.11,q.y);

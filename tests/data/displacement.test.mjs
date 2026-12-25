@@ -8,8 +8,10 @@ import {
   AREA,
   CELLS_PER_DEGREE,
   SMALLEST,
+  coverage,
   decodeCells,
   directionIndex,
+  drawnMovementAt,
   movementAt,
   shownShare,
 } from '../../src/displacement.js';
@@ -42,6 +44,31 @@ test('the two sides of both faults moved in opposite directions', () => {
   // Southeast and northwest of the East Anatolian Fault near Pazarcık.
   assert.ok(movementAt(cells, 37.35, 37.48).east > 1);
   assert.ok(movementAt(cells, 37.2, 37.62).east < -0.5);
+});
+
+test('the mapped rupture runs where the two sides moved apart', () => {
+  const lines = JSON.parse(readFileSync('public/data/fault-trace-2023.json', 'utf8'));
+  // The longest line of each earthquake: Çardak fault and the middle of the East Anatolian Fault.
+  const long = lines.toSorted((a, b) => b.length - a.length).slice(0, 2);
+  for (const line of long)
+    for (const share of [0.3, 0.5, 0.7]) {
+      const [lon, lat] = line[Math.round(line.length * share)],
+        north = drawnMovementAt(cells, lon, lat + 0.03),
+        south = drawnMovementAt(cells, lon, lat - 0.03);
+      assert.ok(south.east - north.east > 1.5, `${lon}, ${lat}: ${north.east} and ${south.east}`);
+    }
+});
+
+test('gaps inside the measured area are drawn, but never count as measured', () => {
+  const covered = coverage(cells);
+  let gaps = 0;
+  covered.forEach((value, i) => {
+    assert.equal(value === 2, cells[i * 4 + 3] === 1);
+    if (value === 1) gaps++;
+  });
+  assert.ok(gaps > 1000);
+  // The corner of the area is outside.
+  assert.equal(covered[0], 0);
 });
 
 // Sum of both earthquakes at stations with a complete record on both sides of them: Dong et al. 2024, high-rate GNSS,
