@@ -22,6 +22,8 @@ The [MIT licence](LICENSE) covers only the **code** in this repository. The data
 
 `public/cover.jpg`, `public/cover-en.jpg` and `docs/*.jpg` are screenshots of the app (`npm run images`). The data and terrain in them come from the sources above, name the sources if you share them.
 
+`public/icon.svg` and `public/touch-icon.png` show the outline of Türkiye (© OpenStreetMap contributors, Overture Maps) and the North and East Anatolian faults (GEM GAF-DB), both strongly simplified.
+
 ## Read live, not stored
 
 The view "Recent earthquakes" asks [EMSC](https://www.seismicportal.eu/fdsn-wsevent.html), the Euro-Mediterranean Seismological Centre, for the last 7 days. The browser of the visitor does this, no copy is kept in this repository or on the site. The data is under CC BY 4.0, name EMSC as the source ([terms](https://seismicportal.eu/terms.html)). The values are preliminary and can differ from those of AFAD.
