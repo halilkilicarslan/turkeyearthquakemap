@@ -87,3 +87,6 @@ export const detailsButton = (content = '') =>
   `<div class="dug">${content}<button class="lk" data-details aria-expanded="${state.detailsOpen}"><span>${detailsLabel()}</span></button></div>`;
 
 export const detailsPanel = (ic) => `<div class="ayr"${state.detailsOpen ? '' : ' hidden'}>${ic}</div>`;
+
+export const shareButton = (label) =>
+  `<button class="ik" data-share aria-label="${label}" title="${t('Bağlantıyı paylaş', 'Share link')}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500 12 3.500l4 4M6.500 11H5v9.500h14V11h-1.500" /></svg></button>`;
