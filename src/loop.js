@@ -40,7 +40,9 @@ export function step(delta) {
   $('hazard-scale').hidden = (state.mode !== 'overview' && state.mode !== 'place') || (onTour && !state.hazardOn);
   $('toggle-hazard').hidden = state.mode !== 'overview' && state.mode !== 'place';
   $('toggle-intensity').hidden = !hasIntensity();
-  $('quake-list').hidden = $('timeline').hidden = onTour || fromSpace;
+  $('quake-list').hidden = onTour || fromSpace;
+  // Only here. Two places that disagree would make everything above it jump with every frame.
+  $('timeline').hidden = ['place', 'recent', 'displacement', 'satellite'].includes(state.mode);
   $('stop-list').hidden = !onTour;
   $('satellite-list').hidden = !fromSpace;
   uniforms.uZ.value += delta;
