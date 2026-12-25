@@ -100,8 +100,8 @@ function cardText() {
     detailsButton() +
     detailsPanel(
       `<p class="note">${t(
-        `Kayma miktarı ölçümdür, haritadaki hareket görünsün diye ${exaggeration} kat büyütüldü. Gerçekte her şey saniyeler içinde oldu. Çizgiler 10 km aralıklıdır, oklar zeminin gittiği yolu, turuncu çizgi yüzeye çıkan kırığı gösterir. Çizgi, iki yanı birbirinden en çok ayrılan yerde en parlaktır.`,
-        `The distances are measured. The movement on the map is enlarged ${exaggeration} times so that it can be seen. In reality it took seconds. The lines are 10 km apart, the arrows show the way the ground went, the orange line where the fault broke. It is brightest where its two sides moved furthest apart.`,
+        `Kayma miktarı ölçümdür, haritadaki hareket görünsün diye ${exaggeration} kat büyütüldü. Gerçekte her şey saniyeler içinde oldu. Çizgiler 10 km aralıklıdır, oklar zeminin gittiği yolu, turuncu çizgi yüzeye çıkan kırığı gösterir. Yarık ve içindeki ışık temsilîdir: zemin böyle açılmadı, esas olarak yana kaydı. İki yan birbirine göre en çok nerede kaydıysa yarık orada en geniş ve en parlaktır.`,
+        `The distances are measured. The movement on the map is enlarged ${exaggeration} times so that it can be seen. In reality it took seconds. The lines are 10 km apart, the arrows show the way the ground went, the orange line where the fault broke. The crack and the light in it are an illustration: the ground did not open like this, it mainly slid sideways. The crack is widest and brightest where the two sides slid furthest past each other.`,
       )}</p>` +
         `<p class="note">${t(
           'Ocak ile Mart 2023 başı arasındaki uydu geçişleri karşılaştırıldı. Bu yüzden iki deprem ve sonraki haftaların küçük hareketleri birlikte görünür. Hata payı yaklaşık 0,3 metredir. Yarım metreden küçük kaymalar çizilmez, mavinin içindeki soluk gri lekelerde güvenilir ölçüm yok, oradaki renk ve hareket çevresinden alındı. Her değer yaklaşık 1 km genişliğinde bir alanın ortancasıdır.',

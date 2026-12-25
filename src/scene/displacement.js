@@ -49,10 +49,12 @@ arrows.renderOrder = 7;
 arrows.visible = false;
 
 /*
- * The line along which the ground broke, a glowing crack like the ruptures of the earthquakes. It glows brighter and
- * wider where the two sides moved further apart.
+ * The line along which the ground broke, drawn as a crack that glows from deep inside. This is an illustration: the
+ * ground slid sideways and did not open like this. The crack is wider and brighter where the two sides moved further
+ * apart.
  * aD: its own movement in metres, aN: to its side, aY: -1 and 1
  * aK: distance along the line in km, metres between the two sides, distance to the nearer end in km
+ * All lengths in the shader are multiples of uW. vView: line of sight along the crack, across it and down
  */
 export const faultTrace = new THREE.Mesh(
   new THREE.BufferGeometry(),
@@ -65,20 +67,32 @@ export const faultTrace = new THREE.Mesh(
     blending: THREE.CustomBlending,
     blendSrc: THREE.OneFactor,
     blendDst: THREE.OneMinusSrcAlphaFactor,
-    vertexShader: `attribute vec2 aD,aN;attribute vec3 aK;attribute float aY;uniform float uMove,uW;varying float vY;varying vec3 vK;
-      void main(){vY=aY;vK=aK;vec3 p=position;p.xz+=vec2(aD.x,-aD.y)*uMove+aN*aY*uW*1.5;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
-    fragmentShader: `uniform float uMove,uMoveShown,uW,uZ;varying float vY;varying vec3 vK;${NOISE_GLSL}
-      void main(){float w=uW*100.,s=vK.x/w,taper=smoothstep(0.,w*2.5,vK.z);
-      float heat=smoothstep(.5,6.5,vK.y)*mix(.25,1.,clamp(uMove/${UNITS.toFixed(6)},0.,1.));
-      float yy=vY+(fb(vec2(s*1.1,3.))-.5)*.16+(gu(vec2(s*5.,9.))-.5)*.05,y=abs(yy);
-      float open=(.07+.13*heat)*(.65+.7*fb(vec2(s*1.7,21.)))*(.25+.75*taper);
-      float edge=1.-smoothstep(open,open+.05,y),crack=1.-smoothstep(open*.2,open*.55,y);
-      float flow=.78+.22*sin(s*2.1-uZ*1.5+fb(vec2(s*.8,uZ*.25))*6.);
-      vec3 ember=mix(vec3(.96,.33,.07),vec3(1.,.64,.20),clamp(heat*1.15+(fb(vec2(s*.9,33.))-.5)*.7,0.,1.));
-      vec3 inner=mix(vec3(.16,.03,.01),vec3(1.,.90,.64),smoothstep(.3,.85,heat+(fb(vec2(s*1.3,50.))-.5)*.5));
-      float halo=(exp(-y*y*26.)*(.30+.45*heat)+exp(-y*y*6.)*(.07+.24*heat))*(1.-smoothstep(.75,1.,abs(vY)))*taper;
-      vec3 color=mix(ember*edge*flow*1.1,inner,crack*edge*.85)+vec3(1.,.30,.06)*halo*flow;
-      gl_FragColor=vec4(color,clamp(edge+halo*.55,0.,1.))*uMoveShown;}`,
+    vertexShader: `attribute vec2 aD,aN;attribute vec3 aK;attribute float aY;uniform float uMove,uW;varying float vY;varying vec2 vN;varying vec3 vK,vView;
+      void main(){vY=aY*3.2;vK=aK;vN=aN;vec3 p=position;p.xz+=vec2(aD.x,-aD.y)*uMove+aN*vY*uW;vec3 v=p-cameraPosition;
+      vView=vec3(dot(v.xz,vec2(aN.y,-aN.x)),dot(v.xz,aN),max(-v.y,length(v)*.35));gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
+    fragmentShader: `uniform float uMove,uMoveShown,uW,uZ;varying float vY;varying vec2 vN;varying vec3 vK,vView;${NOISE_GLSL}
+      float rim(float s,float size,float seed){return max(.03,size*(.32+.55*gu(vec2(s*1.2,seed))+.68*abs(fract(s*.77+gu(vec2(s*.45,seed+2.)))-.5)+.2*gu(vec2(s*4.8,seed+5.))));}
+      /* where the two jagged rims are */
+      vec2 rims(float s,float size){float middle=(fb(vec2(s*.45,3.))-.5)*.9;return vec2(middle-rim(s,size,71.),middle+rim(s,size,21.));}
+      void main(){float w=uW*100.,s=vK.x/w,taper=smoothstep(0.,w*7.,vK.z),after=clamp(uMove/${UNITS.toFixed(6)},0.,1.),heat=smoothstep(.3,6.,vK.y);
+      float size=(.3+.75*heat)*(.12+.88*taper)*mix(.3,1.,after),pulse=.85+.15*sin(s*.9-uZ*1.1+fb(vec2(s*.5,uZ*.2))*6.);
+      vec2 r=rims(s,size);float inside=min(vY-r.x,r.y-vY),away=max(-inside,0.),side=vY>(r.x+r.y)*.5?1.:-1.,sunny=dot(vN,vec2(-.77,-.64));
+      /* the ground next to it: darker, one rim in the light, short thin cracks */
+      float shade=exp(-away*away*3.5)*.62*smoothstep(0.,.25,r.y-r.x),lit=exp(-pow((away-.07)/.09,2.))*(.35+.65*clamp(.5+sunny*side*.9,0.,1.))*.75;
+      float q=s*.55*side+away*.9+fb(vec2(s*.6,40.+side))*1.3,cell=floor(q);
+      float hair=(1.-smoothstep(.015,.06,abs(fract(q)-.5)))*step(.45,hs1(vec2(cell,side+7.)))*(1.-smoothstep(size*.7,size*(1.2+hs1(vec2(cell,3.))),away));
+      vec3 ground=vec3(.80,.68,.53)*lit*taper+vec3(1.,.30,.06)*exp(-away*away*2.)*.16*heat*pulse*taper;
+      float cover=max(max(shade,hair*.8),lit)*taper;
+      /* follow the line of sight down until it meets a wall */
+      vec2 step1=vView.xy/vView.z*(2.3*size+.25)/14.,at=vec2(s,vY);float depth=1.,wall=0.;
+      for(int i=1;i<=14;i++){vec2 next=vec2(s,vY)+step1*float(i);float t=float(i)/14.;vec2 e=rims(next.x,size);float off=next.y-(e.x+e.y)*.5;
+        if(abs(off)>(e.y-e.x)*.5*(1.-t*.72)){depth=t;at=next;wall=sign(off);break;}}
+      float layers=.55+.45*gu(vec2(at.x*.8,depth*9.+gu(vec2(at.x*1.7,3.))*2.))-.35*smoothstep(.55,.8,gu(vec2(at.x*5.,depth*2.)));
+      vec3 rock=vec3(.69,.53,.37)*abs(wall)*layers*(.45+.8*clamp(.5-sunny*wall*.9,0.,1.))*pow(1.-depth,1.6);
+      float glow=smoothstep(.22,.95,depth)*(.6+.4*heat)*mix(.4,1.,after);
+      vec3 inner=rock+(vec3(1.,.24,.03)*glow*1.1+vec3(1.,.62,.2)*pow(glow,4.)*1.2)*pulse*(.6+.55*gu(vec2(at.x*2.3,depth*4.)));
+      float open=smoothstep(-.045,.045,inside);
+      gl_FragColor=vec4(mix(ground,inner,open),mix(cover,1.,open))*uMoveShown;}`,
   }),
 );
 
