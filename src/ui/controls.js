@@ -16,6 +16,7 @@ import { showTerrainStop, terrainStop } from '../modes/terrain.js';
 import { setCatalogYear, showDepth } from '../modes/depth.js';
 import { lastTrigger, showTrigger, triggerAt } from '../modes/trigger.js';
 import { showPlace } from '../modes/place.js';
+import { refreshRecent, selectRecentById, showRecent } from '../modes/recent.js';
 import { shareView } from '../address.js';
 
 $('quake-list').innerHTML = EARTHQUAKES.map((quake, i) => {
@@ -153,6 +154,8 @@ $('open-depth').onclick = () => showDepth();
 
 $('open-trigger').onclick = () => showTrigger();
 
+$('open-recent').onclick = () => showRecent();
+
 $('open-terrain').onclick = () => showTerrainStop(terrainStop);
 
 $('stop-list').onclick = (event) => {
@@ -188,6 +191,16 @@ $('card').addEventListener('click', (event) => {
     $('card').querySelector('.card-details').hidden = !state.detailsOpen;
     button.setAttribute('aria-expanded', state.detailsOpen);
     button.firstChild.textContent = detailsLabel();
+    return;
+  }
+  if ('recent' in data) {
+    selectRecentById(data.recent);
+    return;
+  }
+  if ('retry' in data) {
+    button.disabled = true;
+    button.firstChild.textContent = t('Yükleniyor', 'Loading');
+    refreshRecent();
     return;
   }
   if ('district' in data) {

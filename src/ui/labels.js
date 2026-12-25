@@ -18,6 +18,7 @@ import { OVERVIEW_END } from '../modes/overview.js';
 import { FILM_MARKS, OPENING_NAMES } from '../content/film.js';
 import { plates } from '../scene/plates.js';
 import { filmLosses, filmTime } from '../film/film.js';
+import { selectedRecent } from '../modes/recent.js';
 import { mapLabels } from '../film/distance.js';
 
 const labelLayer = $('labels');
@@ -86,6 +87,8 @@ const lengthLabels = mapLabels.map((entry) => ({ ...createLabel('', 'length', en
 export const stationLabel = createLabel('', 'highlight', stationMarker.position);
 
 stationLabel.width = 0;
+
+const recentLabel = createLabel('', 'highlight', new THREE.Vector3());
 
 const districtLabels = Array.from({ length: 40 }, () => createLabel('', '', new THREE.Vector3()));
 
@@ -174,6 +177,13 @@ export function updateLabels() {
     1,
     -24,
   );
+  const recent = state.mode === 'recent' && state.depthView < 0.3 ? selectedRecent : null;
+  if (recent) {
+    const text = `M ${formatNumber(recent.magnitude, 1)}`;
+    if (recentLabel.element.textContent !== text) recentLabel.element.textContent = text;
+    recentLabel.position.copy(recent.position);
+  }
+  placeLabel(recentLabel, !!recent, 44, 1, -46);
   gapLabels.forEach((label) =>
     placeLabel(
       label,

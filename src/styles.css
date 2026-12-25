@@ -1299,6 +1299,33 @@ input[type='range']::-moz-range-thumb {
   font-weight: 400;
   color: var(--soft);
 }
+#card .recent-head h2 {
+  font-size: clamp(22px, 2.4vw, 32px);
+}
+.recent-list > button {
+  gap: 12px;
+  min-height: 36px;
+}
+.recent-list b {
+  flex: none;
+}
+.recent-list span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.recent-list button[aria-pressed='true'] :is(span, b) {
+  color: var(--hot);
+}
+#recent-selected {
+  font-weight: 600;
+}
+#recent-selected:empty {
+  display: none;
+}
+#card a {
+  color: var(--cool);
+}
 .card-actions {
   display: flex;
   gap: 0 20px;

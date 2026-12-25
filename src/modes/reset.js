@@ -52,6 +52,7 @@ export function resetView() {
   }
   for (const button of $('quake-list').children) button.setAttribute('aria-current', 'false');
   $('open-depth').setAttribute('aria-pressed', 'false');
+  $('open-recent').setAttribute('aria-pressed', 'false');
   $('open-trigger').setAttribute('aria-pressed', 'false');
   $('open-terrain').setAttribute('aria-pressed', 'false');
 }

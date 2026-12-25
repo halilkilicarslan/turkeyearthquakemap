@@ -21,6 +21,7 @@ import {
 import { placeStation } from '../station.js';
 import { triggerAt } from '../modes/trigger.js';
 import { showPlace } from '../modes/place.js';
+import { recentQuakes, recentText, selectRecent } from '../modes/recent.js';
 import { scratch } from './labels.js';
 import { updateTimeline } from './timeline.js';
 import { pauseFilm } from '../film/film.js';
@@ -45,11 +46,11 @@ const quakePoints = EARTHQUAKES.filter((quake) => !quake.isFollowUp).map((quake)
   ),
 }));
 
-/** The earthquake whose epicentre is at most a finger's width away from a point of the screen. */
-function nearestQuake(x, y) {
+/** The point whose position is at most a finger's width away from a point of the screen. */
+function nearestOnScreen(points, x, y) {
   let nearest = null,
     shortest = 13;
-  for (const point of quakePoints) {
+  for (const point of points) {
     scratch.copy(point.position).project(camera);
     const distance = Math.hypot(((scratch.x + 1) / 2) * state.width - x, ((1 - scratch.y) / 2) * state.height - y);
     if (distance < shortest) {
@@ -59,6 +60,8 @@ function nearestQuake(x, y) {
   }
   return nearest;
 }
+
+const nearestQuake = (x, y) => nearestOnScreen(quakePoints, x, y);
 
 let pressedAt = null;
 
@@ -146,6 +149,11 @@ $('scene').addEventListener('pointerup', (event) => {
     }
     return;
   }
+  if (state.mode === 'recent') {
+    const recent = nearestOnScreen(recentQuakes, x, y);
+    if (recent) selectRecent(recent, false);
+    return;
+  }
   const closeQuake = state.mode === 'overview' && nearestQuake(x, y);
   if (closeQuake) {
     selectEarthquake(closeQuake.quake.id);
@@ -209,11 +217,14 @@ $('scene').addEventListener('pointermove', (event) => {
       }
     }
     const { quake, deaths } = (state.mode === 'overview' && nearestQuake(x, y)) || {};
-    $('scene').style.cursor = quake ? 'pointer' : '';
-    if (quake) faultId = -1;
+    const recent = state.mode === 'recent' && nearestOnScreen(recentQuakes, x, y);
+    $('scene').style.cursor = quake || recent ? 'pointer' : '';
+    if (quake || recent) faultId = -1;
     faultUniforms.uF.value = faultId;
-    if (quake) {
-      hint.textContent = `${quake.year} ${quake.name}, ${t(`${quake.magnitudeText} büyüklüğünde`, `magnitude ${quake.magnitudeText}`)}, ${formatNumber(deaths)} ${t('can kaybı', deaths === 1 ? 'death' : 'deaths')}`;
+    if (quake || recent) {
+      hint.textContent = recent
+        ? recentText(recent)
+        : `${quake.year} ${quake.name}, ${t(`${quake.magnitudeText} büyüklüğünde`, `magnitude ${quake.magnitudeText}`)}, ${formatNumber(deaths)} ${t('can kaybı', deaths === 1 ? 'death' : 'deaths')}`;
       hint.hidden = false;
       hint.style.transform = `translate(${clamp(x + 16, 8, state.width - hint.offsetWidth - 8)}px,${Math.max(8, y - 44)}px)`;
       return;

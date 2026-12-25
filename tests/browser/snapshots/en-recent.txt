@@ -1,0 +1,7 @@
+## List
+path: Türkiye | / | Recent earthquakes
+card: Recent earthquakes | 3 earthquakes of magnitude 2 or more in 7 days. The bright ones are from the last 24 hours. | The largest | Muradiye, Van | M 5.7 | Selçuklu, Konya | M 3.1 | 18 km from Dikili, İzmir | M 2.4 | The latest | 18 km from Dikili, İzmir | 12:30 · M 2.4 | Selçuklu, Konya | 23 Dec · M 3.1 | Muradiye, Van | 20 Dec · M 5.7 | Less | Source: | EMSC | , CC BY 4.0. Updated 13:00, all times are in Türkiye time. First values can change later and differ slightly from those of AFAD. This is not a warning system. For official information see | AFAD | .
+
+## Selected
+path: Türkiye | / | Recent earthquakes
+card: Recent earthquakes | 3 earthquakes of magnitude 2 or more in 7 days. The bright ones are from the last 24 hours. | M 5.7, Muradiye, Van, 20 December at 00:36, 10 km deep | The largest | Muradiye, Van | M 5.7 | Selçuklu, Konya | M 3.1 | 18 km from Dikili, İzmir | M 2.4 | The latest | 18 km from Dikili, İzmir | 12:30 · M 2.4 | Selçuklu, Konya | 23 Dec · M 3.1 | Muradiye, Van | 20 Dec · M 5.7 | Less | Source: | EMSC | , CC BY 4.0. Updated 13:00, all times are in Türkiye time. First values can change later and differ slightly from those of AFAD. This is not a warning system. For official information see | AFAD | .

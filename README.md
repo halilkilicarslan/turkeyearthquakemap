@@ -22,6 +22,7 @@ An open source, interactive 3D map of earthquakes in Türkiye: the active faults
 - **The film.** "Earthquake Belt: Türkiye" ("Deprem Kuşağı: Türkiye") tells the chain of earthquakes from Erzincan 1939 to İzmit 1999, February 2023 and the silent fault below the Sea of Marmara.
 - **Places shaped by the fault.** A tour of twelve lakes, valleys and plains, in the order of the faults.
 - **Provinces and districts.** Expected ground acceleration, distance to the nearest fault and the earthquakes since 1990 for 81 provinces and 973 districts.
+- **Recent earthquakes.** The last 7 days in and around Türkiye, magnitude 2 and above, read live from EMSC: [`#son-depremler`](https://turkeyearthquakemap.app/en/#son-depremler). If EMSC does not answer, the card says so and the rest of the map works as before.
 - **Below the ground.** 14,295 earthquakes since 1990 at their depth.
 - **Trigger an earthquake.** Choose a place and a magnitude and see when the waves would arrive. This is an illustration, not a forecast.
 
@@ -34,7 +35,7 @@ npm ci
 npm run dev
 ```
 
-`npm run build` writes the site to `dist/`. It runs on any static server, also in a subfolder. There is no server code and no tracking. The font comes from Google Fonts, everything else from the site itself.
+`npm run build` writes the site to `dist/`. It runs on any static server, also in a subfolder. There is no server code and no tracking. The font comes from Google Fonts and the recent earthquakes from EMSC, but only when a visitor opens that view. Everything else comes from the site itself.
 
 The recordings of the narrator are not in the repository, see [Sound and narrator](#sound-and-narrator). Everything works without them.
 
@@ -42,18 +43,19 @@ The recordings of the narrator are not in the repository, see [Sound and narrato
 
 Full list with licences and known limits: [DATA_LICENSES.md](DATA_LICENSES.md). The app shows the sources of single numbers under "Yöntem ve kaynaklar" (methods and sources).
 
-| What                       | Source                                                                                                                                                                                                                                             |
-| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Active faults              | [GEM Global Active Faults Database](https://github.com/GEMScienceTools/gem-global-active-faults), Styron and Pagani 2020                                                                                                                           |
-| Seismic hazard             | [ESHM20](https://doi.org/10.12686/a15), the 2020 European Seismic Hazard Model, Danciu et al. 2021. Peak ground acceleration on rock, 475 year return period                                                                                       |
-| Earthquakes with deaths    | [Kandilli Observatory, Büyük Depremler](http://www.koeri.boun.edu.tr/sismo/2/deprem-bilgileri/buyuk-depremler/), [NOAA NCEI Significant Earthquake Database](https://doi.org/10.7289/V5TD9V7K)                                                     |
-| Magnitudes and casualties  | AFAD, the disaster agency of Türkiye, for the 14 earthquakes with a rupture where it has a number. [AFAD table in the 2023 earthquake report](https://www.sbb.gov.tr/wp-content/uploads/2023/03/2023-Kahramanmaras-ve-Hatay-Depremleri-Raporu.pdf) |
-| Earthquakes since 1990     | [USGS ComCat](https://earthquake.usgs.gov/data/comcat/), magnitude 3 and above                                                                                                                                                                     |
-| Terrain                    | [Copernicus DEM](https://registry.opendata.aws/copernicus-dem/), 90 m for the whole country, 30 m in eight regions                                                                                                                                 |
-| Sea floor                  | [NOAA ETOPO 2022](https://www.ncei.noaa.gov/products/etopo-global-relief-model)                                                                                                                                                                    |
-| Land cover                 | [Natural Earth II](https://www.naturalearthdata.com)                                                                                                                                                                                               |
-| Borders, lakes, reservoirs | © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, [Overture Maps](https://overturemaps.org)                                                                                                                                 |
-| Population                 | TÜİK, Address Based Population Registration System 2025                                                                                                                                                                                            |
+| What                           | Source                                                                                                                                                                                                                                             |
+| ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Active faults                  | [GEM Global Active Faults Database](https://github.com/GEMScienceTools/gem-global-active-faults), Styron and Pagani 2020                                                                                                                           |
+| Seismic hazard                 | [ESHM20](https://doi.org/10.12686/a15), the 2020 European Seismic Hazard Model, Danciu et al. 2021. Peak ground acceleration on rock, 475 year return period                                                                                       |
+| Earthquakes with deaths        | [Kandilli Observatory, Büyük Depremler](http://www.koeri.boun.edu.tr/sismo/2/deprem-bilgileri/buyuk-depremler/), [NOAA NCEI Significant Earthquake Database](https://doi.org/10.7289/V5TD9V7K)                                                     |
+| Magnitudes and casualties      | AFAD, the disaster agency of Türkiye, for the 14 earthquakes with a rupture where it has a number. [AFAD table in the 2023 earthquake report](https://www.sbb.gov.tr/wp-content/uploads/2023/03/2023-Kahramanmaras-ve-Hatay-Depremleri-Raporu.pdf) |
+| Earthquakes since 1990         | [USGS ComCat](https://earthquake.usgs.gov/data/comcat/), magnitude 3 and above                                                                                                                                                                     |
+| Earthquakes of the last 7 days | [EMSC](https://www.seismicportal.eu), read live by the browser of the visitor                                                                                                                                                                      |
+| Terrain                        | [Copernicus DEM](https://registry.opendata.aws/copernicus-dem/), 90 m for the whole country, 30 m in eight regions                                                                                                                                 |
+| Sea floor                      | [NOAA ETOPO 2022](https://www.ncei.noaa.gov/products/etopo-global-relief-model)                                                                                                                                                                    |
+| Land cover                     | [Natural Earth II](https://www.naturalearthdata.com)                                                                                                                                                                                               |
+| Borders, lakes, reservoirs     | © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, [Overture Maps](https://overturemaps.org)                                                                                                                                 |
+| Population                     | TÜİK, Address Based Population Registration System 2025                                                                                                                                                                                            |
 
 Papers behind the ruptures and the film:
 
@@ -113,7 +115,7 @@ Plain JavaScript modules, [three.js](https://threejs.org) and [Vite](https://vit
 | -------------- | -------------------------------------------------------------------------------------------- |
 | `src/content/` | Earthquakes, cities, film script, tour stops. The text is here                               |
 | `src/scene/`   | The 3D scene: terrain, faults, ruptures, lights, aftershocks                                 |
-| `src/modes/`   | The views: overview, earthquake, depth, trigger, tour, province                              |
+| `src/modes/`   | The views: overview, earthquake, recent, depth, trigger, tour, province                      |
 | `src/film/`    | Film and sound                                                                               |
 | `src/ui/`      | Labels, charts, buttons, search, keyboard                                                    |
 | `public/data/` | Data files, see [DATA_LICENSES.md](DATA_LICENSES.md)                                         |
