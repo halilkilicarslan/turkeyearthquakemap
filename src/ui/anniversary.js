@@ -3,8 +3,12 @@ import { $ } from '../utils.js';
 import { anniversariesOn } from '../content/anniversaries.js';
 import { selectEarthquake } from '../modes/earthquake.js';
 
+// ?day=2026-12-27 shows the line of another day.
+const chosenDay = new Date(`${new URLSearchParams(location.search).get('day')}T12:00:00+03:00`),
+  now = isNaN(chosenDay) ? new Date() : chosenDay;
+
 $('anniversary').append(
-  ...anniversariesOn(new Date()).map(({ index, text }) => {
+  ...anniversariesOn(now).map(({ index, text }) => {
     const button = document.createElement('button'),
       label = document.createElement('span');
     button.className = 'link-button';

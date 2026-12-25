@@ -602,6 +602,15 @@ test('other days have no anniversary', async ({ page }) => {
   await expect(page.locator('#anniversary button')).toHaveCount(0);
 });
 
+test('the address can show the anniversaries of another day', async ({ page }) => {
+  await page.clock.setFixedTime('2026-12-28T09:00:00+03:00');
+  await openMap(page, { path: `${PAGES.tr}?day=2026-12-27` });
+  await expect(page.locator('#anniversary button')).toHaveText('Bugün 1939 Erzincan depreminin 87. yıl dönümü');
+  const errors = await openMap(page, { path: `${PAGES.tr}?day=nonsense` });
+  await expect(page.locator('#anniversary button')).toHaveCount(0);
+  expectNoErrors(errors);
+});
+
 for (const [name, viewport] of Object.entries({
   desktop: { width: 1280, height: 720 },
   phone: { width: 390, height: 664 },
