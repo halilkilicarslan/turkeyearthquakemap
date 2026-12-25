@@ -9,6 +9,8 @@ export const state = {
   quake: null,
   depthView: 0,
   depthTarget: 0,
+  /** Colours of the shaking map of an earthquake. */
+  intensityOn: true,
   hazardLevel: 0,
   hazardOn: true,
   hazardBefore: null,

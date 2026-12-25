@@ -6,6 +6,8 @@ import { state } from '../state.js';
 import { EARTHQUAKES } from '../content/earthquakes.js';
 import { CITIES } from '../content/cities.js';
 import { groundY, patchAt } from '../scene/height.js';
+import { intensityInfo, loadIntensity } from '../scene/intensity.js';
+import { intensityNote } from '../content/intensity.js';
 import { loadPatch } from '../scene/patches.js';
 import { flyTo } from '../camera.js';
 import {
@@ -62,6 +64,7 @@ function renderEarthquakeCard(quake) {
         (losses
           ? `<p class="note">${escapeHtml(losses.note)} ${t('Her ışık on can.', 'Each light is ten lives.')}</p>`
           : '') +
+        `<p class="note">${escapeHtml(intensityNote(intensityInfo(quake)))}</p>` +
         `<p class="note">${t('Haritaya dokun, o noktanın sarsıntısını gör.', 'Choose a point on the map to see how it was shaken.')}</p>`,
     );
   $('card').hidden = false;
@@ -157,6 +160,7 @@ export function showEarthquake(index, playAll = false) {
   ]);
   renderEarthquakeCard(quake);
   flyTo(quake.view[0], quake.view[1], quake.view[2], 0.74, ((index % 3) - 1) * 0.2, 2.6);
+  loadIntensity(quake);
   startQuake(quake.ruptures, quake.magnitude, undefined, quake.ruptureKm);
   followStory(quake);
   if (quake.isFollowUp) EARTHQUAKES[index - 1].ruptures.forEach((rupture) => (rupture.uniforms.uSelected.value = 1));

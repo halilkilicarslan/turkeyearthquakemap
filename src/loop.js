@@ -13,6 +13,7 @@ import { loadPatch, patchGroups } from './scene/patches.js';
 import { updateTiles } from './scene/tiles.js';
 import { faultUniforms, updateFaults } from './scene/faults.js';
 import { epicentreUniforms, epicentres } from './scene/epicentres.js';
+import { hasIntensity, updateIntensity } from './scene/intensity.js';
 import { recentPoints } from './scene/recent.js';
 import { FILM_MARKS } from './content/film.js';
 import { CATALOG_END, catalogMaterial, catalogPoints } from './scene/catalog.js';
@@ -35,6 +36,7 @@ export function step(delta) {
   const onTour = isTour();
   $('hazard-scale').hidden = (state.mode !== 'overview' && state.mode !== 'place') || (onTour && !state.hazardOn);
   $('toggle-hazard').hidden = state.mode !== 'overview' && state.mode !== 'place';
+  $('toggle-intensity').hidden = !hasIntensity();
   $('quake-list').hidden = $('timeline').hidden = onTour;
   $('stop-list').hidden = !onTour;
   uniforms.uZ.value += delta;
@@ -216,6 +218,7 @@ export function step(delta) {
       }
     }
   }
+  updateIntensity(delta);
   if (state.mode === 'depth' && state.playing) {
     const year = Math.min(CATALOG_END, uniforms.uYear.value + delta * 1.7);
     setCatalogYear(year);

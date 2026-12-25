@@ -3,6 +3,7 @@ import { provinces, districts, districtsReady } from './data.js';
 import { EARTHQUAKES } from './content/earthquakes.js';
 import { TERRAIN_STOPS } from './content/terrain-stops.js';
 import { PATCHES, TILES, groundY } from './scene/height.js';
+import { intensityAt, intensityReady } from './scene/intensity.js';
 import { patchGroups, groupOrder, loadPatch } from './scene/patches.js';
 import { tilesLoaded } from './scene/tiles.js';
 import { camera, controls } from './scene/scene.js';
@@ -34,6 +35,10 @@ self.__test = {
   PATCHES,
   TILES,
   tilesLoaded,
+  intensityAt,
+  get intensityReady() {
+    return intensityReady;
+  },
   patchGroups,
   groupOrder,
   filmQuakes,
