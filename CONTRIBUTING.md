@@ -67,11 +67,12 @@ You need Node.js 22.12 or newer.
 
 ```sh
 npm ci
-npm run dev          # development server
-npm run check        # format, data and licence checks
-npm run build        # production build
-npm test             # data tests and browser tests, needs Google Chrome
-npm run data:hazard  # downloads the hazard data and writes it into the map
+npm run dev               # development server
+npm run check             # format, data and licence checks
+npm run build             # production build
+npm test                  # data tests and browser tests, needs Google Chrome
+npm run data:hazard       # downloads the hazard data and writes it into the map
+npm run data:earthquakes  # downloads the earthquakes since 1990, updates the counts and the texts
 ```
 
 ## Tests

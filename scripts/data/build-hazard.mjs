@@ -3,6 +3,7 @@
 //   - base/mask.png: red channel, the hazard colour layer
 import { readFileSync, writeFileSync } from 'node:fs';
 import { PNG } from 'pngjs';
+import { PLACE_FILES, inside, readPlaces, writePlaces } from '../lib/places.mjs';
 
 const STEP = 0.1; // grid spacing of the source, degrees
 const SAMPLE = 0.02; // spacing of the points averaged inside a boundary, degrees
@@ -68,17 +69,6 @@ function bicubic(lon, lat) {
   return cubic(...[-1, 0, 1, 2].map((offset) => line(row + offset)), y - row);
 }
 
-function inside(ring, x, y) {
-  let result = false;
-  for (let i = 0, j = ring.length - 2; i < ring.length; j = i, i += 2)
-    if (
-      ring[i + 1] > y !== ring[j + 1] > y &&
-      x < ((ring[j] - ring[i]) * (y - ring[i + 1])) / (ring[j + 1] - ring[i + 1]) + ring[i]
-    )
-      result = !result;
-  return result;
-}
-
 function hazardInside({ outline: rings, centre }) {
   let sum = 0;
   let count = 0;
@@ -102,9 +92,8 @@ function hazardInside({ outline: rings, centre }) {
   return { mean: sum / count, highest };
 }
 
-for (const name of ['provinces', 'districts']) {
-  const file = `public/data/${name}.json`;
-  const places = JSON.parse(readFileSync(file, 'utf8'));
+for (const file of PLACE_FILES) {
+  const places = readPlaces(file);
   const hazard = new Map(places.map((place) => [place, hazardInside(place)]));
   for (const place of places) {
     place.hazard = Number(hazard.get(place).mean.toFixed(3));
@@ -114,7 +103,7 @@ for (const name of ['provinces', 'districts']) {
   [...places]
     .sort((a, b) => hazard.get(b).mean - hazard.get(a).mean)
     .forEach((place, index) => (place.rank = index + 1));
-  writeFileSync(file, `[\n${places.map((place) => JSON.stringify(place)).join(',\n')}\n]\n`);
+  writePlaces(file, places);
   console.log(`✓ ${file}: ${places.length} places`);
 }
 
