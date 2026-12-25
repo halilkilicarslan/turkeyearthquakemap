@@ -19,7 +19,7 @@ const film = (second) => `await __test.startFilm(); __test.pauseFilm(true); __te
 const quake = (id) => `__test.showEarthquake(__test.EARTHQUAKES.findIndex((entry) => entry.id === '${id}'));`;
 const SCENES = {
   overview: `__test.showOverview(true, 0); __test.state.overviewTime = 99; __test.finishTransitions(); __test.step(.06); __test.finishHazardFade();`,
-  menu: `__test.showOverview(false, 0); document.getElementById('b-menu').click();`,
+  menu: `__test.showOverview(false, 0); document.querySelector('[aria-controls="menu"]').click();`,
   province: `__test.showPlace(__test.provinces.find((place) => place.name === 'İzmir'));`,
   'earthquake-1944': `${quake('1944')} __test.state.quake.time = __test.state.quake.end; __test.state.lossProgress = .99;`,
   'earthquake-2023': `${quake('2023b')} __test.state.quake.time = __test.state.quake.end; __test.state.lossProgress = .99; __test.state.aftershockDay = 29;`,

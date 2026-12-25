@@ -215,14 +215,14 @@ export function updateFilm(delta) {
   updateDistances(time);
   /* captions */
   const index = CAPTIONS.findIndex((caption) => filmTime >= caption[0] && filmTime < caption[1]);
-  const captionBox = $('fyaz');
+  const captionBox = $('film-caption');
   if (index !== captionIndex) {
     captionIndex = index;
     if (index >= 0) {
-      $('fh').textContent = CAPTIONS[index][2] === '*' ? '' : CAPTIONS[index][2];
-      $('fm').textContent = CAPTIONS[index][3];
-      $('fn').textContent = CAPTIONS[index][4] || '';
-      $('fyaz').setAttribute('aria-live', CAPTIONS[index][2] === '*' ? 'off' : 'polite');
+      $('caption-headline').textContent = CAPTIONS[index][2] === '*' ? '' : CAPTIONS[index][2];
+      $('caption-text').textContent = CAPTIONS[index][3];
+      $('caption-note').textContent = CAPTIONS[index][4] || '';
+      $('film-caption').setAttribute('aria-live', CAPTIONS[index][2] === '*' ? 'off' : 'polite');
     }
   }
   if (index >= 0) {
@@ -234,12 +234,12 @@ export function updateFilm(delta) {
           caption[2] && CAPTIONS[index + 1]?.[0] === caption[1] ? 1 : clamp((caption[1] - filmTime) / 0.4),
         );
     if (caption[2] === '*')
-      $('fh').textContent = formatNumber(
+      $('caption-headline').textContent = formatNumber(
         Math.round(EARTHQUAKES[state.selected].losses.deaths * smoothstep(clamp(state.lossProgress))),
       );
   } else captionBox.style.opacity = 0;
-  $('jenerik').style.opacity = clamp((filmTime - FILM_MARKS.credits) / 0.9);
-  const blackout = $('fkara'),
+  $('film-credits').style.opacity = clamp((filmTime - FILM_MARKS.credits) / 0.9);
+  const blackout = $('film-blackout'),
     sinceCut = filmTime - FILM_MARKS.blackout,
     blackoutOpacity =
       sinceCut > -1 && sinceCut < 5
@@ -253,9 +253,9 @@ export function updateFilm(delta) {
   for (const line of blackout.children)
     line.style.opacity = sinceCut > -5 ? clamp(sinceCut / 0.6) * clamp((3.3 - sinceCut) / 0.5) : 1;
   if (isPhone && sinceCut > 0 && sinceCut < 10) loadPatch(patchAt(36.95, 37.4)).catch(() => {});
-  const slider = $('f-sur');
+  const slider = $('film-slider');
   if (document.activeElement !== slider || !state.paused) slider.value = filmTime;
-  slider.style.setProperty('--f', (filmTime / FILM_LENGTH) * 100 + '%');
+  slider.style.setProperty('--played', (filmTime / FILM_LENGTH) * 100 + '%');
   /* camera */
   if (!filmFreeLook) {
     filmPose(time, filmPosition, filmTarget);
@@ -270,7 +270,7 @@ export function updateFilm(delta) {
     controls.target.copy(filmTarget);
     camera.lookAt(filmTarget);
   }
-  if (filmTime >= FILM_LENGTH && !state.paused && $('son').hidden) showEndCard();
+  if (filmTime >= FILM_LENGTH && !state.paused && $('end-card').hidden) showEndCard();
 }
 
 export function pauseFilm(pause = !state.paused) {
@@ -287,7 +287,7 @@ export function pauseFilm(pause = !state.paused) {
     controls.enabled = false;
   }
   state.paused = pause;
-  const button = $('f-oyn'),
+  const button = $('film-play'),
     label = pause ? t('Sürdür', 'Continue') : t('Duraklat', 'Pause');
   button.title = label;
   button.setAttribute('aria-label', label);
@@ -304,7 +304,7 @@ export function seekFilm(time) {
 
 export function closeFilm() {
   document.body.classList.remove('film');
-  $('film').hidden = $('son').hidden = true;
+  $('film').hidden = $('end-card').hidden = true;
   faultUniforms.uF.value = -1;
   hidePlates();
   hideAffected();
@@ -324,7 +324,7 @@ export async function startFilm() {
   state.hazardLevel = 0;
   document.body.classList.add('film');
   $('film').hidden = false;
-  $('fyaz').style.opacity = 0;
+  $('film-caption').style.opacity = 0;
   state.flight = null;
   filmTime = 0;
   captionIndex = -2;
@@ -335,9 +335,9 @@ export async function startFilm() {
   state.paused = true;
   updateFilm(0);
   prepareAffected();
-  $('fkara').style.opacity = 1;
+  $('film-blackout').style.opacity = 1;
   const titleShown = showTitle();
-  $('f-oyn').focus({ preventScroll: true });
+  $('film-play').focus({ preventScroll: true });
   const terrain = isPhone
     ? [[29.95, 40.71]]
     : [
@@ -365,7 +365,7 @@ export async function startFilm() {
     ]),
   ]);
   if (state.mode !== 'film' || run !== filmRun) return;
-  $('acilis').classList.add('git');
+  $('film-title').classList.add('gone');
   state.paused = false;
 }
 
@@ -373,8 +373,8 @@ const TITLE_TIME = 2800;
 
 /** The title of the film. The line of the seismograph below it grows while the film loads. */
 function showTitle() {
-  const title = $('acilis');
-  title.classList.remove('git');
+  const title = $('film-title');
+  title.classList.remove('gone');
   drawTitle(0);
   // The browser has to see the empty line first, otherwise it does not animate from it.
   title.getBoundingClientRect();
@@ -382,40 +382,40 @@ function showTitle() {
   return new Promise((resolve) => setTimeout(resolve, TITLE_TIME));
 }
 
-const drawTitle = (share) => $('acilis').style.setProperty('--dolu', share);
+const drawTitle = (share) => $('film-title').style.setProperty('--loaded', share);
 
 function showEndCard() {
-  $('son').hidden = false;
+  $('end-card').hidden = false;
   $('film').hidden = true;
-  $('sonb').focus({ preventScroll: true });
+  $('end-card-title').focus({ preventScroll: true });
 }
 
 export function bindFilmControls() {
-  $('jenerik').lastElementChild.innerHTML = CREDITS.map(
+  $('film-credits').lastElementChild.innerHTML = CREDITS.map(
     ([what, who]) => `<dt>${escapeHtml(what)}</dt><dd>${escapeHtml(who)}</dd>`,
   ).join('');
-  $('f-sur').max = FILM_LENGTH;
-  $('izle').onclick =
-    $('b-film').onclick =
-    $('son-yen').onclick =
+  $('film-slider').max = FILM_LENGTH;
+  $('watch-film').onclick =
+    $('open-film').onclick =
+    $('end-card-replay').onclick =
       () => {
         turnSoundOn();
         crossfade(startFilm);
       };
-  $('b-hazir').onclick = () => {
-    $('son').hidden = false;
-    $('sonb').focus({ preventScroll: true });
+  $('open-end-card').onclick = () => {
+    $('end-card').hidden = false;
+    $('end-card-title').focus({ preventScroll: true });
   };
-  $('son-ev').onclick = () => {
+  $('end-card-map').onclick = () => {
     const wasFilm = state.mode === 'film';
-    $('son').hidden = true;
+    $('end-card').hidden = true;
     if (wasFilm) crossfade(() => showOverview(false));
   };
-  $('f-cik').onclick = () => crossfade(() => showOverview(false));
-  $('f-oyn').onclick = () => pauseFilm();
-  $('f-sur').oninput = (event) => seekFilm(+event.target.value);
+  $('film-exit').onclick = () => crossfade(() => showOverview(false));
+  $('film-play').onclick = () => pauseFilm();
+  $('film-slider').oninput = (event) => seekFilm(+event.target.value);
   const takeCamera = (event) => {
-    if (state.mode !== 'film' || event.target !== $('sahne')) return;
+    if (state.mode !== 'film' || event.target !== $('scene')) return;
     if (event.type === 'pointerdown') state.filmJustPaused = !state.paused;
     if (!state.paused) pauseFilm(true);
     if (!filmFreeLook) {

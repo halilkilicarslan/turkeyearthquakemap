@@ -44,7 +44,7 @@ export function placeStation(lon, lat, name) {
   };
   stationMarker.position.set(x, groundY(lon, lat) + 0.03, z);
   stationMarker.visible = true;
-  $('sism').hidden = false;
+  $('seismogram').hidden = false;
   stationLabel.element.textContent = name;
   stationLabel.width = name.length * 8.6;
 }

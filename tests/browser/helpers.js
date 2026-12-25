@@ -79,13 +79,13 @@ export const visibleText = (page) =>
   page.evaluate(() => {
     const clean = (text) => text.replace(/\s+/g, ' ').trim();
     const parts = {
-      yol: 'path',
-      kart: 'card',
-      buyuk: 'counter',
-      alt1: 'detail',
-      siset: 'station',
-      oyn: 'play',
-      hiz: 'speed',
+      breadcrumb: 'path',
+      card: 'card',
+      counter: 'counter',
+      'counter-detail': 'detail',
+      'station-text': 'station',
+      'play-button': 'play',
+      'speed-button': 'speed',
     };
     const lines = [];
     for (const [id, name] of Object.entries(parts)) {

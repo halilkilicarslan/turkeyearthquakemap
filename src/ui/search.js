@@ -7,23 +7,23 @@ import { showPlace } from '../modes/place.js';
 import { selectEarthquake } from '../modes/earthquake.js';
 
 const toggleSearch = (open) => {
-  $('arak').classList.toggle('ac', open);
-  $('b-ara').setAttribute('aria-expanded', open);
-  $('ara').tabIndex = open ? 0 : -1;
-  if (open) $('ara').focus();
+  $('search').classList.toggle('open', open);
+  $('search-button').setAttribute('aria-expanded', open);
+  $('search-input').tabIndex = open ? 0 : -1;
+  if (open) $('search-input').focus();
   else {
-    $('ara').value = '';
-    $('sonuc').innerHTML = '';
+    $('search-input').value = '';
+    $('search-results').innerHTML = '';
   }
 };
 
-$('b-ara').onpointerdown = (event) => event.preventDefault();
+$('search-button').onpointerdown = (event) => event.preventDefault();
 
-$('b-ara').onclick = () => toggleSearch(!$('arak').classList.contains('ac'));
+$('search-button').onclick = () => toggleSearch(!$('search').classList.contains('open'));
 
-$('ara').onblur = () =>
+$('search-input').onblur = () =>
   setTimeout(() => {
-    if (!$('arak').contains(document.activeElement) && !$('ara').value) toggleSearch(false);
+    if (!$('search').contains(document.activeElement) && !$('search-input').value) toggleSearch(false);
   }, 120);
 
 const foldText = (text) =>
@@ -45,8 +45,8 @@ const quakeMatches = (query) =>
     .slice(0, 4)
     .map((quake) => ({ name: `${quake.year} ${quake.name}`, province: t('deprem', 'earthquake'), quake: quake.id }));
 
-$('ara').oninput = () => {
-  const query = foldText($('ara').value.trim());
+$('search-input').oninput = () => {
+  const query = foldText($('search-input').value.trim());
   matches = !query
     ? []
     : [...provinces, ...districts]
@@ -59,7 +59,7 @@ $('ara').oninput = () => {
         )
         .slice(0, 6)
         .concat(query.length > 2 ? quakeMatches(query) : []);
-  $('sonuc').innerHTML =
+  $('search-results').innerHTML =
     matches
       .map(
         (place, i) =>
@@ -71,23 +71,23 @@ $('ara').oninput = () => {
 const selectMatch = (index) => {
   const place = matches[index];
   if (!place) return;
-  $('ara').value = '';
-  $('sonuc').innerHTML = '';
+  $('search-input').value = '';
+  $('search-results').innerHTML = '';
   toggleSearch(false);
-  $('ara').blur();
+  $('search-input').blur();
   if (place.quake) selectEarthquake(place.quake);
   else showPlace(place);
 };
 
-$('ara').onkeydown = (event) => {
+$('search-input').onkeydown = (event) => {
   if (event.key === 'Enter') selectMatch(0);
   if (event.key === 'Escape') {
     toggleSearch(false);
-    $('b-ara').focus();
+    $('search-button').focus();
   }
 };
 
-$('sonuc').onclick = (event) => {
+$('search-results').onclick = (event) => {
   const button = event.target.closest('button');
   if (button) selectMatch(+button.dataset.i);
 };

@@ -4,7 +4,18 @@ import { state } from '../state.js';
 import { camera } from '../scene/scene.js';
 import { updateDrawingSize } from '../scene/drawing-size.js';
 
-const PANELS = ['fyaz', 'fkont', 'izle', 'ust', 'b-menu', 'arac', 'in', 'yak', 'sol', 'sag'];
+const PANELS = [
+  'film-caption',
+  'film-controls',
+  'watch-film',
+  'header',
+  'menu-button',
+  'tools',
+  'depth-control',
+  'zoom',
+  'bottom-left',
+  'bottom-right',
+];
 
 const measurePanels = () => {
   state.blockedAreas = PANELS.map((id) => {

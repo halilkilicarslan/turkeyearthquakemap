@@ -20,25 +20,25 @@ import { settleOnGround, settledGeometries } from './patches.js';
 
 const RIBBON_VERTEX = `attribute vec2 aN;attribute float aS,aY;uniform float uW;varying float vS,vY;void main(){vS=aS;vY=aY;vec3 p=position;p.xz+=aN*aY*uW;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`;
 
-const RIBBON_FRAGMENT = `uniform float uE,uDelay,uSelected,uU,uZ,uW,uBlind;varying float vS,vY;${NOISE_GLSL}void main(){float yas=uE-uDelay-abs(vS)/${RUPTURE_SPEED}.;if(yas<0.)discard;
- float w=uW*100.,s=vS/w,sc=exp(-yas/10.),yy=vY+(fb(vec2(s*1.3,3.))-.5)*.34+(gu(vec2(s*6.5,9.))-.5)*.09,y=abs(yy);
+const RIBBON_FRAGMENT = `uniform float uE,uDelay,uSelected,uU,uZ,uW,uBlind;varying float vS,vY;${NOISE_GLSL}void main(){float age=uE-uDelay-abs(vS)/${RUPTURE_SPEED}.;if(age<0.)discard;
+ float w=uW*100.,s=vS/w,sc=exp(-age/10.),yy=vY+(fb(vec2(s*1.3,3.))-.5)*.34+(gu(vec2(s*6.5,9.))-.5)*.09,y=abs(yy);
  if(uBlind>.5){float yk=abs(vY),f=abs(fract(s/2.3)-.5),t=(1.-smoothstep(.28,.36,f))*(1.-smoothstep(.30,.38,yk)),n=.8+.2*sin(s*1.6-uZ*1.5),h=exp(-yk*yk*5.)*(.26+.75*sc);
   vec3 c=mix(vec3(1.,.74,.42),vec3(1.,.95,.78),clamp(sc*1.2,0.,1.))*t*n*(1.+sc*.4)+vec3(1.,.27,.07)*h;float g=mix(.6,1.,uSelected);gl_FragColor=vec4(c*g,clamp(t+h*.45,0.,1.)*g);return;}
- float en=(.075+.17*fb(vec2(s*1.9,21.)))*(1.+1.5*sc),ic=1.-smoothstep(en*.45,en*.75,y),ke=1.-smoothstep(en,en+.07,y);
+ float en=(.075+.17*fb(vec2(s*1.9,21.)))*(1.+1.5*sc),inner=1.-smoothstep(en*.45,en*.75,y),edge=1.-smoothstep(en,en+.07,y);
  float ak=.72+.28*sin(s*2.6-uZ*1.7+fb(vec2(s*.8,uZ*.25))*6.),g=mix(.60,1.,uSelected);
- /* ana çatlaktan ayrılan ince kollar */
- float kol=fract(s*.62+yy*1.15+fb(vec2(s*.5,40.))*.9),kl_=(1.-smoothstep(.0,.055*(1.-y*.8),abs(kol-.5)))*smoothstep(.86,.18,y)*step(.42,gu(vec2(floor(s*.62+yy*1.15+fb(vec2(s*.5,40.))*.9),7.)))*smoothstep(0.,7.,yas);
+ /* thin branches that leave the main crack */
+ float branchAt=fract(s*.62+yy*1.15+fb(vec2(s*.5,40.))*.9),branches=(1.-smoothstep(.0,.055*(1.-y*.8),abs(branchAt-.5)))*smoothstep(.86,.18,y)*step(.42,gu(vec2(floor(s*.62+yy*1.15+fb(vec2(s*.5,40.))*.9),7.)))*smoothstep(0.,7.,age);
  float ha=exp(-y*y*7.)*(.20+.9*sc)+exp(-y*y*2.2)*.28*sc;
- vec3 koy=mix(vec3(.10,.018,.006),vec3(1.,.90,.66),clamp(sc*1.3-.1,0.,1.)),kor=mix(vec3(1.,.42,.10),vec3(1.,.86,.52),clamp(sc*1.2,0.,1.))*(ak+sc*.5);
- vec3 r=mix(kor*ke,koy,ic*.85)+vec3(1.,.36,.09)*kl_*(.55+.8*sc)*ak*(1.-ke)+vec3(1.,.24,.05)*ha*ak;
- gl_FragColor=vec4(r*g,clamp(max(ke,kl_*.75)+ha*.45,0.,1.)*g);}`;
+ vec3 core=mix(vec3(.10,.018,.006),vec3(1.,.90,.66),clamp(sc*1.3-.1,0.,1.)),ember=mix(vec3(1.,.42,.10),vec3(1.,.86,.52),clamp(sc*1.2,0.,1.))*(ak+sc*.5);
+ vec3 r=mix(ember*edge,core,inner*.85)+vec3(1.,.36,.09)*branches*(.55+.8*sc)*ak*(1.-edge)+vec3(1.,.24,.05)*ha*ak;
+ gl_FragColor=vec4(r*g,clamp(max(edge,branches*.75)+ha*.45,0.,1.)*g);}`;
 
 const CURTAIN_VERTEX = `attribute float aS,aY;varying float vS,vY;void main(){vS=aS;vY=aY;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`;
 
-const CURTAIN_FRAGMENT = `uniform float uE,uDelay,uSelected,uU,uZ;uniform vec2 uDepthRange;varying float vS,vY;${NOISE_GLSL}float iz(float v,float a){float f=abs(fract(v/a-.5)-.5)/fwidth(v/a);return 1.-min(f,1.);}
- void main(){float r0=length(vec2(vS,(vY-mix(uDepthRange.x,uDepthRange.y,.61))*1.2)),yas=uE-uDelay-r0/${RUPTURE_SPEED}.;if(yas<0.)discard;float s=exp(-yas/8.),d=fb(vec2(vS*.055+3.,vY*.16)),pa=smoothstep(.36,.72,d),al=(1.-smoothstep(uDepthRange.y-5.,uDepthRange.y,vY+d*3.-1.5))*(uDepthRange.x>0.?smoothstep(uDepthRange.x-1.5,uDepthRange.x+1.5,vY+d*2.-1.):1.),cz=smoothstep(.55,.95,gu(vec2(vS*.05,vY*3.1)))*.16;
- float ha=exp(-pow((yas-1.2)/1.6,2.));vec3 k=mix(vec3(.50,.08,.03),vec3(1.,.55,.20),pa)+vec3(1.,.82,.5)*(s*.9+ha*.8)+cz;
- gl_FragColor=vec4(k,uU*al*(.20+.42*pa+.5*s+.4*ha+cz+iz(vY,6.)*.10)*mix(.5,1.,uSelected));}`;
+const CURTAIN_FRAGMENT = `uniform float uE,uDelay,uSelected,uU,uZ;uniform vec2 uDepthRange;varying float vS,vY;${NOISE_GLSL}float contour(float v,float a){float f=abs(fract(v/a-.5)-.5)/fwidth(v/a);return 1.-min(f,1.);}
+ void main(){float r0=length(vec2(vS,(vY-mix(uDepthRange.x,uDepthRange.y,.61))*1.2)),age=uE-uDelay-r0/${RUPTURE_SPEED}.;if(age<0.)discard;float s=exp(-age/8.),d=fb(vec2(vS*.055+3.,vY*.16)),pa=smoothstep(.36,.72,d),al=(1.-smoothstep(uDepthRange.y-5.,uDepthRange.y,vY+d*3.-1.5))*(uDepthRange.x>0.?smoothstep(uDepthRange.x-1.5,uDepthRange.x+1.5,vY+d*2.-1.):1.),streaks=smoothstep(.55,.95,gu(vec2(vS*.05,vY*3.1)))*.16;
+ float ha=exp(-pow((age-1.2)/1.6,2.));vec3 k=mix(vec3(.50,.08,.03),vec3(1.,.55,.20),pa)+vec3(1.,.82,.5)*(s*.9+ha*.8)+streaks;
+ gl_FragColor=vec4(k,uU*al*(.20+.42*pa+.5*s+.4*ha+streaks+contour(vY,6.)*.10)*mix(.5,1.,uSelected));}`;
 
 export function createRibbon(line) {
   const count = line.length,

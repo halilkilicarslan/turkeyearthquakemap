@@ -16,9 +16,9 @@ export async function loadFile(path, type, countBytes = 1) {
     const { done, value } = await reader.read();
     if (done) break;
     chunks.push(value);
-    if (countBytes && $('yuk')) {
+    if (countBytes && $('loading')) {
       loadedBytes += value.length;
-      $('yuk').textContent =
+      $('loading').textContent =
         `${t('Harita yükleniyor', 'Loading the map')}, ${formatNumber(loadedBytes / 1e6, 1)} / ${formatNumber(FIRST_LOAD_BYTES / 1e6, 1)} MB`;
     }
   }

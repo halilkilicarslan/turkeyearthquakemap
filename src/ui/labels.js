@@ -20,7 +20,7 @@ import { plates } from '../scene/plates.js';
 import { filmLosses, filmTime } from '../film/film.js';
 import { mapLabels } from '../film/distance.js';
 
-const labelLayer = $('etiket');
+const labelLayer = $('labels');
 
 const createLabel = (text, className, position) => {
   const element = document.createElement('span');
@@ -42,48 +42,48 @@ const seaLabels = [
   [t('Karadeniz', 'Black Sea'), 34.4, 42.32],
   [t('Akdeniz', 'Mediterranean Sea'), 31.4, 35.95],
   [t('Ege Denizi', 'Aegean Sea'), 25.75, 38.5],
-].map(([name, lon, lat]) => createLabel(name, 'd', new THREE.Vector3(lonToX(lon), 0, latToZ(lat))));
+].map(([name, lon, lat]) => createLabel(name, 'quiet', new THREE.Vector3(lonToX(lon), 0, latToZ(lat))));
 
 const waterLabels = WATERS.map(([name, lon, lat, farthest]) => ({
-  ...createLabel(name, 'w', new THREE.Vector3(lonToX(lon), groundY(lon, lat) + 0.002, latToZ(lat))),
+  ...createLabel(name, 'water', new THREE.Vector3(lonToX(lon), groundY(lon, lat) + 0.002, latToZ(lat))),
   farthest,
 }));
 
 const depthLabels = DEPTH_MARKS.map((depth) =>
-  createLabel(depth + ' km', 'd', new THREE.Vector3(lonToX(26), -depth * DEPTH_SCALE, latToZ(35.8))),
+  createLabel(depth + ' km', 'quiet', new THREE.Vector3(lonToX(26), -depth * DEPTH_SCALE, latToZ(35.8))),
 );
 
-const lossLabels = Array.from({ length: 8 }, () => createLabel('', 'k', new THREE.Vector3()));
+const lossLabels = Array.from({ length: 8 }, () => createLabel('', 'loss', new THREE.Vector3()));
 
 const gapLabels = [
   [t("Marmara, 1766'dan beri sessiz", 'Marmara, quiet since 1766'), 28.2, 40.9],
   [t("Yedisu, 1784'ten beri sessiz", 'Yedisu, quiet since 1784'), 40.3, 39.55],
-].map(([name, lon, lat]) => createLabel(name, 'f', new THREE.Vector3(lonToX(lon), 0.05, latToZ(lat))));
+].map(([name, lon, lat]) => createLabel(name, 'highlight', new THREE.Vector3(lonToX(lon), 0.05, latToZ(lat))));
 
 const faultLabels = [
   [t('Kuzey Anadolu Fayı', 'North Anatolian Fault'), 34.6, 41.12],
   [t('Doğu Anadolu Fayı', 'East Anatolian Fault'), 39.2, 38.62],
   [t('Kuzey Anadolu Fayı', 'North Anatolian Fault'), 38.6, 40.08],
 ].map(([name, lon, lat]) =>
-  createLabel(name, 'n', new THREE.Vector3(lonToX(lon), groundY(lon, lat) + 0.03, latToZ(lat))),
+  createLabel(name, 'fault', new THREE.Vector3(lonToX(lon), groundY(lon, lat) + 0.03, latToZ(lat))),
 );
 
 /* Large names in the opening of the film: seas, continents, plates */
 const openingLabels = [
   ...OPENING_NAMES.map(([name, lon, lat, start, end, style]) => ({
-    ...createLabel(name, 'buyuk ' + style, new THREE.Vector3(lonToX(lon), 0.05, latToZ(lat))),
+    ...createLabel(name, 'large ' + style, new THREE.Vector3(lonToX(lon), 0.05, latToZ(lat))),
     opacity: () => clamp((filmTime - start) / 0.7) * clamp((end - filmTime) / 0.5),
   })),
   ...plates.map((plate) => ({
-    ...createLabel(plate.name, 'buyuk levha', plate.position),
+    ...createLabel(plate.name, 'large plate', plate.position),
     opacity: () => plate.opacity,
   })),
 ];
 
 /* Year and length of the ruptures in the film */
-const lengthLabels = mapLabels.map((entry) => ({ ...createLabel('', 'km', entry.position), entry }));
+const lengthLabels = mapLabels.map((entry) => ({ ...createLabel('', 'length', entry.position), entry }));
 
-export const stationLabel = createLabel('', 'f', stationMarker.position);
+export const stationLabel = createLabel('', 'highlight', stationMarker.position);
 
 stationLabel.width = 0;
 
@@ -107,13 +107,13 @@ export const scratch = new THREE.Vector3();
 
 export function updateLabels() {
   const taken = [...state.blockedAreas];
-  const card = $('kart');
+  const card = $('card');
   if (!card.hidden) {
     const box = card.getBoundingClientRect();
     taken.push([box.left, box.top, box.right, box.bottom]);
   }
-  if (state.mode === 'film' && +$('fkm').style.opacity) {
-    const box = $('fkm').getBoundingClientRect();
+  if (state.mode === 'film' && +$('film-distance').style.opacity) {
+    const box = $('film-distance').getBoundingClientRect();
     taken.push([box.left - 8, box.top, box.right, box.bottom]);
   }
   const placeLabel = (label, visible, width, centred = 1, offsetY = 0, keepInside = false) => {
@@ -276,8 +276,8 @@ export function updateLabels() {
     if (label.badge.textContent !== badgeText) {
       label.badge.textContent = badgeText;
       if (badgeText && !reducedMotion) {
-        label.element.classList.add('vur');
-        setTimeout(() => label.element.classList.remove('vur'), 1000);
+        label.element.classList.add('shaken');
+        setTimeout(() => label.element.classList.remove('shaken'), 1000);
       }
     }
     placeLabel(

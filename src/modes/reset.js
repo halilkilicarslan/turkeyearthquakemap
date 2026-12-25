@@ -19,8 +19,8 @@ export function resetView() {
   state.paused = false;
   state.station = null;
   stationMarker.visible = false;
-  $('sism').hidden = true;
-  $('hiz').hidden = true;
+  $('seismogram').hidden = true;
+  $('speed-button').hidden = true;
   for (const quake of EARTHQUAKES) quake.dust.visible = false;
   state.quake = null;
   state.lossProgress = 0;
@@ -31,10 +31,10 @@ export function resetView() {
     removeRuptures(state.customRuptures);
     state.customRuptures = null;
   }
-  $('kart').hidden = true;
-  $('ipucu').hidden = true;
-  $('yil').hidden = $('olcl').hidden = true;
-  $('sahne').classList.remove('dokun');
+  $('card').hidden = true;
+  $('hint').hidden = true;
+  $('year-slider').hidden = $('measured-only-label').hidden = true;
+  $('scene').classList.remove('pick-point');
   state.place = null;
   outlinePlace(null);
   state.depthTarget = 0;
@@ -50,8 +50,8 @@ export function resetView() {
     }
     if (quake.aftershocks) quake.aftershocks.visible = false;
   }
-  for (const button of $('yillar').children) button.setAttribute('aria-current', 'false');
-  $('b-derin').setAttribute('aria-pressed', 'false');
-  $('b-tetik').setAttribute('aria-pressed', 'false');
-  $('b-arazi').setAttribute('aria-pressed', 'false');
+  for (const button of $('quake-list').children) button.setAttribute('aria-current', 'false');
+  $('open-depth').setAttribute('aria-pressed', 'false');
+  $('open-trigger').setAttribute('aria-pressed', 'false');
+  $('open-terrain').setAttribute('aria-pressed', 'false');
 }

@@ -77,14 +77,16 @@ for (const [language, path] of Object.entries(PAGES)) {
 
   test(`film captions and end card, ${language}`, async ({ page }) => {
     await openMap(page, { path });
-    const length = await page.evaluate(() => __test.startFilm().then(() => +document.getElementById('f-sur').max));
+    const length = await page.evaluate(() =>
+      __test.startFilm().then(() => +document.getElementById('film-slider').max),
+    );
     const lines = [];
     for (let second = 0.05; second < length; second += 0.5) {
       await page.evaluate((time) => __test.seekFilm(time), second);
       await steps(page, 1, 0.01);
       const line = await page.evaluate(() =>
-        document.getElementById('fyaz').style.opacity > 0.5
-          ? ['fh', 'fm', 'fn']
+        document.getElementById('film-caption').style.opacity > 0.5
+          ? ['caption-headline', 'caption-text', 'caption-note']
               .map((id) => document.getElementById(id).textContent.trim())
               .filter(Boolean)
               .join(' | ')
@@ -97,8 +99,8 @@ for (const [language, path] of Object.entries(PAGES)) {
     }
     await page.evaluate((end) => __test.seekFilm(end), length - 0.01);
     await steps(page, 3);
-    await expect(page.locator('#son')).toBeVisible();
-    const end = await page.locator('#son').innerText();
+    await expect(page.locator('#end-card')).toBeVisible();
+    const end = await page.locator('#end-card').innerText();
     expect(`${lines.map((entry) => entry.line).join('\n')}\n\n## End card\n${end}\n`).toMatchSnapshot(
       snapshot('film.txt'),
     );
@@ -106,9 +108,9 @@ for (const [language, path] of Object.entries(PAGES)) {
 
   test(`methods and sources, ${language}`, async ({ page }) => {
     await openMap(page, { path });
-    await press(page, '#b-yontem');
+    await press(page, '#open-methods');
     const text = await page.evaluate(() =>
-      [...document.querySelectorAll('#yontem h2, #yontem h3, #yontem p')]
+      [...document.querySelectorAll('#methods h2, #methods h3, #methods p')]
         .map((element) => element.textContent.replace(/\s+/g, ' ').trim())
         .join('\n'),
     );

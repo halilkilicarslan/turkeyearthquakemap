@@ -28,44 +28,44 @@ const SHARE_BUTTON = shareButton(t('Bu depremin bağlantısını paylaş', 'Shar
 function renderEarthquakeCard(quake) {
   const losses = quake.losses,
     damageRow = ([label], i) =>
-      `<div><span>${escapeHtml(label)}<b id="kb${i}">0</b></span><u><i id="kc${i}" style="width:0"></i></u></div>`;
-  $('kart').innerHTML =
-    `<div class="bas"><h2>${escapeHtml(quake.name)}</h2>${canShare ? SHARE_BUTTON : ''}</div>` +
-    `<p id="tarih" data-message aria-live="polite">${escapeHtml(quake.date)}, ${t(`${escapeHtml(quake.magnitudeText)} büyüklüğünde`, `magnitude ${escapeHtml(quake.magnitudeText)}`)}</p>` +
-    `<div id="anlat">${quake.story.map((step) => `<p>${escapeHtml(step)}</p>`).join('')}</div>` +
+      `<div><span>${escapeHtml(label)}<b id="loss-count-${i}">0</b></span><u><i id="loss-bar-${i}" style="width:0"></i></u></div>`;
+  $('card').innerHTML =
+    `<div class="card-head"><h2>${escapeHtml(quake.name)}</h2>${canShare ? SHARE_BUTTON : ''}</div>` +
+    `<p id="quake-date" data-message aria-live="polite">${escapeHtml(quake.date)}, ${t(`${escapeHtml(quake.magnitudeText)} büyüklüğünde`, `magnitude ${escapeHtml(quake.magnitudeText)}`)}</p>` +
+    `<div id="story">${quake.story.map((step) => `<p>${escapeHtml(step)}</p>`).join('')}</div>` +
     detailsButton(
-      (quake.voice ? `<button class="lk" data-listen><span>${listenLabel()}</span></button>` : '') +
+      (quake.voice ? `<button class="link-button" data-listen><span>${listenLabel()}</span></button>` : '') +
         (quake.terrainView
-          ? `<button class="lk" data-terrain><span>${t('Araziye yaklaş', 'Closer to the terrain')}</span></button>`
+          ? `<button class="link-button" data-terrain><span>${t('Araziye yaklaş', 'Closer to the terrain')}</span></button>`
           : ''),
     ) +
     (losses
-      ? `<div id="kay" style="visibility:hidden"><div class="dev"><strong id="ko">0</strong><span>${t('can kaybı', losses.deaths === 1 ? 'death' : 'deaths')}</span></div>${losses.injured ? `<div class="yar"><span id="ky">0</span> ${t('yaralı', 'injured')}</div>` : ''}<div class="bina">${losses.buildings.slice(0, 1).map(damageRow).join('')}</div></div>`
+      ? `<div id="losses" style="visibility:hidden"><div class="deaths"><strong id="loss-deaths">0</strong><span>${t('can kaybı', losses.deaths === 1 ? 'death' : 'deaths')}</span></div>${losses.injured ? `<div class="injured"><span id="loss-injured">0</span> ${t('yaralı', 'injured')}</div>` : ''}<div class="bars">${losses.buildings.slice(0, 1).map(damageRow).join('')}</div></div>`
       : '') +
     detailsPanel(
       (quake.slip
         ? `<p>${t(`Yer, fay boyunca en çok ${formatNumber(quake.slip, 1)} metre kaydı.`, `Along the fault, the ground slipped by up to ${formatNumber(quake.slip, 1)} metres.`)}</p>`
         : '') +
         (losses && losses.buildings.length > 1
-          ? `<div class="bina">${losses.buildings
+          ? `<div class="bars">${losses.buildings
               .slice(1)
               .map((item, i) => damageRow(item, i + 1))
               .join('')}</div>`
           : '') +
         (losses && losses.provinces.length > 1
-          ? `<h3>${t('Can kaybı, illere göre', 'Deaths by province')}</h3><div class="lis">${[...losses.provinces]
+          ? `<h3>${t('Can kaybı, illere göre', 'Deaths by province')}</h3><div class="list">${[...losses.provinces]
               .sort((a, b) => b[3] - a[3])
               .slice(0, 5)
               .map((row) => `<div><span>${escapeHtml(row[0])}</span><b>${formatNumber(row[3])}</b></div>`)
               .join('')}</div>`
           : '') +
         (losses
-          ? `<p class="s">${escapeHtml(losses.note)} ${t('Her ışık on can.', 'Each light is ten lives.')}</p>`
+          ? `<p class="note">${escapeHtml(losses.note)} ${t('Her ışık on can.', 'Each light is ten lives.')}</p>`
           : '') +
-        `<p class="s">${t('Haritaya dokun, o noktanın sarsıntısını gör.', 'Choose a point on the map to see how it was shaken.')}</p>`,
+        `<p class="note">${t('Haritaya dokun, o noktanın sarsıntısını gör.', 'Choose a point on the map to see how it was shaken.')}</p>`,
     );
-  $('kart').hidden = false;
-  $('kart').scrollTop = 0;
+  $('card').hidden = false;
+  $('card').scrollTop = 0;
 }
 
 export async function toggleTerrainClose(button) {
@@ -144,10 +144,10 @@ export function showEarthquake(index, playAll = false) {
     }),
   );
   const buttonIndex = quake.isFollowUp ? index - 1 : index;
-  const button = $('d' + buttonIndex);
+  const button = $('quake-' + buttonIndex);
   button.setAttribute('aria-current', 'true');
-  $('yillar').scrollTo({
-    left: button.offsetLeft - $('yillar').offsetLeft - 90,
+  $('quake-list').scrollTo({
+    left: button.offsetLeft - $('quake-list').offsetLeft - 90,
     behavior: reducedMotion ? 'auto' : 'smooth',
   });
   setBreadcrumb([
@@ -222,22 +222,22 @@ export function updateStory() {
     state.quake.speedAfter = 0;
     updateSpeedButton();
   }
-  [...($('anlat')?.children ?? [])].forEach((paragraph, i) => {
-    paragraph.classList.toggle('var', i <= step);
-    paragraph.classList.toggle('son', i === step);
+  [...($('story')?.children ?? [])].forEach((paragraph, i) => {
+    paragraph.classList.toggle('shown', i <= step);
+    paragraph.classList.toggle('current', i === step);
   });
 }
 
 export function updateLosses() {
   const losses = EARTHQUAKES[state.selected].losses;
-  if (!losses || !$('kay')) return;
-  $('kay').style.visibility = state.lossProgress > 0 ? 'visible' : 'hidden';
+  if (!losses || !$('losses')) return;
+  $('losses').style.visibility = state.lossProgress > 0 ? 'visible' : 'hidden';
   const progress = smoothstep(clamp(state.lossProgress));
-  $('ko').textContent = formatNumber(Math.round(losses.deaths * progress));
-  if ($('ky')) $('ky').textContent = formatNumber(Math.round(losses.injured * progress));
+  $('loss-deaths').textContent = formatNumber(Math.round(losses.deaths * progress));
+  if ($('loss-injured')) $('loss-injured').textContent = formatNumber(Math.round(losses.injured * progress));
   const largest = Math.max(...losses.buildings.map((item) => item[1]));
   losses.buildings.forEach(([, count], i) => {
-    $('kb' + i).textContent = formatNumber(Math.round(count * progress));
-    $('kc' + i).style.width = (count / largest) * progress * 100 + '%';
+    $('loss-count-' + i).textContent = formatNumber(Math.round(count * progress));
+    $('loss-bar-' + i).style.width = (count / largest) * progress * 100 + '%';
   });
 }
