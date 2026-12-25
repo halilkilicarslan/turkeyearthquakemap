@@ -21,6 +21,7 @@ import {
 import { placeStation } from '../station.js';
 import { triggerAt } from '../modes/trigger.js';
 import { showPlace } from '../modes/place.js';
+import { chooseMovementAt } from '../modes/displacement.js';
 import { recentQuakes, recentText, selectRecent } from '../modes/recent.js';
 import { scratch } from './labels.js';
 import { updateTimeline } from './timeline.js';
@@ -147,6 +148,10 @@ $('scene').addEventListener('pointerup', (event) => {
       placeStation(lon, lat);
       updateTimeline();
     }
+    return;
+  }
+  if (state.mode === 'displacement') {
+    chooseMovementAt(point.x, point.z);
     return;
   }
   if (state.mode === 'recent') {

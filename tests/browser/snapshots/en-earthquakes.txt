@@ -324,7 +324,7 @@ speed: 9×
 
 ## 2023a, before the waves
 path: Türkiye | / | 2023 earthquakes
-card: Pazarcık | 6 February 2023, magnitude 7.7 | On the night of 6 February, at 4:17, the region was asleep. | The magnitude 7.7 earthquake began on a small side fault, then passed to the East Anatolian Fault. The rupture spread in both directions, more than 300 kilometres in total. | Nine hours later, the same region would be shaken again. | Listen | Closer to the terrain | Less | Along the fault, the ground slipped by up to 7.5 metres. | Choose a point on the map to see how it was shaken.
+card: Pazarcık | 6 February 2023, magnitude 7.7 | On the night of 6 February, at 4:17, the region was asleep. | The magnitude 7.7 earthquake began on a small side fault, then passed to the East Anatolian Fault. The rupture spread in both directions, more than 300 kilometres in total. | Nine hours later, the same region would be shaken again. | Listen | Closer to the terrain | How the ground moved | Less | Along the fault, the ground slipped by up to 7.5 metres. | Choose a point on the map to see how it was shaken.
 counter: 0 seconds
 detail: 2 km broken
 station: Adana, wave 102 km away
@@ -333,7 +333,7 @@ speed: 8×
 
 ## 2023b, before the waves
 path: Türkiye | / | 2023 earthquakes
-card: Pazarcık and Elbistan | 6 February 2023, magnitude 7.7 and 7.6 | At 1:24 in the afternoon, while people were still searching the rubble, the ground shook again. | This time the Çardak fault in the north broke, with a magnitude of 7.6. | Together, the two earthquakes devastated 11 provinces. In Türkiye they killed 53,537 people and injured more than 107,000. | Listen | Closer to the terrain | Less | 0 | deaths | 0 | injured | Destroyed buildings | 0 | Along the fault, the ground slipped by up to 8.7 metres. | Heavily damaged buildings | 0 | Deaths by province | Hatay | 21,910 | Kahramanmaraş | 12,622 | Adıyaman | 8,387 | Gaziantep | 3,897 | Malatya | 1,393 | Total of both earthquakes in Türkiye. In Syria, 8,476 more people died. The numbers by province are from an older count. Each light is ten lives. | Choose a point on the map to see how it was shaken.
+card: Pazarcık and Elbistan | 6 February 2023, magnitude 7.7 and 7.6 | At 1:24 in the afternoon, while people were still searching the rubble, the ground shook again. | This time the Çardak fault in the north broke, with a magnitude of 7.6. | Together, the two earthquakes devastated 11 provinces. In Türkiye they killed 53,537 people and injured more than 107,000. | Listen | Closer to the terrain | How the ground moved | Less | 0 | deaths | 0 | injured | Destroyed buildings | 0 | Along the fault, the ground slipped by up to 8.7 metres. | Heavily damaged buildings | 0 | Deaths by province | Hatay | 21,910 | Kahramanmaraş | 12,622 | Adıyaman | 8,387 | Gaziantep | 3,897 | Malatya | 1,393 | Total of both earthquakes in Türkiye. In Syria, 8,476 more people died. The numbers by province are from an older count. Each light is ten lives. | Choose a point on the map to see how it was shaken.
 counter: 0 seconds
 detail: 1 km broken
 station: Malatya, wave 41 km away
@@ -342,7 +342,7 @@ speed: 7×
 
 ## 2023b, losses
 path: Türkiye | / | 2023 earthquakes
-card: Pazarcık and Elbistan | 6 February 2023, magnitude 7.7 and 7.6 | At 1:24 in the afternoon, while people were still searching the rubble, the ground shook again. | This time the Çardak fault in the north broke, with a magnitude of 7.6. | Together, the two earthquakes devastated 11 provinces. In Türkiye they killed 53,537 people and injured more than 107,000. | Listen | Closer to the terrain | Less | 53,537 | deaths | 107,213 | injured | Destroyed buildings | 38,901 | Along the fault, the ground slipped by up to 8.7 metres. | Heavily damaged buildings | 200,250 | Deaths by province | Hatay | 21,910 | Kahramanmaraş | 12,622 | Adıyaman | 8,387 | Gaziantep | 3,897 | Malatya | 1,393 | Total of both earthquakes in Türkiye. In Syria, 8,476 more people died. The numbers by province are from an older count. Each light is ten lives. | Choose a point on the map to see how it was shaken.
+card: Pazarcık and Elbistan | 6 February 2023, magnitude 7.7 and 7.6 | At 1:24 in the afternoon, while people were still searching the rubble, the ground shook again. | This time the Çardak fault in the north broke, with a magnitude of 7.6. | Together, the two earthquakes devastated 11 provinces. In Türkiye they killed 53,537 people and injured more than 107,000. | Listen | Closer to the terrain | How the ground moved | Less | 53,537 | deaths | 107,213 | injured | Destroyed buildings | 38,901 | Along the fault, the ground slipped by up to 8.7 metres. | Heavily damaged buildings | 200,250 | Deaths by province | Hatay | 21,910 | Kahramanmaraş | 12,622 | Adıyaman | 8,387 | Gaziantep | 3,897 | Malatya | 1,393 | Total of both earthquakes in Türkiye. In Syria, 8,476 more people died. The numbers by province are from an older count. Each light is ten lives. | Choose a point on the map to see how it was shaken.
 counter: Day 30
 detail: 446 aftershocks
 station: Malatya, shaken after 30 s

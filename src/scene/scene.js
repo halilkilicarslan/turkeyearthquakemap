@@ -44,6 +44,10 @@ export const uniforms = {
   uB: { value: 600 },
   uFade: { value: 0 },
   uBy: { value: 1 },
+  /* The ground movement of 2023, see displacement.js: measurements, scene units per metre, fading in and out */
+  uMovement: { value: null },
+  uMove: { value: 0 },
+  uMoveShown: { value: 0 },
   uHoles: { value: Array.from({ length: 8 }, () => new THREE.Vector4(9, 9, 9, 9)) },
   uTileHoles: { value: Array.from({ length: 8 }, () => new THREE.Vector4(9, 9, 9, 9)) },
 };

@@ -26,6 +26,7 @@ import { updateAddress } from './address.js';
 import { updateLabels } from './ui/labels.js';
 import { updateTimeline } from './ui/timeline.js';
 import { isStoryAboutToSpeak, isStorySpeaking, soundOn, updateSound } from './film/sound.js';
+import { updateDisplacement } from './modes/displacement.js';
 import { filmEpicentreOpacity, filmEpicentres, filmFreeLook, filmTime, updateFilm } from './film/film.js';
 
 let patchCooldown = 0;
@@ -61,6 +62,7 @@ export function step(delta) {
       ? 0
       : state.mode === 'earthquake' ||
           state.mode === 'trigger' ||
+          state.mode === 'displacement' ||
           (state.mode === 'film' && filmTime > FILM_MARKS.dimmedFaults[0] && filmTime < FILM_MARKS.dimmedFaults[1])
         ? 0.3
         : 1) -
@@ -102,6 +104,7 @@ export function step(delta) {
     for (const patch of PATCHES) if (patch.material) patch.material.depthWrite = mapMaterial.depthWrite;
   }
   uniforms.uCloseness.value = clamp((7.5 - distance) / 5);
+  updateDisplacement(delta);
   updateFaults();
   uniforms.uW.value = distance * 0.0092;
   mapMaterial.depthWrite = state.depthView < 0.15;
@@ -116,7 +119,7 @@ export function step(delta) {
     EARTHQUAKES[state.selected].aftershocks.visible = state.depthView < 0.4;
   for (const quake of EARTHQUAKES)
     for (const rupture of quake.ruptures) rupture.curtain.visible = state.depthView > 0.05;
-  epicentres.visible = state.depthView < 0.3 && state.mode !== 'trigger' && state.mode !== 'recent';
+  epicentres.visible = state.depthView < 0.3 && !['trigger', 'recent', 'displacement'].includes(state.mode);
   recentPoints.visible = state.depthView < 0.3 && state.mode === 'recent';
   epicentreUniforms.uSelected.value = state.mode === 'earthquake' ? state.selected : -1;
   epicentreUniforms.uShown.value =

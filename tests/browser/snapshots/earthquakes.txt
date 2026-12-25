@@ -324,7 +324,7 @@ speed: 9×
 
 ## 2023a, before the waves
 path: Türkiye | / | 2023 depremleri
-card: Pazarcık | 6 Şubat 2023, 7,7 büyüklüğünde | 6 Şubat gecesi, saat 04.17'de bölge uykudaydı. | 7,7 büyüklüğündeki deprem küçük bir yan fayda başladı, sonra Doğu Anadolu Fayı'na geçti. Kırık iki yöne yayıldı, toplam uzunluğu 300 kilometreyi aştı. | Dokuz saat sonra aynı bölge bir kez daha sarsılacaktı. | Dinle | Araziye yaklaş | Kısalt | Yer, fay boyunca en çok 7,5 metre kaydı. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Pazarcık | 6 Şubat 2023, 7,7 büyüklüğünde | 6 Şubat gecesi, saat 04.17'de bölge uykudaydı. | 7,7 büyüklüğündeki deprem küçük bir yan fayda başladı, sonra Doğu Anadolu Fayı'na geçti. Kırık iki yöne yayıldı, toplam uzunluğu 300 kilometreyi aştı. | Dokuz saat sonra aynı bölge bir kez daha sarsılacaktı. | Dinle | Araziye yaklaş | Yer nasıl kaydı | Kısalt | Yer, fay boyunca en çok 7,5 metre kaydı. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 0. saniye
 detail: 2 km kırıldı
 station: Adana, dalga 102 km ötede
@@ -333,7 +333,7 @@ speed: 10×
 
 ## 2023b, before the waves
 path: Türkiye | / | 2023 depremleri
-card: Pazarcık ve Elbistan | 6 Şubat 2023, 7,7 ve 7,6 büyüklüğünde | Saat 13.24'te, enkazda arama sürerken yer yeniden sarsıldı. | Bu kez kuzeydeki Çardak fayı kırıldı, büyüklüğü 7,6'ydı. | İki deprem birlikte 11 ilde ağır yıkıma yol açtı. Türkiye'de 53.537 kişi hayatını kaybetti, 107 binden fazla kişi yaralandı. | Dinle | Araziye yaklaş | Kısalt | 0 | can kaybı | 0 | yaralı | Yıkılan bina | 0 | Yer, fay boyunca en çok 8,7 metre kaydı. | Ağır hasarlı bina | 0 | Can kaybı, illere göre | Hatay | 21.910 | Kahramanmaraş | 12.622 | Adıyaman | 8.387 | Gaziantep | 3.897 | Malatya | 1.393 | İki depremin Türkiye toplamı. Suriye'de 8.476 kişi daha hayatını kaybetti. İl sayıları daha eski bir sayımdan. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Pazarcık ve Elbistan | 6 Şubat 2023, 7,7 ve 7,6 büyüklüğünde | Saat 13.24'te, enkazda arama sürerken yer yeniden sarsıldı. | Bu kez kuzeydeki Çardak fayı kırıldı, büyüklüğü 7,6'ydı. | İki deprem birlikte 11 ilde ağır yıkıma yol açtı. Türkiye'de 53.537 kişi hayatını kaybetti, 107 binden fazla kişi yaralandı. | Dinle | Araziye yaklaş | Yer nasıl kaydı | Kısalt | 0 | can kaybı | 0 | yaralı | Yıkılan bina | 0 | Yer, fay boyunca en çok 8,7 metre kaydı. | Ağır hasarlı bina | 0 | Can kaybı, illere göre | Hatay | 21.910 | Kahramanmaraş | 12.622 | Adıyaman | 8.387 | Gaziantep | 3.897 | Malatya | 1.393 | İki depremin Türkiye toplamı. Suriye'de 8.476 kişi daha hayatını kaybetti. İl sayıları daha eski bir sayımdan. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 0. saniye
 detail: 1 km kırıldı
 station: Malatya, dalga 41 km ötede
@@ -342,7 +342,7 @@ speed: 11×
 
 ## 2023b, losses
 path: Türkiye | / | 2023 depremleri
-card: Pazarcık ve Elbistan | 6 Şubat 2023, 7,7 ve 7,6 büyüklüğünde | Saat 13.24'te, enkazda arama sürerken yer yeniden sarsıldı. | Bu kez kuzeydeki Çardak fayı kırıldı, büyüklüğü 7,6'ydı. | İki deprem birlikte 11 ilde ağır yıkıma yol açtı. Türkiye'de 53.537 kişi hayatını kaybetti, 107 binden fazla kişi yaralandı. | Dinle | Araziye yaklaş | Kısalt | 53.537 | can kaybı | 107.213 | yaralı | Yıkılan bina | 38.901 | Yer, fay boyunca en çok 8,7 metre kaydı. | Ağır hasarlı bina | 200.250 | Can kaybı, illere göre | Hatay | 21.910 | Kahramanmaraş | 12.622 | Adıyaman | 8.387 | Gaziantep | 3.897 | Malatya | 1.393 | İki depremin Türkiye toplamı. Suriye'de 8.476 kişi daha hayatını kaybetti. İl sayıları daha eski bir sayımdan. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Pazarcık ve Elbistan | 6 Şubat 2023, 7,7 ve 7,6 büyüklüğünde | Saat 13.24'te, enkazda arama sürerken yer yeniden sarsıldı. | Bu kez kuzeydeki Çardak fayı kırıldı, büyüklüğü 7,6'ydı. | İki deprem birlikte 11 ilde ağır yıkıma yol açtı. Türkiye'de 53.537 kişi hayatını kaybetti, 107 binden fazla kişi yaralandı. | Dinle | Araziye yaklaş | Yer nasıl kaydı | Kısalt | 53.537 | can kaybı | 107.213 | yaralı | Yıkılan bina | 38.901 | Yer, fay boyunca en çok 8,7 metre kaydı. | Ağır hasarlı bina | 200.250 | Can kaybı, illere göre | Hatay | 21.910 | Kahramanmaraş | 12.622 | Adıyaman | 8.387 | Gaziantep | 3.897 | Malatya | 1.393 | İki depremin Türkiye toplamı. Suriye'de 8.476 kişi daha hayatını kaybetti. İl sayıları daha eski bir sayımdan. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 30. gün
 detail: 446 artçı
 station: Malatya, 30. saniyede sarsıldı

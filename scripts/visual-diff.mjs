@@ -23,6 +23,7 @@ const SCENES = {
   province: `__test.showPlace(__test.provinces.find((place) => place.name === 'İzmir'));`,
   'earthquake-1944': `${quake('1944')} __test.state.quake.time = __test.state.quake.end; __test.state.lossProgress = .99;`,
   'earthquake-2023': `${quake('2023b')} __test.state.quake.time = __test.state.quake.end; __test.state.lossProgress = .99; __test.state.aftershockDay = 29;`,
+  displacement: `await __test.showDisplacement?.(); __test.finishTransitions(); for (let i = 0; i < 30; i++) __test.step(.2);`,
   depth: `__test.showDepth(); __test.setCatalogYear(2026.7); __test.state.depthView = 1;`,
   trigger: `__test.showTrigger(); __test.finishTransitions(); __test.step(.05); __test.state.quake.time = 25;`,
   'terrain-izmit': `await __test.showTerrainStop(1);`,

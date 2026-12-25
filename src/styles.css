@@ -1449,6 +1449,36 @@ input[type='range']::-moz-range-thumb {
 .recent-list button[aria-pressed='true'] :is(span, b) {
   color: var(--hot);
 }
+#card .movement-head h2 {
+  font-size: clamp(22px, 2.4vw, 32px);
+}
+.movement-time {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+}
+.movement-time .slider {
+  flex: 1;
+  min-width: 0;
+}
+.movement-scale {
+  font-size: 13px;
+  color: var(--soft);
+}
+.movement-scale u {
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #143848, #2a86b4 40%, #b8f7ff);
+}
+.movement-scale div {
+  display: flex;
+  justify-content: space-between;
+}
+#movement-selected {
+  font-weight: 600;
+}
 #recent-selected {
   font-weight: 600;
 }

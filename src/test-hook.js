@@ -15,6 +15,7 @@ import { showTerrainStop } from './modes/terrain.js';
 import { showDepth, setCatalogYear } from './modes/depth.js';
 import { showTrigger, triggerAt } from './modes/trigger.js';
 import { showPlace } from './modes/place.js';
+import { chooseMovementAt, showDisplacement } from './modes/displacement.js';
 import { choosePeriod, recentQuakes, refreshRecent, showRecent } from './modes/recent.js';
 import { setCleanView } from './ui/controls.js';
 import { setSound, narrationInfo } from './film/sound.js';
@@ -58,6 +59,8 @@ self.__test = {
   triggerAt,
   showPlace,
   showRecent,
+  showDisplacement,
+  chooseMovementAt,
   choosePeriod,
   refreshRecent,
   get recentQuakes() {

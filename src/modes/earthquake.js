@@ -37,6 +37,9 @@ function renderEarthquakeCard(quake) {
       (quake.voice ? `<button class="link-button" data-listen><span>${listenLabel()}</span></button>` : '') +
         (quake.terrainView
           ? `<button class="link-button" data-terrain><span>${t('Araziye yaklaş', 'Closer to the terrain')}</span></button>`
+          : '') +
+        (quake.hasFollowUp || quake.isFollowUp
+          ? `<button class="link-button" data-displacement><span>${t('Yer nasıl kaydı', 'How the ground moved')}</span></button>`
           : ''),
     ) +
     (losses
