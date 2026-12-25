@@ -4,6 +4,7 @@ card: Kağızman | 12 July 1900, magnitude 5.9 | On 12 July 1900, a magnitude 5.
 counter: 0 seconds
 detail: Destructive wave at 0 km
 station: Erzurum, wave 163 km away
+source: Illustration, not a recording
 play: Pause
 speed: 4×
 
@@ -13,6 +14,7 @@ card: Kağızman | 12 July 1900, magnitude 5.9 | On 12 July 1900, a magnitude 5.
 counter: 82 seconds
 detail: Destructive wave at 287 km
 station: Erzurum, shaken after 47 s
+source: Illustration, not a recording
 play: Watch again
 speed: 21×
 
@@ -22,6 +24,7 @@ card: Çivril | 19 July 1933, magnitude 5.7 | On 19 July 1933, at 10:07 p.m., a 
 counter: 0 seconds
 detail: Destructive wave at 0 km
 station: Denizli, wave 83 km away
+source: Illustration, not a recording
 play: Pause
 speed: 4×
 
@@ -31,6 +34,7 @@ card: Çivril | 19 July 1933, magnitude 5.7 | On 19 July 1933, at 10:07 p.m., a 
 counter: 82 seconds
 detail: Destructive wave at 287 km
 station: Denizli, shaken after 24 s
+source: Illustration, not a recording
 play: Watch again
 speed: 21×
 
@@ -40,6 +44,7 @@ card: Erzincan | 27 December 1939, magnitude 7.9 | It was 1:57 in the morning. E
 counter: 0 seconds
 detail: 2 km broken
 station: Elazığ, wave 123 km away
+source: Illustration, not a recording
 play: Pause
 speed: 20×
 
@@ -49,6 +54,7 @@ card: Erzincan | 27 December 1939, magnitude 7.9 | It was 1:57 in the morning. E
 counter: 175 seconds
 detail: 360 km broken
 station: Elazığ, shaken after 36 s
+source: Illustration, not a recording
 play: Watch again
 speed: 22×
 
@@ -58,6 +64,7 @@ card: Niksar and Erbaa | 20 December 1942, magnitude 7.0 | Three years later it 
 counter: 0 seconds
 detail: 2 km broken
 station: Sivas, wave 91 km away
+source: Illustration, not a recording
 play: Pause
 speed: 2×
 
@@ -67,6 +74,7 @@ card: Niksar and Erbaa | 20 December 1942, magnitude 7.0 | Three years later it 
 counter: 77 seconds
 detail: 50 km broken
 station: Sivas, shaken after 26 s
+source: Illustration, not a recording
 play: Watch again
 speed: 10×
 
@@ -76,6 +84,7 @@ card: Tosya and Ladik | 27 November 1943, magnitude 7.2 | Less than a year had p
 counter: 0 seconds
 detail: 2 km broken
 station: Ankara, wave 125 km away
+source: Illustration, not a recording
 play: Pause
 speed: 17×
 
@@ -85,6 +94,7 @@ card: Tosya and Ladik | 27 November 1943, magnitude 7.2 | Less than a year had p
 counter: 162 seconds
 detail: 280 km broken
 station: Ankara, shaken after 36 s
+source: Illustration, not a recording
 play: Watch again
 speed: 20×
 
@@ -94,6 +104,7 @@ card: Bolu and Gerede | 1 February 1944, magnitude 7.3 | This time only two mont
 counter: 0 seconds
 detail: 2 km broken
 station: Kastamonu, wave 69 km away
+source: Illustration, not a recording
 play: Pause
 speed: 13×
 
@@ -103,6 +114,7 @@ card: Bolu and Gerede | 1 February 1944, magnitude 7.3 | This time only two mont
 counter: 119 seconds
 detail: 180 km broken
 station: Kastamonu, shaken after 22 s
+source: Illustration, not a recording
 play: Watch again
 speed: 15×
 
@@ -112,6 +124,7 @@ card: Abant | 26 May 1957, magnitude 7.1 | The chain stayed quiet for thirteen y
 counter: 0 seconds
 detail: 2 km broken
 station: Eskişehir, wave 93 km away
+source: Illustration, not a recording
 play: Pause
 speed: 1×
 
@@ -121,6 +134,7 @@ card: Abant | 26 May 1957, magnitude 7.1 | The chain stayed quiet for thirteen y
 counter: 69 seconds
 detail: 40 km broken
 station: Eskişehir, shaken after 29 s
+source: Illustration, not a recording
 play: Watch again
 speed: 9×
 
@@ -130,6 +144,7 @@ card: Mudurnu Valley | 22 July 1967, magnitude 7.1 | Ten years later it was the 
 counter: 0 seconds
 detail: 3 km broken
 station: Bolu, wave 58 km away
+source: Illustration, not a recording
 play: Pause
 speed: 2×
 
@@ -139,6 +154,7 @@ card: Mudurnu Valley | 22 July 1967, magnitude 7.1 | Ten years later it was the 
 counter: 70 seconds
 detail: 80 km broken
 station: Bolu, shaken after 23 s
+source: Illustration, not a recording
 play: Watch again
 speed: 9×
 
@@ -148,6 +164,7 @@ card: Çaldıran and Muradiye | 24 November 1976, magnitude 7.5 | On 24 November
 counter: 0 seconds
 detail: Destructive wave at 0 km
 station: Van, wave 85 km away
+source: Illustration, not a recording
 play: Pause
 speed: 4×
 
@@ -157,6 +174,7 @@ card: Çaldıran and Muradiye | 24 November 1976, magnitude 7.5 | On 24 November
 counter: 82 seconds
 detail: Destructive wave at 287 km
 station: Van, shaken after 24 s
+source: Illustration, not a recording
 play: Watch again
 speed: 21×
 
@@ -166,6 +184,7 @@ card: Kars, Armenian border | 7 December 1988, magnitude 6.9 | On 7 December 198
 counter: 0 seconds
 detail: Destructive wave at 0 km
 station: Kars, wave 104 km away
+source: Illustration, not a recording
 play: Pause
 speed: 4×
 
@@ -175,6 +194,7 @@ card: Kars, Armenian border | 7 December 1988, magnitude 6.9 | On 7 December 198
 counter: 82 seconds
 detail: Destructive wave at 287 km
 station: Kars, shaken after 30 s
+source: Illustration, not a recording
 play: Watch again
 speed: 21×
 
@@ -184,6 +204,7 @@ card: Erzincan | 13 March 1992, magnitude 6.6 | After 53 years, the same fault s
 counter: 0 seconds
 detail: 2 km broken
 station: Bingöl, wave 107 km away
+source: Illustration, not a recording
 play: Pause
 speed: 1×
 
@@ -193,6 +214,7 @@ card: Erzincan | 13 March 1992, magnitude 6.6 | After 53 years, the same fault s
 counter: Day 30
 detail: 8 aftershocks
 station: Bingöl, shaken after 35 s
+source: Illustration, not a recording
 play: Watch again
 speed: 9×
 
@@ -202,6 +224,7 @@ card: İzmit | 17 August 1999, magnitude 7.6 | On the night of 17 August, at 3:0
 counter: 0 seconds
 detail: 2 km broken
 station: İstanbul, wave 49 km away
+source: Illustration, not a recording
 play: Pause
 speed: 4×
 
@@ -211,6 +234,7 @@ card: İzmit | 17 August 1999, magnitude 7.6 | On the night of 17 August, at 3:0
 counter: Day 30
 detail: 112 aftershocks
 station: İstanbul, shaken after 25 s
+source: Illustration, not a recording
 play: Watch again
 speed: 12×
 
@@ -220,6 +244,7 @@ card: Düzce | 12 November 1999, magnitude 7.1 | The region was still recovering
 counter: 0 seconds
 detail: 1 km broken
 station: İzmit, wave 93 km away
+source: Illustration, not a recording
 play: Pause
 speed: 1×
 
@@ -229,6 +254,7 @@ card: Düzce | 12 November 1999, magnitude 7.1 | The region was still recovering
 counter: Day 30
 detail: 69 aftershocks
 station: İzmit, shaken after 31 s
+source: Illustration, not a recording
 play: Watch again
 speed: 9×
 
@@ -238,6 +264,7 @@ card: Pülümür | 27 January 2003, magnitude 6.2 | On 27 January 2003, at 7:26 
 counter: 0 seconds
 detail: Destructive wave at 0 km
 station: Bingöl, wave 87 km away
+source: Illustration, not a recording
 play: Pause
 speed: 4×
 
@@ -247,6 +274,7 @@ card: Pülümür | 27 January 2003, magnitude 6.2 | On 27 January 2003, at 7:26 
 counter: 82 seconds
 detail: Destructive wave at 287 km
 station: Bingöl, shaken after 25 s
+source: Illustration, not a recording
 play: Watch again
 speed: 21×
 
@@ -256,6 +284,7 @@ card: Bingöl | 1 May 2003, magnitude 6.4 | On 1 May 2003, at 3:27 a.m., a magni
 counter: 0 seconds
 detail: Destructive wave at 0 km
 station: Elazığ, wave 114 km away
+source: Illustration, not a recording
 play: Pause
 speed: 5×
 
@@ -265,6 +294,7 @@ card: Bingöl | 1 May 2003, magnitude 6.4 | On 1 May 2003, at 3:27 a.m., a magni
 counter: Day 30
 detail: 12 aftershocks
 station: Elazığ, shaken after 33 s
+source: Illustration, not a recording
 play: Watch again
 speed: 21×
 
@@ -274,6 +304,7 @@ card: Van | 23 October 2011, magnitude 7.1 | This earthquake happened away from 
 counter: 0 seconds
 detail: 1 km broken
 station: Kars, wave 224 km away
+source: Illustration, not a recording
 play: Pause
 speed: 1×
 
@@ -283,6 +314,7 @@ card: Van | 23 October 2011, magnitude 7.1 | This earthquake happened away from 
 counter: Day 30
 detail: 144 aftershocks
 station: Kars, shaken after 64 s
+source: Illustration, not a recording
 play: Watch again
 speed: 9×
 
@@ -291,7 +323,8 @@ path: Türkiye | / | 2020 Elazığ
 card: Elazığ, Sivrice | 24 January 2020, magnitude 6.8 | This part of the East Anatolian Fault had been quiet since 1875. | On the evening of 24 January, at 8:55, about 40 kilometres of it broke near Sivrice, but no continuous rupture was seen at the surface. | The magnitude 6.8 earthquake killed 41 people and injured 1,631. Three years later, the same fault would break to the southwest. | Listen | Closer to the terrain | Less | 0 | deaths | 0 | injured | Destroyed buildings | 0 | Heavily damaged or to be demolished at once | 0 | Moderately damaged | 0 | Deaths by province | Elazığ | 37 | Malatya | 4 | The numbers of buildings are the sum of the surveys in Elazığ and Malatya. Each light is ten lives. | Shaking colours: USGS ShakeMap. A model, corrected with 22 stations and 34 reports of the intensity on site. | Choose a point on the map to see how it was shaken.
 counter: 0 seconds
 detail: 1 km broken
-station: Diyarbakır, wave 105 km away
+station: Arapgir, 103 km from the epicentre
+source: Real recording, GEOFON ARPR, peak 0.05 g
 play: Pause
 speed: 1×
 
@@ -300,7 +333,8 @@ path: Türkiye | / | 2020 Elazığ
 card: Elazığ, Sivrice | 24 January 2020, magnitude 6.8 | This part of the East Anatolian Fault had been quiet since 1875. | On the evening of 24 January, at 8:55, about 40 kilometres of it broke near Sivrice, but no continuous rupture was seen at the surface. | The magnitude 6.8 earthquake killed 41 people and injured 1,631. Three years later, the same fault would break to the southwest. | Listen | Closer to the terrain | Less | 41 | deaths | 1,631 | injured | Destroyed buildings | 633 | Heavily damaged or to be demolished at once | 11,312 | Moderately damaged | 2,161 | Deaths by province | Elazığ | 37 | Malatya | 4 | The numbers of buildings are the sum of the surveys in Elazığ and Malatya. Each light is ten lives. | Shaking colours: USGS ShakeMap. A model, corrected with 22 stations and 34 reports of the intensity on site. | Choose a point on the map to see how it was shaken.
 counter: Day 30
 detail: 26 aftershocks
-station: Diyarbakır, shaken after 32 s
+station: Arapgir, 103 km from the epicentre
+source: Real recording, GEOFON ARPR, peak 0.05 g
 play: Watch again
 speed: 9×
 
@@ -310,6 +344,7 @@ card: İzmir, off Samos | 30 October 2020, magnitude 6.6 | This time the fault w
 counter: 0 seconds
 detail: 2 km broken
 station: İzmir, wave 68 km away
+source: Illustration, not a recording
 play: Pause
 speed: 1×
 
@@ -319,6 +354,7 @@ card: İzmir, off Samos | 30 October 2020, magnitude 6.6 | This time the fault w
 counter: Day 30
 detail: 26 aftershocks
 station: İzmir, shaken after 21 s
+source: Illustration, not a recording
 play: Watch again
 speed: 9×
 
@@ -327,7 +363,8 @@ path: Türkiye | / | 2023 earthquakes
 card: Pazarcık | 6 February 2023, magnitude 7.7 | On the night of 6 February, at 4:17, the region was asleep. | The magnitude 7.7 earthquake began on a small side fault, then passed to the East Anatolian Fault. The rupture spread in both directions, more than 300 kilometres in total. | Nine hours later, the same region would be shaken again. | Listen | Closer to the terrain | How the ground moved | Satellite images | Less | Along the fault, the ground slipped by up to 7.5 metres. | Shaking colours: USGS ShakeMap. A model, corrected with 262 stations and 1,459 reports of the intensity on site. | Choose a point on the map to see how it was shaken.
 counter: 0 seconds
 detail: 2 km broken
-station: Adana, wave 102 km away
+station: İslahiye, 49 km from the epicentre
+source: Real recording, AFAD 2708, peak 1.09 g
 play: Pause
 speed: 8×
 
@@ -336,7 +373,8 @@ path: Türkiye | / | 2023 earthquakes
 card: Pazarcık and Elbistan | 6 February 2023, magnitude 7.7 and 7.6 | At 1:24 in the afternoon, while people were still searching the rubble, the ground shook again. | This time the Çardak fault in the north broke, with a magnitude of 7.6. | Together, the two earthquakes devastated 11 provinces. In Türkiye they killed 53,537 people and injured more than 107,000. | Listen | Closer to the terrain | How the ground moved | Satellite images | Less | 0 | deaths | 0 | injured | Destroyed buildings | 0 | Along the fault, the ground slipped by up to 8.7 metres. | Heavily damaged buildings | 0 | Deaths by province | Hatay | 21,910 | Kahramanmaraş | 12,622 | Adıyaman | 8,387 | Gaziantep | 3,897 | Malatya | 1,393 | Total of both earthquakes in Türkiye. In Syria, 8,476 more people died. The numbers by province are from an older count. Each light is ten lives. | Shaking colours: USGS ShakeMap. A model, corrected with 75 stations and 423 reports of the intensity on site. | Choose a point on the map to see how it was shaken.
 counter: 0 seconds
 detail: 1 km broken
-station: Malatya, wave 41 km away
+station: Göksun, 62 km from the epicentre
+source: Real recording, AFAD 4612, peak 0.65 g
 play: Pause
 speed: 7×
 
@@ -345,6 +383,7 @@ path: Türkiye | / | 2023 earthquakes
 card: Pazarcık and Elbistan | 6 February 2023, magnitude 7.7 and 7.6 | At 1:24 in the afternoon, while people were still searching the rubble, the ground shook again. | This time the Çardak fault in the north broke, with a magnitude of 7.6. | Together, the two earthquakes devastated 11 provinces. In Türkiye they killed 53,537 people and injured more than 107,000. | Listen | Closer to the terrain | How the ground moved | Satellite images | Less | 53,537 | deaths | 107,213 | injured | Destroyed buildings | 38,901 | Along the fault, the ground slipped by up to 8.7 metres. | Heavily damaged buildings | 200,250 | Deaths by province | Hatay | 21,910 | Kahramanmaraş | 12,622 | Adıyaman | 8,387 | Gaziantep | 3,897 | Malatya | 1,393 | Total of both earthquakes in Türkiye. In Syria, 8,476 more people died. The numbers by province are from an older count. Each light is ten lives. | Shaking colours: USGS ShakeMap. A model, corrected with 75 stations and 423 reports of the intensity on site. | Choose a point on the map to see how it was shaken.
 counter: Day 30
 detail: 446 aftershocks
-station: Malatya, shaken after 30 s
+station: Göksun, 62 km from the epicentre
+source: Real recording, AFAD 4612, peak 0.65 g
 play: Watch again
 speed: 11×

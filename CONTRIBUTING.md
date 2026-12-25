@@ -74,6 +74,7 @@ npm test                  # data tests and browser tests, needs Google Chrome
 npm run data:hazard       # downloads the hazard data and writes it into the map
 npm run data:intensity    # downloads the shaking maps of USGS
 npm run data:earthquakes  # downloads the earthquakes since 1990, updates the counts and the texts
+python3 scripts/data/recordings/build.py  # downloads what the seismic stations recorded
 ```
 
 The catalogue also refreshes itself: on the first day of a month `.github/workflows/refresh-catalogue.yml` opens a pull request with the new earthquakes. Press "Approve workflows to run" there, check the numbers and merge it. It can be started by hand in the Actions tab. If the branch `data/monthly-catalogue` still has an open pull request, it is replaced.

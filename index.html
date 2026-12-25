@@ -215,7 +215,10 @@
         /></div>
         <div id="chart-axis" hidden><span></span><span></span></div>
         <div id="seismogram" hidden
-          ><p id="station-text" title="Sismogram temsilîdir"></p><canvas id="seismogram-chart"></canvas
+          ><div id="station-row"
+            ><p id="station-text"></p
+            ><button class="link-button" id="play-record" hidden><span>Kaydı dinle</span></button></div
+          ><canvas id="seismogram-chart"></canvas><p id="station-source"></p
           ><div id="intensity" hidden
             ><p id="intensity-text"></p><u><i></i></u><div id="intensity-steps" aria-hidden="true"></div></div
         ></div>
@@ -345,7 +348,20 @@
         Girit'in güneyindeki Helen yayının çekişi de hareket ettirir. 2006'daki bir GPS çalışması bugün çekişin ağır
         bastığını savunur.</p
       >
-      <p>Sismograf çizgisi kayıt değildir: seçtiğin noktanın uzaklığından ve dalga hızlarından üretilir.</p>
+      <h3>Sismogram</h3>
+      <p
+        >6 Şubat 2023'ün iki depreminde ve 2020 Elazığ depreminde haritadaki açık mavi noktalar gerçek istasyonlardır.
+        Birine dokununca o istasyonun ölçtüğü ivme çizilir. Zaman ekseni depremin başlangıcına göre gerçek saniyelerdir.
+        Her çizgi kendi en büyük değerine göre büyütülür, bu yüzden iki istasyonun sarsıntısını çizginin boyu değil
+        yanındaki sayı karşılaştırır: 1 g, yer çekimi ivmesidir. İki yatay yönden ivmesi büyük olan gösterilir, saniyede
+        50 değere indirilmiştir. "Kaydı dinle" aynı kaydı 40 kat hızlı çalar ve sessiz bölümlerini yükseltir, çünkü
+        yerin hareketi kulağın duyamayacağı kadar yavaştır.</p
+      >
+      <p
+        >Öteki depremlerde ve haritada seçtiğin başka noktalarda çizgi kayıt değildir, altında "temsilî" yazar: noktanın
+        uzaklığından ve dalga hızlarından üretilir. 1999 İzmit gibi eski depremlerin kayıtları var, ama açık lisansları
+        belli olmadığı için burada yok.</p
+      >
       <h3>Sarsıntı şiddeti</h3>
       <p
         >Büyüklük depremin kendisini, şiddet ise bir yerin ne kadar sarsıldığını anlatır. Bir deprem seçince yayılan
@@ -361,8 +377,8 @@
       >
       <h3>Fay çizgileri</h3>
       <p
-        >Sağ alttaki sismogram ve dalganın şehirlere varış anı temsilîdir. Artçılar 3 ve üzeri büyüklüktedir. Derinlik
-        grafiği 4 ve üzeri depremleri üç aylık dönemlerle sayar.</p
+        >Dalganın şehirlere varış anı temsilîdir. Artçılar 3 ve üzeri büyüklüktedir. Derinlik grafiği 4 ve üzeri
+        depremleri üç aylık dönemlerle sayar.</p
       >
       <p
         >Çizgi kalınlığı yıllık kayma hızından gelir. Oklar hareketin türünü gösterir: yanal faylarda iki yaka ters
@@ -464,6 +480,9 @@
         Son depremler: <a href="https://www.seismicportal.eu">EMSC</a>, CC BY 4.0.<br />
         2023 yer hareketi: <a href="https://doi.org/10.5281/zenodo.14927371">Nergizci ve diğ. 2025</a>, CC BY 4.0,
         <a href="https://doi.org/10.1029/2025JB031421">makale</a>.<br />
+        Sismogramlar: <a href="https://doi.org/10.7914/SN/TK">AFAD Türkiye Ulusal Kuvvetli Yer Hareketi Ağı</a>, işleyen
+        <a href="https://doi.org/10.13127/esm.3">ESM</a>, ve <a href="https://doi.org/10.14470/TR560404">GEOFON</a>, CC
+        BY 4.0, seyreltildi.<br />
         1900'den beri can kaybı olan depremler:
         <a href="http://www.koeri.boun.edu.tr/sismo/2/deprem-bilgileri/buyuk-depremler/">Kandilli, Büyük Depremler</a>,
         <a href="https://doi.org/10.7289/V5TD9V7K">NOAA NCEI Significant Earthquake Database</a>.<br />

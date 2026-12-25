@@ -349,6 +349,71 @@ test('the first strong wave sounds once, also when the animation runs slowly', a
   expectNoErrors(errors);
 });
 
+for (const [language, path, real, illustration] of [
+  ['tr', PAGES.tr, /^Gerçek kayıt, AFAD 2708, en çok 1,09 g$/, 'Temsilî eğri, kayıt değil'],
+  ['en', PAGES.en, /^Real recording, AFAD 2708, peak 1.09 g$/, 'Illustration, not a recording'],
+])
+  test(`the seismogram says whether it is a recording (${language})`, async ({ page }) => {
+    const errors = await openMap(page, { path });
+    const source = page.locator('#station-source');
+    const listen = page.locator('#play-record');
+    await page.evaluate(() => __test.showEarthquake('2023a'));
+    await page.waitForFunction(() => __test.state.records.length);
+    await steps(page, 3);
+    await expect(source).toHaveText(real);
+    await expect(listen).toBeVisible();
+
+    await listen.click();
+    expect(await page.evaluate(() => __test.heardSecond())).not.toBeNull();
+    await listen.click();
+    expect(await page.evaluate(() => __test.heardSecond())).toBeNull();
+
+    // Any other point has no recording.
+    await page.evaluate(() => __test.placeStation(33, 39));
+    await steps(page, 3);
+    await expect(source).toHaveText(illustration);
+    await expect(listen).toBeHidden();
+
+    await page.evaluate(() => __test.showEarthquake('1999a'));
+    await steps(page, 3);
+    await expect(source).toHaveText(illustration);
+    expect(await page.evaluate(() => __test.state.records.length)).toBe(0);
+    expectNoErrors(errors);
+  });
+
+test('a click on a station shows its recording', async ({ page }) => {
+  const errors = await openMap(page);
+  await page.evaluate(() => __test.showEarthquake('2023a'));
+  await page.waitForFunction(() => __test.state.records.length);
+  await settle(page);
+  // The first station in view that the interface does not cover
+  const code = await page.evaluate(() => {
+    const scene = document.getElementById('scene');
+    for (const record of __test.state.records.slice(1)) {
+      const point = record.position.clone().project(__test.camera),
+        x = ((point.x + 1) / 2) * innerWidth,
+        y = ((1 - point.y) / 2) * innerHeight;
+      if (document.elementFromPoint(x, y) !== scene) continue;
+      for (const type of ['pointerdown', 'pointerup'])
+        scene.dispatchEvent(new PointerEvent(type, { clientX: x, clientY: y, pointerId: 1, bubbles: true }));
+      return record.code;
+    }
+  });
+  expect(await page.evaluate(() => __test.state.station.record?.code)).toBe(code);
+  await expect(page.locator('#station-source')).toContainText(`AFAD ${code}`);
+  expectNoErrors(errors);
+});
+
+test('without its file the seismogram stays an illustration', async ({ page }) => {
+  await openMap(page);
+  await page.route('**/recordings/*.json', (route) => route.fulfill({ status: 404 }));
+  const missing = page.waitForResponse('**/recordings/2020a.json');
+  await page.evaluate(() => __test.showEarthquake('2020a'));
+  await missing;
+  await steps(page, 3);
+  await expect(page.locator('#station-source')).toHaveText('Temsilî eğri, kayıt değil');
+});
+
 test('the terrain tour has one list of places and leaves the hazard colours as they were', async ({ page }) => {
   const errors = await openMap(page);
   const heading = page.locator('#card h2');

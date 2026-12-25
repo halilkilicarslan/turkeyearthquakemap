@@ -4,6 +4,7 @@ card: Kağızman | 12 Temmuz 1900, 5,9 büyüklüğünde | 12 Temmuz 1900'de Kar
 counter: 0. saniye
 detail: Yıkıcı dalga 0 km'de
 station: Erzurum, dalga 163 km ötede
+source: Temsilî eğri, kayıt değil
 play: Duraklat
 speed: 5×
 
@@ -13,6 +14,7 @@ card: Kağızman | 12 Temmuz 1900, 5,9 büyüklüğünde | 12 Temmuz 1900'de Kar
 counter: 82. saniye
 detail: Yıkıcı dalga 287 km'de
 station: Erzurum, 47. saniyede sarsıldı
+source: Temsilî eğri, kayıt değil
 play: Yeniden izle
 speed: 21×
 
@@ -22,6 +24,7 @@ card: Çivril | 19 Temmuz 1933, 5,7 büyüklüğünde | 19 Temmuz 1933 gecesi, s
 counter: 0. saniye
 detail: Yıkıcı dalga 0 km'de
 station: Denizli, dalga 83 km ötede
+source: Temsilî eğri, kayıt değil
 play: Duraklat
 speed: 5×
 
@@ -31,6 +34,7 @@ card: Çivril | 19 Temmuz 1933, 5,7 büyüklüğünde | 19 Temmuz 1933 gecesi, s
 counter: 82. saniye
 detail: Yıkıcı dalga 287 km'de
 station: Denizli, 24. saniyede sarsıldı
+source: Temsilî eğri, kayıt değil
 play: Yeniden izle
 speed: 21×
 
@@ -40,6 +44,7 @@ card: Erzincan | 27 Aralık 1939, 7,9 büyüklüğünde | Gece saat 01.57'ydi. E
 counter: 0. saniye
 detail: 2 km kırıldı
 station: Elazığ, dalga 123 km ötede
+source: Temsilî eğri, kayıt değil
 play: Duraklat
 speed: 30×
 
@@ -49,6 +54,7 @@ card: Erzincan | 27 Aralık 1939, 7,9 büyüklüğünde | Gece saat 01.57'ydi. E
 counter: 175. saniye
 detail: 360 km kırıldı
 station: Elazığ, 36. saniyede sarsıldı
+source: Temsilî eğri, kayıt değil
 play: Yeniden izle
 speed: 22×
 
@@ -58,6 +64,7 @@ card: Niksar ve Erbaa | 20 Aralık 1942, 7,0 büyüklüğünde | Üç yıl sonra
 counter: 0. saniye
 detail: 2 km kırıldı
 station: Sivas, dalga 91 km ötede
+source: Temsilî eğri, kayıt değil
 play: Duraklat
 speed: 3×
 
@@ -67,6 +74,7 @@ card: Niksar ve Erbaa | 20 Aralık 1942, 7,0 büyüklüğünde | Üç yıl sonra
 counter: 77. saniye
 detail: 50 km kırıldı
 station: Sivas, 26. saniyede sarsıldı
+source: Temsilî eğri, kayıt değil
 play: Yeniden izle
 speed: 10×
 
@@ -76,6 +84,7 @@ card: Tosya ve Ladik | 27 Kasım 1943, 7,2 büyüklüğünde | Aradan bir yıl b
 counter: 0. saniye
 detail: 2 km kırıldı
 station: Ankara, dalga 125 km ötede
+source: Temsilî eğri, kayıt değil
 play: Duraklat
 speed: 25×
 
@@ -85,6 +94,7 @@ card: Tosya ve Ladik | 27 Kasım 1943, 7,2 büyüklüğünde | Aradan bir yıl b
 counter: 162. saniye
 detail: 280 km kırıldı
 station: Ankara, 36. saniyede sarsıldı
+source: Temsilî eğri, kayıt değil
 play: Yeniden izle
 speed: 20×
 
@@ -94,6 +104,7 @@ card: Bolu ve Gerede | 1 Şubat 1944, 7,3 büyüklüğünde | Bu kez yalnız iki
 counter: 0. saniye
 detail: 2 km kırıldı
 station: Kastamonu, dalga 69 km ötede
+source: Temsilî eğri, kayıt değil
 play: Duraklat
 speed: 17×
 
@@ -103,6 +114,7 @@ card: Bolu ve Gerede | 1 Şubat 1944, 7,3 büyüklüğünde | Bu kez yalnız iki
 counter: 119. saniye
 detail: 180 km kırıldı
 station: Kastamonu, 22. saniyede sarsıldı
+source: Temsilî eğri, kayıt değil
 play: Yeniden izle
 speed: 15×
 
@@ -112,6 +124,7 @@ card: Abant | 26 Mayıs 1957, 7,1 büyüklüğünde | Zincir on üç yıl sessiz
 counter: 0. saniye
 detail: 2 km kırıldı
 station: Eskişehir, dalga 93 km ötede
+source: Temsilî eğri, kayıt değil
 play: Duraklat
 speed: 2×
 
@@ -121,6 +134,7 @@ card: Abant | 26 Mayıs 1957, 7,1 büyüklüğünde | Zincir on üç yıl sessiz
 counter: 69. saniye
 detail: 40 km kırıldı
 station: Eskişehir, 29. saniyede sarsıldı
+source: Temsilî eğri, kayıt değil
 play: Yeniden izle
 speed: 9×
 
@@ -130,6 +144,7 @@ card: Mudurnu Vadisi | 22 Temmuz 1967, 7,1 büyüklüğünde | On yıl sonra sı
 counter: 0. saniye
 detail: 3 km kırıldı
 station: Bolu, dalga 58 km ötede
+source: Temsilî eğri, kayıt değil
 play: Duraklat
 speed: 2×
 
@@ -139,6 +154,7 @@ card: Mudurnu Vadisi | 22 Temmuz 1967, 7,1 büyüklüğünde | On yıl sonra sı
 counter: 70. saniye
 detail: 80 km kırıldı
 station: Bolu, 23. saniyede sarsıldı
+source: Temsilî eğri, kayıt değil
 play: Yeniden izle
 speed: 9×
 
@@ -148,6 +164,7 @@ card: Çaldıran ve Muradiye | 24 Kasım 1976, 7,5 büyüklüğünde | 24 Kasım
 counter: 0. saniye
 detail: Yıkıcı dalga 0 km'de
 station: Van, dalga 85 km ötede
+source: Temsilî eğri, kayıt değil
 play: Duraklat
 speed: 4×
 
@@ -157,6 +174,7 @@ card: Çaldıran ve Muradiye | 24 Kasım 1976, 7,5 büyüklüğünde | 24 Kasım
 counter: 82. saniye
 detail: Yıkıcı dalga 287 km'de
 station: Van, 24. saniyede sarsıldı
+source: Temsilî eğri, kayıt değil
 play: Yeniden izle
 speed: 21×
 
@@ -166,6 +184,7 @@ card: Kars, Ermenistan sınırı | 7 Aralık 1988, 6,9 büyüklüğünde | 7 Ara
 counter: 0. saniye
 detail: Yıkıcı dalga 0 km'de
 station: Kars, dalga 104 km ötede
+source: Temsilî eğri, kayıt değil
 play: Duraklat
 speed: 5×
 
@@ -175,6 +194,7 @@ card: Kars, Ermenistan sınırı | 7 Aralık 1988, 6,9 büyüklüğünde | 7 Ara
 counter: 82. saniye
 detail: Yıkıcı dalga 287 km'de
 station: Kars, 30. saniyede sarsıldı
+source: Temsilî eğri, kayıt değil
 play: Yeniden izle
 speed: 21×
 
@@ -184,6 +204,7 @@ card: Erzincan | 13 Mart 1992, 6,6 büyüklüğünde | Erzincan, 53 yıl sonra a
 counter: 0. saniye
 detail: 2 km kırıldı
 station: Bingöl, dalga 107 km ötede
+source: Temsilî eğri, kayıt değil
 play: Duraklat
 speed: 1×
 
@@ -193,6 +214,7 @@ card: Erzincan | 13 Mart 1992, 6,6 büyüklüğünde | Erzincan, 53 yıl sonra a
 counter: 30. gün
 detail: 8 artçı
 station: Bingöl, 35. saniyede sarsıldı
+source: Temsilî eğri, kayıt değil
 play: Yeniden izle
 speed: 9×
 
@@ -202,6 +224,7 @@ card: İzmit | 17 Ağustos 1999, 7,6 büyüklüğünde | 17 Ağustos gecesi, saa
 counter: 0. saniye
 detail: 2 km kırıldı
 station: İstanbul, dalga 49 km ötede
+source: Temsilî eğri, kayıt değil
 play: Duraklat
 speed: 7×
 
@@ -211,6 +234,7 @@ card: İzmit | 17 Ağustos 1999, 7,6 büyüklüğünde | 17 Ağustos gecesi, saa
 counter: 30. gün
 detail: 112 artçı
 station: İstanbul, 25. saniyede sarsıldı
+source: Temsilî eğri, kayıt değil
 play: Yeniden izle
 speed: 12×
 
@@ -220,6 +244,7 @@ card: Düzce | 12 Kasım 1999, 7,1 büyüklüğünde | Bölge, 87 gün önceki d
 counter: 0. saniye
 detail: 1 km kırıldı
 station: İzmit, dalga 93 km ötede
+source: Temsilî eğri, kayıt değil
 play: Duraklat
 speed: 2×
 
@@ -229,6 +254,7 @@ card: Düzce | 12 Kasım 1999, 7,1 büyüklüğünde | Bölge, 87 gün önceki d
 counter: 30. gün
 detail: 69 artçı
 station: İzmit, 31. saniyede sarsıldı
+source: Temsilî eğri, kayıt değil
 play: Yeniden izle
 speed: 9×
 
@@ -238,6 +264,7 @@ card: Pülümür | 27 Ocak 2003, 6,2 büyüklüğünde | 27 Ocak 2003 sabahı, s
 counter: 0. saniye
 detail: Yıkıcı dalga 0 km'de
 station: Bingöl, dalga 87 km ötede
+source: Temsilî eğri, kayıt değil
 play: Duraklat
 speed: 5×
 
@@ -247,6 +274,7 @@ card: Pülümür | 27 Ocak 2003, 6,2 büyüklüğünde | 27 Ocak 2003 sabahı, s
 counter: 82. saniye
 detail: Yıkıcı dalga 287 km'de
 station: Bingöl, 25. saniyede sarsıldı
+source: Temsilî eğri, kayıt değil
 play: Yeniden izle
 speed: 21×
 
@@ -256,6 +284,7 @@ card: Bingöl | 1 Mayıs 2003, 6,4 büyüklüğünde | 1 Mayıs 2003 gecesi, saa
 counter: 0. saniye
 detail: Yıkıcı dalga 0 km'de
 station: Elazığ, dalga 114 km ötede
+source: Temsilî eğri, kayıt değil
 play: Duraklat
 speed: 5×
 
@@ -265,6 +294,7 @@ card: Bingöl | 1 Mayıs 2003, 6,4 büyüklüğünde | 1 Mayıs 2003 gecesi, saa
 counter: 30. gün
 detail: 12 artçı
 station: Elazığ, 33. saniyede sarsıldı
+source: Temsilî eğri, kayıt değil
 play: Yeniden izle
 speed: 21×
 
@@ -274,6 +304,7 @@ card: Van | 23 Ekim 2011, 7,1 büyüklüğünde | Bu deprem iki büyük fayın d
 counter: 0. saniye
 detail: 1 km kırıldı
 station: Kars, dalga 224 km ötede
+source: Temsilî eğri, kayıt değil
 play: Duraklat
 speed: 1×
 
@@ -283,6 +314,7 @@ card: Van | 23 Ekim 2011, 7,1 büyüklüğünde | Bu deprem iki büyük fayın d
 counter: 30. gün
 detail: 144 artçı
 station: Kars, 64. saniyede sarsıldı
+source: Temsilî eğri, kayıt değil
 play: Yeniden izle
 speed: 9×
 
@@ -291,7 +323,8 @@ path: Türkiye | / | 2020 Elazığ
 card: Elazığ, Sivrice | 24 Ocak 2020, 6,8 büyüklüğünde | Doğu Anadolu Fayı'nın bu parçası 1875'ten beri sessizdi. | 24 Ocak akşamı, saat 20.55'te, Sivrice yakınında yaklaşık 40 kilometre kırıldı, ama yüzeyde sürekli bir kırık görülmedi. | 6,8 büyüklüğündeki depremde 41 kişi hayatını kaybetti, 1.631 kişi yaralandı. Üç yıl sonra aynı fayın güneybatısı kırılacaktı. | Dinle | Araziye yaklaş | Kısalt | 0 | can kaybı | 0 | yaralı | Yıkılan bina | 0 | Ağır hasarlı veya acil yıkılacak | 0 | Orta hasarlı | 0 | Can kaybı, illere göre | Elazığ | 37 | Malatya | 4 | Bina sayıları Elazığ ve Malatya tespitlerinin toplamı. Her ışık on can. | Sarsıntı renkleri: USGS ShakeMap. Model hesabıdır, 22 istasyonun ölçümüyle ve sahadan 34 şiddet bilgisiyle düzeltildi. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 0. saniye
 detail: 1 km kırıldı
-station: Diyarbakır, dalga 105 km ötede
+station: Arapgir, merkez üssüne 103 km
+source: Gerçek kayıt, GEOFON ARPR, en çok 0,05 g
 play: Duraklat
 speed: 2×
 
@@ -300,7 +333,8 @@ path: Türkiye | / | 2020 Elazığ
 card: Elazığ, Sivrice | 24 Ocak 2020, 6,8 büyüklüğünde | Doğu Anadolu Fayı'nın bu parçası 1875'ten beri sessizdi. | 24 Ocak akşamı, saat 20.55'te, Sivrice yakınında yaklaşık 40 kilometre kırıldı, ama yüzeyde sürekli bir kırık görülmedi. | 6,8 büyüklüğündeki depremde 41 kişi hayatını kaybetti, 1.631 kişi yaralandı. Üç yıl sonra aynı fayın güneybatısı kırılacaktı. | Dinle | Araziye yaklaş | Kısalt | 41 | can kaybı | 1.631 | yaralı | Yıkılan bina | 633 | Ağır hasarlı veya acil yıkılacak | 11.312 | Orta hasarlı | 2.161 | Can kaybı, illere göre | Elazığ | 37 | Malatya | 4 | Bina sayıları Elazığ ve Malatya tespitlerinin toplamı. Her ışık on can. | Sarsıntı renkleri: USGS ShakeMap. Model hesabıdır, 22 istasyonun ölçümüyle ve sahadan 34 şiddet bilgisiyle düzeltildi. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 30. gün
 detail: 26 artçı
-station: Diyarbakır, 32. saniyede sarsıldı
+station: Arapgir, merkez üssüne 103 km
+source: Gerçek kayıt, GEOFON ARPR, en çok 0,05 g
 play: Yeniden izle
 speed: 9×
 
@@ -310,6 +344,7 @@ card: İzmir, Sisam açıkları | 30 Ekim 2020, 6,6 büyüklüğünde | Kırıla
 counter: 0. saniye
 detail: 2 km kırıldı
 station: İzmir, dalga 68 km ötede
+source: Temsilî eğri, kayıt değil
 play: Duraklat
 speed: 1×
 
@@ -319,6 +354,7 @@ card: İzmir, Sisam açıkları | 30 Ekim 2020, 6,6 büyüklüğünde | Kırıla
 counter: 30. gün
 detail: 26 artçı
 station: İzmir, 21. saniyede sarsıldı
+source: Temsilî eğri, kayıt değil
 play: Yeniden izle
 speed: 9×
 
@@ -327,7 +363,8 @@ path: Türkiye | / | 2023 depremleri
 card: Pazarcık | 6 Şubat 2023, 7,7 büyüklüğünde | 6 Şubat gecesi, saat 04.17'de bölge uykudaydı. | 7,7 büyüklüğündeki deprem küçük bir yan fayda başladı, sonra Doğu Anadolu Fayı'na geçti. Kırık iki yöne yayıldı, toplam uzunluğu 300 kilometreyi aştı. | Dokuz saat sonra aynı bölge bir kez daha sarsılacaktı. | Dinle | Araziye yaklaş | Yer nasıl kaydı | Uydu görüntüleri | Kısalt | Yer, fay boyunca en çok 7,5 metre kaydı. | Sarsıntı renkleri: USGS ShakeMap. Model hesabıdır, 262 istasyonun ölçümüyle ve sahadan 1.459 şiddet bilgisiyle düzeltildi. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 0. saniye
 detail: 2 km kırıldı
-station: Adana, dalga 102 km ötede
+station: İslahiye, merkez üssüne 49 km
+source: Gerçek kayıt, AFAD 2708, en çok 1,09 g
 play: Duraklat
 speed: 10×
 
@@ -336,7 +373,8 @@ path: Türkiye | / | 2023 depremleri
 card: Pazarcık ve Elbistan | 6 Şubat 2023, 7,7 ve 7,6 büyüklüğünde | Saat 13.24'te, enkazda arama sürerken yer yeniden sarsıldı. | Bu kez kuzeydeki Çardak fayı kırıldı, büyüklüğü 7,6'ydı. | İki deprem birlikte 11 ilde ağır yıkıma yol açtı. Türkiye'de 53.537 kişi hayatını kaybetti, 107 binden fazla kişi yaralandı. | Dinle | Araziye yaklaş | Yer nasıl kaydı | Uydu görüntüleri | Kısalt | 0 | can kaybı | 0 | yaralı | Yıkılan bina | 0 | Yer, fay boyunca en çok 8,7 metre kaydı. | Ağır hasarlı bina | 0 | Can kaybı, illere göre | Hatay | 21.910 | Kahramanmaraş | 12.622 | Adıyaman | 8.387 | Gaziantep | 3.897 | Malatya | 1.393 | İki depremin Türkiye toplamı. Suriye'de 8.476 kişi daha hayatını kaybetti. İl sayıları daha eski bir sayımdan. Her ışık on can. | Sarsıntı renkleri: USGS ShakeMap. Model hesabıdır, 75 istasyonun ölçümüyle ve sahadan 423 şiddet bilgisiyle düzeltildi. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 0. saniye
 detail: 1 km kırıldı
-station: Malatya, dalga 41 km ötede
+station: Göksun, merkez üssüne 62 km
+source: Gerçek kayıt, AFAD 4612, en çok 0,65 g
 play: Duraklat
 speed: 11×
 
@@ -345,6 +383,7 @@ path: Türkiye | / | 2023 depremleri
 card: Pazarcık ve Elbistan | 6 Şubat 2023, 7,7 ve 7,6 büyüklüğünde | Saat 13.24'te, enkazda arama sürerken yer yeniden sarsıldı. | Bu kez kuzeydeki Çardak fayı kırıldı, büyüklüğü 7,6'ydı. | İki deprem birlikte 11 ilde ağır yıkıma yol açtı. Türkiye'de 53.537 kişi hayatını kaybetti, 107 binden fazla kişi yaralandı. | Dinle | Araziye yaklaş | Yer nasıl kaydı | Uydu görüntüleri | Kısalt | 53.537 | can kaybı | 107.213 | yaralı | Yıkılan bina | 38.901 | Yer, fay boyunca en çok 8,7 metre kaydı. | Ağır hasarlı bina | 200.250 | Can kaybı, illere göre | Hatay | 21.910 | Kahramanmaraş | 12.622 | Adıyaman | 8.387 | Gaziantep | 3.897 | Malatya | 1.393 | İki depremin Türkiye toplamı. Suriye'de 8.476 kişi daha hayatını kaybetti. İl sayıları daha eski bir sayımdan. Her ışık on can. | Sarsıntı renkleri: USGS ShakeMap. Model hesabıdır, 75 istasyonun ölçümüyle ve sahadan 423 şiddet bilgisiyle düzeltildi. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 30. gün
 detail: 446 artçı
-station: Malatya, 30. saniyede sarsıldı
+station: Göksun, merkez üssüne 62 km
+source: Gerçek kayıt, AFAD 4612, en çok 0,65 g
 play: Yeniden izle
 speed: 11×

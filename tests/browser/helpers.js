@@ -84,6 +84,7 @@ export const visibleText = (page) =>
       counter: 'counter',
       'counter-detail': 'detail',
       'station-text': 'station',
+      'station-source': 'source',
       'play-button': 'play',
       'speed-button': 'speed',
     };
