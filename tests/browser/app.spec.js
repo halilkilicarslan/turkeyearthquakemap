@@ -573,6 +573,65 @@ test('the film can be paused, skipped and left', async ({ page }) => {
   expectNoErrors(errors);
 });
 
+for (const [language, line] of [
+  ['tr', 'Bugün 1939 Erzincan depreminin 87. yıl dönümü'],
+  ['en', '87 years ago today: the 1939 Erzincan earthquake'],
+])
+  test(`an anniversary is recalled on the opening view and opens the earthquake (${language})`, async ({ page }) => {
+    await page.clock.setFixedTime('2026-12-27T09:00:00+03:00');
+    const errors = await openMap(page, { path: PAGES[language] });
+    const button = page.locator('#anniversary button');
+    await expect(button).toHaveText(line);
+    await button.click();
+    await steps(page, 1);
+    await expect(page.locator('#card h2')).toHaveText('Erzincan');
+    expect(hashOf(page)).toBe('#1939-erzincan');
+    await expect(button).toBeHidden();
+    await page.keyboard.press('Escape');
+    await steps(page, 1);
+    await expect(button).toBeVisible();
+    await page.evaluate(() => __test.startFilm());
+    await steps(page, 1);
+    await expect(button).toBeHidden();
+    expectNoErrors(errors);
+  });
+
+test('other days have no anniversary', async ({ page }) => {
+  await page.clock.setFixedTime('2026-12-28T09:00:00+03:00');
+  await openMap(page);
+  await expect(page.locator('#anniversary button')).toHaveCount(0);
+});
+
+for (const [name, viewport] of Object.entries({
+  desktop: { width: 1280, height: 720 },
+  phone: { width: 390, height: 664 },
+  'small phone': { width: 320, height: 568 },
+  'phone held sideways': { width: 780, height: 330 },
+}))
+  for (const language of Object.keys(PAGES))
+    test(`two anniversaries on one day have room, ${name}, ${language}`, async ({ page }) => {
+      await page.setViewportSize(viewport);
+      // 1949 Karlıova and 1999 İzmit
+      await page.clock.setFixedTime('2027-08-17T09:00:00+03:00');
+      await openMap(page, { path: PAGES[language] });
+      await expect(page.locator('#anniversary button')).toHaveCount(2);
+      const covering = await page.evaluate(() => {
+        const box = (id) => document.getElementById(id).getBoundingClientRect(),
+          own = box('anniversary');
+        return ['watch-film', 'depth-control', 'zoom', 'bottom-left', 'bottom-right'].filter((id) => {
+          const other = box(id);
+          return (
+            other.width &&
+            own.left < other.right &&
+            other.left < own.right &&
+            own.top < other.bottom &&
+            other.top < own.bottom
+          );
+        });
+      });
+      expect(covering).toEqual([]);
+    });
+
 test.describe('phone held sideways', () => {
   // The space that Chrome on an iPhone leaves for the page.
   test.use({ viewport: { width: 780, height: 330 }, hasTouch: true });

@@ -375,6 +375,20 @@ button {
   font-size: 14px;
   color: var(--soft);
 }
+#anniversary {
+  position: absolute;
+  left: 28px;
+  top: 172px;
+  max-width: min(340px, calc(100% - 100px));
+  display: grid;
+  justify-items: start;
+  text-shadow:
+    0 0 3px rgba(0, 0, 0, 0.8),
+    0 1px 8px rgba(0, 0, 0, 0.7);
+}
+#anniversary button {
+  text-align: left;
+}
 .film #header,
 .film #ruler,
 .film #menu-button,
@@ -387,7 +401,8 @@ button {
 .film #bottom-right,
 .film #zoom,
 .film #hint,
-.film #watch-film {
+.film #watch-film,
+.film #anniversary {
   display: none !important;
 }
 .film #shade {
@@ -680,11 +695,13 @@ body:has(#end-card:not([hidden]))
     #bottom-left,
     #bottom-right,
     #zoom,
-    #watch-film
+    #watch-film,
+    #anniversary
   ) {
   visibility: hidden;
 }
 .clean-view #watch-film,
+.clean-view #anniversary,
 .clean-view #header,
 .clean-view #ruler,
 .clean-view #menu-button,
@@ -1495,6 +1512,12 @@ dialog button {
   #watch-film small {
     font-size: 13px;
   }
+  #anniversary {
+    left: 16px;
+    top: 136px;
+    max-width: calc(100% - 76px);
+    font-size: 13px;
+  }
   #film-caption {
     bottom: 112px;
   }
@@ -1653,6 +1676,12 @@ dialog button {
   }
   #watch-film small {
     font-size: 13px;
+  }
+  #anniversary {
+    left: 16px;
+    top: 104px;
+    max-width: 40%;
+    font-size: 14px;
   }
   #card {
     left: 16px;

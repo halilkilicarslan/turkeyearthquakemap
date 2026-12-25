@@ -29,7 +29,7 @@ import { filmEpicentreOpacity, filmEpicentres, filmFreeLook, filmTime, updateFil
 let patchCooldown = 0;
 
 export function step(delta) {
-  $('watch-film').hidden = state.mode !== 'overview';
+  $('watch-film').hidden = $('anniversary').hidden = state.mode !== 'overview';
   const onTour = isTour();
   $('hazard-scale').hidden = (state.mode !== 'overview' && state.mode !== 'place') || (onTour && !state.hazardOn);
   $('quake-list').hidden = $('timeline').hidden = onTour;

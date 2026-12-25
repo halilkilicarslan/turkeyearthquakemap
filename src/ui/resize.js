@@ -8,6 +8,7 @@ const PANELS = [
   'film-caption',
   'film-controls',
   'watch-film',
+  'anniversary',
   'header',
   'menu-button',
   'tools',
