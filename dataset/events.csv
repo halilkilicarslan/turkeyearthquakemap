@@ -1,0 +1,104 @@
+event_id,site_id,name_tr,name_en,date_local,time_local,time_source,longitude,latitude,position_quality,position_source,magnitude,magnitude_type,magnitude_source,deaths,deaths_source,injured,injured_source,losses_scope,rupture_length_km,max_slip_m,surface_rupture,commercial_use_needs_permission,noaa_id,usgs_event_id,in_afad_table,in_kandilli_table
+1900-kagizman,1900-07-12,Kağızman,Kağızman,1900-07-12,,,43.1,40.3,epicentre,noaa,5.9,Ms,noaa,140,noaa,,,Türkiye,,,,,2574,,no,no
+1903-malazgirt,1903-04-29,Malazgirt,Malazgirt,1903-04-29,01:46,kandilli,42.5,39.1,epicentre,noaa,6.7,Ms,kandilli,600,kandilli,,,Türkiye,,,,time;magnitude;deaths,2649,,no,yes
+1903-gole,1903-05-28,Göle,Göle,1903-05-28,,,42.7,40.9,epicentre,noaa,5.8,Ms,noaa,1000,noaa,,,Türkiye,,,,,2653,,no,no
+1912-murefte,1912-08-09,Mürefte,Mürefte,1912-08-09,03:29,kandilli,27.121,40.73,epicentre,noaa,7.3,Ms,kandilli,216,kandilli,,,Türkiye,,,,time;magnitude;deaths,2955,iscgem16958205,no,yes
+1914-burdur,1914-10-04,Burdur,Burdur,1914-10-04,00:07,kandilli,30.27,37.82,epicentre,noaa,6.9,Ms,kandilli,300,kandilli,,,Türkiye,,,,time;magnitude;deaths,3016,iscgem914008,no,yes
+1924-erzurum,1924-05-13,Erzurum,Erzurum,1924-05-13,,,42.8,39.7,epicentre,noaa,5.3,Ms,noaa,50,noaa,,,Türkiye,,,,,9072,,no,no
+1924-horasan,1924-09-13,Horasan,Horasan,1924-09-13,16:34,kandilli,42,40,epicentre,noaa,6.8,Ms,afad-tbmm-table,60,kandilli,,,Türkiye,,,,time;deaths,3252,iscgem911110,yes,yes
+1925-ardahan,1925-01-09,Ardahan,Ardahan,1925-01-09,,,42.8,41.2,epicentre,noaa,5.8,Ms,noaa,200,noaa,,,Türkiye,,,,,3257,,no,no
+1925-dinar,1925-08-07,Dinar,Dinar,1925-08-07,08:46,kandilli,30.5,38,epicentre,noaa,5.9,Ms,kandilli,3,kandilli,,,Türkiye,,,,time;magnitude;deaths,3274,,no,yes
+1926-kars,1926-10-22,Kars,Kars,1926-10-22,21:59,kandilli,43.771,40.942,epicentre,noaa,6,Ms,kandilli,355,kandilli,,,Türkiye,,,,time;magnitude;deaths,3296,,no,yes
+1928-torbali,1928-03-31,Torbalı,Torbalı,1928-03-31,02:29,kandilli,27.4,38.1,epicentre,noaa,6.5,Ms,kandilli,50,kandilli,,,Türkiye,,,,time;magnitude;deaths,3353,iscgem908579,no,yes
+1929-susehri,1929-05-18,Suşehri,Suşehri,1929-05-18,08:37,kandilli,37.9,40.2,epicentre,noaa,6.1,Ms,kandilli,64,kandilli,,,Türkiye,,,,time;magnitude;deaths,3393,,no,yes
+1930-hakkari,1930-05-07,"Hakkâri, İran sınırı","Hakkâri, Iranian border",1930-05-07,00:34,kandilli,44.797,38.094,epicentre,noaa,7.2,Ms,kandilli,2514,kandilli,,,both sides of the border,,,,time;magnitude;deaths,3412,iscgem907354,no,yes
+1933-civril,1933-07-19,Çivril,Çivril,1933-07-19,22:07,kandilli,29.851,38.228,district centre,,5.7,Ms,kandilli,20,kandilli,,,Türkiye,,,,time;magnitude;deaths,,,no,yes
+1935-erdek,1935-01-04,Erdek,Erdek,1935-01-04,16:41,kandilli,27.451,40.62,epicentre,noaa,6.4,Ms,kandilli,5,kandilli,30,noaa,Türkiye,,,,time;magnitude;deaths,3540,iscgem904020,no,yes
+1935-digor,1935-05-01,Digor,Digor,1935-05-01,,,43.415,40.566,epicentre,noaa,6.1,Mw,noaa,540,noaa,,,Türkiye,,,,,3549,,yes,no
+1938-kirsehir,1938-04-19,Kırşehir,Kırşehir,1938-04-19,12:59,kandilli,33.911,39.544,epicentre,noaa,6.6,Ms,afad-tbmm-table,160,kandilli,,,Türkiye,,,,time;deaths,3614,iscgem902444,yes,yes
+1939-dikili,1939-09-22,Dikili,Dikili,1939-09-22,02:36,kandilli,26.94,39.07,epicentre,open,6.6,Ms,kandilli,60,kandilli,,,Türkiye,,,,time;magnitude;deaths,3645,iscgem902170,no,yes
+1939-tercan,1939-11-21,Tercan,Tercan,1939-11-21,10:48,kandilli,40.4,39.7,epicentre,noaa,5.9,Ms,kandilli,43,kandilli,,,Türkiye,,,,time;magnitude;deaths,3647,,no,yes
+1939-erzincan,1939,Erzincan,Erzincan,1939-12-27,01:57,kandilli,39.5,39.8,epicentre,open,7.9,Ms,afad-tbmm-table,32968,kandilli,100000,noaa,Türkiye,360,7.5,yes,time;deaths,6510,iscgem902291,yes,yes
+1941-ercis,1941-09-10,Erciş,Erciş,1941-09-10,23:53,kandilli,43.444,39.196,epicentre,noaa,5.9,Ms,kandilli,192,kandilli,,,Türkiye,,,,time;magnitude;deaths,3684,,yes,yes
+1941-erzincan,1941-11-12,Erzincan,Erzincan,1941-11-12,12:04,kandilli,39.4,39.7,epicentre,noaa,5.9,Ms,kandilli,15,kandilli,,,Türkiye,,,,time;magnitude;deaths,3687,,no,yes
+1942-bigadic,1942-11-15,Bigadiç,Bigadiç,1942-11-15,19:01,kandilli,28.2,39.2,epicentre,noaa,6.1,Ms,kandilli,16,kandilli,,,Türkiye,,,,time;magnitude;deaths,3718,,no,yes
+1942-osmancik,1942-11-21,Osmancık,Osmancık,1942-11-21,16:01,kandilli,34.811,41.049,district centre,,5.5,Ms,kandilli,2,kandilli,,,Türkiye,,,,time;magnitude;deaths,3720,,no,yes
+1942-niksar,1942,Niksar ve Erbaa,Niksar and Erbaa,1942-12-20,16:03,kandilli,37.2,40.55,epicentre,open,7,Ms,afad-tbmm-table,3000,afad-tbmm-table,6300,open,Türkiye,50,,yes,time,3725,iscgem900592,yes,yes
+1943-hendek,1943-06-20,Hendek,Hendek,1943-06-20,17:32,kandilli,30.525,40.5,epicentre,noaa,6.6,Ms,afad-tbmm-table,336,afad-tbmm-table,,,Türkiye,,,,time,3747,,yes,yes
+1943-ladik,1943,Tosya ve Ladik,Tosya and Ladik,1943-11-27,01:20,noaa,33.3,40.95,epicentre,open,7.2,Ms,afad-tbmm-table,4016,ladik-1943,4471,ladik-1943,Türkiye,280,,yes,,3764,iscgem900102,yes,yes
+1944-gerede,1944,Bolu ve Gerede,Bolu and Gerede,1944-02-01,06:21,noaa,33.1,40.93,epicentre,open,7.3,Ms,afad-tbmm-table,3959,afad-tbmm-table,7000,open,Türkiye,180,3.5,yes,,3774,iscgem899277,yes,yes
+1944-gediz,1944-06-25,Gediz ve Uşak,Gediz and Uşak,1944-06-25,06:16,kandilli,29.3,38.9,epicentre,noaa,6,Ms,kandilli,21,kandilli,,,Türkiye,,,,time;magnitude;deaths,3780,,no,yes
+1944-ayvalik,1944-10-06,Ayvalık,Ayvalık,1944-10-06,04:34,kandilli,26.587,39.509,epicentre,noaa,6.8,Ms,kandilli,30,kandilli,,,Türkiye,,,,time;magnitude;deaths,3789,iscgem899568,no,yes
+1945-ceyhan,1945-03-20,Ceyhan,Ceyhan,1945-03-20,09:58,kandilli,35.859,37.244,epicentre,noaa,6,Ms,kandilli,13,kandilli,,,Türkiye,,,,time;magnitude;deaths,3801,,no,yes
+1946-ilgin,1946-02-21,Ilgın,Ilgın,1946-02-21,17:43,kandilli,31.8,38.2,epicentre,noaa,5.5,Ms,kandilli,12,kandilli,,,Türkiye,,,,time;magnitude;deaths,3820,,no,yes
+1946-varto,1946-05-31,Varto ve Hınıs,Varto and Hınıs,1946-05-31,05:12,kandilli,41.374,39.23,epicentre,noaa,5.9,Ms,afad-tbmm-table,839,afad-tbmm-table,349,open,Türkiye,,,,time,3825,,yes,yes
+1949-karaburun,1949-07-23,Karaburun,Karaburun,1949-07-23,17:03,kandilli,26.482,38.718,epicentre,noaa,6.6,Ms,kandilli,7,kandilli,,,Türkiye,,,,time;magnitude;deaths,3907,iscgem896705,no,yes
+1949-karliova,1949-08-17,Karlıova,Karlıova,1949-08-17,20:44,kandilli,40.671,39.503,epicentre,noaa,6.7,Ms,afad-tbmm-table,450,afad-tbmm-table,355,noaa,Türkiye,,,,time,3917,iscgem896772,yes,yes
+1951-iskenderun,1951-04-08,İskenderun,İskenderun,1951-04-08,23:38,kandilli,36.253,36.62,district centre,,5.8,Ms,kandilli,6,kandilli,,,Türkiye,,,,time;magnitude;deaths,,iscgem894246,no,yes
+1951-kursunlu,1951-08-13,Kurşunlu,Kurşunlu,1951-08-13,20:33,kandilli,33.4,40.8,epicentre,noaa,6.9,Ms,kandilli,50,kandilli,150,noaa,Türkiye,,,,time;magnitude;deaths,3977,iscgem894620,no,yes
+1952-pasinler,1952-01-03,Pasinler,Pasinler,1952-01-03,08:03,kandilli,41.544,40.029,epicentre,noaa,5.8,Ms,kandilli,41,kandilli,,,Türkiye,,,,time;magnitude;deaths,3989,iscgem892350,no,yes
+1952-ceyhan,1952-10-22,Ceyhan ve Misis,Ceyhan and Misis,1952-10-22,19:00,kandilli,35.876,37.058,district centre,,5.6,Ms,kandilli,10,kandilli,,,Türkiye,,,,time;magnitude;deaths,4005,iscgem893586,no,yes
+1953-yenice,1953-03-18,Yenice,Yenice,1953-03-18,21:06,kandilli,27.648,40.175,epicentre,noaa,7.2,Ms,afad-tbmm-table,265,afad-tbmm-table,,,Türkiye,,,,time,4014,iscgem891561,yes,yes
+1953-kursunlu,1953-09-07,Kurşunlu,Kurşunlu,1953-09-07,05:58,kandilli,33.299,40.816,district centre,,6,Ms,kandilli,2,kandilli,,,Türkiye,,,,time;magnitude;deaths,,iscgem891989,no,yes
+1955-soke,1955-07-16,Söke,Söke,1955-07-16,09:07,kandilli,27.284,37.617,epicentre,noaa,6.8,Ms,kandilli,23,kandilli,,,Türkiye,,,,time;magnitude;deaths,4076,iscgem889750,no,yes
+1956-eskisehir,1956-02-20,Eskişehir,Eskişehir,1956-02-20,22:31,kandilli,30.5,40,epicentre,noaa,6.4,Ms,kandilli,1,kandilli,,,Türkiye,,,,time;magnitude;deaths,4092,iscgem887994,no,yes
+1957-fethiye,1957-04-25,Fethiye,Fethiye,1957-04-25,04:25,kandilli,28.699,36.405,epicentre,noaa,7.1,Ms,kandilli,67,kandilli,,,Türkiye,,,,time;magnitude;deaths,4125,iscgem886448,no,yes
+1957-abant,1957,Abant,Abant,1957-05-26,08:33,kandilli,31.1,40.57,epicentre,open,7.1,Ms,kandilli,52,kandilli,101,abant-1957-wikipedia,Türkiye,40,,yes,time;magnitude;deaths,4130,iscgem886602,no,yes
+1959-hinis,1959-10-25,Hınıs,Hınıs,1959-10-25,17:57,noaa,41.6,39.1,epicentre,noaa,5.3,,open,12,kandilli-bulanik-2011,10,open,Türkiye,,,,deaths,4206,,no,no
+1963-cinarcik,1963-09-18,Çınarcık,Çınarcık,1963-09-18,18:58,kandilli,29.159,40.698,epicentre,noaa,6.3,Ms,kandilli,1,kandilli,,,Türkiye,,,,time;magnitude;deaths,9995,iscgem873085,no,yes
+1964-malatya,1964-06-14,Malatya,Malatya,1964-06-14,15:15,kandilli,38.3,38.1,epicentre,noaa,6,Ms,kandilli,8,kandilli,,,Türkiye,,,,time;magnitude;deaths,4320,iscgem866809,no,yes
+1964-manyas,1964-10-06,Manyas,Manyas,1964-10-06,16:31,kandilli,28.206,40.203,epicentre,noaa,7,Ms,kandilli,23,kandilli,,,Türkiye,,,,time;magnitude;deaths,4329,iscgem863310,no,yes
+1965-denizli,1965-06-13,Denizli,Denizli,1965-06-13,22:01,kandilli,29.028,37.809,district centre,,5.7,Ms,kandilli,14,kandilli,,,Türkiye,,,,time;magnitude;deaths,,iscgem856108,no,yes
+1966-varto-mart,1966-03-07,Varto ve Hınıs,Varto and Hınıs,1966-03-07,03:16,kandilli,41.6,39.1,epicentre,noaa,5.6,Ms,kandilli,14,kandilli,,,Türkiye,,,,time;magnitude;deaths,4358,,no,yes
+1966-varto-temmuz,1966-07-12,Varto,Varto,1966-07-12,,,41.3,38.9,epicentre,noaa,4.6,Ms,noaa,12,noaa,20,noaa,Türkiye,,,,,8337,,no,no
+1966-varto-agustos,1966-08-19,Varto,Varto,1966-08-19,14:22,kandilli,41.572,39.235,epicentre,noaa,6.9,Ms,afad-tbmm-table,2396,kandilli,,,Türkiye,,,,time;deaths,4376,iscgem844692,yes,yes
+1967-mudurnu,1967,Mudurnu Vadisi,Mudurnu Valley,1967-07-22,18:57,noaa,30.7,40.6,epicentre,open,7.1,,afad-7plus,89,kandilli,,,Türkiye,80,,yes,deaths,4403,iscgem833573,no,yes
+1967-pulumur,1967-07-26,Pülümür,Pülümür,1967-07-26,20:53,kandilli,40.4,39.5,epicentre,noaa,5.9,Ms,kandilli,97,kandilli,,,Türkiye,,,,time;magnitude;deaths,4404,iscgem833748,no,yes
+1968-bartin,1968-09-03,Bartın,Bartın,1968-09-03,10:19,kandilli,32.3,41.8,epicentre,noaa,6.5,Ms,kandilli,29,kandilli,,,Türkiye,,,,time;magnitude;deaths,4460,iscgem816634,no,yes
+1969-alasehir,1969-03-28,Alaşehir,Alaşehir,1969-03-28,03:48,kandilli,28.4,38.6,epicentre,noaa,6.5,Ms,kandilli,53,kandilli,,,Türkiye,,,,time;magnitude;deaths,4482,iscgem811616,no,yes
+1970-gediz,1970-03-28,Gediz,Gediz,1970-03-28,23:02,kandilli,29.57,39.098,epicentre,noaa,7.2,Ms,afad-tbmm-table,1086,afad-tbmm-table,1174,noaa,Türkiye,,,,time,4523,iscgem798506,yes,yes
+1971-burdur,1971-05-12,Burdur,Burdur,1971-05-12,08:25,kandilli,29.8,37.6,epicentre,noaa,5.9,Ms,kandilli,57,kandilli,150,noaa,Türkiye,,,,time;magnitude;deaths,4562,iscgem784339,no,yes
+1971-bingol,1971-05-22,Bingöl,Bingöl,1971-05-22,18:43,kandilli,40.5,38.8,epicentre,noaa,6.8,Ms,afad-tbmm-table,878,afad-tbmm-table,,,Türkiye,,,,time,6800,iscgem784837,yes,yes
+1975-lice,1975-09-06,Lice,Lice,1975-09-06,12:20,kandilli,40.723,38.474,epicentre,noaa,6.6,Ms,afad-tbmm-table,2385,afad-tbmm-table,3372,noaa,Türkiye,,,,time,4697,usp0000cqe,yes,yes
+1976-caldiran,1976-11-24,Çaldıran ve Muradiye,Çaldıran and Muradiye,1976-11-24,14:22,kandilli,44.03,39.058,epicentre,noaa,7.5,Ms,kandilli,3840,afad-tbmm-table,,,Türkiye,,,,time;magnitude,4752,usp0000kf0,yes,yes
+1977-palu,1977-03-25,Palu,Palu,1977-03-25,,,40.02,38.56,epicentre,noaa,4.9,Ms,noaa,30,noaa,,,Türkiye,,,,,4767,usp0000n3z,no,no
+1983-biga,1983-07-05,Biga,Biga,1983-07-05,15:01,kandilli,27.222,40.324,epicentre,noaa,6.1,Ms,kandilli,3,kandilli,,,Türkiye,,,,time;magnitude;deaths,4981,usp0001wk7,no,yes
+1983-horasan,1983-10-30,Horasan ve Narman,Horasan and Narman,1983-10-30,07:12,kandilli,42.187,40.33,epicentre,noaa,6.9,Ms,kandilli,1155,afad-tbmm-table,,,Türkiye,,,,time;magnitude,4999,usp0001zdn,yes,yes
+1984-olur,1984-09-18,Olur ve Şenkaya,Olur and Şenkaya,1984-09-18,15:26,kandilli,42.219,40.885,epicentre,noaa,6.4,Ms,kandilli,3,kandilli,38,noaa,Türkiye,,,,time;magnitude;deaths,5047,usp00027g4,no,yes
+1986-dogansehir-mayis,1986-05-05,Doğanşehir,Doğanşehir,1986-05-05,06:35,kandilli,37.806,37.993,epicentre,noaa,5.9,Ms,kandilli,7,kandilli,,,Türkiye,,,,time;magnitude;deaths,5094,usp0002thr,no,yes
+1986-dogansehir-haziran,1986-06-06,Doğanşehir,Doğanşehir,1986-06-06,13:39,kandilli,37.861,38.066,district centre,,5.6,Ms,kandilli,1,kandilli,,,Türkiye,,,,time;magnitude;deaths,,usp0002uuj,no,yes
+1988-kars,1988-12-07,"Kars, Ermenistan sınırı","Kars, Armenian border",1988-12-07,09:41,kandilli,44.185,40.987,epicentre,noaa,6.9,Ms,kandilli,4,kandilli,,,Kars side only,,,,time;magnitude;deaths,5184,usp0003pmm,no,yes
+1992-erzincan,1992,Erzincan,Erzincan,1992-03-13,19:18,noaa,39.6,39.71,epicentre,open,6.6,Mw,afad-tbmm-table,653,afad-tbmm-table,3850,jmo-1992,Türkiye,,,no,,5317,usp000547c,yes,yes
+1995-dinar,1995-10-01,Dinar,Dinar,1995-10-01,17:57,kandilli,30.134,38.063,epicentre,noaa,6.1,Ms,kandilli,90,kandilli,348,noaa,Türkiye,,,,time;magnitude;deaths,5419,usp000749b,yes,yes
+1995-kigi,1995-12-05,Kığı,Kığı,1995-12-05,18:49,kandilli,40.52,38.931,district centre,,5.7,Ms,kandilli,1,kandilli,,,Türkiye,,,,time;magnitude;deaths,,usp00078br,no,yes
+1996-mecitozu,1996-08-14,Mecitözü,Mecitözü,1996-08-14,01:55,kandilli,35.301,40.508,district centre,,5.6,Ms,kandilli,1,kandilli,,,Türkiye,,,,time;magnitude;deaths,,usp0007nhs,no,yes
+1997-antakya,1997-01-22,Antakya,Antakya,1997-01-22,17:57,kandilli,36.162,36.283,district centre,,5.4,Ms,kandilli,1,kandilli,,,Türkiye,,,,time;magnitude;deaths,,usp0007w7f,no,yes
+1998-ceyhan,1998-06-27,Ceyhan,Ceyhan,1998-06-27,16:55,kandilli,35.307,36.878,epicentre,noaa,6.2,Mw,afad-tbmm-table,146,kandilli,1500,noaa,Türkiye,,,,time;deaths,5497,usp0008qkc,yes,yes
+1999-izmit,1999a,İzmit,İzmit,1999-08-17,03:02,noaa,29.86,40.75,epicentre,open,7.6,Mw,afad-tbmm-table,17480,afad-tbmm-table,23781,afad-sakarya-1999,Türkiye,145,5,yes,,5527,usp0009d4z,yes,yes
+1999-duzce,1999b,Düzce,Düzce,1999-11-12,18:57,kandilli,31.2,40.76,epicentre,open,7.1,Mw,afad-tbmm-table,845,afad-tbmm-table,4948,noaa,Türkiye,40,,yes,time,5543,usp0009hev,yes,yes
+2000-orta,2000-06-06,Orta,Orta,2000-06-06,05:41,kandilli,32.992,40.693,epicentre,noaa,6.1,Ms,kandilli,1,kandilli,,,Türkiye,,,,time;magnitude;deaths,5561,usp0009u3d,no,yes
+2000-sultandagi,2000-12-15,Sultandağı,Sultandağı,2000-12-15,18:44,kandilli,31.351,38.457,epicentre,noaa,5.8,Ms,kandilli,6,kandilli,41,noaa,Türkiye,,,,time;magnitude;deaths,5586,usp000a64f,no,yes
+2002-cay,2002-02-03,Çay ve Sultandağı,Çay and Sultandağı,2002-02-03,09:11,kandilli,31.271,38.573,epicentre,noaa,6.4,Ms,kandilli,44,kandilli,318,noaa,Türkiye,,,,time;magnitude;deaths,5620,usp000axp7,no,yes
+2003-pulumur,2003-01-27,Pülümür,Pülümür,2003-01-27,07:26,kandilli,39.878,39.5,epicentre,noaa,6.2,Ms,kandilli,1,kandilli,,,Türkiye,,,,time;magnitude;deaths,5676,usp000bpa1,no,yes
+2003-bingol,2003-05-01,Bingöl,Bingöl,2003-05-01,03:27,kandilli,40.464,39.007,epicentre,noaa,6.4,Ms,kandilli,176,kandilli,521,noaa,Türkiye,,,,time;magnitude;deaths,5692,usp000bwbc,yes,yes
+2004-askale,2004-03-25,Aşkale,Aşkale,2004-03-25,21:30,kandilli,40.812,39.93,epicentre,noaa,5.6,Ms,kandilli,9,kandilli,46,noaa,Türkiye,,,,time;magnitude;deaths,5767,usp000cqvt,no,yes
+2004-dogubayazit,2004-07-02,Doğubayazıt,Doğubayazıt,2004-07-02,01:30,kandilli,43.979,39.766,epicentre,noaa,5.1,Ms,kandilli,17,kandilli,21,noaa,Türkiye,,,,time;magnitude;deaths,5787,usp000czcr,no,yes
+2004-sivrice,2004-08-11,Sivrice,Sivrice,2004-08-11,18:48,kandilli,39.261,38.377,epicentre,noaa,5.9,Ms,kandilli,1,noaa,11,noaa,Türkiye,,,,time;magnitude,5797,usp000d1yj,no,yes
+2005-hakkari,2005-01-25,Hakkâri,Hakkâri,2005-01-25,18:44,kandilli,43.703,37.622,epicentre,noaa,5.9,Ms,kandilli,2,noaa,22,noaa,Türkiye,,,,time;magnitude,5841,usp000debc,no,yes
+2005-sigacik,2005-10-21,Sığacık,Sığacık,2005-10-21,00:40,kandilli,26.751,38.152,epicentre,noaa,5.9,Ms,kandilli,1,noaa,15,noaa,Türkiye,,,,time;magnitude,6779,usp000e2bq,no,yes
+2010-karakocan,2010-03-08,Karakoçan,Karakoçan,2010-03-08,04:32,kandilli,39.986,38.864,epicentre,noaa,6.1,Ms,kandilli,42,kandilli,100,noaa,Türkiye,,,,time;magnitude;deaths,8892,usp000h8x1,no,yes
+2011-simav,2011-05-19,Simav,Simav,2011-05-19,23:15,kandilli,29.04,39.12,epicentre,noaa,5.9,Ms,kandilli,3,kandilli,125,noaa,Türkiye,,,,time;magnitude;deaths,9833,usp000j1up,no,yes
+2011-van-ekim,2011,Van,Van,2011-10-23,13:41,kandilli,43.5,38.7,epicentre,open,7.1,Mw,afad-tbmm-table,604,afad-tbmm-table,4152,van-2011-wikipedia,Türkiye,,,no,time,9845,usp000j9rr,yes,yes
+2011-van-kasim,2011-11-09,"Van, Edremit","Van, Edremit",2011-11-09,21:23,kandilli,43.229,38.429,epicentre,noaa,5.6,Ms,kandilli,40,kandilli,,,Türkiye,,,,time;magnitude;deaths,9852,usp000jamz,no,yes
+2019-silivri,2019-09-26,Silivri,Silivri,2019-09-26,13:59,noaa,28.173,40.89,epicentre,noaa,5.7,Mw,noaa,1,noaa,34,noaa,Türkiye,,,,,10449,us70005lkl,no,no
+2020-elazig,2020a,"Elazığ, Sivrice","Elazığ, Sivrice",2020-01-24,20:55,noaa,39.06,38.36,epicentre,open,6.8,Mw,afad-tbmm-table,41,afad-tbmm-table,1631,afad-elazig-2020,Türkiye,40,,no,,10475,us60007ewc,yes,no
+2020-baskale,2020-02-23,Başkale,Başkale,2020-02-23,19:00,noaa,44.367,38.482,epicentre,noaa,6,Mw,noaa,10,noaa,,,Türkiye,,,,,10480,us70007v9g,no,no
+2020-karliova,2020-06-14,Karlıova,Karlıova,2020-06-14,17:24,noaa,40.707,39.423,epicentre,noaa,5.9,Mw,noaa,1,noaa,35,noaa,Türkiye,,,,,10504,us6000abnv,no,no
+2020-izmir,2020b,"İzmir, Sisam açıkları","İzmir, off Samos",2020-10-30,14:51,noaa,26.79,37.86,epicentre,open,6.6,Mw,afad-tbmm-table,117,afad-tbmm-table,1034,izmir-2020-press,Türkiye,,,no,,10521,us7000c7y0,yes,no
+2022-golyaka,2022-11-23,Gölyaka,Gölyaka,2022-11-23,04:08,noaa,30.983,40.836,epicentre,noaa,6.1,Mw,noaa,2,noaa,63,noaa,Türkiye,,,,,10987,us7000irp8,no,no
+2023-pazarcik,2023a,Pazarcık,Pazarcık,2023-02-06,04:17,noaa,36.99,37.445,epicentre,open,7.7,Mw,afad-tbmm-table,,,,,counted with the second earthquake of this day,310,7.5,yes,,10662,us6000jllz,yes,no
+2023-pazarcik-ve-elbistan,2023b,Elbistan,Elbistan,2023-02-06,13:24,noaa,37.196,38,epicentre,open,7.6,Mw,afad-tbmm-table,53537,deaths-2023-press,107213,deaths-2023-press,"Türkiye, both earthquakes of 2023-02-06 together",140,8.7,yes,,10663,us6000jlqa,yes,no
+2023-hatay,2023-02-20,"Hatay, Defne","Hatay, Defne",2023-02-20,20:04,noaa,36.017,36.109,epicentre,noaa,6.3,Mw,noaa,6,afad-tbmm-table,764,noaa,Türkiye,,,,,10665,us6000jqcn,yes,no
+2023-yesilyurt,2023-02-27,Yeşilyurt,Yeşilyurt,2023-02-27,12:04,noaa,38.283,38.229,epicentre,noaa,5.2,Mw,noaa,2,noaa,260,noaa,Türkiye,,,,,10667,,no,no
+2025-marmaris,2025-06-03,Marmaris,Marmaris,2025-06-03,02:17,noaa,28.232,36.747,epicentre,noaa,5.8,Mw,noaa,1,noaa,,,Türkiye,,,,,10888,us6000qhiq,no,no
+2025-sindirgi,2025-08-10,Sındırgı,Sındırgı,2025-08-10,19:53,noaa,28.069,39.312,epicentre,noaa,6.1,Mw,noaa,1,noaa,52,noaa,Türkiye,,,,,10924,us6000qznb,no,no

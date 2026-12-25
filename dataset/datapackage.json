@@ -1,0 +1,440 @@
+{
+  "name": "turkiye-earthquake-dataset",
+  "title": "Türkiye Earthquake Dataset",
+  "version": "0.1.0",
+  "homepage": "https://turkeyearthquakemap.app",
+  "resources": [
+    {
+      "name": "events",
+      "path": "events.csv",
+      "description": "One row per deadly earthquake since 1900, with the values that the site shows",
+      "schema": {
+        "fields": [
+          {
+            "name": "event_id",
+            "type": "string"
+          },
+          {
+            "name": "site_id",
+            "type": "string"
+          },
+          {
+            "name": "name_tr",
+            "type": "string"
+          },
+          {
+            "name": "name_en",
+            "type": "string"
+          },
+          {
+            "name": "date_local",
+            "type": "date"
+          },
+          {
+            "name": "time_local",
+            "type": "string"
+          },
+          {
+            "name": "time_source",
+            "type": "string"
+          },
+          {
+            "name": "longitude",
+            "type": "number"
+          },
+          {
+            "name": "latitude",
+            "type": "number"
+          },
+          {
+            "name": "position_quality",
+            "type": "string"
+          },
+          {
+            "name": "position_source",
+            "type": "string"
+          },
+          {
+            "name": "magnitude",
+            "type": "number"
+          },
+          {
+            "name": "magnitude_type",
+            "type": "string"
+          },
+          {
+            "name": "magnitude_source",
+            "type": "string"
+          },
+          {
+            "name": "deaths",
+            "type": "integer"
+          },
+          {
+            "name": "deaths_source",
+            "type": "string"
+          },
+          {
+            "name": "injured",
+            "type": "integer"
+          },
+          {
+            "name": "injured_source",
+            "type": "string"
+          },
+          {
+            "name": "losses_scope",
+            "type": "string"
+          },
+          {
+            "name": "rupture_length_km",
+            "type": "integer"
+          },
+          {
+            "name": "max_slip_m",
+            "type": "number"
+          },
+          {
+            "name": "surface_rupture",
+            "type": "string"
+          },
+          {
+            "name": "commercial_use_needs_permission",
+            "type": "string"
+          },
+          {
+            "name": "noaa_id",
+            "type": "string"
+          },
+          {
+            "name": "usgs_event_id",
+            "type": "string"
+          },
+          {
+            "name": "in_afad_table",
+            "type": "string"
+          },
+          {
+            "name": "in_kandilli_table",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "event_values",
+      "path": "event_values.csv",
+      "description": "Every value that a source gives for an earthquake, also where the sources disagree",
+      "schema": {
+        "fields": [
+          {
+            "name": "event_id",
+            "type": "string"
+          },
+          {
+            "name": "field",
+            "type": "string"
+          },
+          {
+            "name": "category",
+            "type": "string"
+          },
+          {
+            "name": "value",
+            "type": "number"
+          },
+          {
+            "name": "magnitude_type",
+            "type": "string"
+          },
+          {
+            "name": "scope",
+            "type": "string"
+          },
+          {
+            "name": "source_id",
+            "type": "string"
+          },
+          {
+            "name": "shown_on_site",
+            "type": "string"
+          },
+          {
+            "name": "check",
+            "type": "string"
+          },
+          {
+            "name": "terms",
+            "type": "string"
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "deaths_by_area",
+      "path": "deaths_by_area.csv",
+      "description": "Deaths by province, often from older counts than the total",
+      "schema": {
+        "fields": [
+          {
+            "name": "event_id",
+            "type": "string"
+          },
+          {
+            "name": "province",
+            "type": "string"
+          },
+          {
+            "name": "deaths",
+            "type": "integer"
+          },
+          {
+            "name": "source_id",
+            "type": "string"
+          },
+          {
+            "name": "check",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "sources",
+      "path": "sources.csv",
+      "description": "Every source and its terms",
+      "schema": {
+        "fields": [
+          {
+            "name": "source_id",
+            "type": "string"
+          },
+          {
+            "name": "title",
+            "type": "string"
+          },
+          {
+            "name": "url",
+            "type": "string"
+          },
+          {
+            "name": "terms",
+            "type": "string"
+          },
+          {
+            "name": "kind",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "catalogue_since_1990",
+      "path": "catalogue_since_1990.csv",
+      "description": "Earthquakes of magnitude 3 and above",
+      "schema": {
+        "fields": [
+          {
+            "name": "date_utc",
+            "type": "date"
+          },
+          {
+            "name": "longitude",
+            "type": "number"
+          },
+          {
+            "name": "latitude",
+            "type": "number"
+          },
+          {
+            "name": "depth_km",
+            "type": "number"
+          },
+          {
+            "name": "depth_is_default",
+            "type": "string"
+          },
+          {
+            "name": "magnitude",
+            "type": "number"
+          }
+        ]
+      }
+    },
+    {
+      "name": "places",
+      "path": "places.csv",
+      "description": "Provinces and districts with their hazard, nearest fault and number of earthquakes",
+      "schema": {
+        "fields": [
+          {
+            "name": "place_id",
+            "type": "string"
+          },
+          {
+            "name": "level",
+            "type": "string"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "province",
+            "type": "string"
+          },
+          {
+            "name": "longitude",
+            "type": "number"
+          },
+          {
+            "name": "latitude",
+            "type": "number"
+          },
+          {
+            "name": "pga_475_mean_g",
+            "type": "number"
+          },
+          {
+            "name": "pga_475_max_g",
+            "type": "number"
+          },
+          {
+            "name": "hazard_rank",
+            "type": "integer"
+          },
+          {
+            "name": "nearest_fault_km",
+            "type": "integer"
+          },
+          {
+            "name": "nearest_fault_type",
+            "type": "string"
+          },
+          {
+            "name": "m4_count_since_1990",
+            "type": "integer"
+          },
+          {
+            "name": "strongest_magnitude",
+            "type": "number"
+          },
+          {
+            "name": "strongest_date",
+            "type": "date"
+          }
+        ]
+      }
+    },
+    {
+      "name": "shaking_maps",
+      "path": "shaking_maps.csv",
+      "description": "Which earthquake has a shaking map, or why it has none",
+      "schema": {
+        "fields": [
+          {
+            "name": "event_id",
+            "type": "string"
+          },
+          {
+            "name": "available",
+            "type": "string"
+          },
+          {
+            "name": "reason_missing",
+            "type": "string"
+          },
+          {
+            "name": "usgs_event_id",
+            "type": "string"
+          },
+          {
+            "name": "west",
+            "type": "number"
+          },
+          {
+            "name": "east",
+            "type": "number"
+          },
+          {
+            "name": "south",
+            "type": "number"
+          },
+          {
+            "name": "north",
+            "type": "number"
+          },
+          {
+            "name": "stations",
+            "type": "integer"
+          },
+          {
+            "name": "reports",
+            "type": "integer"
+          },
+          {
+            "name": "file",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "station_records",
+      "path": "station_records.csv",
+      "description": "Index of the station recordings",
+      "schema": {
+        "fields": [
+          {
+            "name": "event_id",
+            "type": "string"
+          },
+          {
+            "name": "network",
+            "type": "string"
+          },
+          {
+            "name": "station_code",
+            "type": "string"
+          },
+          {
+            "name": "station_name",
+            "type": "string"
+          },
+          {
+            "name": "longitude",
+            "type": "number"
+          },
+          {
+            "name": "latitude",
+            "type": "number"
+          },
+          {
+            "name": "peak_acceleration_g",
+            "type": "number"
+          },
+          {
+            "name": "first_sample_s",
+            "type": "number"
+          },
+          {
+            "name": "samples_per_second",
+            "type": "integer"
+          },
+          {
+            "name": "source_id",
+            "type": "string"
+          },
+          {
+            "name": "file",
+            "type": "string"
+          }
+        ]
+      }
+    }
+  ]
+}

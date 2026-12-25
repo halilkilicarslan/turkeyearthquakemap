@@ -1,0 +1,104 @@
+event_id,available,reason_missing,usgs_event_id,west,east,south,north,stations,reports,file
+1939-erzincan,no,computed from a single point,iscgem902291,,,,,,,
+1942-niksar,no,computed from a single point,iscgem900592,,,,,,,
+1943-ladik,no,computed from a single point,iscgem900102,,,,,,,
+1944-gerede,no,computed from a single point,iscgem899277,,,,,,,
+1957-abant,no,computed from a single point,iscgem886602,,,,,,,
+1967-mudurnu,yes,,iscgem833573,25.2,42.3,35.3,42.5667,0,0,public/data/intensity/1967.png
+1992-erzincan,yes,,usp000547c,37.5,42.5,38.5,41.5,3,49,public/data/intensity/1992.png
+2011-van-ekim,yes,,usp000j9rr,37.0167,45.1833,35.3,42.6,38,20,public/data/intensity/2011.png
+1900-kagizman,no,not published,,,,,,,,
+1903-malazgirt,no,not published,,,,,,,,
+1903-gole,no,not published,,,,,,,,
+1912-murefte,no,computed from a single point,iscgem16958205,,,,,,,
+1914-burdur,no,computed from a single point,iscgem914008,,,,,,,
+1924-erzurum,no,not published,,,,,,,,
+1924-horasan,yes,,iscgem911110,37.45,45.2,36.2,42.5833,0,0,public/data/intensity/1924-09-13.png
+1925-ardahan,no,not published,,,,,,,,
+1925-dinar,no,not published,,,,,,,,
+1926-kars,no,not published,,,,,,,,
+1928-torbali,yes,,iscgem908579,25.2,30.05,36.2167,40.1333,0,0,public/data/intensity/1928-03-31.png
+1929-susehri,no,not published,,,,,,,,
+1930-hakkari,no,computed from a single point,iscgem907354,,,,,,,
+1933-civril,no,not published,,,,,,,,
+1935-erdek,yes,,iscgem904020,25.2083,30.2083,38.6,42.6,0,0,public/data/intensity/1935-01-04.png
+1935-digor,no,not published,,,,,,,,
+1938-kirsehir,yes,,iscgem902444,30.5833,37.4167,36.8167,42.1,0,0,public/data/intensity/1938-04-19.png
+1939-dikili,yes,,iscgem902170,25.2,29.5167,37.4,40.9667,0,0,public/data/intensity/1939-09-22.png
+1939-tercan,no,not published,,,,,,,,
+1941-ercis,no,not published,,,,,,,,
+1941-erzincan,no,not published,,,,,,,,
+1942-bigadic,no,not published,,,,,,,,
+1942-osmancik,no,not published,,,,,,,,
+1943-hendek,no,not published,,,,,,,,
+1944-gediz,no,not published,,,,,,,,
+1944-ayvalik,yes,,iscgem899568,25.2,31.0333,36.15,42.6,0,0,public/data/intensity/1944-10-06.png
+1945-ceyhan,no,not published,,,,,,,,
+1946-ilgin,no,not published,,,,,,,,
+1946-varto,no,not published,,,,,,,,
+1949-karaburun,yes,,iscgem896705,25.2083,28.925,36.7833,40.5833,0,0,public/data/intensity/1949-07-23.png
+1949-karliova,yes,,iscgem896772,36.25,45.2,35.8,42.6,0,0,public/data/intensity/1949-08-17.png
+1951-iskenderun,no,centre more than 25 km away,iscgem894246,,,,,,,
+1951-kursunlu,no,computed from a single point,iscgem894620,,,,,,,
+1952-pasinler,yes,,iscgem892350,40.3833,42.7333,39.1167,40.9167,0,0,public/data/intensity/1952-01-03.png
+1952-ceyhan,no,centre more than 25 km away,iscgem893586,,,,,,,
+1953-yenice,no,computed from a single point,iscgem891561,,,,,,,
+1953-kursunlu,yes,,iscgem891989,31.5833,34.8833,39.7,42.2,0,0,public/data/intensity/1953-09-07.png
+1955-soke,yes,,iscgem889750,25.2,30.75,35.3,40.2167,0,0,public/data/intensity/1955-07-16.png
+1956-eskisehir,yes,,iscgem887994,28.9,32.25,38.5833,41.1667,0,0,public/data/intensity/1956-02-20.png
+1957-fethiye,no,computed from a single point,iscgem886448,,,,,,,
+1959-hinis,no,not published,,,,,,,,
+1963-cinarcik,yes,,iscgem873085,27.1333,31.2833,39.1,42.2667,0,0,public/data/intensity/1963-09-18.png
+1964-malatya,no,centre more than 25 km away,iscgem866809,,,,,,,
+1964-manyas,no,computed from a single point,iscgem863310,,,,,,,
+1965-denizli,no,centre more than 25 km away,iscgem856108,,,,,,,
+1966-varto-mart,no,not published,,,,,,,,
+1966-varto-temmuz,no,not published,,,,,,,,
+1966-varto-agustos,yes,,iscgem844692,36.7667,45.2,35.3,42.6,0,391,public/data/intensity/1966-08-19.png
+1967-pulumur,yes,,iscgem833748,38.5,42.4833,38.0167,41.0833,0,0,public/data/intensity/1967-07-26.png
+1968-bartin,yes,,iscgem816634,30.1333,34.9167,40.05,42.6,0,0,public/data/intensity/1968-09-03.png
+1969-alasehir,yes,,iscgem811616,25.2,32.6,35.4,41.5,0,0,public/data/intensity/1969-03-28.png
+1970-gediz,yes,,iscgem798506,25.85,33.4333,36,41.8333,0,0,public/data/intensity/1970-03-28.png
+1971-burdur,yes,,iscgem784339,27.9167,31.7333,36.05,39.0833,0,0,public/data/intensity/1971-05-12.png
+1971-bingol,yes,,iscgem784837,35.8333,45.2,35.3,42.6,0,0,public/data/intensity/1971-05-22.png
+1975-lice,yes,,usp0000cqe,36.5667,45.2,35.3,41.75,0,26,public/data/intensity/1975-09-06.png
+1976-caldiran,yes,,usp0000kf0,40,45.2,36,42,1,68,public/data/intensity/1976-11-24.png
+1977-palu,yes,,usp0000n3z,38.8833,41.1833,37.65,39.45,0,0,public/data/intensity/1977-03-25.png
+1983-biga,yes,,usp0001wk7,25.6167,28.8833,39.0667,41.5667,5,0,public/data/intensity/1983-07-05.png
+1983-horasan,yes,,usp0001zdn,37.6,45.2,36.6333,42.6,2,0,public/data/intensity/1983-10-30.png
+1984-olur,no,different magnitude,usp00027g4,,,,,,,
+1986-dogansehir-mayis,yes,,usp0002thr,36.25,39.4167,36.7333,39.2333,2,0,public/data/intensity/1986-05-05.png
+1986-dogansehir-haziran,yes,,usp0002uuj,36.8,39.0667,37.1,38.9,2,0,public/data/intensity/1986-06-06.png
+1988-kars,yes,,usp0003pmm,39.8833,45.2,37.3167,42.6,2,294,public/data/intensity/1988-12-07.png
+1995-dinar,yes,,usp000749b,27.8833,32.4,36.25,39.85,7,0,public/data/intensity/1995-10-01.png
+1995-kigi,no,centre more than 25 km away,usp00078br,,,,,,,
+1996-mecitozu,no,centre more than 25 km away,usp0007nhs,,,,,,,
+1997-antakya,yes,,usp0007w7f,34.85,37.0833,35.35,37.15,5,0,public/data/intensity/1997-01-22.png
+1998-ceyhan,yes,,usp0008qkc,33.5167,37.8333,35.3167,38.6333,9,35,public/data/intensity/1998-06-27.png
+1999-izmit,yes,,usp0009d4z,25.2333,44.2667,35.3167,42.5833,38,92,public/data/intensity/1999a.png
+1999-duzce,yes,,usp0009hev,25.2167,39.5833,35.3167,42.5833,62,32,public/data/intensity/1999b.png
+2000-orta,yes,,usp0009u3d,31.6,34.4167,39.6167,41.7667,7,0,public/data/intensity/2000-06-06.png
+2000-sultandagi,yes,,usp000a64f,30.0333,32.7,37.4,39.5,1,0,public/data/intensity/2000-12-15.png
+2002-cay,yes,,usp000axp7,28.2,34,36.3833,40.7667,11,12,public/data/intensity/2002-02-03.png
+2003-pulumur,yes,,usp000bpa1,38,41.5833,38.0333,40.8333,3,0,public/data/intensity/2003-01-27.png
+2003-bingol,yes,,usp000bwbc,38,43.1667,36.95,41,5,35,public/data/intensity/2003-05-01.png
+2004-askale,yes,,usp000cqvt,39.65,42,39.0167,40.8333,2,0,public/data/intensity/2004-03-25.png
+2004-dogubayazit,yes,,usp000czcr,42.8333,45.1667,38.8667,40.6667,0,0,public/data/intensity/2004-07-02.png
+2004-sivrice,yes,,usp000d1yj,38.1333,40.4167,37.4667,39.2667,2,0,public/data/intensity/2004-08-11.png
+2005-hakkari,yes,,usp000debc,42.4333,45,36.6,38.6333,1,0,public/data/intensity/2005-01-25.png
+2005-sigacik,yes,,usp000e2bq,25.6167,27.9167,37.2333,39.0667,10,0,public/data/intensity/2005-10-21.png
+2010-karakocan,yes,,usp000h8x1,38.4,41.6333,37.5833,40.1167,12,0,public/data/intensity/2010-03-08.png
+2011-simav,yes,,usp000j1up,27.9667,30.2667,38.25,40.05,0,26,public/data/intensity/2011-05-19.png
+2011-van-kasim,yes,,usp000jamz,42.1,44.3833,37.5167,39.3167,0,0,public/data/intensity/2011-11-09.png
+2019-silivri,yes,,us70005lkl,26.9833,29.35,40,41.8,8,105,public/data/intensity/2019-09-26.png
+2020-elazig,yes,,us60007ewc,35.1,43.2667,35.3,41.4167,22,34,public/data/intensity/2020a.png
+2020-baskale,yes,,us70007v9g,43.0333,45.2,37.4167,39.5667,6,2,public/data/intensity/2020-02-23.png
+2020-karliova,yes,,us6000abnv,39.5333,41.9167,38.5,40.3333,11,1,public/data/intensity/2020-06-14.png
+2020-izmir,yes,,us7000c7y0,25.2,33.05,35.3,42.3833,108,387,public/data/intensity/2020b.png
+2022-golyaka,yes,,us7000irp8,28.6667,33.4167,39.0083,42.5917,49,1013,public/data/intensity/2022-11-23.png
+2023-pazarcik,yes,,us6000jllz,34,40,35.3,40,262,1459,public/data/intensity/2023a.png
+2023-pazarcik-ve-elbistan,yes,,us6000jlqa,35.2,39.2,36,39.5,75,423,public/data/intensity/2023b.png
+2023-hatay,yes,,us6000jqcn,34.7333,37.3333,35.3,37.2667,20,449,public/data/intensity/2023-02-20.png
+2023-yesilyurt,no,not published,,,,,,,,
+2025-marmaris,yes,,us6000qhiq,26,30.4833,35.3,38.5,44,231,public/data/intensity/2025-06-03.png
+2025-sindirgi,yes,,us6000qznb,25.75,30.4,37.55,41.15,258,179,public/data/intensity/2025-08-10.png
