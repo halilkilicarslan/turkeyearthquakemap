@@ -21,6 +21,7 @@ import { stationMarker } from './scene/station-marker.js';
 import { OVERVIEW_END, OVERVIEW_STEP, overviewStarts, showOverview } from './modes/overview.js';
 import { setPlayButton } from './ui/panel.js';
 import { FOLLOW_UP_DELAY, showEarthquake, updateLosses, updateStory } from './modes/earthquake.js';
+import { updateSwipe } from './modes/satellite.js';
 import { setCatalogYear } from './modes/depth.js';
 import { updateAddress } from './address.js';
 import { updateLabels } from './ui/labels.js';
@@ -33,11 +34,13 @@ let patchCooldown = 0;
 
 export function step(delta) {
   $('watch-film').hidden = $('anniversary').hidden = state.mode !== 'overview';
-  const onTour = isTour();
+  const onTour = isTour(),
+    fromSpace = state.mode === 'satellite';
   $('hazard-scale').hidden = (state.mode !== 'overview' && state.mode !== 'place') || (onTour && !state.hazardOn);
   $('toggle-hazard').hidden = state.mode !== 'overview' && state.mode !== 'place';
-  $('quake-list').hidden = $('timeline').hidden = onTour;
+  $('quake-list').hidden = $('timeline').hidden = onTour || fromSpace;
   $('stop-list').hidden = !onTour;
+  $('satellite-list').hidden = !fromSpace;
   uniforms.uZ.value += delta;
   state.fadeIn = Math.min(1, state.fadeIn + delta / 1.6);
   uniforms.uFade.value = smoothstep(state.fadeIn);
@@ -58,7 +61,7 @@ export function step(delta) {
   state.hazardLevel += (hazardTarget - state.hazardLevel) * Math.min(1, delta * 1.8);
   uniforms.uHazard.value = state.hazardLevel;
   faultUniforms.uDimming.value +=
-    ((state.mode === 'film' && filmTime < FILM_MARKS.faultsRise
+    (((state.mode === 'film' && filmTime < FILM_MARKS.faultsRise) || fromSpace
       ? 0
       : state.mode === 'earthquake' ||
           state.mode === 'displacement' ||
@@ -99,7 +102,7 @@ export function step(delta) {
         );
     // How close the visitor may come depends on the detail of the ground.
     const closest = tileAt(lon, lat)?.heights ? 0.5 : 1.1;
-    controls.minDistance = state.flight ? 0.1 : 0.17 + (closest - 0.17) * clamp(patchDistance / 0.6);
+    controls.minDistance = fromSpace ? 0.04 : state.flight ? 0.1 : 0.17 + (closest - 0.17) * clamp(patchDistance / 0.6);
     for (const patch of PATCHES) if (patch.material) patch.material.depthWrite = mapMaterial.depthWrite;
   }
   uniforms.uCloseness.value = clamp((7.5 - distance) / 5);
@@ -118,7 +121,7 @@ export function step(delta) {
     EARTHQUAKES[state.selected].aftershocks.visible = state.depthView < 0.4;
   for (const quake of EARTHQUAKES)
     for (const rupture of quake.ruptures) rupture.curtain.visible = state.depthView > 0.05;
-  epicentres.visible = state.depthView < 0.3 && !['recent', 'displacement'].includes(state.mode);
+  epicentres.visible = state.depthView < 0.3 && !['recent', 'displacement'].includes(state.mode) && !fromSpace;
   recentPoints.visible = state.depthView < 0.3 && state.mode === 'recent';
   epicentreUniforms.uSelected.value = state.mode === 'earthquake' ? state.selected : -1;
   epicentreUniforms.uShown.value =
@@ -278,6 +281,7 @@ export function step(delta) {
     camera.position.z += amount * sway[2];
     camera.updateMatrixWorld();
   }
+  updateSwipe();
   updateAddress();
   updateLabels();
   if (state.composer) state.composer.render();

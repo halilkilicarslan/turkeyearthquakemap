@@ -7,6 +7,7 @@ test('every menu entry opens its view', async ({ page }) => {
   for (const [button, expected] of [
     ['#open-depth', 'depth'],
     ['#open-recent', 'recent'],
+    ['#open-satellite', 'satellite'],
     ['#open-terrain', 'place'],
     ['#open-overview', 'overview'],
     ['#quake-0', 'earthquake'],

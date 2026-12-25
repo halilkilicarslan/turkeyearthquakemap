@@ -48,6 +48,11 @@ export const uniforms = {
   uMovement: { value: null },
   uMove: { value: 0 },
   uMoveShown: { value: 0 },
+  uSatellite: { value: 0 },
+  uSatelliteBefore: { value: null },
+  uSatelliteAfter: { value: null },
+  uSatelliteBox: { value: new THREE.Vector4() },
+  uSplit: { value: 0 },
   uHoles: { value: Array.from({ length: 8 }, () => new THREE.Vector4(9, 9, 9, 9)) },
   uTileHoles: { value: Array.from({ length: 8 }, () => new THREE.Vector4(9, 9, 9, 9)) },
 };

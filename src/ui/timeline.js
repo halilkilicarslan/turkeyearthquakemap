@@ -6,6 +6,7 @@ import { isTour, state } from '../state.js';
 import { EXAGGERATION } from '../displacement.js';
 import { TERRAIN_STOPS } from '../content/terrain-stops.js';
 import { terrainStop } from '../modes/terrain.js';
+import { satelliteCredit } from '../modes/satellite.js';
 import { EARTHQUAKES, TOTAL_DEATHS } from '../content/earthquakes.js';
 import { uniforms } from '../scene/scene.js';
 import { CATALOG_END, CATALOG_START, CURRENT_YEAR, catalogMagnitudes, catalogYears } from '../scene/catalog.js';
@@ -40,7 +41,7 @@ const deathsUntil = (year) =>
 
 export function updateTimeline() {
   if (state.mode === 'film') return;
-  $('timeline').hidden = ['place', 'recent', 'displacement'].includes(state.mode);
+  $('timeline').hidden = ['place', 'recent', 'displacement', 'satellite'].includes(state.mode);
   const canvas = $('chart'),
     pixelRatio = Math.min(devicePixelRatio || 1, 2),
     width = canvas.clientWidth,
@@ -150,6 +151,8 @@ export function updateTimeline() {
       `${terrainStop + 1}. durak, toplam ${TERRAIN_STOPS.length}`,
       `Stop ${terrainStop + 1} of ${TERRAIN_STOPS.length}`,
     );
+  } else if (state.mode === 'satellite') {
+    subtitle = satelliteCredit();
   } else if (state.mode === 'place') {
     title = '';
     subtitle = '';

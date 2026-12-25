@@ -4,10 +4,12 @@ import { state } from './state.js';
 import { districts, districtsReady, provinces } from './data.js';
 import { EARTHQUAKES } from './content/earthquakes.js';
 import { EARTHQUAKE_LINKS, findEarthquakeLink, findPlaceLink, findProvinceOfLink, placeLink } from './content/links.js';
+import { SATELLITE_PLACES, findSatelliteLink, satelliteLink } from './content/satellite.js';
 import { showOverview } from './modes/overview.js';
 import { showEarthquake } from './modes/earthquake.js';
 import { showPlace } from './modes/place.js';
 import { DISPLACEMENT_LINK, DISPLACEMENT_TITLE, showDisplacement } from './modes/displacement.js';
+import { satellitePlace, satelliteTitle, showSatellite } from './modes/satellite.js';
 import { RECENT_LINK, RECENT_TITLE, showRecent } from './modes/recent.js';
 
 const siteTitle = document.title;
@@ -28,6 +30,8 @@ function current() {
   }
   if (state.mode === 'recent') return { link: RECENT_LINK, title: RECENT_TITLE };
   if (state.mode === 'displacement') return { link: DISPLACEMENT_LINK, title: DISPLACEMENT_TITLE };
+  if (state.mode === 'satellite')
+    return { link: satelliteLink(SATELLITE_PLACES[satellitePlace]), title: satelliteTitle() };
   const { place } = state;
   if (!place) return { link: '', title: '' };
   const { name, province } = place;
@@ -70,6 +74,11 @@ export function openLink() {
     if (state.mode !== 'displacement') showDisplacement();
     return true;
   }
+  const image = findSatelliteLink(hash);
+  if (image >= 0) {
+    if (state.mode !== 'satellite' || satellitePlace !== image) showSatellite(image);
+    return true;
+  }
   const index = findEarthquakeLink(hash);
   if (index >= 0) {
     if (state.mode !== 'earthquake' || state.selected !== index) showEarthquake(index);
@@ -101,7 +110,11 @@ export function openLink() {
 addEventListener('hashchange', () => {
   // The next frame corrects an address that names nothing or is written differently.
   shown = null;
-  if (!openLink() && !location.hash && (['earthquake', 'recent', 'displacement'].includes(state.mode) || state.place))
+  if (
+    !openLink() &&
+    !location.hash &&
+    (['earthquake', 'recent', 'displacement', 'satellite'].includes(state.mode) || state.place)
+  )
     showOverview(false);
 });
 

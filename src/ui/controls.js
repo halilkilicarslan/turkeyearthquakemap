@@ -17,6 +17,7 @@ import { setCatalogYear, showDepth } from '../modes/depth.js';
 import { showPlace } from '../modes/place.js';
 import { chooseMovementPlace, showDisplacement, toggleMovement } from '../modes/displacement.js';
 import { chooseMagnitude, choosePeriod, refreshRecent, selectRecentById, showRecent } from '../modes/recent.js';
+import { chooseSatelliteDate, showSatellite } from '../modes/satellite.js';
 import { shareView } from '../address.js';
 
 $('quake-list').innerHTML = EARTHQUAKES.map((quake, i) => {
@@ -26,7 +27,7 @@ $('quake-list').innerHTML = EARTHQUAKES.map((quake, i) => {
 }).join('');
 
 // A mouse wheel only scrolls up and down.
-for (const strip of [$('quake-list'), $('stop-list')])
+for (const strip of [$('quake-list'), $('stop-list'), $('satellite-list')])
   strip.addEventListener(
     'wheel',
     (event) => {
@@ -186,6 +187,13 @@ $('stop-list').onclick = (event) => {
   if (button) showTerrainStop(+button.dataset.stop);
 };
 
+$('open-satellite').onclick = () => showSatellite();
+
+$('satellite-list').onclick = (event) => {
+  const button = event.target.closest('button');
+  if (button) showSatellite(+button.dataset.satellite);
+};
+
 $('card').addEventListener('click', (event) => {
   const button = event.target.closest('button');
   if (!button) return;
@@ -240,6 +248,14 @@ $('card').addEventListener('click', (event) => {
     button.disabled = true;
     button.firstChild.textContent = t('Yükleniyor', 'Loading');
     refreshRecent();
+    return;
+  }
+  if ('satellite' in data) {
+    showSatellite();
+    return;
+  }
+  if ('satelliteDate' in data) {
+    chooseSatelliteDate(+data.satelliteDate);
     return;
   }
   if ('district' in data) {
