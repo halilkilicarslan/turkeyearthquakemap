@@ -5,9 +5,11 @@ import { EARTHQUAKES } from '../content/earthquakes.js';
 import { controls, uniforms } from '../scene/scene.js';
 import { removeRuptures } from '../scene/ruptures.js';
 import { outlinePlace } from '../scene/borders.js';
+import { recordingStations } from '../scene/recording-stations.js';
 import { stationMarker } from '../scene/station-marker.js';
 import { setHazard } from '../ui/panel.js';
 import { closeFilm } from '../film/film.js';
+import { stopRecord } from '../recorded-stations.js';
 
 export function resetView() {
   if (state.hazardBefore !== null) {
@@ -17,8 +19,10 @@ export function resetView() {
   if (document.body.classList.contains('film')) closeFilm();
   controls.enabled = true;
   state.paused = false;
+  stopRecord();
   state.station = null;
-  stationMarker.visible = false;
+  state.records = [];
+  stationMarker.visible = recordingStations.visible = false;
   $('seismogram').hidden = true;
   $('speed-button').hidden = true;
   for (const quake of EARTHQUAKES) quake.dust.visible = false;

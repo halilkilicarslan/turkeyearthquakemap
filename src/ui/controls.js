@@ -18,6 +18,8 @@ import { lastTrigger, showTrigger, triggerAt } from '../modes/trigger.js';
 import { showPlace } from '../modes/place.js';
 import { chooseMagnitude, choosePeriod, refreshRecent, selectRecentById, showRecent } from '../modes/recent.js';
 import { shareView } from '../address.js';
+import { toggleRecord } from '../recorded-stations.js';
+import { updateTimeline } from './timeline.js';
 
 $('quake-list').innerHTML = EARTHQUAKES.map((quake, i) => {
   if (quake.isFollowUp) return '';
@@ -269,6 +271,11 @@ $('language').onclick = () => ($('language').hash = location.hash);
 $('open-methods').onclick = () => $('methods').showModal();
 
 $('methods-close').onclick = () => $('methods').close();
+
+$('play-record').onclick = () => {
+  toggleRecord();
+  updateTimeline();
+};
 
 $('zoom-in').onclick = () => zoomBy(0.68);
 

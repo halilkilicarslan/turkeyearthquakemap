@@ -1208,10 +1208,23 @@ input[type='range']::-moz-range-thumb {
   width: 100%;
   height: 28px;
 }
-#station-text {
+#station-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 4px;
+}
+#station-text,
+#station-source,
+#play-record {
   font-size: 13px;
   color: var(--soft);
-  margin: 4px 0 0;
+  margin: 0;
+}
+#play-record {
+  flex: none;
+  color: #fff;
 }
 #playback {
   display: flex;

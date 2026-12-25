@@ -1,4 +1,4 @@
-// Virtual seismometer: arrival times and an illustrative motion curve.
+// Seismometer: arrival times, and an illustrative motion curve where there is no recording.
 import { t } from './language.js';
 import { $, clamp } from './utils.js';
 import { P_WAVE_SPEED, S_WAVE_SPEED, distanceKm, latToZ, lonToX } from './geo.js';
@@ -8,7 +8,8 @@ import { groundY } from './scene/height.js';
 import { stationMarker } from './scene/station-marker.js';
 import { stationLabel } from './ui/labels.js';
 
-export function placeStation(lon, lat, name) {
+/** record: what a real station measured here, see recorded-stations.js */
+export function placeStation(lon, lat, name, record = null) {
   if (!name) {
     let shortest = 1e9,
       nearest;
@@ -36,6 +37,7 @@ export function placeStation(lon, lat, name) {
     lon,
     lat,
     name,
+    record,
     sArrival,
     pArrival,
     distance: closest,

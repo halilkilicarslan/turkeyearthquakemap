@@ -16,6 +16,7 @@ card: M 7,0 | Büyüklük | Haritaya dokun. Varsayımsaldır, tahmin değil. | K
 counter: 2. saniye
 detail: 11 km kırıldı
 station: Düzce, dalga 49 km ötede
+source: Temsilî eğri, kayıt değil
 play: Duraklat
 speed: 18×
 
@@ -25,6 +26,7 @@ card: M 7,0 | Büyüklük | Haritaya dokun. Varsayımsaldır, tahmin değil. | K
 counter: 68. saniye
 detail: 39 km kırıldı
 station: Konya, 32. saniyede sarsıldı
+source: Temsilî eğri, kayıt değil
 play: Yeniden izle
 speed: 18×
 

@@ -189,7 +189,10 @@
         /></div>
         <div id="chart-axis" hidden><span></span><span></span></div>
         <div id="seismogram" hidden
-          ><p id="station-text" title="The seismogram is an illustration"></p><canvas id="seismogram-chart"></canvas
+          ><div id="station-row"
+            ><p id="station-text"></p
+            ><button class="link-button" id="play-record" hidden><span>Hear it</span></button></div
+          ><canvas id="seismogram-chart"></canvas><p id="station-source"></p
         ></div>
         <label class="checkbox" id="measured-only-label" hidden
           ><input type="checkbox" id="measured-only" />Only measured depths</label
@@ -326,15 +329,24 @@
         well: Anatolia is not only pushed by Arabia, it is also pulled by the Hellenic arc south of Crete. A GPS study
         of 2006 argues that the pull is stronger today.</p
       >
+      <h3>Seismogram</h3>
       <p
-        >The line of the seismogram is not a recording. It is calculated from the distance of the chosen point and the
-        speed of the waves.</p
+        >For the two earthquakes of 6 February 2023 and for Elazığ in 2020, the light blue points on the map are real
+        stations. Touch one to see the acceleration it measured. The time axis shows real seconds since the start of the
+        earthquake. Every line is enlarged to its own peak, so compare two stations by the number next to the line and
+        not by its height: 1 g is the acceleration of gravity. Of the two horizontal directions the one with the larger
+        acceleration is shown, thinned out to 50 values per second. "Hear it" plays the same recording 40 times faster
+        and raises its quiet parts, because the ground moves too slowly for the ear.</p
+      >
+      <p
+        >For the other earthquakes, and for any other point you choose on the map, the line is not a recording and says
+        so: it is calculated from the distance of the point and the speed of the waves. Recordings of older earthquakes
+        such as İzmit in 1999 exist, but it is not clear that their licence is open, so they are not here.</p
       >
       <h3>Fault lines</h3>
       <p
-        >The seismogram at the lower right and the moment when the wave reaches a city are illustrations. Aftershocks
-        have a magnitude of 3 or more. The depth chart counts earthquakes of magnitude 4 or more, by quarter of a
-        year.</p
+        >The moment when the wave reaches a city is an illustration. Aftershocks have a magnitude of 3 or more. The
+        depth chart counts earthquakes of magnitude 4 or more, by quarter of a year.</p
       >
       <p
         >The width of a line comes from the slip per year. The arrows show the kind of movement: the two sides of a
@@ -405,6 +417,9 @@
         2020, CC BY-SA 4.0. This is not the 2026 map of MTA.<br />
         Earthquakes: <a href="https://earthquake.usgs.gov/data/comcat/">USGS ComCat</a>.<br />
         Recent earthquakes: <a href="https://www.seismicportal.eu">EMSC</a>, CC BY 4.0.<br />
+        Seismograms: <a href="https://doi.org/10.7914/SN/TK">AFAD, Turkish National Strong Motion Network</a>, processed
+        by <a href="https://doi.org/10.13127/esm.3">ESM</a>, and <a href="https://doi.org/10.14470/TR560404">GEOFON</a>,
+        CC BY 4.0, thinned out.<br />
         Deadly earthquakes since 1900:
         <a href="http://www.koeri.boun.edu.tr/sismo/2/deprem-bilgileri/buyuk-depremler/">Kandilli, Büyük Depremler</a>,
         <a href="https://doi.org/10.7289/V5TD9V7K">NOAA NCEI Significant Earthquake Database</a>.<br />

@@ -54,5 +54,8 @@ export function startQuake(parts, magnitude, playbackSpeed, publishedKm) {
     rupture.uniforms.uSelected.value = 1;
   }
   state.paused = false;
-  if (state.station) placeStation(state.station.lon, state.station.lat, state.station.name);
+  if (state.station) {
+    const { lon, lat, name, record } = state.station;
+    placeStation(lon, lat, name, record);
+  }
 }

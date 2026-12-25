@@ -18,6 +18,7 @@ import {
 } from '../ui/panel.js';
 import { resetView } from './reset.js';
 import { startQuake } from '../waves.js';
+import { showRecords } from '../recorded-stations.js';
 import { placeStation } from '../station.js';
 import { listenLabel, soundOn, turnSoundOn } from '../film/sound.js';
 import { loadStoryVoice, restartStoryVoice } from '../story-voice.js';
@@ -167,6 +168,7 @@ export function showEarthquake(index, playAll = false) {
       .sort((a, b) => a[0] - b[0])
       .find((entry) => (quake.stationCity ? entry[1][0] === quake.stationCity : entry[0] > 70))[1];
     placeStation(nearestCity[1], nearestCity[2], nearestCity[0]);
+    showRecords(quake.id);
   }
   if (quake.lights) quake.lights.visible = true;
   if (quake.aftershocks) {

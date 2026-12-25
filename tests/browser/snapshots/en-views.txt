@@ -16,6 +16,7 @@ card: M 7.0 | Magnitude | Choose a point on the map. This is hypothetical, not a
 counter: 2 seconds
 detail: 11 km broken
 station: Düzce, wave 49 km away
+source: Illustration, not a recording
 play: Pause
 speed: 18×
 
@@ -25,6 +26,7 @@ card: M 7.0 | Magnitude | Choose a point on the map. This is hypothetical, not a
 counter: 68 seconds
 detail: 39 km broken
 station: Konya, shaken after 32 s
+source: Illustration, not a recording
 play: Watch again
 speed: 18×
 
