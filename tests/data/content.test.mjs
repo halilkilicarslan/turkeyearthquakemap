@@ -64,16 +64,20 @@ test('every earthquake is remembered on its day', () => {
   );
 });
 
-test('the line of an anniversary', () => {
-  const lines = (date) => anniversariesOn(new Date(date)).map(({ text }) => text);
-  assert.deepEqual(lines('2026-12-27T12:00+03:00'), ['Bugün 1939 Erzincan depreminin 87. yıl dönümü']);
-  assert.deepEqual(lines('2026-12-28T12:00+03:00'), []);
-  assert.deepEqual(lines('2027-02-06T12:00+03:00'), ['Bugün 2023 Kahramanmaraş depremlerinin 4. yıl dönümü']);
-  assert.equal(lines('2027-08-17T12:00+03:00').length, 2, '1949 and 1999');
-  assert.deepEqual(lines('1939-12-27T12:00+03:00'), [], 'not on the day itself');
+test('the card of an anniversary', () => {
+  const cards = (date) => anniversariesOn(new Date(date)).map(({ when, title, deaths }) => [when, title, deaths]);
+  assert.deepEqual(cards('2026-12-27T12:00+03:00'), [
+    ['87 yıl önce bugün', '1939 Erzincan depremi', '32.968 kişi hayatını kaybetti'],
+  ]);
+  assert.deepEqual(cards('2026-12-28T12:00+03:00'), []);
+  assert.deepEqual(cards('2027-02-06T12:00+03:00'), [
+    ['4 yıl önce bugün', '2023 Kahramanmaraş depremleri', '53.537 kişi hayatını kaybetti'],
+  ]);
+  assert.equal(cards('2027-08-17T12:00+03:00').length, 2, '1949 and 1999');
+  assert.deepEqual(cards('1939-12-27T12:00+03:00'), [], 'not on the day itself');
   // The day begins at midnight in Türkiye.
-  assert.equal(lines('2026-12-26T23:59+03:00').length, 0);
-  assert.equal(lines('2026-12-27T00:01+03:00').length, 1);
+  assert.equal(cards('2026-12-26T23:59+03:00').length, 0);
+  assert.equal(cards('2026-12-27T00:01+03:00').length, 1);
 });
 
 test('links that people may have shared still work', () => {

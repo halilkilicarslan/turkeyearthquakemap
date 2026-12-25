@@ -573,15 +573,18 @@ test('the film can be paused, skipped and left', async ({ page }) => {
   expectNoErrors(errors);
 });
 
-for (const [language, line] of [
-  ['tr', 'Bugün 1939 Erzincan depreminin 87. yıl dönümü'],
-  ['en', '87 years ago today: the 1939 Erzincan earthquake'],
+for (const [language, lines] of [
+  ['tr', ['87 yıl önce bugün', '1939 Erzincan depremi', '32.968 kişi hayatını kaybetti', 'Saygıyla anıyoruz.']],
+  [
+    'en',
+    ['87 years ago today', '1939 Erzincan earthquake', '32,968 people lost their lives', 'Remembered with respect.'],
+  ],
 ])
   test(`an anniversary is recalled on the opening view and opens the earthquake (${language})`, async ({ page }) => {
     await page.clock.setFixedTime('2026-12-27T09:00:00+03:00');
     const errors = await openMap(page, { path: PAGES[language] });
     const button = page.locator('#anniversary button');
-    await expect(button).toHaveText(line);
+    await expect(page.locator('#anniversary :is(small, b, span, p)')).toHaveText(lines);
     await button.click();
     await steps(page, 1);
     await expect(page.locator('#card h2')).toHaveText('Erzincan');
@@ -605,7 +608,7 @@ test('other days have no anniversary', async ({ page }) => {
 test('the address can show the anniversaries of another day', async ({ page }) => {
   await page.clock.setFixedTime('2026-12-28T09:00:00+03:00');
   await openMap(page, { path: `${PAGES.tr}?day=2026-12-27` });
-  await expect(page.locator('#anniversary button')).toHaveText('Bugün 1939 Erzincan depreminin 87. yıl dönümü');
+  await expect(page.locator('#anniversary b')).toHaveText('1939 Erzincan depremi');
   const errors = await openMap(page, { path: `${PAGES.tr}?day=nonsense` });
   await expect(page.locator('#anniversary button')).toHaveCount(0);
   expectNoErrors(errors);
