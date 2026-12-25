@@ -37,7 +37,7 @@ The scripts in `scripts/data/terrain` draw the terrain files from these sources:
 - **The colours of the terrain are not a satellite image.** They are a drawing, computed from height, slope and general land cover. Heights are exaggerated five times.
 - **Shores of lakes** are as in OpenStreetMap. The part of Lake Tuz that dries out in summer is drawn in the colour of salt. The height data is from 2011 to 2015, the surface of reservoirs that were filled later (such as Ilısu) was levelled to the height of their shore.
 - **Earthquakes since 1990** are all events of magnitude 3 and above in USGS ComCat between 25.3 and 45.1 degrees east and 35.4 and 42.5 degrees north. The first version of the file came from the collection [turkiye-deprem-verisi](https://github.com/Ayberkrk/turkiye-deprem-verisi), only from its USGS part. That collection had no earthquakes of 31 December in any year, they were added later.
-- **Earthquakes near a province or district** are those of magnitude 4 and above inside the border or up to 0.3 degrees away from it, about 26 km to the east or west and 33 km to the north or south. The card rounds this to 30 km. The original script is lost and the rule was worked out from its results, so a few counts moved by one or two without a new earthquake. If the strongest magnitude occurs more than once, the card names the latest.
+- **Earthquakes near a province or district** are those of magnitude 4 and above inside the border or up to 30 km away from it. If the strongest magnitude occurs more than once, the card names the latest.
 - The scripts that built the files for faults, ruptures and borders are not in the repository yet.
 
 ## Narrator voice

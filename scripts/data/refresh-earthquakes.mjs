@@ -6,7 +6,7 @@
 // API reference: https://earthquake.usgs.gov/fdsnws/event/1/
 //
 // The first version of the file was not built by this script. How it was filtered was worked out from the file
-// itself. "Confirmed" means that the setting gives the old rows back, "guess" that something is left over.
+// itself. "Confirmed" means that the setting gives the old rows back.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { format, resolveConfig } from 'prettier';
 import { PLACE_FILES, inside, readPlaces, writePlaces } from '../lib/places.mjs';
@@ -23,11 +23,11 @@ const PERIODS = 8; // the place card draws eight columns, the last one ends with
 const MIN_MAGNITUDE = 3;
 const AREA = { west: 25.3, east: 45.1, south: 35.4, north: 42.5 };
 
-// Places count magnitude 4 and more, inside the border or up to 0.3 degrees away from it.
-// Guess: the distance is measured in plain degrees, about 26 km to the east and 33 km to the north. This gives the old
-// count for 68 of 81 provinces and 909 of 973 districts, most others differ by one. No distance in km comes close.
+// Places count magnitude 4 and more, inside the border or up to 30 km away from it.
 const MIN_COUNTED_MAGNITUDE = 4;
-const MARGIN = 0.3;
+const MARGIN_KM = 30;
+const KM_PER_DEGREE = 111.32; // of latitude. A degree of longitude is shorter, by the cosine of the latitude.
+const MARGIN = { lat: MARGIN_KM / KM_PER_DEGREE, lon: 0.38 }; // degrees, enough for 30 km up to 44.7 degrees north
 
 const DEFAULT_DEPTHS = [0, 5, 10, 33]; // km, the same list as in src/scene/catalog.js
 
@@ -66,15 +66,17 @@ function round(value, digits) {
   return text.includes('.') ? text : `${text}.0`;
 }
 
-function nearRing(ring, x, y) {
+// Distances in km around the earthquake. The area is small enough to treat it as flat.
+function nearRing(ring, lon, lat) {
+  const kmPerLon = KM_PER_DEGREE * Math.cos((lat * Math.PI) / 180);
   for (let i = 0, j = ring.length - 2; i < ring.length; j = i, i += 2) {
-    const startX = ring[j] - x;
-    const startY = ring[j + 1] - y;
-    const edgeX = ring[i] - ring[j];
-    const edgeY = ring[i + 1] - ring[j + 1];
+    const startX = (ring[j] - lon) * kmPerLon;
+    const startY = (ring[j + 1] - lat) * KM_PER_DEGREE;
+    const edgeX = (ring[i] - ring[j]) * kmPerLon;
+    const edgeY = (ring[i + 1] - ring[j + 1]) * KM_PER_DEGREE;
     const length = edgeX * edgeX + edgeY * edgeY;
     const along = length ? Math.min(1, Math.max(0, -(startX * edgeX + startY * edgeY) / length)) : 0;
-    if (Math.hypot(startX + along * edgeX, startY + along * edgeY) <= MARGIN) return true;
+    if (Math.hypot(startX + along * edgeX, startY + along * edgeY) <= MARGIN_KM) return true;
   }
   return false;
 }
@@ -82,8 +84,8 @@ function nearRing(ring, x, y) {
 function quakesOf({ outline }, quakes) {
   const lons = outline.flatMap((ring) => ring.filter((_, index) => index % 2 === 0));
   const lats = outline.flatMap((ring) => ring.filter((_, index) => index % 2 === 1));
-  const [west, east] = [Math.min(...lons) - MARGIN, Math.max(...lons) + MARGIN];
-  const [south, north] = [Math.min(...lats) - MARGIN, Math.max(...lats) + MARGIN];
+  const [west, east] = [Math.min(...lons) - MARGIN.lon, Math.max(...lons) + MARGIN.lon];
+  const [south, north] = [Math.min(...lats) - MARGIN.lat, Math.max(...lats) + MARGIN.lat];
   return quakes.filter(
     ({ lon, lat }) =>
       lon >= west &&
@@ -155,7 +157,7 @@ const placeFiles = PLACE_FILES.map((file) => {
     }
     delete place.strongestQuake;
     if (!nearby.length) continue;
-    // Guess: if several have the same magnitude, the latest one. True for 80 of the 81 old provinces.
+    // If several have the same magnitude, the latest one.
     const { magnitude, date } = nearby.reduce((best, quake) => (quake.magnitude >= best.magnitude ? quake : best));
     place.strongestQuake = [magnitude, date];
   }
