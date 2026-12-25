@@ -1532,7 +1532,7 @@ input[type='range']::-moz-range-thumb {
   overflow: hidden;
   pointer-events: none;
   --split: 50%;
-  --handle: 64%;
+  --handle: 50%;
 }
 #swipe.underground {
   visibility: hidden;
@@ -1641,7 +1641,8 @@ input[type='range']::-moz-range-thumb {
   text-shadow: none;
 }
 #card .satellite-head h2 {
-  font-size: clamp(24px, 2.4vw, 34px);
+  /* Kahramanmaraş must fit beside the share button. */
+  font-size: clamp(24px, 2.4vw, 28px);
 }
 .clean-view #swipe {
   display: none;
@@ -2175,7 +2176,7 @@ dialog button {
       linear-gradient(180deg, rgba(0, 0, 0, 0.94) 36%, transparent 50%);
   }
   #swipe {
-    --handle: 74%;
+    --handle: 72%;
   }
   #swipe i {
     top: 44%;
@@ -2183,6 +2184,6 @@ dialog button {
 }
 @media (max-height: 480px) and (orientation: landscape) {
   #swipe {
-    --handle: 38%;
+    --handle: 50%;
   }
 }

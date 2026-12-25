@@ -60,6 +60,9 @@ test('the line follows the handle and the keyboard', async ({ page }) => {
   };
   // From the top of the page to the bottom
   expect(await page.locator('#swipe i').boundingBox()).toMatchObject({ y: 0, height: 720 });
+  // The handle is in the middle of it.
+  const slider = await page.locator('#swipe-slider').boundingBox();
+  expect(slider.y + slider.height / 2).toBe(360);
   const start = await line(),
     handle = await page.locator('#swipe-slider').boundingBox();
   await page.mouse.move(start, handle.y + 22);
