@@ -1,0 +1,73 @@
+// What search engines read: robots.txt, the sitemap and the structured data of both pages. Runs without a browser.
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { test } from 'node:test';
+
+const PAGES = ['index.html', 'en/index.html'];
+const read = (file) => readFileSync(file, 'utf8');
+const canonical = (file) => read(file).match(/<link rel="canonical" href="([^"]+)"/)[1];
+const addresses = PAGES.map(canonical);
+const graph = (file) =>
+  JSON.parse(read(file).match(/<script type="application\/ld\+json">([\s\S]+?)<\/script>/)[1])['@graph'];
+const find = (file, type) => graph(file).find((item) => item['@type'] === type);
+
+test('the sitemap lists the canonical address of each page with the links of the page', () => {
+  const entries = [...read('public/sitemap.xml').matchAll(/<url>([\s\S]+?)<\/url>/g)].map((match) => match[1]);
+  const links = (text) =>
+    [...text.matchAll(/rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map((match) => match.slice(1));
+  for (const [index, file] of PAGES.entries()) {
+    const entry = entries.find((text) => text.includes(`<loc>${addresses[index]}</loc>`));
+    assert.ok(entry, `${addresses[index]} is missing`);
+    assert.deepEqual(links(entry), links(read(file)));
+  }
+});
+
+test('robots.txt blocks nothing and names the sitemap of each domain', () => {
+  const lines = read('public/robots.txt').split('\n');
+  assert.ok(!lines.some((line) => /^disallow:\s*\S/i.test(line)));
+  assert.deepEqual(
+    lines.filter((line) => line.startsWith('Sitemap: ')),
+    addresses.map((address) => `Sitemap: ${address}sitemap.xml`),
+  );
+});
+
+test('structured data: the site has the name and address of the page', () => {
+  for (const [index, file] of PAGES.entries()) {
+    const site = find(file, 'WebSite');
+    assert.equal(site.url, addresses[index]);
+    assert.equal(site.name, read(file).match(/<title>([^<]+)<\/title>/)[1]);
+    assert.equal(site.inLanguage, read(file).match(/<html lang="([^"]+)"/)[1]);
+  }
+});
+
+test('structured data: every part of the dataset has a licence, and its files exist', () => {
+  const prefix = 'https://raw.githubusercontent.com/halilkilicarslan/turkeyearthquakemap/master/';
+  const readme = read('dataset/README.md');
+  for (const file of PAGES) {
+    const dataset = find(file, 'Dataset');
+    // No common licence: the dataset links to its terms, the parts name their own.
+    assert.match(dataset.license, /dataset\/README\.md#terms$/);
+    assert.ok(readme.includes('\n## Terms\n'));
+    assert.match(dataset.description, /Kandilli/);
+    for (const part of [dataset, ...dataset.hasPart]) {
+      assert.ok(part.name && part.license.length, part.name);
+      assert.ok(part.description.length >= 50 && part.description.length <= 5000, `${part.name}: description`);
+      for (const { name, contentUrl } of part.distribution) {
+        assert.equal(contentUrl, `${prefix}dataset/${name}`);
+        assert.ok(existsSync(`dataset/${name}`), name);
+      }
+    }
+  }
+});
+
+test('structured data: both pages describe the same files under the same licences', () => {
+  const facts = (file) => {
+    const { hasPart, distribution, license } = find(file, 'Dataset');
+    return [
+      distribution,
+      license,
+      hasPart.map((part) => ({ files: part.distribution, licence: part.license, from: part.isBasedOn })),
+    ];
+  };
+  assert.deepEqual(facts('en/index.html'), facts('index.html'));
+});

@@ -147,9 +147,10 @@ The live site runs on [Cloudflare Workers static assets](https://developers.clou
 - The recordings of the narrator are not in the repository, so a second Worker, `earthquake-audio`, serves `/narration*` on the same address. New recordings are uploaded there by hand. It needs a route for each domain, `turkiyedepremharitasi.com/narration*` and `turkeyearthquakemap.app/narration*`.
 - Each language has its own domain, and both domains serve the same files. `turkiyedepremharitasi.com/` is the Turkish page. `turkeyearthquakemap.app/` is the English one: a URL rewrite rule in Cloudflare serves the files of `/en/` there, without changing the address.
 - Redirect rules in Cloudflare lead `/en/` of both domains to `turkeyearthquakemap.app/`, and `turkeyearthquakemap.app/tr/` to `turkiyedepremharitasi.com/`. Cloudflare runs redirects before rewrites, so the two do not loop. Browsers keep the part after `#`.
+- Both domains also serve the same `robots.txt` and `sitemap.xml`. The sitemap lists the pages of both, and each domain names it in its `robots.txt`. For Google to crawl the site, Cloudflare must not block AI training bots: it counts Googlebot and Bingbot among them ([announcement](https://blog.cloudflare.com/content-independence-day-ai-options/)).
 - These rules are not in `wrangler.jsonc` because a Worker script in front of the page would count towards the daily request limit, and static files do not. Previews and local copies have no such rules, the English page is at `/en/` there.
 
-For a copy of your own, change `name` and `routes` in `wrangler.jsonc`, and the address in the `canonical`, `alternate`, `og:url` and `og:image` tags of `index.html` and `en/index.html`.
+For a copy of your own, change `name` and `routes` in `wrangler.jsonc`, and the address in the `canonical`, `alternate`, `og:url` and `og:image` tags and the structured data of `index.html` and `en/index.html`, in `public/robots.txt` and in `public/sitemap.xml`.
 
 ## What this map is not
 
