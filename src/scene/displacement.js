@@ -1,6 +1,6 @@
 // The measured ground movement of February 2023: moves the ground (see map.js), draws arrows along its way and the fault.
 import * as THREE from 'three';
-import { latToZ, lonToX, xToLon, zToLat } from '../geo.js';
+import { distanceKm, latToZ, lonToX, xToLon, zToLat } from '../geo.js';
 import {
   AREA,
   EXAGGERATION,
@@ -13,7 +13,7 @@ import {
 } from '../displacement.js';
 import { loadFile } from '../data.js';
 import { groundY } from './height.js';
-import { floatAttribute, scene, uniforms } from './scene.js';
+import { NOISE_GLSL, floatAttribute, scene, uniforms } from './scene.js';
 
 /** Units of the scene per metre at full movement. One unit is 100 km. */
 const UNITS = EXAGGERATION / 1e5;
@@ -48,7 +48,12 @@ arrows.renderOrder = 7;
 
 arrows.visible = false;
 
-/** The line along which the ground broke. aD: its own movement in metres, aN: to its side, aY: -1 and 1. */
+/*
+ * The line along which the ground broke, a glowing crack like the ruptures of the earthquakes. It glows brighter and
+ * wider where the two sides moved further apart.
+ * aD: its own movement in metres, aN: to its side, aY: -1 and 1
+ * aK: distance along the line in km, metres between the two sides, distance to the nearer end in km
+ */
 export const faultTrace = new THREE.Mesh(
   new THREE.BufferGeometry(),
   new THREE.ShaderMaterial({
@@ -57,10 +62,23 @@ export const faultTrace = new THREE.Mesh(
     depthTest: false,
     depthWrite: false,
     side: THREE.DoubleSide,
-    vertexShader: `attribute vec2 aD,aN;attribute float aY;uniform float uMove,uW;varying float vY;
-      void main(){vY=aY;vec3 p=position;p.xz+=vec2(aD.x,-aD.y)*uMove+aN*aY*uW*.42;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
-    fragmentShader: `uniform float uMoveShown;varying float vY;void main(){float y=abs(vY),core=1.-smoothstep(.3,.5,y);
-      gl_FragColor=vec4(mix(vec3(.10,.03,.01),vec3(1.,.50,.17),core),max(core,(1.-smoothstep(.45,1.,y))*.6)*uMoveShown);}`,
+    blending: THREE.CustomBlending,
+    blendSrc: THREE.OneFactor,
+    blendDst: THREE.OneMinusSrcAlphaFactor,
+    vertexShader: `attribute vec2 aD,aN;attribute vec3 aK;attribute float aY;uniform float uMove,uW;varying float vY;varying vec3 vK;
+      void main(){vY=aY;vK=aK;vec3 p=position;p.xz+=vec2(aD.x,-aD.y)*uMove+aN*aY*uW*1.5;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
+    fragmentShader: `uniform float uMove,uMoveShown,uW,uZ;varying float vY;varying vec3 vK;${NOISE_GLSL}
+      void main(){float w=uW*100.,s=vK.x/w,taper=smoothstep(0.,w*2.5,vK.z);
+      float heat=smoothstep(.5,6.5,vK.y)*mix(.25,1.,clamp(uMove/${UNITS.toFixed(6)},0.,1.));
+      float yy=vY+(fb(vec2(s*1.1,3.))-.5)*.16+(gu(vec2(s*5.,9.))-.5)*.05,y=abs(yy);
+      float open=(.07+.13*heat)*(.65+.7*fb(vec2(s*1.7,21.)))*(.25+.75*taper);
+      float edge=1.-smoothstep(open,open+.05,y),crack=1.-smoothstep(open*.2,open*.55,y);
+      float flow=.78+.22*sin(s*2.1-uZ*1.5+fb(vec2(s*.8,uZ*.25))*6.);
+      vec3 ember=mix(vec3(.96,.33,.07),vec3(1.,.64,.20),clamp(heat*1.15+(fb(vec2(s*.9,33.))-.5)*.7,0.,1.));
+      vec3 inner=mix(vec3(.16,.03,.01),vec3(1.,.90,.64),smoothstep(.3,.85,heat+(fb(vec2(s*1.3,50.))-.5)*.5));
+      float halo=(exp(-y*y*26.)*(.30+.45*heat)+exp(-y*y*6.)*(.07+.24*heat))*(1.-smoothstep(.75,1.,abs(vY)))*taper;
+      vec3 color=mix(ember*edge*flow*1.1,inner,crack*edge*.85)+vec3(1.,.30,.06)*halo*flow;
+      gl_FragColor=vec4(color,clamp(edge+halo*.55,0.,1.))*uMoveShown;}`,
   }),
 );
 
@@ -115,6 +133,7 @@ function buildTrace(lines) {
     movements = [],
     sides = [],
     acrosses = [],
+    along = [],
     indices = [];
   for (const line of lines) {
     const points = line.slice(0, 1);
@@ -135,22 +154,31 @@ function buildTrace(lines) {
     });
     const own = points.map(([lon, lat], i) => {
       const [x, z] = normals[i],
-        sum = [0, 0];
+        sum = [0, 0, 0],
+        last = [0, 0];
       for (const side of [-1.5, 1.5]) {
         const movement = drawnMovementAt(cells, lon + (x * side) / 100, lat - (z * side) / 100),
           share = shownShare(movement.distance) / 2;
         sum[0] += movement.east * share;
         sum[1] += movement.north * share;
+        sum[2] = Math.hypot(movement.east - last[0], movement.north - last[1]);
+        last.splice(0, 2, movement.east, movement.north);
       }
       return sum;
     });
-    const first = positions.length / 3;
+    const distances = [0];
+    for (let i = 1; i < points.length; i++) distances.push(distances[i - 1] + distanceKm(points[i - 1], points[i]));
+    const first = positions.length / 3,
+      start = first / 5; // so that the noise of two lines differs
     points.forEach(([lon, lat], i) => {
       const near = own.slice(Math.max(0, i - 4), i + 5),
-        mean = [0, 1].map((axis) => near.reduce((sum, movement) => sum + movement[axis], 0) / near.length);
+        [east, north, apart] = [0, 1, 2].map(
+          (axis) => near.reduce((sum, movement) => sum + movement[axis], 0) / near.length,
+        );
       for (const side of [-1, 1]) {
         positions.push(lonToX(lon), groundY(lon, lat) + 0.01, latToZ(lat));
-        movements.push(...mean);
+        movements.push(east, north);
+        along.push(start + distances[i], apart, Math.min(distances[i], distances.at(-1) - distances[i]));
         acrosses.push(...normals[i]);
         sides.push(side);
       }
@@ -161,6 +189,7 @@ function buildTrace(lines) {
   geometry.setAttribute('position', floatAttribute(positions, 3));
   geometry.setAttribute('aD', floatAttribute(movements, 2));
   geometry.setAttribute('aN', floatAttribute(acrosses, 2));
+  geometry.setAttribute('aK', floatAttribute(along, 3));
   geometry.setAttribute('aY', floatAttribute(sides, 1));
   geometry.setIndex(indices);
 }
