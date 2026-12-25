@@ -663,7 +663,7 @@ for (const [name, viewport] of Object.entries({
       const covering = await page.evaluate(() => {
         const box = (id) => document.getElementById(id).getBoundingClientRect(),
           own = box('anniversary');
-        return ['watch-film', 'depth-control', 'zoom', 'bottom-left', 'bottom-right'].filter((id) => {
+        return ['watch-film', 'depth-control', 'zoom', 'settings', 'bottom-left', 'bottom-right'].filter((id) => {
           const other = box(id);
           return (
             other.width &&
@@ -676,6 +676,98 @@ for (const [name, viewport] of Object.entries({
       });
       expect(covering).toEqual([]);
     });
+
+for (const [language, { sound, shake, hazard }] of Object.entries({
+  tr: {
+    sound: ['Ses', 'Ses: açık'],
+    shake: ['Kamera sarsıntısı', 'Kamera sarsıntısı: kapalı'],
+    hazard: ['Tehlike renkleri', 'Tehlike renkleri: kapalı'],
+  },
+  en: {
+    sound: ['Sound', 'Sound: on'],
+    shake: ['Camera shake', 'Camera shake: off'],
+    hazard: ['Hazard colours', 'Hazard colours: off'],
+  },
+}))
+  test(`sound, shake and hazard colours are one click away and say what changed (${language})`, async ({ page }) => {
+    const errors = await openMap(page, { path: PAGES[language] });
+    for (const [name, message] of [sound, shake, hazard]) {
+      const button = page.getByRole('switch', { name });
+      const before = await button.getAttribute('aria-checked');
+      await button.click();
+      await expect(button).toHaveAttribute('aria-checked', before === 'true' ? 'false' : 'true');
+      await expect(page.locator('#setting-message')).toHaveText(message);
+    }
+    expect(await page.evaluate(() => [__test.state.shakeOn, __test.state.hazardOn])).toEqual([false, false]);
+    await expect(page.locator('#setting-message')).toBeHidden();
+    expectNoErrors(errors);
+  });
+
+test('hazard colours that were turned on do not wait for the end of the opening', async ({ page }) => {
+  const errors = await openMap(page);
+  const level = async () => {
+    await page.evaluate(() => (__test.state.overviewTime = 0));
+    await steps(page, 80);
+    return page.evaluate(() => __test.state.hazardLevel);
+  };
+  expect(await level()).toBeLessThan(0.2);
+  await page.locator('#toggle-hazard').click();
+  expect(await level()).toBeLessThan(0.05);
+  await page.locator('#toggle-hazard').click();
+  expect(await level()).toBeGreaterThan(0.9);
+  expectNoErrors(errors);
+});
+
+test('the settings leave with the interface, the hazard colours only show where the map has them', async ({ page }) => {
+  const errors = await openMap(page);
+  const settings = page.locator('#settings');
+  const hazard = page.locator('#toggle-hazard');
+  await expect(hazard).toBeVisible();
+  await page.evaluate(() => __test.showEarthquake('1999a'));
+  await settle(page);
+  await expect(page.locator('#toggle-sound')).toBeVisible();
+  await expect(page.locator('#toggle-shake')).toBeVisible();
+  await expect(hazard).toBeHidden();
+  await page.evaluate(() => __test.setCleanView(true));
+  await expect(settings).toBeHidden();
+  await page.evaluate(() => __test.setCleanView(false));
+  await expect(settings).toBeVisible();
+  await page.evaluate(() => __test.startFilm());
+  await expect(settings).toBeHidden();
+  expectNoErrors(errors);
+});
+
+for (const [name, viewport] of Object.entries({
+  desktop: { width: 1280, height: 720 },
+  'low window': { width: 1000, height: 490 },
+  phone: { width: 390, height: 664 },
+  'small phone': { width: 320, height: 568 },
+  'phone held sideways': { width: 780, height: 330 },
+  'small phone held sideways': { width: 568, height: 320 },
+}))
+  test(`the settings have room, ${name}`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    await openMap(page);
+    for (const show of ['showOverview(false, 0)', 'showEarthquake("2023b")', 'showDepth()', 'showTerrainStop(2)']) {
+      await page.evaluate(`void __test.${show}`);
+      await settle(page);
+      const covering = await page.evaluate(() => {
+        const own = document.getElementById('settings').getBoundingClientRect();
+        if (own.right > innerWidth || own.bottom > innerHeight) return ['edge of the screen'];
+        return ['tools', 'card', 'watch-film', 'depth-control', 'zoom', 'bottom-left', 'bottom-right'].filter((id) => {
+          const other = document.getElementById(id).getBoundingClientRect();
+          return (
+            other.width &&
+            own.left < other.right &&
+            other.left < own.right &&
+            own.top < other.bottom &&
+            other.top < own.bottom
+          );
+        });
+      });
+      expect(covering, show).toEqual([]);
+    }
+  });
 
 test.describe('phone held sideways', () => {
   // The space that Chrome on an iPhone leaves for the page.

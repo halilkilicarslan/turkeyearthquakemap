@@ -26,7 +26,7 @@ export async function showTerrainStop(index) {
   if (!isTour()) {
     resetView();
     state.mode = 'place';
-    // The red would cover the shape of the land. The switch in the menu still works.
+    // The red would cover the shape of the land. The button for it still works.
     state.hazardBefore = state.hazardOn;
     setHazard(false);
   }

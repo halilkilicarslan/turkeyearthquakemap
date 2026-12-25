@@ -14,6 +14,7 @@ const PANELS = [
   'tools',
   'depth-control',
   'zoom',
+  'settings',
   'bottom-left',
   'bottom-right',
 ];
