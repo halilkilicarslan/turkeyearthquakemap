@@ -116,6 +116,11 @@ $('toggle-hazard').onclick = () => {
   state.hazardChosen = state.hazardOn;
 };
 
+$('toggle-intensity').onclick = () => {
+  state.intensityOn = !state.intensityOn;
+  $('toggle-intensity').setAttribute('aria-checked', state.intensityOn);
+};
+
 const toggleSound = () => {
   setSound(!soundOn);
   state.soundDeclined = !soundOn;

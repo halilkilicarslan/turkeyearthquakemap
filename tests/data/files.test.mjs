@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
+import { PNG } from 'pngjs';
 import { insideMap } from './helpers.mjs';
 
 const read = (name) => readFileSync(`public/data/${name}`, 'utf8');
@@ -85,4 +86,29 @@ test('earthquakes near a place add up', () => {
     assert.equal(sum, place.quakeCount, place.name);
     assert.equal(!!place.strongestQuake, sum > 0, place.name);
   }
+});
+
+test('shaking maps: every earthquake has one or a reason why not', async () => {
+  const { TURKISH_EARTHQUAKES } = await import('../../src/content/earthquakes.js');
+  const maps = JSON.parse(readFileSync('src/content/intensity.json', 'utf8'));
+  assert.deepEqual(Object.keys(maps).toSorted(), TURKISH_EARTHQUAKES.map(({ id }) => id).toSorted());
+  for (const { id, ruptureKm } of TURKISH_EARTHQUAKES) {
+    const { missing, bounds, stations, reports } = maps[id];
+    if (missing) {
+      assert.ok(['none', 'point', 'centre', 'magnitude'].includes(missing), id);
+      continue;
+    }
+    assert.ok(stations >= 0 && reports >= 0, id);
+    // A long rupture computed as a point is the mistake this data must not contain.
+    if (ruptureKm >= 100) assert.ok(stations > 0, `${id}: long rupture without measurements`);
+    const { width, height, data } = PNG.sync.read(readFileSync(`public/data/intensity/${id}.png`));
+    const [west, east, south, north] = bounds;
+    assert.ok(west >= 25.2 && east <= 45.2 && south >= 35.3 && north <= 42.6 && west < east && south < north, id);
+    let highest = 0;
+    for (let i = 0; i < width * height; i++) highest = Math.max(highest, data[i * 4]);
+    assert.ok(highest >= 50 && highest <= 100, `${id}: highest intensity ${highest / 10}`);
+  }
+  const count = (reason) => Object.values(maps).filter(({ missing }) => missing === reason).length;
+  // The methods page and DATA_LICENSES.md give these numbers.
+  assert.deepEqual([undefined, 'none', 'point', 'centre', 'magnitude'].map(count), [60, 24, 12, 6, 1]);
 });

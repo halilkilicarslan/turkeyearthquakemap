@@ -1,6 +1,6 @@
 ## 1900-07-12, before the waves
 path: Türkiye | / | 1900 Kağızman
-card: Kağızman | 12 Temmuz 1900, 5,9 büyüklüğünde | 12 Temmuz 1900'de Kars'ın Kağızman ilçesi çevresinde 5,9 büyüklüğünde bir deprem oldu. | 140 kişi hayatını kaybetti. | Dinle | Kısalt | 0 | can kaybı | Sayılar NOAA veritabanından, Kandilli tablosunda can kaybı yok. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Kağızman | 12 Temmuz 1900, 5,9 büyüklüğünde | 12 Temmuz 1900'de Kars'ın Kağızman ilçesi çevresinde 5,9 büyüklüğünde bir deprem oldu. | 140 kişi hayatını kaybetti. | Dinle | Kısalt | 0 | can kaybı | Sayılar NOAA veritabanından, Kandilli tablosunda can kaybı yok. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Her ışık on can. | Sarsıntı haritası yok: USGS bu deprem için bir harita yayımlamadı. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 0. saniye
 detail: Yıkıcı dalga 0 km'de
 station: Erzurum, dalga 163 km ötede
@@ -9,7 +9,7 @@ speed: 5×
 
 ## 1900-07-12, losses
 path: Türkiye | / | 1900 Kağızman
-card: Kağızman | 12 Temmuz 1900, 5,9 büyüklüğünde | 12 Temmuz 1900'de Kars'ın Kağızman ilçesi çevresinde 5,9 büyüklüğünde bir deprem oldu. | 140 kişi hayatını kaybetti. | Dinle | Kısalt | 140 | can kaybı | Sayılar NOAA veritabanından, Kandilli tablosunda can kaybı yok. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Kağızman | 12 Temmuz 1900, 5,9 büyüklüğünde | 12 Temmuz 1900'de Kars'ın Kağızman ilçesi çevresinde 5,9 büyüklüğünde bir deprem oldu. | 140 kişi hayatını kaybetti. | Dinle | Kısalt | 140 | can kaybı | Sayılar NOAA veritabanından, Kandilli tablosunda can kaybı yok. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Her ışık on can. | Sarsıntı haritası yok: USGS bu deprem için bir harita yayımlamadı. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 82. saniye
 detail: Yıkıcı dalga 287 km'de
 station: Erzurum, 47. saniyede sarsıldı
@@ -18,7 +18,7 @@ speed: 21×
 
 ## 1933-07-19, before the waves
 path: Türkiye | / | 1933 Çivril
-card: Çivril | 19 Temmuz 1933, 5,7 büyüklüğünde | 19 Temmuz 1933 gecesi, saat 22.07'de, Denizli'nin Çivril ilçesinde 5,7 büyüklüğünde bir deprem oldu. | 20 kişi hayatını kaybetti, 200 bina hasar gördü. | Dinle | Kısalt | 0 | can kaybı | Hasarlı bina | 0 | Can kaybı ve hasar Kandilli Rasathanesi'nin tablosundan. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Merkez üssü kesin değil, ilçe merkezine konuldu. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Çivril | 19 Temmuz 1933, 5,7 büyüklüğünde | 19 Temmuz 1933 gecesi, saat 22.07'de, Denizli'nin Çivril ilçesinde 5,7 büyüklüğünde bir deprem oldu. | 20 kişi hayatını kaybetti, 200 bina hasar gördü. | Dinle | Kısalt | 0 | can kaybı | Hasarlı bina | 0 | Can kaybı ve hasar Kandilli Rasathanesi'nin tablosundan. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Merkez üssü kesin değil, ilçe merkezine konuldu. Her ışık on can. | Sarsıntı haritası yok: USGS bu deprem için bir harita yayımlamadı. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 0. saniye
 detail: Yıkıcı dalga 0 km'de
 station: Denizli, dalga 83 km ötede
@@ -27,7 +27,7 @@ speed: 5×
 
 ## 1933-07-19, losses
 path: Türkiye | / | 1933 Çivril
-card: Çivril | 19 Temmuz 1933, 5,7 büyüklüğünde | 19 Temmuz 1933 gecesi, saat 22.07'de, Denizli'nin Çivril ilçesinde 5,7 büyüklüğünde bir deprem oldu. | 20 kişi hayatını kaybetti, 200 bina hasar gördü. | Dinle | Kısalt | 20 | can kaybı | Hasarlı bina | 200 | Can kaybı ve hasar Kandilli Rasathanesi'nin tablosundan. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Merkez üssü kesin değil, ilçe merkezine konuldu. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Çivril | 19 Temmuz 1933, 5,7 büyüklüğünde | 19 Temmuz 1933 gecesi, saat 22.07'de, Denizli'nin Çivril ilçesinde 5,7 büyüklüğünde bir deprem oldu. | 20 kişi hayatını kaybetti, 200 bina hasar gördü. | Dinle | Kısalt | 20 | can kaybı | Hasarlı bina | 200 | Can kaybı ve hasar Kandilli Rasathanesi'nin tablosundan. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Merkez üssü kesin değil, ilçe merkezine konuldu. Her ışık on can. | Sarsıntı haritası yok: USGS bu deprem için bir harita yayımlamadı. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 82. saniye
 detail: Yıkıcı dalga 287 km'de
 station: Denizli, 24. saniyede sarsıldı
@@ -36,7 +36,7 @@ speed: 21×
 
 ## 1939, before the waves
 path: Türkiye | / | 1939 Erzincan
-card: Erzincan | 27 Aralık 1939, 7,9 büyüklüğünde | Gece saat 01.57'ydi. Erzincan, karın ve soğuğun altında uykudaydı. | Fay kentin yakınında kırılmaya başladı, kırık batıya, Amasya'ya doğru 360 kilometre ilerledi. | 7,9 büyüklüğündeki depremde kent o kadar ağır yıkıldı ki biraz daha kuzeyde yeniden kuruldu. 32.968 kişi hayatını kaybetti, yaklaşık 100 bin kişi yaralandı. Altmış yıl sürecek bir deprem zinciri burada başlamıştı. | Dinle | Araziye yaklaş | Kısalt | 0 | can kaybı | 0 | yaralı | Yıkılan bina | 0 | Yer, fay boyunca en çok 7,5 metre kaydı. | Can kaybı, illere göre | Erzincan | 15.470 | Sivas | 7.583 | Tokat | 6.826 | Giresun | 1.439 | Amasya | 660 | Yaralı sayısı kesin değil, AFAD "en az 100.000" diyor. İl dağılımı 32.741 kişilik bir dökümden. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Erzincan | 27 Aralık 1939, 7,9 büyüklüğünde | Gece saat 01.57'ydi. Erzincan, karın ve soğuğun altında uykudaydı. | Fay kentin yakınında kırılmaya başladı, kırık batıya, Amasya'ya doğru 360 kilometre ilerledi. | 7,9 büyüklüğündeki depremde kent o kadar ağır yıkıldı ki biraz daha kuzeyde yeniden kuruldu. 32.968 kişi hayatını kaybetti, yaklaşık 100 bin kişi yaralandı. Altmış yıl sürecek bir deprem zinciri burada başlamıştı. | Dinle | Araziye yaklaş | Kısalt | 0 | can kaybı | 0 | yaralı | Yıkılan bina | 0 | Yer, fay boyunca en çok 7,5 metre kaydı. | Can kaybı, illere göre | Erzincan | 15.470 | Sivas | 7.583 | Tokat | 6.826 | Giresun | 1.439 | Amasya | 660 | Yaralı sayısı kesin değil, AFAD "en az 100.000" diyor. İl dağılımı 32.741 kişilik bir dökümden. Her ışık on can. | Sarsıntı haritası yok: bu büyüklükte uzun bir fay kırılır, USGS ise haritayı tek bir noktadan hesapladı. Uzaktaki illeri olduğundan çok daha az sarsılmış göstereceği için koymadık. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 0. saniye
 detail: 2 km kırıldı
 station: Elazığ, dalga 123 km ötede
@@ -45,7 +45,7 @@ speed: 30×
 
 ## 1939, losses
 path: Türkiye | / | 1939 Erzincan
-card: Erzincan | 27 Aralık 1939, 7,9 büyüklüğünde | Gece saat 01.57'ydi. Erzincan, karın ve soğuğun altında uykudaydı. | Fay kentin yakınında kırılmaya başladı, kırık batıya, Amasya'ya doğru 360 kilometre ilerledi. | 7,9 büyüklüğündeki depremde kent o kadar ağır yıkıldı ki biraz daha kuzeyde yeniden kuruldu. 32.968 kişi hayatını kaybetti, yaklaşık 100 bin kişi yaralandı. Altmış yıl sürecek bir deprem zinciri burada başlamıştı. | Dinle | Araziye yaklaş | Kısalt | 32.968 | can kaybı | 100.000 | yaralı | Yıkılan bina | 116.720 | Yer, fay boyunca en çok 7,5 metre kaydı. | Can kaybı, illere göre | Erzincan | 15.470 | Sivas | 7.583 | Tokat | 6.826 | Giresun | 1.439 | Amasya | 660 | Yaralı sayısı kesin değil, AFAD "en az 100.000" diyor. İl dağılımı 32.741 kişilik bir dökümden. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Erzincan | 27 Aralık 1939, 7,9 büyüklüğünde | Gece saat 01.57'ydi. Erzincan, karın ve soğuğun altında uykudaydı. | Fay kentin yakınında kırılmaya başladı, kırık batıya, Amasya'ya doğru 360 kilometre ilerledi. | 7,9 büyüklüğündeki depremde kent o kadar ağır yıkıldı ki biraz daha kuzeyde yeniden kuruldu. 32.968 kişi hayatını kaybetti, yaklaşık 100 bin kişi yaralandı. Altmış yıl sürecek bir deprem zinciri burada başlamıştı. | Dinle | Araziye yaklaş | Kısalt | 32.968 | can kaybı | 100.000 | yaralı | Yıkılan bina | 116.720 | Yer, fay boyunca en çok 7,5 metre kaydı. | Can kaybı, illere göre | Erzincan | 15.470 | Sivas | 7.583 | Tokat | 6.826 | Giresun | 1.439 | Amasya | 660 | Yaralı sayısı kesin değil, AFAD "en az 100.000" diyor. İl dağılımı 32.741 kişilik bir dökümden. Her ışık on can. | Sarsıntı haritası yok: bu büyüklükte uzun bir fay kırılır, USGS ise haritayı tek bir noktadan hesapladı. Uzaktaki illeri olduğundan çok daha az sarsılmış göstereceği için koymadık. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 175. saniye
 detail: 360 km kırıldı
 station: Elazığ, 36. saniyede sarsıldı
@@ -54,7 +54,7 @@ speed: 22×
 
 ## 1942, before the waves
 path: Türkiye | / | 1942 Niksar
-card: Niksar ve Erbaa | 20 Aralık 1942, 7,0 büyüklüğünde | Üç yıl sonra sıra, 1939 kırığının batısındaki kısa parçaya geldi. | Öğleden sonra saat 16.03'te, 7,0 büyüklüğündeki depremle Niksar ve Erbaa çevresinde yaklaşık 50 kilometre kırıldı. | Erbaa neredeyse bütünüyle yıkıldı, ardından çıkan yangınlar kasabayı sardı. AFAD'a göre 3.000 kişi hayatını kaybetti, 6.300 kişi yaralandı. | Dinle | Kısalt | 0 | can kaybı | 0 | yaralı | Hasarlı bina | 0 | AFAD sayısı. 25 Aralık 1942 tarihli arşiv belgesinde 493 ölü ve 773 yaralı yazıyor. İl dağılımı bulunamadı, ışıklar tek noktada. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Niksar ve Erbaa | 20 Aralık 1942, 7,0 büyüklüğünde | Üç yıl sonra sıra, 1939 kırığının batısındaki kısa parçaya geldi. | Öğleden sonra saat 16.03'te, 7,0 büyüklüğündeki depremle Niksar ve Erbaa çevresinde yaklaşık 50 kilometre kırıldı. | Erbaa neredeyse bütünüyle yıkıldı, ardından çıkan yangınlar kasabayı sardı. AFAD'a göre 3.000 kişi hayatını kaybetti, 6.300 kişi yaralandı. | Dinle | Kısalt | 0 | can kaybı | 0 | yaralı | Hasarlı bina | 0 | AFAD sayısı. 25 Aralık 1942 tarihli arşiv belgesinde 493 ölü ve 773 yaralı yazıyor. İl dağılımı bulunamadı, ışıklar tek noktada. Her ışık on can. | Sarsıntı haritası yok: bu büyüklükte uzun bir fay kırılır, USGS ise haritayı tek bir noktadan hesapladı. Uzaktaki illeri olduğundan çok daha az sarsılmış göstereceği için koymadık. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 0. saniye
 detail: 2 km kırıldı
 station: Sivas, dalga 91 km ötede
@@ -63,7 +63,7 @@ speed: 3×
 
 ## 1942, losses
 path: Türkiye | / | 1942 Niksar
-card: Niksar ve Erbaa | 20 Aralık 1942, 7,0 büyüklüğünde | Üç yıl sonra sıra, 1939 kırığının batısındaki kısa parçaya geldi. | Öğleden sonra saat 16.03'te, 7,0 büyüklüğündeki depremle Niksar ve Erbaa çevresinde yaklaşık 50 kilometre kırıldı. | Erbaa neredeyse bütünüyle yıkıldı, ardından çıkan yangınlar kasabayı sardı. AFAD'a göre 3.000 kişi hayatını kaybetti, 6.300 kişi yaralandı. | Dinle | Kısalt | 3.000 | can kaybı | 6.300 | yaralı | Hasarlı bina | 32.000 | AFAD sayısı. 25 Aralık 1942 tarihli arşiv belgesinde 493 ölü ve 773 yaralı yazıyor. İl dağılımı bulunamadı, ışıklar tek noktada. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Niksar ve Erbaa | 20 Aralık 1942, 7,0 büyüklüğünde | Üç yıl sonra sıra, 1939 kırığının batısındaki kısa parçaya geldi. | Öğleden sonra saat 16.03'te, 7,0 büyüklüğündeki depremle Niksar ve Erbaa çevresinde yaklaşık 50 kilometre kırıldı. | Erbaa neredeyse bütünüyle yıkıldı, ardından çıkan yangınlar kasabayı sardı. AFAD'a göre 3.000 kişi hayatını kaybetti, 6.300 kişi yaralandı. | Dinle | Kısalt | 3.000 | can kaybı | 6.300 | yaralı | Hasarlı bina | 32.000 | AFAD sayısı. 25 Aralık 1942 tarihli arşiv belgesinde 493 ölü ve 773 yaralı yazıyor. İl dağılımı bulunamadı, ışıklar tek noktada. Her ışık on can. | Sarsıntı haritası yok: bu büyüklükte uzun bir fay kırılır, USGS ise haritayı tek bir noktadan hesapladı. Uzaktaki illeri olduğundan çok daha az sarsılmış göstereceği için koymadık. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 77. saniye
 detail: 50 km kırıldı
 station: Sivas, 26. saniyede sarsıldı
@@ -72,7 +72,7 @@ speed: 10×
 
 ## 1943, before the waves
 path: Türkiye | / | 1943 Ladik
-card: Tosya ve Ladik | 27 Kasım 1943, 7,2 büyüklüğünde | Aradan bir yıl bile geçmemişti. Gece saat 01.20'de, 7,2 büyüklüğündeki depremle zincirin 1939'dan sonraki en uzun kırığı oluştu. | Kırık batı ucunda başladı ve doğuya, 1942'de kırılan parçaya doğru 280 kilometre ilerledi. | 4.016 kişi hayatını kaybetti, 4.471 kişi yaralandı. En çok kaybı Samsun ve Kastamonu verdi. | Dinle | Kısalt | 0 | can kaybı | 0 | yaralı | Yıkılan ev | 0 | Can kaybı, illere göre | Samsun | 1.276 | Kastamonu | 1.071 | Çorum | 650 | Tokat | 507 | Amasya | 331 | 13 Aralık 1943'te Meclis'te açıklanan sayılar. AFAD tablosunda can kaybı 2.824. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Tosya ve Ladik | 27 Kasım 1943, 7,2 büyüklüğünde | Aradan bir yıl bile geçmemişti. Gece saat 01.20'de, 7,2 büyüklüğündeki depremle zincirin 1939'dan sonraki en uzun kırığı oluştu. | Kırık batı ucunda başladı ve doğuya, 1942'de kırılan parçaya doğru 280 kilometre ilerledi. | 4.016 kişi hayatını kaybetti, 4.471 kişi yaralandı. En çok kaybı Samsun ve Kastamonu verdi. | Dinle | Kısalt | 0 | can kaybı | 0 | yaralı | Yıkılan ev | 0 | Can kaybı, illere göre | Samsun | 1.276 | Kastamonu | 1.071 | Çorum | 650 | Tokat | 507 | Amasya | 331 | 13 Aralık 1943'te Meclis'te açıklanan sayılar. AFAD tablosunda can kaybı 2.824. Her ışık on can. | Sarsıntı haritası yok: bu büyüklükte uzun bir fay kırılır, USGS ise haritayı tek bir noktadan hesapladı. Uzaktaki illeri olduğundan çok daha az sarsılmış göstereceği için koymadık. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 0. saniye
 detail: 2 km kırıldı
 station: Ankara, dalga 125 km ötede
@@ -81,7 +81,7 @@ speed: 25×
 
 ## 1943, losses
 path: Türkiye | / | 1943 Ladik
-card: Tosya ve Ladik | 27 Kasım 1943, 7,2 büyüklüğünde | Aradan bir yıl bile geçmemişti. Gece saat 01.20'de, 7,2 büyüklüğündeki depremle zincirin 1939'dan sonraki en uzun kırığı oluştu. | Kırık batı ucunda başladı ve doğuya, 1942'de kırılan parçaya doğru 280 kilometre ilerledi. | 4.016 kişi hayatını kaybetti, 4.471 kişi yaralandı. En çok kaybı Samsun ve Kastamonu verdi. | Dinle | Kısalt | 4.016 | can kaybı | 4.471 | yaralı | Yıkılan ev | 23.785 | Can kaybı, illere göre | Samsun | 1.276 | Kastamonu | 1.071 | Çorum | 650 | Tokat | 507 | Amasya | 331 | 13 Aralık 1943'te Meclis'te açıklanan sayılar. AFAD tablosunda can kaybı 2.824. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Tosya ve Ladik | 27 Kasım 1943, 7,2 büyüklüğünde | Aradan bir yıl bile geçmemişti. Gece saat 01.20'de, 7,2 büyüklüğündeki depremle zincirin 1939'dan sonraki en uzun kırığı oluştu. | Kırık batı ucunda başladı ve doğuya, 1942'de kırılan parçaya doğru 280 kilometre ilerledi. | 4.016 kişi hayatını kaybetti, 4.471 kişi yaralandı. En çok kaybı Samsun ve Kastamonu verdi. | Dinle | Kısalt | 4.016 | can kaybı | 4.471 | yaralı | Yıkılan ev | 23.785 | Can kaybı, illere göre | Samsun | 1.276 | Kastamonu | 1.071 | Çorum | 650 | Tokat | 507 | Amasya | 331 | 13 Aralık 1943'te Meclis'te açıklanan sayılar. AFAD tablosunda can kaybı 2.824. Her ışık on can. | Sarsıntı haritası yok: bu büyüklükte uzun bir fay kırılır, USGS ise haritayı tek bir noktadan hesapladı. Uzaktaki illeri olduğundan çok daha az sarsılmış göstereceği için koymadık. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 162. saniye
 detail: 280 km kırıldı
 station: Ankara, 36. saniyede sarsıldı
@@ -90,7 +90,7 @@ speed: 20×
 
 ## 1944, before the waves
 path: Türkiye | / | 1944 Gerede
-card: Bolu ve Gerede | 1 Şubat 1944, 7,3 büyüklüğünde | Bu kez yalnız iki ay geçmişti. Sabah saat 06.21'de fay, 1943 kırığının başladığı yerden batıya doğru kırıldı. | 7,3 büyüklüğündeki depremde kırık, Gerede ve Bolu boyunca 180 kilometre ilerledi. | 3.959 kişi hayatını kaybetti, yaklaşık 7.000 kişi yaralandı. Kayıpların yarıdan fazlası Bolu'daydı. Zincir artık Marmara'ya yaklaşıyordu. | Dinle | Kısalt | 0 | can kaybı | 0 | yaralı | Yıkık veya ağır hasarlı bina | 0 | Yer, fay boyunca en çok 3,5 metre kaydı. | Can kaybı, illere göre | Bolu | 2.501 | Çankırı | 1.314 | Zonguldak | 330 | Ankara | 125 | Toplam AFAD'ın. İl dağılımı 4.270 kişilik bir dökümden, aynı dökümde 2.725 yaralı var. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Bolu ve Gerede | 1 Şubat 1944, 7,3 büyüklüğünde | Bu kez yalnız iki ay geçmişti. Sabah saat 06.21'de fay, 1943 kırığının başladığı yerden batıya doğru kırıldı. | 7,3 büyüklüğündeki depremde kırık, Gerede ve Bolu boyunca 180 kilometre ilerledi. | 3.959 kişi hayatını kaybetti, yaklaşık 7.000 kişi yaralandı. Kayıpların yarıdan fazlası Bolu'daydı. Zincir artık Marmara'ya yaklaşıyordu. | Dinle | Kısalt | 0 | can kaybı | 0 | yaralı | Yıkık veya ağır hasarlı bina | 0 | Yer, fay boyunca en çok 3,5 metre kaydı. | Can kaybı, illere göre | Bolu | 2.501 | Çankırı | 1.314 | Zonguldak | 330 | Ankara | 125 | Toplam AFAD'ın. İl dağılımı 4.270 kişilik bir dökümden, aynı dökümde 2.725 yaralı var. Her ışık on can. | Sarsıntı haritası yok: bu büyüklükte uzun bir fay kırılır, USGS ise haritayı tek bir noktadan hesapladı. Uzaktaki illeri olduğundan çok daha az sarsılmış göstereceği için koymadık. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 0. saniye
 detail: 2 km kırıldı
 station: Kastamonu, dalga 69 km ötede
@@ -99,7 +99,7 @@ speed: 17×
 
 ## 1944, losses
 path: Türkiye | / | 1944 Gerede
-card: Bolu ve Gerede | 1 Şubat 1944, 7,3 büyüklüğünde | Bu kez yalnız iki ay geçmişti. Sabah saat 06.21'de fay, 1943 kırığının başladığı yerden batıya doğru kırıldı. | 7,3 büyüklüğündeki depremde kırık, Gerede ve Bolu boyunca 180 kilometre ilerledi. | 3.959 kişi hayatını kaybetti, yaklaşık 7.000 kişi yaralandı. Kayıpların yarıdan fazlası Bolu'daydı. Zincir artık Marmara'ya yaklaşıyordu. | Dinle | Kısalt | 3.959 | can kaybı | 7.000 | yaralı | Yıkık veya ağır hasarlı bina | 20.865 | Yer, fay boyunca en çok 3,5 metre kaydı. | Can kaybı, illere göre | Bolu | 2.501 | Çankırı | 1.314 | Zonguldak | 330 | Ankara | 125 | Toplam AFAD'ın. İl dağılımı 4.270 kişilik bir dökümden, aynı dökümde 2.725 yaralı var. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Bolu ve Gerede | 1 Şubat 1944, 7,3 büyüklüğünde | Bu kez yalnız iki ay geçmişti. Sabah saat 06.21'de fay, 1943 kırığının başladığı yerden batıya doğru kırıldı. | 7,3 büyüklüğündeki depremde kırık, Gerede ve Bolu boyunca 180 kilometre ilerledi. | 3.959 kişi hayatını kaybetti, yaklaşık 7.000 kişi yaralandı. Kayıpların yarıdan fazlası Bolu'daydı. Zincir artık Marmara'ya yaklaşıyordu. | Dinle | Kısalt | 3.959 | can kaybı | 7.000 | yaralı | Yıkık veya ağır hasarlı bina | 20.865 | Yer, fay boyunca en çok 3,5 metre kaydı. | Can kaybı, illere göre | Bolu | 2.501 | Çankırı | 1.314 | Zonguldak | 330 | Ankara | 125 | Toplam AFAD'ın. İl dağılımı 4.270 kişilik bir dökümden, aynı dökümde 2.725 yaralı var. Her ışık on can. | Sarsıntı haritası yok: bu büyüklükte uzun bir fay kırılır, USGS ise haritayı tek bir noktadan hesapladı. Uzaktaki illeri olduğundan çok daha az sarsılmış göstereceği için koymadık. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 119. saniye
 detail: 180 km kırıldı
 station: Kastamonu, 22. saniyede sarsıldı
@@ -108,7 +108,7 @@ speed: 15×
 
 ## 1957, before the waves
 path: Türkiye | / | 1957 Abant
-card: Abant | 26 Mayıs 1957, 7,1 büyüklüğünde | Zincir on üç yıl sessiz kaldı. | Sonra 26 Mayıs sabahı, saat 08.33'te, Abant Gölü çevresinde kısa bir parça kırıldı. | 7,1 büyüklüğündeki depremde 52 kişi hayatını kaybetti, 101 kişi yaralandı. Can kaybı öncekilerden çok daha azdı, ama 5 binden fazla bina hasar gördü. | Dinle | Araziye yaklaş | Kısalt | 0 | can kaybı | 0 | yaralı | Hasarlı bina | 0 | İl dağılımı bulunamadı, ışıklar tek noktada. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Abant | 26 Mayıs 1957, 7,1 büyüklüğünde | Zincir on üç yıl sessiz kaldı. | Sonra 26 Mayıs sabahı, saat 08.33'te, Abant Gölü çevresinde kısa bir parça kırıldı. | 7,1 büyüklüğündeki depremde 52 kişi hayatını kaybetti, 101 kişi yaralandı. Can kaybı öncekilerden çok daha azdı, ama 5 binden fazla bina hasar gördü. | Dinle | Araziye yaklaş | Kısalt | 0 | can kaybı | 0 | yaralı | Hasarlı bina | 0 | İl dağılımı bulunamadı, ışıklar tek noktada. Her ışık on can. | Sarsıntı haritası yok: bu büyüklükte uzun bir fay kırılır, USGS ise haritayı tek bir noktadan hesapladı. Uzaktaki illeri olduğundan çok daha az sarsılmış göstereceği için koymadık. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 0. saniye
 detail: 2 km kırıldı
 station: Eskişehir, dalga 93 km ötede
@@ -117,7 +117,7 @@ speed: 2×
 
 ## 1957, losses
 path: Türkiye | / | 1957 Abant
-card: Abant | 26 Mayıs 1957, 7,1 büyüklüğünde | Zincir on üç yıl sessiz kaldı. | Sonra 26 Mayıs sabahı, saat 08.33'te, Abant Gölü çevresinde kısa bir parça kırıldı. | 7,1 büyüklüğündeki depremde 52 kişi hayatını kaybetti, 101 kişi yaralandı. Can kaybı öncekilerden çok daha azdı, ama 5 binden fazla bina hasar gördü. | Dinle | Araziye yaklaş | Kısalt | 52 | can kaybı | 101 | yaralı | Hasarlı bina | 5.200 | İl dağılımı bulunamadı, ışıklar tek noktada. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Abant | 26 Mayıs 1957, 7,1 büyüklüğünde | Zincir on üç yıl sessiz kaldı. | Sonra 26 Mayıs sabahı, saat 08.33'te, Abant Gölü çevresinde kısa bir parça kırıldı. | 7,1 büyüklüğündeki depremde 52 kişi hayatını kaybetti, 101 kişi yaralandı. Can kaybı öncekilerden çok daha azdı, ama 5 binden fazla bina hasar gördü. | Dinle | Araziye yaklaş | Kısalt | 52 | can kaybı | 101 | yaralı | Hasarlı bina | 5.200 | İl dağılımı bulunamadı, ışıklar tek noktada. Her ışık on can. | Sarsıntı haritası yok: bu büyüklükte uzun bir fay kırılır, USGS ise haritayı tek bir noktadan hesapladı. Uzaktaki illeri olduğundan çok daha az sarsılmış göstereceği için koymadık. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 69. saniye
 detail: 40 km kırıldı
 station: Eskişehir, 29. saniyede sarsıldı
@@ -126,7 +126,7 @@ speed: 9×
 
 ## 1967, before the waves
 path: Türkiye | / | 1967 Mudurnu
-card: Mudurnu Vadisi | 22 Temmuz 1967, 7,1 büyüklüğünde | On yıl sonra sıra Mudurnu Vadisi'ndeydi. | 22 Temmuz akşamı, saat 18.57'de, fay vadi boyunca Sakarya yönünde kırıldı. | 7,1 büyüklüğündeki depremin yıkımı Adapazarı'na da ulaştı, 89 kişi hayatını kaybetti. Zincirin batısında artık İzmit vardı. Orası 32 yıl daha sessiz kalacaktı. | Dinle | Araziye yaklaş | Kısalt | 0 | can kaybı | Hasarlı bina | 0 | Bazı kaynaklarda 86. Yaralı sayısı kaynaklarda 332 ile 400 üstü arasında. Büyüklüğü 6,8 veren kaynaklar da var. İl dağılımı bulunamadı, ışıklar tek noktada. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Mudurnu Vadisi | 22 Temmuz 1967, 7,1 büyüklüğünde | On yıl sonra sıra Mudurnu Vadisi'ndeydi. | 22 Temmuz akşamı, saat 18.57'de, fay vadi boyunca Sakarya yönünde kırıldı. | 7,1 büyüklüğündeki depremin yıkımı Adapazarı'na da ulaştı, 89 kişi hayatını kaybetti. Zincirin batısında artık İzmit vardı. Orası 32 yıl daha sessiz kalacaktı. | Dinle | Araziye yaklaş | Kısalt | 0 | can kaybı | Hasarlı bina | 0 | Bazı kaynaklarda 86. Yaralı sayısı kaynaklarda 332 ile 400 üstü arasında. Büyüklüğü 6,8 veren kaynaklar da var. İl dağılımı bulunamadı, ışıklar tek noktada. Her ışık on can. | Sarsıntı renkleri: USGS ShakeMap. Yalnız model hesabıdır, bu depremden ölçüm kullanılmadı. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 0. saniye
 detail: 3 km kırıldı
 station: Bolu, dalga 58 km ötede
@@ -135,7 +135,7 @@ speed: 2×
 
 ## 1967, losses
 path: Türkiye | / | 1967 Mudurnu
-card: Mudurnu Vadisi | 22 Temmuz 1967, 7,1 büyüklüğünde | On yıl sonra sıra Mudurnu Vadisi'ndeydi. | 22 Temmuz akşamı, saat 18.57'de, fay vadi boyunca Sakarya yönünde kırıldı. | 7,1 büyüklüğündeki depremin yıkımı Adapazarı'na da ulaştı, 89 kişi hayatını kaybetti. Zincirin batısında artık İzmit vardı. Orası 32 yıl daha sessiz kalacaktı. | Dinle | Araziye yaklaş | Kısalt | 89 | can kaybı | Hasarlı bina | 7.116 | Bazı kaynaklarda 86. Yaralı sayısı kaynaklarda 332 ile 400 üstü arasında. Büyüklüğü 6,8 veren kaynaklar da var. İl dağılımı bulunamadı, ışıklar tek noktada. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Mudurnu Vadisi | 22 Temmuz 1967, 7,1 büyüklüğünde | On yıl sonra sıra Mudurnu Vadisi'ndeydi. | 22 Temmuz akşamı, saat 18.57'de, fay vadi boyunca Sakarya yönünde kırıldı. | 7,1 büyüklüğündeki depremin yıkımı Adapazarı'na da ulaştı, 89 kişi hayatını kaybetti. Zincirin batısında artık İzmit vardı. Orası 32 yıl daha sessiz kalacaktı. | Dinle | Araziye yaklaş | Kısalt | 89 | can kaybı | Hasarlı bina | 7.116 | Bazı kaynaklarda 86. Yaralı sayısı kaynaklarda 332 ile 400 üstü arasında. Büyüklüğü 6,8 veren kaynaklar da var. İl dağılımı bulunamadı, ışıklar tek noktada. Her ışık on can. | Sarsıntı renkleri: USGS ShakeMap. Yalnız model hesabıdır, bu depremden ölçüm kullanılmadı. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 70. saniye
 detail: 80 km kırıldı
 station: Bolu, 23. saniyede sarsıldı
@@ -144,7 +144,7 @@ speed: 9×
 
 ## 1976-11-24, before the waves
 path: Türkiye | / | 1976 Çaldıran
-card: Çaldıran ve Muradiye | 24 Kasım 1976, 7,5 büyüklüğünde | 24 Kasım 1976 günü, saat 14.22'de, Van'ın Çaldıran ve Muradiye ilçelerinde 7,5 büyüklüğünde bir deprem oldu. | 3.840 kişi hayatını kaybetti, 9.232 bina hasar gördü. Çaldıran'daki evlerin yüzde 95'i yıkıldı. | Dinle | Kısalt | 0 | can kaybı | Hasarlı bina | 0 | Can kaybı ve hasar Kandilli Rasathanesi'nin tablosundan. NOAA can kaybını 5.000 veriyor. Çaldıran'daki yıkım oranı basın derlemelerinden. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Çaldıran ve Muradiye | 24 Kasım 1976, 7,5 büyüklüğünde | 24 Kasım 1976 günü, saat 14.22'de, Van'ın Çaldıran ve Muradiye ilçelerinde 7,5 büyüklüğünde bir deprem oldu. | 3.840 kişi hayatını kaybetti, 9.232 bina hasar gördü. Çaldıran'daki evlerin yüzde 95'i yıkıldı. | Dinle | Kısalt | 0 | can kaybı | Hasarlı bina | 0 | Can kaybı ve hasar Kandilli Rasathanesi'nin tablosundan. NOAA can kaybını 5.000 veriyor. Çaldıran'daki yıkım oranı basın derlemelerinden. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Her ışık on can. | Sarsıntı renkleri: USGS ShakeMap. Model hesabıdır, 1 istasyonun ölçümüyle ve sahadan 68 şiddet bilgisiyle düzeltildi. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 0. saniye
 detail: Yıkıcı dalga 0 km'de
 station: Van, dalga 85 km ötede
@@ -153,7 +153,7 @@ speed: 4×
 
 ## 1976-11-24, losses
 path: Türkiye | / | 1976 Çaldıran
-card: Çaldıran ve Muradiye | 24 Kasım 1976, 7,5 büyüklüğünde | 24 Kasım 1976 günü, saat 14.22'de, Van'ın Çaldıran ve Muradiye ilçelerinde 7,5 büyüklüğünde bir deprem oldu. | 3.840 kişi hayatını kaybetti, 9.232 bina hasar gördü. Çaldıran'daki evlerin yüzde 95'i yıkıldı. | Dinle | Kısalt | 3.840 | can kaybı | Hasarlı bina | 9.232 | Can kaybı ve hasar Kandilli Rasathanesi'nin tablosundan. NOAA can kaybını 5.000 veriyor. Çaldıran'daki yıkım oranı basın derlemelerinden. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Çaldıran ve Muradiye | 24 Kasım 1976, 7,5 büyüklüğünde | 24 Kasım 1976 günü, saat 14.22'de, Van'ın Çaldıran ve Muradiye ilçelerinde 7,5 büyüklüğünde bir deprem oldu. | 3.840 kişi hayatını kaybetti, 9.232 bina hasar gördü. Çaldıran'daki evlerin yüzde 95'i yıkıldı. | Dinle | Kısalt | 3.840 | can kaybı | Hasarlı bina | 9.232 | Can kaybı ve hasar Kandilli Rasathanesi'nin tablosundan. NOAA can kaybını 5.000 veriyor. Çaldıran'daki yıkım oranı basın derlemelerinden. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Her ışık on can. | Sarsıntı renkleri: USGS ShakeMap. Model hesabıdır, 1 istasyonun ölçümüyle ve sahadan 68 şiddet bilgisiyle düzeltildi. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 82. saniye
 detail: Yıkıcı dalga 287 km'de
 station: Van, 24. saniyede sarsıldı
@@ -162,7 +162,7 @@ speed: 21×
 
 ## 1988-12-07, before the waves
 path: Türkiye | / | 1988 Kars
-card: Kars, Ermenistan sınırı | 7 Aralık 1988, 6,9 büyüklüğünde | 7 Aralık 1988 sabahı, saat 09.41'de, Ermenistan'ın Spitak kentinde 6,9 büyüklüğünde bir deprem oldu. | Asıl yıkım Ermenistan'daydı, orada yaklaşık 25 bin kişi hayatını kaybetti. Kars tarafında 4 kişi öldü, 546 bina hasar gördü. | Dinle | Kısalt | 0 | can kaybı | Hasarlı bina | 0 | Can kaybı ve hasar Kandilli Rasathanesi'nin tablosundan. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Kars, Ermenistan sınırı | 7 Aralık 1988, 6,9 büyüklüğünde | 7 Aralık 1988 sabahı, saat 09.41'de, Ermenistan'ın Spitak kentinde 6,9 büyüklüğünde bir deprem oldu. | Asıl yıkım Ermenistan'daydı, orada yaklaşık 25 bin kişi hayatını kaybetti. Kars tarafında 4 kişi öldü, 546 bina hasar gördü. | Dinle | Kısalt | 0 | can kaybı | Hasarlı bina | 0 | Can kaybı ve hasar Kandilli Rasathanesi'nin tablosundan. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Her ışık on can. | Sarsıntı renkleri: USGS ShakeMap. Model hesabıdır, 2 istasyonun ölçümüyle ve sahadan 294 şiddet bilgisiyle düzeltildi. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 0. saniye
 detail: Yıkıcı dalga 0 km'de
 station: Kars, dalga 104 km ötede
@@ -171,7 +171,7 @@ speed: 5×
 
 ## 1988-12-07, losses
 path: Türkiye | / | 1988 Kars
-card: Kars, Ermenistan sınırı | 7 Aralık 1988, 6,9 büyüklüğünde | 7 Aralık 1988 sabahı, saat 09.41'de, Ermenistan'ın Spitak kentinde 6,9 büyüklüğünde bir deprem oldu. | Asıl yıkım Ermenistan'daydı, orada yaklaşık 25 bin kişi hayatını kaybetti. Kars tarafında 4 kişi öldü, 546 bina hasar gördü. | Dinle | Kısalt | 4 | can kaybı | Hasarlı bina | 546 | Can kaybı ve hasar Kandilli Rasathanesi'nin tablosundan. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Kars, Ermenistan sınırı | 7 Aralık 1988, 6,9 büyüklüğünde | 7 Aralık 1988 sabahı, saat 09.41'de, Ermenistan'ın Spitak kentinde 6,9 büyüklüğünde bir deprem oldu. | Asıl yıkım Ermenistan'daydı, orada yaklaşık 25 bin kişi hayatını kaybetti. Kars tarafında 4 kişi öldü, 546 bina hasar gördü. | Dinle | Kısalt | 4 | can kaybı | Hasarlı bina | 546 | Can kaybı ve hasar Kandilli Rasathanesi'nin tablosundan. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Her ışık on can. | Sarsıntı renkleri: USGS ShakeMap. Model hesabıdır, 2 istasyonun ölçümüyle ve sahadan 294 şiddet bilgisiyle düzeltildi. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 82. saniye
 detail: Yıkıcı dalga 287 km'de
 station: Kars, 30. saniyede sarsıldı
@@ -180,7 +180,7 @@ speed: 21×
 
 ## 1992, before the waves
 path: Türkiye | / | 1992 Erzincan
-card: Erzincan | 13 Mart 1992, 6,6 büyüklüğünde | Erzincan, 53 yıl sonra aynı fayla yeniden sarsıldı. | 13 Mart akşamı, saat 19.18'de, 1939 kırığının doğu ucu bir kez daha kaydı. Kırık derinde kaldı, yüzeyde belirgin bir iz bırakmadı. | Ama depremin merkezi, 1939'dan sonra kurulan yeni kentin merkezine 8 kilometreden yakındı. 6,6 büyüklüğündeki depremde 653 kişi hayatını kaybetti, 3.850 kişi yaralandı. | Dinle | Araziye yaklaş | Kısalt | 0 | can kaybı | 0 | yaralı | Yıkık veya onarılamaz konut ve işyeri | 0 | Orta hasarlı | 0 | Az hasarlı | 0 | Can kaybı kaynaklarda 498 ile 677 arasında. İl dağılımı bulunamadı, ışıklar tek noktada. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Erzincan | 13 Mart 1992, 6,6 büyüklüğünde | Erzincan, 53 yıl sonra aynı fayla yeniden sarsıldı. | 13 Mart akşamı, saat 19.18'de, 1939 kırığının doğu ucu bir kez daha kaydı. Kırık derinde kaldı, yüzeyde belirgin bir iz bırakmadı. | Ama depremin merkezi, 1939'dan sonra kurulan yeni kentin merkezine 8 kilometreden yakındı. 6,6 büyüklüğündeki depremde 653 kişi hayatını kaybetti, 3.850 kişi yaralandı. | Dinle | Araziye yaklaş | Kısalt | 0 | can kaybı | 0 | yaralı | Yıkık veya onarılamaz konut ve işyeri | 0 | Orta hasarlı | 0 | Az hasarlı | 0 | Can kaybı kaynaklarda 498 ile 677 arasında. İl dağılımı bulunamadı, ışıklar tek noktada. Her ışık on can. | Sarsıntı renkleri: USGS ShakeMap. Model hesabıdır, 3 istasyonun ölçümüyle ve sahadan 49 şiddet bilgisiyle düzeltildi. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 0. saniye
 detail: 2 km kırıldı
 station: Bingöl, dalga 107 km ötede
@@ -189,7 +189,7 @@ speed: 1×
 
 ## 1992, losses
 path: Türkiye | / | 1992 Erzincan
-card: Erzincan | 13 Mart 1992, 6,6 büyüklüğünde | Erzincan, 53 yıl sonra aynı fayla yeniden sarsıldı. | 13 Mart akşamı, saat 19.18'de, 1939 kırığının doğu ucu bir kez daha kaydı. Kırık derinde kaldı, yüzeyde belirgin bir iz bırakmadı. | Ama depremin merkezi, 1939'dan sonra kurulan yeni kentin merkezine 8 kilometreden yakındı. 6,6 büyüklüğündeki depremde 653 kişi hayatını kaybetti, 3.850 kişi yaralandı. | Dinle | Araziye yaklaş | Kısalt | 653 | can kaybı | 3.850 | yaralı | Yıkık veya onarılamaz konut ve işyeri | 7.007 | Orta hasarlı | 9.227 | Az hasarlı | 15.042 | Can kaybı kaynaklarda 498 ile 677 arasında. İl dağılımı bulunamadı, ışıklar tek noktada. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Erzincan | 13 Mart 1992, 6,6 büyüklüğünde | Erzincan, 53 yıl sonra aynı fayla yeniden sarsıldı. | 13 Mart akşamı, saat 19.18'de, 1939 kırığının doğu ucu bir kez daha kaydı. Kırık derinde kaldı, yüzeyde belirgin bir iz bırakmadı. | Ama depremin merkezi, 1939'dan sonra kurulan yeni kentin merkezine 8 kilometreden yakındı. 6,6 büyüklüğündeki depremde 653 kişi hayatını kaybetti, 3.850 kişi yaralandı. | Dinle | Araziye yaklaş | Kısalt | 653 | can kaybı | 3.850 | yaralı | Yıkık veya onarılamaz konut ve işyeri | 7.007 | Orta hasarlı | 9.227 | Az hasarlı | 15.042 | Can kaybı kaynaklarda 498 ile 677 arasında. İl dağılımı bulunamadı, ışıklar tek noktada. Her ışık on can. | Sarsıntı renkleri: USGS ShakeMap. Model hesabıdır, 3 istasyonun ölçümüyle ve sahadan 49 şiddet bilgisiyle düzeltildi. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 30. gün
 detail: 8 artçı
 station: Bingöl, 35. saniyede sarsıldı
@@ -198,7 +198,7 @@ speed: 9×
 
 ## 1999a, before the waves
 path: Türkiye | / | 1999 İzmit
-card: İzmit | 17 Ağustos 1999, 7,6 büyüklüğünde | 17 Ağustos gecesi, saat 03.02'de, İzmit Körfezi'nin çevresi uykudaydı. | Fay iki yöne birden kırıldı. Kırık 145 kilometreyi buldu, batıda Hersek yakınında, Marmara'nın kıyısında durdu. | 7,6 büyüklüğündeki depremin yıkımı Kocaeli, Sakarya, Yalova ve İstanbul'a uzandı. 17.480 kişi hayatını kaybetti, yaklaşık 24 bin kişi yaralandı. | Dinle | Araziye yaklaş | Kısalt | 0 | can kaybı | 0 | yaralı | Yıkık veya ağır hasarlı konut ve işyeri | 0 | Yer, fay boyunca en çok 5,0 metre kaydı. | Orta hasarlı | 0 | Az hasarlı | 0 | Can kaybı, illere göre | Kocaeli | 9.477 | Sakarya | 3.891 | Yalova | 2.504 | İstanbul | 981 | Bolu | 270 | Meclis raporunda can kaybı 18.373. Yaralı sayısı AFAD'ın; başka kaynaklar 48.901'e kadar veriyor. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: İzmit | 17 Ağustos 1999, 7,6 büyüklüğünde | 17 Ağustos gecesi, saat 03.02'de, İzmit Körfezi'nin çevresi uykudaydı. | Fay iki yöne birden kırıldı. Kırık 145 kilometreyi buldu, batıda Hersek yakınında, Marmara'nın kıyısında durdu. | 7,6 büyüklüğündeki depremin yıkımı Kocaeli, Sakarya, Yalova ve İstanbul'a uzandı. 17.480 kişi hayatını kaybetti, yaklaşık 24 bin kişi yaralandı. | Dinle | Araziye yaklaş | Kısalt | 0 | can kaybı | 0 | yaralı | Yıkık veya ağır hasarlı konut ve işyeri | 0 | Yer, fay boyunca en çok 5,0 metre kaydı. | Orta hasarlı | 0 | Az hasarlı | 0 | Can kaybı, illere göre | Kocaeli | 9.477 | Sakarya | 3.891 | Yalova | 2.504 | İstanbul | 981 | Bolu | 270 | Meclis raporunda can kaybı 18.373. Yaralı sayısı AFAD'ın; başka kaynaklar 48.901'e kadar veriyor. Her ışık on can. | Sarsıntı renkleri: USGS ShakeMap. Model hesabıdır, 38 istasyonun ölçümüyle ve sahadan 92 şiddet bilgisiyle düzeltildi. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 0. saniye
 detail: 2 km kırıldı
 station: İstanbul, dalga 49 km ötede
@@ -207,7 +207,7 @@ speed: 7×
 
 ## 1999a, losses
 path: Türkiye | / | 1999 İzmit
-card: İzmit | 17 Ağustos 1999, 7,6 büyüklüğünde | 17 Ağustos gecesi, saat 03.02'de, İzmit Körfezi'nin çevresi uykudaydı. | Fay iki yöne birden kırıldı. Kırık 145 kilometreyi buldu, batıda Hersek yakınında, Marmara'nın kıyısında durdu. | 7,6 büyüklüğündeki depremin yıkımı Kocaeli, Sakarya, Yalova ve İstanbul'a uzandı. 17.480 kişi hayatını kaybetti, yaklaşık 24 bin kişi yaralandı. | Dinle | Araziye yaklaş | Kısalt | 17.480 | can kaybı | 23.781 | yaralı | Yıkık veya ağır hasarlı konut ve işyeri | 112.735 | Yer, fay boyunca en çok 5,0 metre kaydı. | Orta hasarlı | 124.131 | Az hasarlı | 128.042 | Can kaybı, illere göre | Kocaeli | 9.477 | Sakarya | 3.891 | Yalova | 2.504 | İstanbul | 981 | Bolu | 270 | Meclis raporunda can kaybı 18.373. Yaralı sayısı AFAD'ın; başka kaynaklar 48.901'e kadar veriyor. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: İzmit | 17 Ağustos 1999, 7,6 büyüklüğünde | 17 Ağustos gecesi, saat 03.02'de, İzmit Körfezi'nin çevresi uykudaydı. | Fay iki yöne birden kırıldı. Kırık 145 kilometreyi buldu, batıda Hersek yakınında, Marmara'nın kıyısında durdu. | 7,6 büyüklüğündeki depremin yıkımı Kocaeli, Sakarya, Yalova ve İstanbul'a uzandı. 17.480 kişi hayatını kaybetti, yaklaşık 24 bin kişi yaralandı. | Dinle | Araziye yaklaş | Kısalt | 17.480 | can kaybı | 23.781 | yaralı | Yıkık veya ağır hasarlı konut ve işyeri | 112.735 | Yer, fay boyunca en çok 5,0 metre kaydı. | Orta hasarlı | 124.131 | Az hasarlı | 128.042 | Can kaybı, illere göre | Kocaeli | 9.477 | Sakarya | 3.891 | Yalova | 2.504 | İstanbul | 981 | Bolu | 270 | Meclis raporunda can kaybı 18.373. Yaralı sayısı AFAD'ın; başka kaynaklar 48.901'e kadar veriyor. Her ışık on can. | Sarsıntı renkleri: USGS ShakeMap. Model hesabıdır, 38 istasyonun ölçümüyle ve sahadan 92 şiddet bilgisiyle düzeltildi. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 30. gün
 detail: 112 artçı
 station: İstanbul, 25. saniyede sarsıldı
@@ -216,7 +216,7 @@ speed: 12×
 
 ## 1999b, before the waves
 path: Türkiye | / | 1999 Düzce
-card: Düzce | 12 Kasım 1999, 7,1 büyüklüğünde | Bölge, 87 gün önceki depremin yaralarını sarıyordu. | 12 Kasım akşamı, saat 18.57'de, fay İzmit kırığının bittiği yerden doğuya doğru yaklaşık 40 kilometre daha kırıldı. | 7,1 büyüklüğündeki depremde en ağır yıkım Düzce ve Kaynaşlı'daydı. 845 kişi hayatını kaybetti, 4.948 kişi yaralandı. 1939'da başlayan zincirin son büyük halkası bu oldu. | Dinle | Araziye yaklaş | Kısalt | 0 | can kaybı | 0 | yaralı | Yıkık veya ağır hasarlı konut | 0 | Yıkık veya ağır hasarlı işyeri | 0 | Can kaybı kaynaklarda 710 ile 894 arasında. İl dağılımı bulunamadı, ışıklar tek noktada. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Düzce | 12 Kasım 1999, 7,1 büyüklüğünde | Bölge, 87 gün önceki depremin yaralarını sarıyordu. | 12 Kasım akşamı, saat 18.57'de, fay İzmit kırığının bittiği yerden doğuya doğru yaklaşık 40 kilometre daha kırıldı. | 7,1 büyüklüğündeki depremde en ağır yıkım Düzce ve Kaynaşlı'daydı. 845 kişi hayatını kaybetti, 4.948 kişi yaralandı. 1939'da başlayan zincirin son büyük halkası bu oldu. | Dinle | Araziye yaklaş | Kısalt | 0 | can kaybı | 0 | yaralı | Yıkık veya ağır hasarlı konut | 0 | Yıkık veya ağır hasarlı işyeri | 0 | Can kaybı kaynaklarda 710 ile 894 arasında. İl dağılımı bulunamadı, ışıklar tek noktada. Her ışık on can. | Sarsıntı renkleri: USGS ShakeMap. Model hesabıdır, 62 istasyonun ölçümüyle ve sahadan 32 şiddet bilgisiyle düzeltildi. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 0. saniye
 detail: 1 km kırıldı
 station: İzmit, dalga 93 km ötede
@@ -225,7 +225,7 @@ speed: 2×
 
 ## 1999b, losses
 path: Türkiye | / | 1999 Düzce
-card: Düzce | 12 Kasım 1999, 7,1 büyüklüğünde | Bölge, 87 gün önceki depremin yaralarını sarıyordu. | 12 Kasım akşamı, saat 18.57'de, fay İzmit kırığının bittiği yerden doğuya doğru yaklaşık 40 kilometre daha kırıldı. | 7,1 büyüklüğündeki depremde en ağır yıkım Düzce ve Kaynaşlı'daydı. 845 kişi hayatını kaybetti, 4.948 kişi yaralandı. 1939'da başlayan zincirin son büyük halkası bu oldu. | Dinle | Araziye yaklaş | Kısalt | 845 | can kaybı | 4.948 | yaralı | Yıkık veya ağır hasarlı konut | 12.939 | Yıkık veya ağır hasarlı işyeri | 2.450 | Can kaybı kaynaklarda 710 ile 894 arasında. İl dağılımı bulunamadı, ışıklar tek noktada. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Düzce | 12 Kasım 1999, 7,1 büyüklüğünde | Bölge, 87 gün önceki depremin yaralarını sarıyordu. | 12 Kasım akşamı, saat 18.57'de, fay İzmit kırığının bittiği yerden doğuya doğru yaklaşık 40 kilometre daha kırıldı. | 7,1 büyüklüğündeki depremde en ağır yıkım Düzce ve Kaynaşlı'daydı. 845 kişi hayatını kaybetti, 4.948 kişi yaralandı. 1939'da başlayan zincirin son büyük halkası bu oldu. | Dinle | Araziye yaklaş | Kısalt | 845 | can kaybı | 4.948 | yaralı | Yıkık veya ağır hasarlı konut | 12.939 | Yıkık veya ağır hasarlı işyeri | 2.450 | Can kaybı kaynaklarda 710 ile 894 arasında. İl dağılımı bulunamadı, ışıklar tek noktada. Her ışık on can. | Sarsıntı renkleri: USGS ShakeMap. Model hesabıdır, 62 istasyonun ölçümüyle ve sahadan 32 şiddet bilgisiyle düzeltildi. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 30. gün
 detail: 69 artçı
 station: İzmit, 31. saniyede sarsıldı
@@ -234,7 +234,7 @@ speed: 9×
 
 ## 2003-01-27, before the waves
 path: Türkiye | / | 2003 Pülümür
-card: Pülümür | 27 Ocak 2003, 6,2 büyüklüğünde | 27 Ocak 2003 sabahı, saat 07.26'da, Tunceli'nin Pülümür ilçesinde 6,2 büyüklüğünde bir deprem oldu. | 1 kişi hayatını kaybetti, 50 bina hasar gördü. | Dinle | Kısalt | 0 | can kaybı | Hasarlı bina | 0 | Can kaybı ve hasar Kandilli Rasathanesi'nin tablosundan. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Pülümür | 27 Ocak 2003, 6,2 büyüklüğünde | 27 Ocak 2003 sabahı, saat 07.26'da, Tunceli'nin Pülümür ilçesinde 6,2 büyüklüğünde bir deprem oldu. | 1 kişi hayatını kaybetti, 50 bina hasar gördü. | Dinle | Kısalt | 0 | can kaybı | Hasarlı bina | 0 | Can kaybı ve hasar Kandilli Rasathanesi'nin tablosundan. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Her ışık on can. | Sarsıntı renkleri: USGS ShakeMap. Model hesabıdır, 3 istasyonun ölçümüyle düzeltildi. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 0. saniye
 detail: Yıkıcı dalga 0 km'de
 station: Bingöl, dalga 87 km ötede
@@ -243,7 +243,7 @@ speed: 5×
 
 ## 2003-01-27, losses
 path: Türkiye | / | 2003 Pülümür
-card: Pülümür | 27 Ocak 2003, 6,2 büyüklüğünde | 27 Ocak 2003 sabahı, saat 07.26'da, Tunceli'nin Pülümür ilçesinde 6,2 büyüklüğünde bir deprem oldu. | 1 kişi hayatını kaybetti, 50 bina hasar gördü. | Dinle | Kısalt | 1 | can kaybı | Hasarlı bina | 50 | Can kaybı ve hasar Kandilli Rasathanesi'nin tablosundan. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Pülümür | 27 Ocak 2003, 6,2 büyüklüğünde | 27 Ocak 2003 sabahı, saat 07.26'da, Tunceli'nin Pülümür ilçesinde 6,2 büyüklüğünde bir deprem oldu. | 1 kişi hayatını kaybetti, 50 bina hasar gördü. | Dinle | Kısalt | 1 | can kaybı | Hasarlı bina | 50 | Can kaybı ve hasar Kandilli Rasathanesi'nin tablosundan. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Her ışık on can. | Sarsıntı renkleri: USGS ShakeMap. Model hesabıdır, 3 istasyonun ölçümüyle düzeltildi. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 82. saniye
 detail: Yıkıcı dalga 287 km'de
 station: Bingöl, 25. saniyede sarsıldı
@@ -252,7 +252,7 @@ speed: 21×
 
 ## 2003-05-01, before the waves
 path: Türkiye | / | 2003 Bingöl
-card: Bingöl | 1 Mayıs 2003, 6,4 büyüklüğünde | 1 Mayıs 2003 gecesi, saat 03.27'de, Bingöl'de 6,4 büyüklüğünde bir deprem oldu. | 176 kişi hayatını kaybetti, 521 kişi yaralandı, 6.000 bina hasar gördü. Ölenlerden 84'ü, Çeltiksuyu'ndaki yatılı okulun çöken yatakhanesindeydi. | Dinle | Kısalt | 0 | can kaybı | 0 | yaralı | Hasarlı bina | 0 | Can kaybı ve hasar Kandilli Rasathanesi'nin tablosundan. Okuldaki can kaybı basın derlemelerinden. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Bingöl | 1 Mayıs 2003, 6,4 büyüklüğünde | 1 Mayıs 2003 gecesi, saat 03.27'de, Bingöl'de 6,4 büyüklüğünde bir deprem oldu. | 176 kişi hayatını kaybetti, 521 kişi yaralandı, 6.000 bina hasar gördü. Ölenlerden 84'ü, Çeltiksuyu'ndaki yatılı okulun çöken yatakhanesindeydi. | Dinle | Kısalt | 0 | can kaybı | 0 | yaralı | Hasarlı bina | 0 | Can kaybı ve hasar Kandilli Rasathanesi'nin tablosundan. Okuldaki can kaybı basın derlemelerinden. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Her ışık on can. | Sarsıntı renkleri: USGS ShakeMap. Model hesabıdır, 5 istasyonun ölçümüyle ve sahadan 35 şiddet bilgisiyle düzeltildi. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 0. saniye
 detail: Yıkıcı dalga 0 km'de
 station: Elazığ, dalga 114 km ötede
@@ -261,7 +261,7 @@ speed: 5×
 
 ## 2003-05-01, losses
 path: Türkiye | / | 2003 Bingöl
-card: Bingöl | 1 Mayıs 2003, 6,4 büyüklüğünde | 1 Mayıs 2003 gecesi, saat 03.27'de, Bingöl'de 6,4 büyüklüğünde bir deprem oldu. | 176 kişi hayatını kaybetti, 521 kişi yaralandı, 6.000 bina hasar gördü. Ölenlerden 84'ü, Çeltiksuyu'ndaki yatılı okulun çöken yatakhanesindeydi. | Dinle | Kısalt | 176 | can kaybı | 521 | yaralı | Hasarlı bina | 6.000 | Can kaybı ve hasar Kandilli Rasathanesi'nin tablosundan. Okuldaki can kaybı basın derlemelerinden. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Bingöl | 1 Mayıs 2003, 6,4 büyüklüğünde | 1 Mayıs 2003 gecesi, saat 03.27'de, Bingöl'de 6,4 büyüklüğünde bir deprem oldu. | 176 kişi hayatını kaybetti, 521 kişi yaralandı, 6.000 bina hasar gördü. Ölenlerden 84'ü, Çeltiksuyu'ndaki yatılı okulun çöken yatakhanesindeydi. | Dinle | Kısalt | 176 | can kaybı | 521 | yaralı | Hasarlı bina | 6.000 | Can kaybı ve hasar Kandilli Rasathanesi'nin tablosundan. Okuldaki can kaybı basın derlemelerinden. Kırığın yeri bilinmiyor, yalnız merkez üssü gösteriliyor. Her ışık on can. | Sarsıntı renkleri: USGS ShakeMap. Model hesabıdır, 5 istasyonun ölçümüyle ve sahadan 35 şiddet bilgisiyle düzeltildi. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 30. gün
 detail: 12 artçı
 station: Elazığ, 33. saniyede sarsıldı
@@ -270,7 +270,7 @@ speed: 21×
 
 ## 2011, before the waves
 path: Türkiye | / | 2011 Van
-card: Van | 23 Ekim 2011, 7,1 büyüklüğünde | Bu deprem iki büyük fayın dışında oldu. | Bir pazar günü, saat 13.41'de, Van Gölü'nün doğusunda kuzeydeki blok güneydekinin üzerine bindi. Asıl kayma 8 kilometreden derinde kaldı, yüzeye çıkmadı. | 7,1 büyüklüğündeki depremde 604 kişi hayatını kaybetti, 4.152 kişi yaralandı. En ağır kayıp Erciş'teydi. On yedi gün sonra ikinci bir deprem 40 can daha aldı. | Dinle | Araziye yaklaş | Kısalt | 0 | can kaybı | 0 | yaralı | Çöken bina | 0 | Oturulamaz durumda bina | 0 | Hasarlı, oturulabilir bina | 0 | En çok can kaybı Erciş'te. İlçe sayıları kaynaklarda çeliştiği için bütün ışıklar orada. 9 Kasım'daki ikinci depremde 40 kişi daha hayatını kaybetti. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Van | 23 Ekim 2011, 7,1 büyüklüğünde | Bu deprem iki büyük fayın dışında oldu. | Bir pazar günü, saat 13.41'de, Van Gölü'nün doğusunda kuzeydeki blok güneydekinin üzerine bindi. Asıl kayma 8 kilometreden derinde kaldı, yüzeye çıkmadı. | 7,1 büyüklüğündeki depremde 604 kişi hayatını kaybetti, 4.152 kişi yaralandı. En ağır kayıp Erciş'teydi. On yedi gün sonra ikinci bir deprem 40 can daha aldı. | Dinle | Araziye yaklaş | Kısalt | 0 | can kaybı | 0 | yaralı | Çöken bina | 0 | Oturulamaz durumda bina | 0 | Hasarlı, oturulabilir bina | 0 | En çok can kaybı Erciş'te. İlçe sayıları kaynaklarda çeliştiği için bütün ışıklar orada. 9 Kasım'daki ikinci depremde 40 kişi daha hayatını kaybetti. Her ışık on can. | Sarsıntı renkleri: USGS ShakeMap. Model hesabıdır, 38 istasyonun ölçümüyle ve sahadan 20 şiddet bilgisiyle düzeltildi. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 0. saniye
 detail: 1 km kırıldı
 station: Kars, dalga 224 km ötede
@@ -279,7 +279,7 @@ speed: 1×
 
 ## 2011, losses
 path: Türkiye | / | 2011 Van
-card: Van | 23 Ekim 2011, 7,1 büyüklüğünde | Bu deprem iki büyük fayın dışında oldu. | Bir pazar günü, saat 13.41'de, Van Gölü'nün doğusunda kuzeydeki blok güneydekinin üzerine bindi. Asıl kayma 8 kilometreden derinde kaldı, yüzeye çıkmadı. | 7,1 büyüklüğündeki depremde 604 kişi hayatını kaybetti, 4.152 kişi yaralandı. En ağır kayıp Erciş'teydi. On yedi gün sonra ikinci bir deprem 40 can daha aldı. | Dinle | Araziye yaklaş | Kısalt | 604 | can kaybı | 4.152 | yaralı | Çöken bina | 2.262 | Oturulamaz durumda bina | 6.017 | Hasarlı, oturulabilir bina | 5.215 | En çok can kaybı Erciş'te. İlçe sayıları kaynaklarda çeliştiği için bütün ışıklar orada. 9 Kasım'daki ikinci depremde 40 kişi daha hayatını kaybetti. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Van | 23 Ekim 2011, 7,1 büyüklüğünde | Bu deprem iki büyük fayın dışında oldu. | Bir pazar günü, saat 13.41'de, Van Gölü'nün doğusunda kuzeydeki blok güneydekinin üzerine bindi. Asıl kayma 8 kilometreden derinde kaldı, yüzeye çıkmadı. | 7,1 büyüklüğündeki depremde 604 kişi hayatını kaybetti, 4.152 kişi yaralandı. En ağır kayıp Erciş'teydi. On yedi gün sonra ikinci bir deprem 40 can daha aldı. | Dinle | Araziye yaklaş | Kısalt | 604 | can kaybı | 4.152 | yaralı | Çöken bina | 2.262 | Oturulamaz durumda bina | 6.017 | Hasarlı, oturulabilir bina | 5.215 | En çok can kaybı Erciş'te. İlçe sayıları kaynaklarda çeliştiği için bütün ışıklar orada. 9 Kasım'daki ikinci depremde 40 kişi daha hayatını kaybetti. Her ışık on can. | Sarsıntı renkleri: USGS ShakeMap. Model hesabıdır, 38 istasyonun ölçümüyle ve sahadan 20 şiddet bilgisiyle düzeltildi. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 30. gün
 detail: 144 artçı
 station: Kars, 64. saniyede sarsıldı
@@ -288,7 +288,7 @@ speed: 9×
 
 ## 2020a, before the waves
 path: Türkiye | / | 2020 Elazığ
-card: Elazığ, Sivrice | 24 Ocak 2020, 6,8 büyüklüğünde | Doğu Anadolu Fayı'nın bu parçası 1875'ten beri sessizdi. | 24 Ocak akşamı, saat 20.55'te, Sivrice yakınında yaklaşık 40 kilometre kırıldı, ama yüzeyde sürekli bir kırık görülmedi. | 6,8 büyüklüğündeki depremde 41 kişi hayatını kaybetti, 1.631 kişi yaralandı. Üç yıl sonra aynı fayın güneybatısı kırılacaktı. | Dinle | Araziye yaklaş | Kısalt | 0 | can kaybı | 0 | yaralı | Yıkılan bina | 0 | Ağır hasarlı veya acil yıkılacak | 0 | Orta hasarlı | 0 | Can kaybı, illere göre | Elazığ | 37 | Malatya | 4 | Bina sayıları Elazığ ve Malatya tespitlerinin toplamı. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Elazığ, Sivrice | 24 Ocak 2020, 6,8 büyüklüğünde | Doğu Anadolu Fayı'nın bu parçası 1875'ten beri sessizdi. | 24 Ocak akşamı, saat 20.55'te, Sivrice yakınında yaklaşık 40 kilometre kırıldı, ama yüzeyde sürekli bir kırık görülmedi. | 6,8 büyüklüğündeki depremde 41 kişi hayatını kaybetti, 1.631 kişi yaralandı. Üç yıl sonra aynı fayın güneybatısı kırılacaktı. | Dinle | Araziye yaklaş | Kısalt | 0 | can kaybı | 0 | yaralı | Yıkılan bina | 0 | Ağır hasarlı veya acil yıkılacak | 0 | Orta hasarlı | 0 | Can kaybı, illere göre | Elazığ | 37 | Malatya | 4 | Bina sayıları Elazığ ve Malatya tespitlerinin toplamı. Her ışık on can. | Sarsıntı renkleri: USGS ShakeMap. Model hesabıdır, 22 istasyonun ölçümüyle ve sahadan 34 şiddet bilgisiyle düzeltildi. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 0. saniye
 detail: 1 km kırıldı
 station: Diyarbakır, dalga 105 km ötede
@@ -297,7 +297,7 @@ speed: 2×
 
 ## 2020a, losses
 path: Türkiye | / | 2020 Elazığ
-card: Elazığ, Sivrice | 24 Ocak 2020, 6,8 büyüklüğünde | Doğu Anadolu Fayı'nın bu parçası 1875'ten beri sessizdi. | 24 Ocak akşamı, saat 20.55'te, Sivrice yakınında yaklaşık 40 kilometre kırıldı, ama yüzeyde sürekli bir kırık görülmedi. | 6,8 büyüklüğündeki depremde 41 kişi hayatını kaybetti, 1.631 kişi yaralandı. Üç yıl sonra aynı fayın güneybatısı kırılacaktı. | Dinle | Araziye yaklaş | Kısalt | 41 | can kaybı | 1.631 | yaralı | Yıkılan bina | 633 | Ağır hasarlı veya acil yıkılacak | 11.312 | Orta hasarlı | 2.161 | Can kaybı, illere göre | Elazığ | 37 | Malatya | 4 | Bina sayıları Elazığ ve Malatya tespitlerinin toplamı. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Elazığ, Sivrice | 24 Ocak 2020, 6,8 büyüklüğünde | Doğu Anadolu Fayı'nın bu parçası 1875'ten beri sessizdi. | 24 Ocak akşamı, saat 20.55'te, Sivrice yakınında yaklaşık 40 kilometre kırıldı, ama yüzeyde sürekli bir kırık görülmedi. | 6,8 büyüklüğündeki depremde 41 kişi hayatını kaybetti, 1.631 kişi yaralandı. Üç yıl sonra aynı fayın güneybatısı kırılacaktı. | Dinle | Araziye yaklaş | Kısalt | 41 | can kaybı | 1.631 | yaralı | Yıkılan bina | 633 | Ağır hasarlı veya acil yıkılacak | 11.312 | Orta hasarlı | 2.161 | Can kaybı, illere göre | Elazığ | 37 | Malatya | 4 | Bina sayıları Elazığ ve Malatya tespitlerinin toplamı. Her ışık on can. | Sarsıntı renkleri: USGS ShakeMap. Model hesabıdır, 22 istasyonun ölçümüyle ve sahadan 34 şiddet bilgisiyle düzeltildi. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 30. gün
 detail: 26 artçı
 station: Diyarbakır, 32. saniyede sarsıldı
@@ -306,7 +306,7 @@ speed: 9×
 
 ## 2020b, before the waves
 path: Türkiye | / | 2020 İzmir
-card: İzmir, Sisam açıkları | 30 Ekim 2020, 6,6 büyüklüğünde | Kırılan fay bu kez karada değil, Sisam Adası'nın kuzeyinde, denizin altındaydı. | 30 Ekim günü, saat 14.51'de deniz tabanının bir bölümü çöktü. Oluşan küçük tsunami kıyıda tekneleri ve araçları sürükledi. | En ağır yıkım ise 70 kilometre uzaktaki Bayraklı'da oldu, çünkü oradaki yumuşak zemin sarsıntıyı büyüttü. 6,6 büyüklüğündeki depremde Türkiye'de 117 kişi hayatını kaybetti, 1.034 kişi yaralandı. | Dinle | Araziye yaklaş | Kısalt | 0 | can kaybı | 0 | yaralı | Ağır hasarlı bina | 0 | Orta hasarlı bina | 0 | Sayılar Türkiye için. Sisam'da iki kişi daha hayatını kaybetti. AFAD büyüklüğü 6,6 açıkladı. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: İzmir, Sisam açıkları | 30 Ekim 2020, 6,6 büyüklüğünde | Kırılan fay bu kez karada değil, Sisam Adası'nın kuzeyinde, denizin altındaydı. | 30 Ekim günü, saat 14.51'de deniz tabanının bir bölümü çöktü. Oluşan küçük tsunami kıyıda tekneleri ve araçları sürükledi. | En ağır yıkım ise 70 kilometre uzaktaki Bayraklı'da oldu, çünkü oradaki yumuşak zemin sarsıntıyı büyüttü. 6,6 büyüklüğündeki depremde Türkiye'de 117 kişi hayatını kaybetti, 1.034 kişi yaralandı. | Dinle | Araziye yaklaş | Kısalt | 0 | can kaybı | 0 | yaralı | Ağır hasarlı bina | 0 | Orta hasarlı bina | 0 | Sayılar Türkiye için. Sisam'da iki kişi daha hayatını kaybetti. AFAD büyüklüğü 6,6 açıkladı. Her ışık on can. | Sarsıntı renkleri: USGS ShakeMap. Model hesabıdır, 108 istasyonun ölçümüyle ve sahadan 387 şiddet bilgisiyle düzeltildi. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 0. saniye
 detail: 2 km kırıldı
 station: İzmir, dalga 68 km ötede
@@ -315,7 +315,7 @@ speed: 1×
 
 ## 2020b, losses
 path: Türkiye | / | 2020 İzmir
-card: İzmir, Sisam açıkları | 30 Ekim 2020, 6,6 büyüklüğünde | Kırılan fay bu kez karada değil, Sisam Adası'nın kuzeyinde, denizin altındaydı. | 30 Ekim günü, saat 14.51'de deniz tabanının bir bölümü çöktü. Oluşan küçük tsunami kıyıda tekneleri ve araçları sürükledi. | En ağır yıkım ise 70 kilometre uzaktaki Bayraklı'da oldu, çünkü oradaki yumuşak zemin sarsıntıyı büyüttü. 6,6 büyüklüğündeki depremde Türkiye'de 117 kişi hayatını kaybetti, 1.034 kişi yaralandı. | Dinle | Araziye yaklaş | Kısalt | 117 | can kaybı | 1.034 | yaralı | Ağır hasarlı bina | 679 | Orta hasarlı bina | 789 | Sayılar Türkiye için. Sisam'da iki kişi daha hayatını kaybetti. AFAD büyüklüğü 6,6 açıkladı. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: İzmir, Sisam açıkları | 30 Ekim 2020, 6,6 büyüklüğünde | Kırılan fay bu kez karada değil, Sisam Adası'nın kuzeyinde, denizin altındaydı. | 30 Ekim günü, saat 14.51'de deniz tabanının bir bölümü çöktü. Oluşan küçük tsunami kıyıda tekneleri ve araçları sürükledi. | En ağır yıkım ise 70 kilometre uzaktaki Bayraklı'da oldu, çünkü oradaki yumuşak zemin sarsıntıyı büyüttü. 6,6 büyüklüğündeki depremde Türkiye'de 117 kişi hayatını kaybetti, 1.034 kişi yaralandı. | Dinle | Araziye yaklaş | Kısalt | 117 | can kaybı | 1.034 | yaralı | Ağır hasarlı bina | 679 | Orta hasarlı bina | 789 | Sayılar Türkiye için. Sisam'da iki kişi daha hayatını kaybetti. AFAD büyüklüğü 6,6 açıkladı. Her ışık on can. | Sarsıntı renkleri: USGS ShakeMap. Model hesabıdır, 108 istasyonun ölçümüyle ve sahadan 387 şiddet bilgisiyle düzeltildi. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 30. gün
 detail: 26 artçı
 station: İzmir, 21. saniyede sarsıldı
@@ -324,7 +324,7 @@ speed: 9×
 
 ## 2023a, before the waves
 path: Türkiye | / | 2023 depremleri
-card: Pazarcık | 6 Şubat 2023, 7,7 büyüklüğünde | 6 Şubat gecesi, saat 04.17'de bölge uykudaydı. | 7,7 büyüklüğündeki deprem küçük bir yan fayda başladı, sonra Doğu Anadolu Fayı'na geçti. Kırık iki yöne yayıldı, toplam uzunluğu 300 kilometreyi aştı. | Dokuz saat sonra aynı bölge bir kez daha sarsılacaktı. | Dinle | Araziye yaklaş | Uydu görüntüleri | Kısalt | Yer, fay boyunca en çok 7,5 metre kaydı. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Pazarcık | 6 Şubat 2023, 7,7 büyüklüğünde | 6 Şubat gecesi, saat 04.17'de bölge uykudaydı. | 7,7 büyüklüğündeki deprem küçük bir yan fayda başladı, sonra Doğu Anadolu Fayı'na geçti. Kırık iki yöne yayıldı, toplam uzunluğu 300 kilometreyi aştı. | Dokuz saat sonra aynı bölge bir kez daha sarsılacaktı. | Dinle | Araziye yaklaş | Uydu görüntüleri | Kısalt | Yer, fay boyunca en çok 7,5 metre kaydı. | Sarsıntı renkleri: USGS ShakeMap. Model hesabıdır, 262 istasyonun ölçümüyle ve sahadan 1.459 şiddet bilgisiyle düzeltildi. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 0. saniye
 detail: 2 km kırıldı
 station: Adana, dalga 102 km ötede
@@ -333,7 +333,7 @@ speed: 10×
 
 ## 2023b, before the waves
 path: Türkiye | / | 2023 depremleri
-card: Pazarcık ve Elbistan | 6 Şubat 2023, 7,7 ve 7,6 büyüklüğünde | Saat 13.24'te, enkazda arama sürerken yer yeniden sarsıldı. | Bu kez kuzeydeki Çardak fayı kırıldı, büyüklüğü 7,6'ydı. | İki deprem birlikte 11 ilde ağır yıkıma yol açtı. Türkiye'de 53.537 kişi hayatını kaybetti, 107 binden fazla kişi yaralandı. | Dinle | Araziye yaklaş | Uydu görüntüleri | Kısalt | 0 | can kaybı | 0 | yaralı | Yıkılan bina | 0 | Yer, fay boyunca en çok 8,7 metre kaydı. | Ağır hasarlı bina | 0 | Can kaybı, illere göre | Hatay | 21.910 | Kahramanmaraş | 12.622 | Adıyaman | 8.387 | Gaziantep | 3.897 | Malatya | 1.393 | İki depremin Türkiye toplamı. Suriye'de 8.476 kişi daha hayatını kaybetti. İl sayıları daha eski bir sayımdan. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Pazarcık ve Elbistan | 6 Şubat 2023, 7,7 ve 7,6 büyüklüğünde | Saat 13.24'te, enkazda arama sürerken yer yeniden sarsıldı. | Bu kez kuzeydeki Çardak fayı kırıldı, büyüklüğü 7,6'ydı. | İki deprem birlikte 11 ilde ağır yıkıma yol açtı. Türkiye'de 53.537 kişi hayatını kaybetti, 107 binden fazla kişi yaralandı. | Dinle | Araziye yaklaş | Uydu görüntüleri | Kısalt | 0 | can kaybı | 0 | yaralı | Yıkılan bina | 0 | Yer, fay boyunca en çok 8,7 metre kaydı. | Ağır hasarlı bina | 0 | Can kaybı, illere göre | Hatay | 21.910 | Kahramanmaraş | 12.622 | Adıyaman | 8.387 | Gaziantep | 3.897 | Malatya | 1.393 | İki depremin Türkiye toplamı. Suriye'de 8.476 kişi daha hayatını kaybetti. İl sayıları daha eski bir sayımdan. Her ışık on can. | Sarsıntı renkleri: USGS ShakeMap. Model hesabıdır, 75 istasyonun ölçümüyle ve sahadan 423 şiddet bilgisiyle düzeltildi. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 0. saniye
 detail: 1 km kırıldı
 station: Malatya, dalga 41 km ötede
@@ -342,7 +342,7 @@ speed: 11×
 
 ## 2023b, losses
 path: Türkiye | / | 2023 depremleri
-card: Pazarcık ve Elbistan | 6 Şubat 2023, 7,7 ve 7,6 büyüklüğünde | Saat 13.24'te, enkazda arama sürerken yer yeniden sarsıldı. | Bu kez kuzeydeki Çardak fayı kırıldı, büyüklüğü 7,6'ydı. | İki deprem birlikte 11 ilde ağır yıkıma yol açtı. Türkiye'de 53.537 kişi hayatını kaybetti, 107 binden fazla kişi yaralandı. | Dinle | Araziye yaklaş | Uydu görüntüleri | Kısalt | 53.537 | can kaybı | 107.213 | yaralı | Yıkılan bina | 38.901 | Yer, fay boyunca en çok 8,7 metre kaydı. | Ağır hasarlı bina | 200.250 | Can kaybı, illere göre | Hatay | 21.910 | Kahramanmaraş | 12.622 | Adıyaman | 8.387 | Gaziantep | 3.897 | Malatya | 1.393 | İki depremin Türkiye toplamı. Suriye'de 8.476 kişi daha hayatını kaybetti. İl sayıları daha eski bir sayımdan. Her ışık on can. | Haritaya dokun, o noktanın sarsıntısını gör.
+card: Pazarcık ve Elbistan | 6 Şubat 2023, 7,7 ve 7,6 büyüklüğünde | Saat 13.24'te, enkazda arama sürerken yer yeniden sarsıldı. | Bu kez kuzeydeki Çardak fayı kırıldı, büyüklüğü 7,6'ydı. | İki deprem birlikte 11 ilde ağır yıkıma yol açtı. Türkiye'de 53.537 kişi hayatını kaybetti, 107 binden fazla kişi yaralandı. | Dinle | Araziye yaklaş | Uydu görüntüleri | Kısalt | 53.537 | can kaybı | 107.213 | yaralı | Yıkılan bina | 38.901 | Yer, fay boyunca en çok 8,7 metre kaydı. | Ağır hasarlı bina | 200.250 | Can kaybı, illere göre | Hatay | 21.910 | Kahramanmaraş | 12.622 | Adıyaman | 8.387 | Gaziantep | 3.897 | Malatya | 1.393 | İki depremin Türkiye toplamı. Suriye'de 8.476 kişi daha hayatını kaybetti. İl sayıları daha eski bir sayımdan. Her ışık on can. | Sarsıntı renkleri: USGS ShakeMap. Model hesabıdır, 75 istasyonun ölçümüyle ve sahadan 423 şiddet bilgisiyle düzeltildi. | Haritaya dokun, o noktanın sarsıntısını gör.
 counter: 30. gün
 detail: 446 artçı
 station: Malatya, 30. saniyede sarsıldı

@@ -169,6 +169,20 @@
           <path class="layer" d="M12 4 3.500 8.500 12 13l8.500-4.500z" />
           <path d="M3.500 12.200 12 16.700l8.500-4.500M3.500 15.900 12 20.400l8.500-4.500" />
           <path class="when-off" d="M4 4l16 16" /></svg></button
+      ><button
+        class="icon-button"
+        id="toggle-intensity"
+        role="switch"
+        aria-checked="true"
+        aria-label="Shaking intensity"
+        title="Shaking intensity"
+        hidden
+        ><svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle class="layer" cx="12" cy="12" r="2.500" />
+          <path
+            d="M7.800 7.800a6 6 0 0 0 0 8.400M16.200 7.800a6 6 0 0 1 0 8.400M4.900 4.900a10 10 0 0 0 0 14.200M19.100 4.900a10 10 0 0 1 0 14.200"
+          />
+          <path class="when-off" d="M4 4l16 16" /></svg></button
       ><span id="setting-message" aria-hidden="true" hidden></span
     ></div>
     <div id="depth-control"
@@ -201,6 +215,8 @@
         <div id="chart-axis" hidden><span></span><span></span></div>
         <div id="seismogram" hidden
           ><p id="station-text" title="The seismogram is an illustration"></p><canvas id="seismogram-chart"></canvas
+          ><div id="intensity" hidden
+            ><p id="intensity-text"></p><u><i></i></u><div id="intensity-steps" aria-hidden="true"></div></div
         ></div>
         <label class="checkbox" id="measured-only-label" hidden
           ><input type="checkbox" id="measured-only" />Only measured depths</label
@@ -342,6 +358,20 @@
         >The line of the seismogram is not a recording. It is calculated from the distance of the chosen point and the
         speed of the waves.</p
       >
+      <h3>Shaking intensity</h3>
+      <p
+        >Magnitude describes the earthquake itself, intensity how strongly a place was shaken. The colours that spread
+        when you choose an earthquake are the intensity map of USGS ShakeMap, on the Modified Mercalli scale. It is a
+        model: calculated from the magnitude, the distance and the kind of ground, and corrected with measurements of
+        stations and reports of the intensity on site where there are any. Do not read it for a single neighbourhood or
+        building. The details of a card say how many observations were used.</p
+      >
+      <p
+        >60 of the 103 earthquakes have a map. USGS has published none for 24. We left out 19 because they would
+        mislead: for 12 the calculation starts from a single point although a long fault broke (Erzincan 1939 is one of
+        them), for 6 the centre of the map is more than 25 km away from the epicentre shown here, for one the magnitude
+        is very different.</p
+      >
       <h3>Fault lines</h3>
       <p
         >The seismogram at the lower right and the moment when the wave reaches a city are illustrations. Aftershocks
@@ -438,6 +468,8 @@
         Faults: <a href="https://github.com/GEMScienceTools/gem-global-active-faults">GEM GAF-DB</a>, Styron and Pagani
         2020, CC BY-SA 4.0. This is not the 2026 map of MTA.<br />
         Earthquakes: <a href="https://earthquake.usgs.gov/data/comcat/">USGS ComCat</a>.<br />
+        Shaking intensity:
+        <a href="https://doi.org/10.5066/P98ATOGZ">USGS ShakeMap Atlas v4</a>, and USGS ShakeMap after 2020.<br />
         Recent earthquakes: <a href="https://www.seismicportal.eu">EMSC</a>, CC BY 4.0.<br />
         Deadly earthquakes since 1900:
         <a href="http://www.koeri.boun.edu.tr/sismo/2/deprem-bilgileri/buyuk-depremler/">Kandilli, Büyük Depremler</a>,
