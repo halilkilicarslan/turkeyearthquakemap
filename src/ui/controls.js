@@ -96,7 +96,28 @@ $('depth-slider').onchange = () => {
   }
 };
 
-$('toggle-hazard').onclick = () => setHazard(!state.hazardOn);
+let messageTimer = 0;
+
+/** An icon alone does not say what it changed: its name and new state appear next to it for a moment. */
+const showSettingMessage = (button) => {
+  const message = $('setting-message'),
+    on = button.getAttribute('aria-checked') === 'true';
+  message.textContent = `${button.title}: ${on ? t('açık', 'on') : t('kapalı', 'off')}`;
+  message.style.top = `${button.offsetTop + 4}px`;
+  message.hidden = false;
+  clearTimeout(messageTimer);
+  messageTimer = setTimeout(() => (message.hidden = true), 1800);
+};
+
+$('settings').addEventListener('click', (event) => {
+  const button = event.target.closest('button');
+  if (button) showSettingMessage(button);
+});
+
+$('toggle-hazard').onclick = () => {
+  setHazard(!state.hazardOn);
+  state.hazardChosen = state.hazardOn;
+};
 
 const toggleSound = () => {
   setSound(!soundOn);

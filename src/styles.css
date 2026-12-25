@@ -5,6 +5,7 @@
   --line: rgba(255, 255, 255, 0.3);
   --hot: #ff8a45;
   --cool: #9fe3f5;
+  --depth-height: min(210px, 30vh);
 }
 * {
   box-sizing: border-box;
@@ -216,44 +217,13 @@ button {
 }
 #menu button:hover b,
 #menu .secondary:hover,
-#menu #author:hover,
-#menu .switch:hover {
+#menu #author:hover {
   color: #ffd9b0;
 }
 #menu hr {
   border: 0;
   border-top: 1px solid rgba(255, 255, 255, 0.16);
   margin: 12px 0;
-}
-#menu .switch {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-#menu .switch i {
-  width: 36px;
-  height: 20px;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.22);
-  position: relative;
-  transition: background 0.2s;
-}
-#menu .switch i::after {
-  content: '';
-  position: absolute;
-  left: 3px;
-  top: 3px;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: #fff;
-  transition: transform 0.2s;
-}
-#menu .switch[aria-checked='true'] i {
-  background: var(--hot);
-}
-#menu .switch[aria-checked='true'] i::after {
-  transform: translateX(16px);
 }
 #header {
   position: absolute;
@@ -422,6 +392,7 @@ button {
 .film #bottom-left,
 .film #bottom-right,
 .film #zoom,
+.film #settings,
 .film #hint,
 .film #watch-film,
 .film #anniversary {
@@ -717,6 +688,7 @@ body:has(#end-card:not([hidden]))
     #bottom-left,
     #bottom-right,
     #zoom,
+    #settings,
     #watch-film,
     #anniversary
   ) {
@@ -732,6 +704,7 @@ body:has(#end-card:not([hidden]))
 .clean-view #tools,
 .clean-view #card,
 .clean-view #depth-control,
+.clean-view #settings,
 .clean-view #bottom-left,
 .clean-view #bottom-right,
 .clean-view #shade,
@@ -1060,7 +1033,7 @@ input[type='range']::-moz-range-thumb {
   position: absolute;
   right: 6px;
   top: 66px;
-  height: min(210px, 30vh);
+  height: var(--depth-height);
   width: 64px;
   display: flex;
   flex-direction: column;
@@ -1133,7 +1106,7 @@ input[type='range']::-moz-range-thumb {
 #zoom {
   position: absolute;
   right: 16px;
-  top: calc(76px + min(210px, 30vh));
+  top: calc(76px + var(--depth-height));
   display: grid;
   opacity: 0.72;
 }
@@ -1145,6 +1118,53 @@ input[type='range']::-moz-range-thumb {
 }
 #zoom button:hover {
   opacity: 1;
+}
+/* Under the zoom buttons, in one column with the depth slider. */
+#settings {
+  position: absolute;
+  z-index: 1; /* its message lies over the play button */
+  right: 16px;
+  top: calc(174px + var(--depth-height));
+  display: grid;
+  gap: 4px;
+}
+#settings .icon-button {
+  position: relative;
+  z-index: 0;
+  opacity: 1;
+}
+#settings .icon-button::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.62);
+  transition: border-color 0.2s;
+}
+#settings .icon-button:hover::before {
+  border-color: #fff;
+}
+#settings [aria-checked='false'] svg {
+  opacity: 0.6;
+}
+#settings [aria-checked='true'] .when-off,
+#settings [aria-checked='false'] .when-on {
+  display: none;
+}
+#settings [aria-checked='true'] .layer {
+  fill: var(--hot);
+  stroke: var(--hot);
+}
+#setting-message {
+  position: absolute;
+  right: 52px;
+  padding: 7px 11px;
+  background: rgba(0, 0, 0, 0.86);
+  font-size: 14px;
+  white-space: nowrap;
+  pointer-events: none;
 }
 #counter-panel {
   text-align: left;
@@ -1723,6 +1743,10 @@ dialog button {
     right: -6px;
     top: 56px;
   }
+  #settings {
+    right: 4px;
+    top: calc(64px + var(--depth-height));
+  }
   #bottom-right {
     left: 16px;
     right: 16px;
@@ -1874,10 +1898,17 @@ dialog button {
     margin-top: 0;
     scrollbar-width: none;
   }
+  /* The three settings below the slider need 140 px. */
+  :root {
+    --depth-height: min(46vh, 100dvh - 200px - env(safe-area-inset-bottom));
+  }
   #depth-control {
     right: -4px;
     top: 48px;
-    height: 46vh;
+  }
+  #settings {
+    right: 6px;
+    top: calc(54px + var(--depth-height));
   }
   /* Two fingers do the same. */
   #zoom {
