@@ -6,6 +6,8 @@ export default defineConfig({
   snapshotPathTemplate: '{testDir}/snapshots/{arg}{ext}',
   outputDir: 'test-results',
   timeout: 120_000,
+  // Lets --shard split the tests of one file.
+  fullyParallel: true,
   workers: process.env.CI ? 2 : 1,
   forbidOnly: !!process.env.CI,
   reporter: process.env.CI ? [['github'], ['list']] : 'list',
