@@ -5,11 +5,11 @@ import { PAGES, blockExternal, collectErrors, expectNoErrors, mode, openMap, pre
 test('every menu entry opens its view', async ({ page }) => {
   const errors = await openMap(page);
   for (const [button, expected] of [
-    ['#b-derin', 'depth'],
-    ['#b-tetik', 'trigger'],
-    ['#b-arazi', 'place'],
-    ['#b-ev', 'overview'],
-    ['#d0', 'earthquake'],
+    ['#open-depth', 'depth'],
+    ['#open-trigger', 'trigger'],
+    ['#open-terrain', 'place'],
+    ['#open-overview', 'overview'],
+    ['#quake-0', 'earthquake'],
   ]) {
     await press(page, button);
     await expect.poll(() => mode(page), { message: button }).toBe(expected);
@@ -20,7 +20,7 @@ test('every menu entry opens its view', async ({ page }) => {
 
 test('the menu links to the repository in a new tab', async ({ page }) => {
   await openMap(page);
-  await page.locator('#b-menu').click();
+  await page.locator('#menu-button').click();
   const link = page.locator('#menu a', { hasText: 'GitHub' });
   await expect(link).toBeVisible();
   await expect(link).toHaveAttribute('href', 'https://github.com/halilkilicarslan/turkeyearthquakemap');
@@ -30,11 +30,11 @@ test('the menu links to the repository in a new tab', async ({ page }) => {
 for (const [language, path] of Object.entries(PAGES))
   test(`the name of the author is in the menu and in the credits (${language})`, async ({ page }) => {
     await openMap(page, { path });
-    await page.locator('#b-menu').click();
+    await page.locator('#menu-button').click();
     const link = page.locator('#menu a').last();
     await expect(link).toHaveText('Halil Kılıçarslan');
     await expect(link).toHaveAttribute('href', 'https://halilkilicarslan.com');
-    await expect(page.locator('#jenerik > p')).toHaveText('Halil Kılıçarslan');
+    await expect(page.locator('#film-credits > p')).toHaveText('Halil Kılıçarslan');
   });
 
 test('detailed terrain replaces the coarse height map', async ({ page }) => {
@@ -49,7 +49,7 @@ test('detailed terrain replaces the coarse height map', async ({ page }) => {
 
 test('the story of an earthquake follows the animation', async ({ page }) => {
   const errors = await openMap(page);
-  const shown = () => page.locator('#anlat .var').count();
+  const shown = () => page.locator('#story .shown').count();
   await page.evaluate(() => __test.showEarthquake('1939'));
   await steps(page, 2);
   expect(await shown(), 'before the rupture').toBe(1);
@@ -60,11 +60,11 @@ test('the story of an earthquake follows the animation', async ({ page }) => {
   await steps(page, 2);
   expect(await shown(), 'afterwards').toBe(3);
   await page.setViewportSize({ width: 1400, height: 1000 });
-  await expect(page.locator('#anlat p:visible'), 'room for all steps').toHaveCount(3);
+  await expect(page.locator('#story p:visible'), 'room for all steps').toHaveCount(3);
   await page.setViewportSize({ width: 390, height: 800 });
-  await expect(page.locator('#anlat p:visible'), 'a phone shows the current step').toHaveCount(1);
-  await press(page, '#kart [data-details]');
-  await expect(page.locator('#anlat p:visible'), 'and all of them with the details').toHaveCount(3);
+  await expect(page.locator('#story p:visible'), 'a phone shows the current step').toHaveCount(1);
+  await press(page, '#card [data-details]');
+  await expect(page.locator('#story p:visible'), 'and all of them with the details').toHaveCount(3);
   expectNoErrors(errors);
 });
 
@@ -81,9 +81,9 @@ test('a link opens its earthquake and the address follows the map', async ({ pag
   expect(hash()).toBe('#2023-pazarcik-ve-elbistan');
 
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-  await page.locator('#kart [data-share]').click();
-  await expect(page.locator('#tarih')).toHaveText('Bağlantı kopyalandı');
-  await expect(page.locator('#tarih')).toHaveText('6 Şubat 2023, 7,7 ve 7,6 büyüklüğünde');
+  await page.locator('#card [data-share]').click();
+  await expect(page.locator('#quake-date')).toHaveText('Bağlantı kopyalandı');
+  await expect(page.locator('#quake-date')).toHaveText('6 Şubat 2023, 7,7 ve 7,6 büyüklüğünde');
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(page.url());
 
   await page.evaluate(() => (location.hash = '1966-varto-agustos'));
@@ -114,27 +114,27 @@ for (const [path, title, heading, copied] of [
   test(`a link opens its district and the address follows the map, ${path}`, async ({ page, context }) => {
     const errors = await openMap(page, { path: `${path}#ankara-golbasi` });
     expect(await placeShown(page)).toBe('Gölbaşı, Ankara');
-    await expect(page.locator('#kart h2')).toHaveText(heading);
+    await expect(page.locator('#card h2')).toHaveText(heading);
     await expect(page).toHaveTitle(title);
     expect(hashOf(page)).toBe('#ankara-golbasi');
 
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
-    const line = page.locator('#kart [data-message]'),
+    const line = page.locator('#card [data-message]'),
       before = await line.innerHTML();
-    await page.locator('#kart [data-share]').click();
+    await page.locator('#card [data-share]').click();
     await expect(line).toHaveText(copied);
     await expect.poll(() => line.innerHTML()).toBe(before);
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(page.url());
 
     // The breadcrumb leads to the province, the title of the page to the overview.
-    await press(page, '#yol button:nth-of-type(2)');
+    await press(page, '#breadcrumb button:nth-of-type(2)');
     await steps(page, 1);
     expect(hashOf(page)).toBe('#ankara');
     await page.keyboard.press('Escape');
     await steps(page, 1);
     expect(hashOf(page)).toBe('');
     // The tour of the terrain is not a place with a link.
-    await press(page, '#b-arazi');
+    await press(page, '#open-terrain');
     await steps(page, 1);
     expect(hashOf(page)).toBe('');
     expectNoErrors(errors);
@@ -240,7 +240,7 @@ test('a voice that fails or comes late is not lost', async ({ page }) => {
   await openMap(page);
   await page.evaluate(() => __test.showEarthquake('1939'));
   await steps(page, 2);
-  const listen = page.locator('#kart [data-listen]');
+  const listen = page.locator('#card [data-listen]');
   await listen.click();
   const update = async () => {
     await page.waitForTimeout(60);
@@ -264,13 +264,13 @@ test('the narrator follows the animation of an earthquake', async ({ page }) => 
   };
   await page.evaluate(() => __test.showEarthquake('1939'));
   await steps(page, 2);
-  await expect(page.locator('#kart [data-listen]')).toHaveText('Dinle');
-  await page.locator('#kart [data-listen]').click();
-  await expect(page.locator('#kart [data-listen]')).toHaveText('Sesi kapat');
+  await expect(page.locator('#card [data-listen]')).toHaveText('Dinle');
+  await page.locator('#card [data-listen]').click();
+  await expect(page.locator('#card [data-listen]')).toHaveText('Sesi kapat');
   await expect.poll(voice, 'starts with the first step').toEqual({ playing: 0, waiting: [], loading: false });
-  await press(page, '#oyn');
+  await press(page, '#play-button');
   expect(await voice(), 'is silent while paused').toMatchObject({ playing: null });
-  await press(page, '#oyn');
+  await press(page, '#play-button');
   expect(await voice(), 'goes on afterwards').toMatchObject({ playing: 0 });
   await page.evaluate(() => (__test.state.quake.time = 20));
   expect(await voice(), 'finishes a step before the next one').toMatchObject({ playing: 0, waiting: [1] });
@@ -284,17 +284,17 @@ test('the narrator follows the animation of an earthquake', async ({ page }) => 
 test('choosing an earthquake starts its narrator, unless the sound was turned off', async ({ page }) => {
   await page.route('**/narration/*.mp3', (route) => route.fulfill(silence()));
   const errors = await openMap(page);
-  const listen = page.locator('#kart [data-listen]');
+  const listen = page.locator('#card [data-listen]');
   const playing = async () => {
     await page.waitForTimeout(60);
     await steps(page, 1, 0);
     return page.evaluate(() => __test.storyVoiceInfo().playing);
   };
-  await press(page, '#d1');
+  await press(page, '#quake-1');
   await expect(listen).toHaveText('Sesi kapat');
   await expect.poll(playing).toBe(0);
   await listen.click();
-  await press(page, '#d2');
+  await press(page, '#quake-2');
   await expect(listen).toHaveText('Dinle');
   expect(await playing()).toBe(null);
   expectNoErrors(errors);
@@ -302,13 +302,13 @@ test('choosing an earthquake starts its narrator, unless the sound was turned of
 
 test('the terrain tour has one list of places and leaves the hazard colours as they were', async ({ page }) => {
   const errors = await openMap(page);
-  const heading = page.locator('#kart h2');
-  const hazard = page.locator('#b-renk');
-  await press(page, '#b-arazi');
+  const heading = page.locator('#card h2');
+  const hazard = page.locator('#toggle-hazard');
+  await press(page, '#open-terrain');
   await steps(page, 2);
   await expect(heading).toHaveText('İstanbul');
-  await expect(page.locator('#yillar')).toBeHidden();
-  await expect(page.locator('#duraklar')).toBeVisible();
+  await expect(page.locator('#quake-list')).toBeHidden();
+  await expect(page.locator('#stop-list')).toBeVisible();
   await expect(hazard).toHaveAttribute('aria-checked', 'false');
   await page.getByRole('button', { name: 'Sonraki durak' }).click();
   await expect(heading).toHaveText('İzmit');
@@ -317,8 +317,8 @@ test('the terrain tour has one list of places and leaves the hazard colours as t
   await expect(heading).toHaveText('İzmir');
   await page.keyboard.press('Escape');
   await steps(page, 2);
-  await expect(page.locator('#yillar')).toBeVisible();
-  await expect(page.locator('#duraklar')).toBeHidden();
+  await expect(page.locator('#quake-list')).toBeVisible();
+  await expect(page.locator('#stop-list')).toBeHidden();
   await expect(hazard).toHaveAttribute('aria-checked', 'true');
   expectNoErrors(errors);
 });
@@ -338,7 +338,7 @@ test('every stop of the terrain tour has detailed ground', async ({ page }) => {
       return { name, detailed: [...__test.PATCHES, ...__test.TILES].some(isLoaded) };
     }, index);
     expect(detailed, name).toBe(true);
-    await expect(page.locator('#kart h2')).toHaveText(name);
+    await expect(page.locator('#card h2')).toHaveText(name);
   }
   expectNoErrors(errors);
 });
@@ -387,14 +387,14 @@ test('far away tiles are released again', async ({ page }) => {
 
 test('search finds a district without Turkish letters', async ({ page }) => {
   const errors = await openMap(page);
-  await page.locator('#b-ara').click();
-  await page.locator('#ara').fill('uskudar');
-  await expect(page.locator('#sonuc button').first()).toContainText('Üsküdar');
+  await page.locator('#search-button').click();
+  await page.locator('#search-input').fill('uskudar');
+  await expect(page.locator('#search-results button').first()).toContainText('Üsküdar');
   await page.keyboard.press('Enter');
-  await expect(page.locator('#kart h2')).toHaveText('Üsküdar');
-  await page.locator('#b-ara').click();
-  await page.locator('#ara').fill('xyz');
-  await expect(page.locator('#sonuc')).toContainText('Böyle bir yer yok');
+  await expect(page.locator('#card h2')).toHaveText('Üsküdar');
+  await page.locator('#search-button').click();
+  await page.locator('#search-input').fill('xyz');
+  await expect(page.locator('#search-results')).toContainText('Böyle bir yer yok');
   expectNoErrors(errors);
 });
 
@@ -412,10 +412,10 @@ test('a click on the map selects the province, a second one the district', async
       [longitude, latitude],
     );
   await page.mouse.click(...(await at(32.5, 38)));
-  await expect(page.locator('#kart h2')).toHaveText('Konya');
+  await expect(page.locator('#card h2')).toHaveText('Konya');
   await settle(page);
   await page.mouse.click(...(await at(33.0, 37.6)));
-  await expect(page.locator('#kart h2')).not.toHaveText('Konya');
+  await expect(page.locator('#card h2')).not.toHaveText('Konya');
   expect(await page.evaluate(() => __test.state.place.province)).toBe('Konya');
   expectNoErrors(errors);
 });
@@ -433,25 +433,25 @@ test('an epicentre opens its earthquake, the search finds it too', async ({ page
     return [((target.x + 1) / 2) * innerWidth, ((1 - target.y) / 2) * document.body.clientHeight];
   });
   await page.mouse.click(...point);
-  await expect(page.locator('#kart h2')).toHaveText('Kırşehir');
+  await expect(page.locator('#card h2')).toHaveText('Kırşehir');
   await steps(page, 2);
-  expect(await page.locator('#anlat .var').count(), 'where').toBe(1);
+  expect(await page.locator('#story .shown').count(), 'where').toBe(1);
   await page.evaluate(() => (__test.state.quake.time = __test.state.quake.ruptureEnd + 1));
   await steps(page, 2);
-  expect(await page.locator('#anlat .var').count(), 'losses').toBe(2);
-  await page.locator('#b-ara').click();
-  await page.locator('#ara').fill('caldiran');
-  await page.locator('#sonuc button', { hasText: '1976' }).click();
-  await expect(page.locator('#kart h2')).toHaveText('Çaldıran ve Muradiye');
+  expect(await page.locator('#story .shown').count(), 'losses').toBe(2);
+  await page.locator('#search-button').click();
+  await page.locator('#search-input').fill('caldiran');
+  await page.locator('#search-results button', { hasText: '1976' }).click();
+  await expect(page.locator('#card h2')).toHaveText('Çaldıran ve Muradiye');
   expectNoErrors(errors);
 });
 
 test('keyboard: arrows, space and escape', async ({ page }) => {
   const errors = await openMap(page);
   await page.keyboard.press('ArrowRight');
-  await expect(page.locator('#kart h2')).toHaveText('Kağızman');
+  await expect(page.locator('#card h2')).toHaveText('Kağızman');
   await page.keyboard.press('ArrowRight');
-  await expect(page.locator('#kart h2')).toHaveText('Malazgirt');
+  await expect(page.locator('#card h2')).toHaveText('Malazgirt');
   await page.keyboard.press('Space');
   expect(await page.evaluate(() => __test.state.paused)).toBe(true);
   await page.keyboard.press('Escape');
@@ -461,8 +461,8 @@ test('keyboard: arrows, space and escape', async ({ page }) => {
 
 test('the method dialog opens at the top and closes with escape', async ({ page }) => {
   await openMap(page);
-  await press(page, '#b-yontem');
-  const dialog = page.locator('#yontem');
+  await press(page, '#open-methods');
+  const dialog = page.locator('#methods');
   await expect(dialog).toBeVisible();
   expect(await dialog.evaluate((element) => element.scrollTop)).toBe(0);
   await page.keyboard.press('Escape');
@@ -477,7 +477,7 @@ test('the film opens with the three plates, without cities and faults', async ({
     await page.evaluate((time) => __test.seekFilm(time), second);
     await steps(page, 3);
     return page.evaluate(() =>
-      [...document.querySelectorAll('#etiket span')]
+      [...document.querySelectorAll('#labels span')]
         .filter((label) => label.style.display !== 'none' && label.textContent)
         .map((label) => label.textContent),
     );
@@ -491,15 +491,17 @@ test('the film opens with the three plates, without cities and faults', async ({
 test('the film counts the broken kilometres and outlines the provinces that were hit', async ({ page }) => {
   const errors = await openMap(page);
   const started = page.evaluate(() => __test.startFilm());
-  await expect(page.locator('#acilis')).toBeVisible();
-  await expect(page.locator('#acilis')).not.toHaveClass('git');
+  await expect(page.locator('#film-title')).toBeVisible();
+  await expect(page.locator('#film-title')).not.toHaveClass('gone');
   await started;
-  await expect(page.locator('#acilis')).toHaveClass('git');
+  await expect(page.locator('#film-title')).toHaveClass('gone');
   const at = async (second) => {
     await page.evaluate((time) => __test.seekFilm(time), second);
     await steps(page, 1, 0.01);
     return page.evaluate(() => ({
-      counter: +document.getElementById('fkm').style.opacity ? document.getElementById('fkm').textContent : '',
+      counter: +document.getElementById('film-distance').style.opacity
+        ? document.getElementById('film-distance').textContent
+        : '',
       provinces: __test.affectedNow(),
     }));
   };
@@ -528,8 +530,8 @@ test('the film counts the broken kilometres and outlines the provinces that were
   expect((await at(259)).counter).toContain('1.000 km');
   expect((await at(283)).provinces).toHaveLength(7);
   await at(296);
-  await expect(page.locator('#jenerik')).toContainText('OpenStreetMap');
-  expect(await page.locator('#jenerik').evaluate((element) => element.style.opacity)).toBe('1');
+  await expect(page.locator('#film-credits')).toContainText('OpenStreetMap');
+  expect(await page.locator('#film-credits').evaluate((element) => element.style.opacity)).toBe('1');
   await at(66);
   expect(await brightness(), 'after going back').toEqual({ 1939: 1, '1999a': 0, '2023a': 0 });
   await page.evaluate(() => __test.showOverview(false));
@@ -544,7 +546,7 @@ test('the film can be paused, skipped and left', async ({ page }) => {
   await steps(page, 40);
   const time = () => page.evaluate(() => __test.filmTime);
   expect(await time()).toBeGreaterThan(1.5);
-  await page.locator('#f-oyn').click();
+  await page.locator('#film-play').click();
   const stopped = await time();
   await steps(page, 10);
   expect(await time()).toBe(stopped);
@@ -570,7 +572,7 @@ test.describe('phone', () => {
       await page.evaluate(`__test.${show}`);
       await settle(page);
       const wide = await page.evaluate(() =>
-        [...document.querySelectorAll('#kart, #kart *, #yol, #zaman, #zaman *')]
+        [...document.querySelectorAll('#card, #card *, #breadcrumb, #timeline, #timeline *')]
           .filter((element) => element.checkVisibility() && element.getBoundingClientRect().right > innerWidth + 1)
           .map((element) => element.id || element.className || element.tagName),
       );
@@ -587,10 +589,10 @@ test('production build: loads, plays the film and has no test access', async ({ 
   test.setTimeout(300_000);
   await page.setViewportSize({ width: 800, height: 450 });
   await page.goto('/site/index.html');
-  await expect(page.locator('#yuk')).toHaveCount(0, { timeout: 60_000 });
+  await expect(page.locator('#loading')).toHaveCount(0, { timeout: 60_000 });
   expect(await page.evaluate(() => '__test' in self)).toBe(false);
-  await page.locator('#izle').click();
-  await expect(page.locator('#fm')).toContainText('Türkiye, Asya', { timeout: 180_000 });
+  await page.locator('#watch-film').click();
+  await expect(page.locator('#caption-text')).toContainText('Türkiye, Asya', { timeout: 180_000 });
   expectNoErrors(errors);
 });
 
@@ -598,11 +600,11 @@ test('the language button opens the same earthquake in the other language', asyn
   const errors = await openMap(page);
   await page.evaluate(() => __test.showEarthquake('1999a'));
   await settle(page);
-  await page.locator('#dil').click();
+  await page.locator('#language').click();
   await page.waitForURL(/\/en\/#1999-izmit$/);
   await page.waitForFunction(() => self.__test);
   await expect(page).toHaveTitle('1999 İzmit earthquake · Türkiye Earthquake Map');
-  await page.locator('#dil').click();
+  await page.locator('#language').click();
   await page.waitForURL(/test\/#1999-izmit$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
   expectNoErrors(errors);
@@ -610,15 +612,15 @@ test('the language button opens the same earthquake in the other language', asyn
 
 test('the language button opens the same district in the other language', async ({ page }) => {
   const errors = await openMap(page, { path: '/test/#adiyaman-merkez' });
-  await expect(page.locator('#kart h2')).toHaveText('Adıyaman Merkez');
-  await page.locator('#dil').click();
+  await expect(page.locator('#card h2')).toHaveText('Adıyaman Merkez');
+  await page.locator('#language').click();
   await page.waitForURL(/\/en\/#adiyaman-merkez$/);
-  await expect(page.locator('#kart h2')).toHaveText('Adıyaman (centre)');
+  await expect(page.locator('#card h2')).toHaveText('Adıyaman (centre)');
   await steps(page, 1);
   await expect(page).toHaveTitle('Adıyaman (centre) · Türkiye Earthquake Map');
-  await page.locator('#dil').click();
+  await page.locator('#language').click();
   await page.waitForURL(/test\/#adiyaman-merkez$/);
-  await expect(page.locator('#kart h2')).toHaveText('Adıyaman Merkez');
+  await expect(page.locator('#card h2')).toHaveText('Adıyaman Merkez');
   expectNoErrors(errors);
 });
 
@@ -630,5 +632,5 @@ test('the timeline ends in the year of the newest earthquake', async ({ page }) 
   await openMap(page);
   await page.evaluate(() => __test.showOverview(false, 0));
   await settle(page);
-  await expect(page.locator('#eks')).toContainText('2031');
+  await expect(page.locator('#chart-axis')).toContainText('2031');
 });

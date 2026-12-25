@@ -10,15 +10,15 @@ import { CHAPTERS } from '../content/film.js';
 import { filmTime, pauseFilm, seekFilm } from '../film/film.js';
 
 addEventListener('keydown', (event) => {
-  if ($('yontem').open || (/INPUT/.test(event.target.tagName) && event.target.id !== 'f-sur')) return;
-  if (!$('son').hidden) {
-    if (event.key === 'Escape') $('son-ev').click();
+  if ($('methods').open || (/INPUT/.test(event.target.tagName) && event.target.id !== 'film-slider')) return;
+  if (!$('end-card').hidden) {
+    if (event.key === 'Escape') $('end-card-map').click();
     return;
   }
   if (state.mode === 'film') {
     if (event.key === 'Escape') {
       showOverview(false);
-      $('izle').focus();
+      $('watch-film').focus();
     } else if (event.key === ' ' && event.target.tagName !== 'BUTTON') {
       pauseFilm();
       event.preventDefault();
@@ -48,12 +48,12 @@ addEventListener('keydown', (event) => {
     event.preventDefault();
   }
   if (event.key === 'Escape') {
-    if (document.body.classList.contains('sade')) setCleanView(false);
+    if (document.body.classList.contains('clean-view')) setCleanView(false);
     else if (state.mode !== 'overview') showOverview(false);
   }
   if (event.key === ' ' && event.target.tagName !== 'BUTTON') {
-    $('oyn').click();
+    $('play-button').click();
     event.preventDefault();
   }
-  if (event.key === 'h' || event.key === 'H') setCleanView(!document.body.classList.contains('sade'));
+  if (event.key === 'h' || event.key === 'H') setCleanView(!document.body.classList.contains('clean-view'));
 });

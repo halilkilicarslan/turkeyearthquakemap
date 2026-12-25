@@ -4,7 +4,7 @@ import { t } from './language.js';
 
 import('./app.js').catch((error) => {
   console.error(error);
-  const message = document.getElementById('yuk');
+  const message = document.getElementById('loading');
   if (message)
     message.textContent = t(
       'Harita açılamadı. Tarayıcında WebGL 2 açık mı? Sayfayı yenilemeyi dene.',

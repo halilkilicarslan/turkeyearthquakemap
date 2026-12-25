@@ -188,13 +188,13 @@ export const FILM_EPICENTRES = [
 
 /* Names of the opening: [text, longitude, latitude, second it appears, second it leaves, style] */
 export const OPENING_NAMES = [
-  [t('Avrupa', 'Europe'), 26.6, 41.75, 2.8, 7.4, 'kita'],
-  [t('Asya', 'Asia'), 35.2, 39.1, 1.9, 7.4, 'kita'],
-  [t('Karadeniz', 'Black Sea'), 34.6, 42.2, t(8.4, 6.4), 13.2, 'deniz'],
-  [t('Ege Denizi', 'Aegean Sea'), 25.9, 38.4, t(10, 8.2), 13.2, 'deniz'],
-  [t('Akdeniz', 'Mediterranean Sea'), 32.6, 35.85, t(11.3, 9.9), 13.2, 'deniz'],
-  [t('Anadolu', 'Anatolia'), 39.6, 39.3, 13.9, 16.8, 'kita'],
-  [t('Anadolu', 'Anatolia'), 33.8, 39.2, 22.4, 32.8, 'kita'],
+  [t('Avrupa', 'Europe'), 26.6, 41.75, 2.8, 7.4, 'continent'],
+  [t('Asya', 'Asia'), 35.2, 39.1, 1.9, 7.4, 'continent'],
+  [t('Karadeniz', 'Black Sea'), 34.6, 42.2, t(8.4, 6.4), 13.2, 'sea'],
+  [t('Ege Denizi', 'Aegean Sea'), 25.9, 38.4, t(10, 8.2), 13.2, 'sea'],
+  [t('Akdeniz', 'Mediterranean Sea'), 32.6, 35.85, t(11.3, 9.9), 13.2, 'sea'],
+  [t('Anadolu', 'Anatolia'), 39.6, 39.3, 13.9, 16.8, 'continent'],
+  [t('Anadolu', 'Anatolia'), 33.8, 39.2, 22.4, 32.8, 'continent'],
 ];
 
 /*

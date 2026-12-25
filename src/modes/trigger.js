@@ -15,15 +15,16 @@ import { placeStation } from '../station.js';
 export function showTrigger() {
   resetView();
   state.mode = 'trigger';
-  $('sahne').classList.add('dokun');
-  $('b-tetik').setAttribute('aria-pressed', 'true');
+  $('scene').classList.add('pick-point');
+  $('open-trigger').setAttribute('aria-pressed', 'true');
   setBreadcrumb([t('Tetikle', 'Trigger')]);
-  $('kart').innerHTML =
-    `<h2 id="tm"></h2><label for="mag" class="giz">${t('Büyüklük', 'Magnitude')}</label><input class="yatay" id="mag" type="range" min="5" max="7.8" step="0.1" value="7"><p>${t('Haritaya dokun. Varsayımsaldır, tahmin değil.', 'Choose a point on the map. This is hypothetical, not a forecast.')}</p>` +
+  $('card').innerHTML =
+    `<h2 id="trigger-magnitude"></h2><label for="magnitude-slider" class="visually-hidden">${t('Büyüklük', 'Magnitude')}</label><input class="slider" id="magnitude-slider" type="range" min="5" max="7.8" step="0.1" value="7"><p>${t('Haritaya dokun. Varsayımsaldır, tahmin değil.', 'Choose a point on the map. This is hypothetical, not a forecast.')}</p>` +
     detailsButton() +
-    detailsPanel('<p id="tb"></p><p class="s" id="tf"></p>');
-  $('kart').hidden = false;
-  $('mag').oninput = (event) => ($('tm').textContent = 'M ' + formatNumber(+event.target.value, 1));
+    detailsPanel('<p id="trigger-rupture"></p><p class="note" id="trigger-fault"></p>');
+  $('card').hidden = false;
+  $('magnitude-slider').oninput = (event) =>
+    ($('trigger-magnitude').textContent = 'M ' + formatNumber(+event.target.value, 1));
   triggerAt(31.9, 40.8);
   flyTo(32.6, 39.7, 8, 0.7);
   updateSpeedButton();
@@ -34,7 +35,7 @@ export let lastTrigger = null;
 export function triggerAt(lon, lat) {
   lastTrigger = [lon, lat];
   if (state.customRuptures) removeRuptures(state.customRuptures);
-  const magnitude = +$('mag').value,
+  const magnitude = +$('magnitude-slider').value,
     length = 10 ** (-3.55 + 0.74 * magnitude);
   let nearest = null,
     shortest = 22;
@@ -70,10 +71,10 @@ export function triggerAt(lon, lat) {
     placeStation(nearestCity[1], nearestCity[2], nearestCity[0]);
   }
   const province = findPlace(provinces, lon, lat);
-  $('tm').textContent = 'M ' + formatNumber(magnitude, 1);
-  $('tb').textContent =
+  $('trigger-magnitude').textContent = 'M ' + formatNumber(magnitude, 1);
+  $('trigger-rupture').textContent =
     `${province ? province.name + ', ' : ''}${t('kırık yaklaşık', 'rupture of about')} ${formatNumber(Math.round(state.quake.length))} km`;
-  $('tf').textContent = nearest
+  $('trigger-fault').textContent = nearest
     ? describeFault(nearest.fault, length)
     : t(
         'Yakında haritalanmış fay yok, kırık temsilîdir.',

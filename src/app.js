@@ -50,7 +50,7 @@ import { loop } from './loop.js';
 state.width = innerWidth;
 state.height = document.body.clientHeight;
 camera.aspect = state.width / state.height;
-$('yuk').remove();
+$('loading').remove();
 flyTo(35.15, 37.2, 19, 0.28, 0, 0);
 if (!openLink()) showOverview(true, 4);
 bindFilmControls();

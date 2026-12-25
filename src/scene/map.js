@@ -82,7 +82,7 @@ export const mapMaterial = new THREE.ShaderMaterial({
  #define HOLES uHoles
  #endif
  varying vec2 vU,vP;varying float vH,vW,vD;
- float ciz(float h,float a){float f=abs(fract(h/a-.5)-.5)/fwidth(h/a);return 1.-min(f,1.);}
+ float contourLine(float h,float a){float f=abs(fract(h/a-.5)-.5)/fwidth(h/a);return 1.-min(f,1.);}
  float hs(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
  float gr(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
  void main(){float w=${isPhone ? 'vW' : 'wave(vP)'};
@@ -92,32 +92,32 @@ export const mapMaterial = new THREE.ShaderMaterial({
   vec3 m=texture2D(uM,vU).rgb;float tk=1.-smoothstep(.35,.65,m.g-m.b);
   #ifdef DETAIL
   if(vS>.001&&uU>.02)discard;
-  vec3 k=texture2D(uD,(vU-uPatch.xy)*uPatch.zw).rgb;float kara=smoothstep(1.,6.,vH);
+  vec3 k=texture2D(uD,(vU-uPatch.xy)*uPatch.zw).rgb;float land=smoothstep(1.,6.,vH);
   k=mix(texture2D(uBase,vU).rgb,k,uReveal);
   #else
   if(isCovered(vU))discard;
-  vec3 k=texture2D(uD,vU).rgb;float kara=smoothstep(.42,.58,m.g);
+  vec3 k=texture2D(uD,vU).rgb;float land=smoothstep(.42,.58,m.g);
   #endif
   /* lakes are water at any height */
-  kara*=1.-smoothstep(.07,.14,k.b-k.r);
+  land*=1.-smoothstep(.07,.14,k.b-k.r);
 
   #ifdef DETAIL
-  {vec2 q=vP*620.;float n=gr(q)*.5+gr(q*2.3+7.)*.3+gr(q*5.1+19.)*.2;k*=mix(1.,.86+n*.28,smoothstep(.006,.0012,fwidth(vP.x))*kara);}
+  {vec2 q=vP*620.;float n=gr(q)*.5+gr(q*2.3+7.)*.3+gr(q*5.1+19.)*.2;k*=mix(1.,.86+n*.28,smoothstep(.006,.0012,fwidth(vP.x))*land);}
   #else
-  if(uCloseness>.01){vec2 q=vU*vec2(3100.,1130.);float n=gr(q)*.45+gr(q*2.17+7.)*.33+gr(q*4.7+19.)*.22;k*=mix(1.,.68+n*.66,uCloseness*kara);}
+  if(uCloseness>.01){vec2 q=vU*vec2(3100.,1130.);float n=gr(q)*.45+gr(q*2.17+7.)*.33+gr(q*4.7+19.)*.22;k*=mix(1.,.68+n*.66,uCloseness*land);}
   #endif
 
   float l=dot(k,vec3(.3,.5,.2)),a=smoothstep(.40,.84,m.r);
-  vec3 kir=mix(vec3(.92,.36,.17),vec3(.66,.035,.03),smoothstep(.35,.95,a))*(.10+l*1.9);
-  k=mix(k,kir,a*.88*uHazard*tk*kara);
+  vec3 hazard=mix(vec3(.92,.36,.17),vec3(.66,.035,.03),smoothstep(.35,.95,a))*(.10+l*1.9);
+  k=mix(k,hazard,a*.88*uHazard*tk*land);
   k*=mix(.0,1.,uFade);
   ${isPhone ? '' : 'vec2 gd=vec2(dFdx(w),dFdy(w))/max(fwidth(vP.x)+fwidth(vP.y),1e-5);k*=1.+clamp((gd.x*.8-gd.y)*.055,-.5,.7);'}
   k=k*(1.-clamp(-w*.34,0.,.45))+max(w,0.)*vec3(1.,.44,.14)*(.24+l*1.25)*.72;
   k=mix(k,vec3(.02,.045,.065)*uFade,smoothstep(uW*95.,uW*250.,vD)*.55);
   vec2 q=min(vU,1.-vU);float ken=smoothstep(.0,.07,q.x)*smoothstep(.0,.11,q.y);
-  float kon=ciz(vH,250.)*kara*(.2+.8*tk),kiyi=1.-smoothstep(0.,1.5,abs(m.g-.5)/fwidth(m.g)),sn=1.-smoothstep(0.,1.4,abs(m.b-.5)/max(fwidth(m.b),1e-4));
-  float ga=clamp(kon*.26+kiyi*.5+sn*.5+.13*kara*tk+abs(w)*.6,0.,1.);
-  vec3 ge=vec3(.95,.80,.68)*(kon*.30+kiyi*.5+sn*.55)+k*.22*kara*tk+max(w,0.)*vec3(1.,.42,.2)*.9;
+  float contour=contourLine(vH,250.)*land*(.2+.8*tk),coast=1.-smoothstep(0.,1.5,abs(m.g-.5)/fwidth(m.g)),border=1.-smoothstep(0.,1.4,abs(m.b-.5)/max(fwidth(m.b),1e-4));
+  float ga=clamp(contour*.26+coast*.5+border*.5+.13*land*tk+abs(w)*.6,0.,1.);
+  vec3 ge=vec3(.95,.80,.68)*(contour*.30+coast*.5+border*.55)+k*.22*land*tk+max(w,0.)*vec3(1.,.42,.2)*.9;
   float u=smoothstep(0.,.75,uU);
   gl_FragColor=vec4(mix(k*ken,ge/max(ga,.05),u),mix(1.,ga*ken,u));}`,
 });

@@ -10,7 +10,7 @@ import { setBreadcrumb, setHazard, setPlayButton } from '../ui/panel.js';
 import { resetView } from './reset.js';
 import { TERRAIN_STOPS } from '../content/terrain-stops.js';
 
-$('duraklar').innerHTML = TERRAIN_STOPS.map(
+$('stop-list').innerHTML = TERRAIN_STOPS.map(
   ({ name, sight }, i) =>
     `<button data-stop="${i}" aria-current="false"><span>${escapeHtml(name)}</span><small>${escapeHtml(sight)}</small></button>`,
 ).join('');
@@ -32,29 +32,29 @@ export async function showTerrainStop(index) {
   }
   terrainStop = index;
   state.terrainClose = false;
-  $('b-arazi').setAttribute('aria-pressed', 'true');
+  $('open-terrain').setAttribute('aria-pressed', 'true');
   setBreadcrumb([name]);
   setPlayButton('');
-  [...$('duraklar').children].forEach((button, i) => button.setAttribute('aria-current', i === index));
-  const button = $('duraklar').children[index];
-  $('duraklar').hidden = false;
-  $('duraklar').scrollTo({
-    left: button.offsetLeft - $('duraklar').offsetLeft - 90,
+  [...$('stop-list').children].forEach((button, i) => button.setAttribute('aria-current', i === index));
+  const button = $('stop-list').children[index];
+  $('stop-list').hidden = false;
+  $('stop-list').scrollTo({
+    left: button.offsetLeft - $('stop-list').offsetLeft - 90,
     behavior: reducedMotion ? 'auto' : 'smooth',
   });
-  $('kart').innerHTML =
-    `<h2>${escapeHtml(name)}</h2><p id="bolm">${escapeHtml(text)}</p>` +
-    `<div class="dug"><button class="lk" data-stop="${index - 1}"><span>${t('Önceki', 'Previous')}</span></button><button class="lk" data-stop="${index + 1}"><span>${t('Sonraki durak', 'Next stop')}</span></button></div>`;
-  $('kart').hidden = false;
-  if (!ground.heights) $('bolm').textContent = t('Arazi yükleniyor', 'Loading the terrain');
+  $('card').innerHTML =
+    `<h2>${escapeHtml(name)}</h2><p id="stop-text">${escapeHtml(text)}</p>` +
+    `<div class="card-actions"><button class="link-button" data-stop="${index - 1}"><span>${t('Önceki', 'Previous')}</span></button><button class="link-button" data-stop="${index + 1}"><span>${t('Sonraki durak', 'Next stop')}</span></button></div>`;
+  $('card').hidden = false;
+  if (!ground.heights) $('stop-text').textContent = t('Arazi yükleniyor', 'Loading the terrain');
   try {
     await (patch ? loadPatch(patch) : loadTile(ground));
   } catch {
-    if ($('bolm'))
-      $('bolm').textContent = t('Arazi yüklenemedi. Yeniden dene.', 'The terrain was not loaded. Try again.');
+    if ($('stop-text'))
+      $('stop-text').textContent = t('Arazi yüklenemedi. Yeniden dene.', 'The terrain was not loaded. Try again.');
     return;
   }
   if (!isTour() || terrainStop !== index) return;
-  $('bolm').textContent = text;
+  $('stop-text').textContent = text;
   flyTo(lon, lat, distance, tilt, heading, 2.8, groundY(lon, lat) * 0.6);
 }

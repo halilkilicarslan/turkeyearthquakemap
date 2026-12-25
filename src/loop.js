@@ -29,19 +29,19 @@ import { filmEpicentreOpacity, filmEpicentres, filmFreeLook, filmTime, updateFil
 let patchCooldown = 0;
 
 export function step(delta) {
-  $('izle').hidden = state.mode !== 'overview';
+  $('watch-film').hidden = state.mode !== 'overview';
   const onTour = isTour();
-  $('olcek').hidden = (state.mode !== 'overview' && state.mode !== 'place') || (onTour && !state.hazardOn);
-  $('yillar').hidden = $('zaman').hidden = onTour;
-  $('duraklar').hidden = !onTour;
+  $('hazard-scale').hidden = (state.mode !== 'overview' && state.mode !== 'place') || (onTour && !state.hazardOn);
+  $('quake-list').hidden = $('timeline').hidden = onTour;
+  $('stop-list').hidden = !onTour;
   uniforms.uZ.value += delta;
   state.fadeIn = Math.min(1, state.fadeIn + delta / 1.6);
   uniforms.uFade.value = smoothstep(state.fadeIn);
   state.depthView += (state.depthTarget - state.depthView) * Math.min(1, delta * 2.6);
   if (Math.abs(state.depthTarget - state.depthView) < 0.002) state.depthView = state.depthTarget;
   uniforms.uU.value = state.depthView;
-  if (document.activeElement !== $('derinlik') || Math.abs(state.depthTarget - state.depthView) > 0.01)
-    $('derinlik').value = state.depthView * 100;
+  if (document.activeElement !== $('depth-slider') || Math.abs(state.depthTarget - state.depthView) > 0.01)
+    $('depth-slider').value = state.depthView * 100;
   const hazardTarget = !state.hazardOn
     ? 0
     : state.mode === 'place'
@@ -175,7 +175,7 @@ export function step(delta) {
             ? state.lossProgress >= 1 && !isStorySpeaking()
             : state.quake.time >= state.quake.end,
         action = finished ? 'again' : state.paused ? 'resume' : 'pause';
-      if ($('oyn').dataset.action !== action) setPlayButton(action);
+      if ($('play-button').dataset.action !== action) setPlayButton(action);
       if (state.mode === 'earthquake') EARTHQUAKES[state.selected].dust.material.uniforms.uE.value = state.quake.time;
     }
     uniforms.uT.value = state.quake.time;
@@ -251,7 +251,7 @@ export function step(delta) {
     (state.mode === 'earthquake' || state.mode === 'film') && state.lossProgress > 0,
   );
   {
-    const ruler = $('cet'),
+    const ruler = $('ruler'),
       distance = camera.position.distanceTo(controls.target),
       level =
         state.depthView > 0.02
@@ -260,12 +260,12 @@ export function step(delta) {
       position = level.toFixed(1) + '%';
     if (ruler.dataset.y !== position) {
       ruler.dataset.y = position;
-      ruler.style.setProperty('--y', position);
+      ruler.style.setProperty('--level', position);
     }
-    const color = state.depthView > 0.3 ? 'var(--sec)' : 'var(--hot)';
+    const color = state.depthView > 0.3 ? 'var(--cool)' : 'var(--hot)';
     if (ruler.dataset.r !== color) {
       ruler.dataset.r = color;
-      ruler.style.setProperty('--r', color);
+      ruler.style.setProperty('--ruler-color', color);
     }
     const tremble =
       shaking > 0.02 && state.shakeOn && !state.paused

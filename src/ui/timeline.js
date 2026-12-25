@@ -39,8 +39,8 @@ const deathsUntil = (year) =>
 
 export function updateTimeline() {
   if (state.mode === 'film') return;
-  $('zaman').hidden = state.mode === 'place';
-  const canvas = $('cizim'),
+  $('timeline').hidden = state.mode === 'place';
+  const canvas = $('chart'),
     pixelRatio = Math.min(devicePixelRatio || 1, 2),
     width = canvas.clientWidth,
     height = canvas.clientHeight;
@@ -153,14 +153,17 @@ export function updateTimeline() {
     title = '';
     subtitle = '';
   }
-  if ($('buyuk').textContent !== title) $('buyuk').textContent = title;
-  if ($('alt1').textContent !== subtitle) $('alt1').textContent = subtitle;
-  const axisLabels = $('eks').children;
+  if ($('counter').textContent !== title) $('counter').textContent = title;
+  if ($('counter-detail').textContent !== subtitle) $('counter-detail').textContent = subtitle;
+  const axisLabels = $('chart-axis').children;
   axisLabels[0].textContent = startLabel;
   axisLabels[1].textContent = endLabel;
-  canvas.classList.toggle('sar', state.mode === 'earthquake' || state.mode === 'trigger' || state.mode === 'overview');
-  if (state.station && state.quake && !$('sism').hidden) {
-    const canvas = $('sis'),
+  canvas.classList.toggle(
+    'scrubbable',
+    state.mode === 'earthquake' || state.mode === 'trigger' || state.mode === 'overview',
+  );
+  if (state.station && state.quake && !$('seismogram').hidden) {
+    const canvas = $('seismogram-chart'),
       width = canvas.clientWidth,
       height = canvas.clientHeight;
     if (!width) return;
@@ -191,13 +194,13 @@ export function updateTimeline() {
         : time < state.station.sArrival
           ? waveComingText(formatNumber(Math.ceil(state.station.sArrival - time)))
           : shakenText(formatNumber(Math.max(1, Math.round(state.station.sArrival)))));
-    if ($('siset').textContent !== text) $('siset').textContent = text;
+    if ($('station-text').textContent !== text) $('station-text').textContent = text;
   }
 }
 
 /* Drag the chart to move through time */
 {
-  const canvas = $('cizim'),
+  const canvas = $('chart'),
     scrubTo = (event) => {
       const box = canvas.getBoundingClientRect(),
         fraction = clamp((event.clientX - box.left) / box.width);
@@ -220,7 +223,7 @@ export function updateTimeline() {
       updateTimeline();
     };
   canvas.onpointerdown = (event) => {
-    if (!canvas.classList.contains('sar')) return;
+    if (!canvas.classList.contains('scrubbable')) return;
     state.scrubbing = true;
     canvas.setPointerCapture(event.pointerId);
     scrubTo(event);

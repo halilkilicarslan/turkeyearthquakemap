@@ -34,9 +34,9 @@ let lastShaking = 0;
 
 export function setSound(on) {
   soundOn = on;
-  $('b-ses').setAttribute('aria-checked', on);
-  $('f-ses').setAttribute('aria-pressed', on);
-  $('f-ses').lastElementChild.textContent = on ? SOUND_IS_ON : t('Sesi aç', 'Turn sound on');
+  $('toggle-sound').setAttribute('aria-checked', on);
+  $('film-sound').setAttribute('aria-pressed', on);
+  $('film-sound').lastElementChild.textContent = on ? SOUND_IS_ON : t('Sesi aç', 'Turn sound on');
   const listenButton = document.querySelector('[data-listen]');
   if (listenButton) listenButton.firstChild.textContent = listenLabel();
   if (on && !sound) {
@@ -94,7 +94,7 @@ function updateSoundLabels() {
   const set = (element, text) => {
     if (element && element.textContent !== text) element.textContent = text;
   };
-  if (state.mode === 'film') set($('f-ses').lastElementChild, STATUS_TEXT[narration?.status] ?? SOUND_IS_ON);
+  if (state.mode === 'film') set($('film-sound').lastElementChild, STATUS_TEXT[narration?.status] ?? SOUND_IS_ON);
   if (state.mode === 'earthquake')
     set(document.querySelector('[data-listen]')?.firstChild, STATUS_TEXT[storyVoiceStatus()] ?? listenLabel());
 }

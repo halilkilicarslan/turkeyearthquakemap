@@ -40,7 +40,7 @@ try {
   // The three plates in the opening of the film, without the names, which are too small in a preview.
   await showScene(cover, `await __test.startFilm(); __test.pauseFilm(true); __test.seekFilm(31);`);
   await cover.addStyleTag({
-    content: `body > :not(#sahne, #cover) { visibility: hidden !important; }
+    content: `body > :not(#scene, #cover) { visibility: hidden !important; }
       #cover { position: absolute; left: 64px; bottom: 52px; z-index: 9; }
       #cover b { display: block; font-size: 74px; font-weight: 750; letter-spacing: -0.03em; line-height: 1.1; }
       #cover span { display: block; margin-top: 12px; font-size: 29px; color: rgba(255, 255, 255, 0.78); }`,

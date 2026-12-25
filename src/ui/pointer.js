@@ -25,7 +25,7 @@ import { scratch } from './labels.js';
 import { updateTimeline } from './timeline.js';
 import { pauseFilm } from '../film/film.js';
 
-$('sahne').addEventListener(
+$('scene').addEventListener(
   'wheel',
   () => {
     state.flight = null;
@@ -62,20 +62,20 @@ function nearestQuake(x, y) {
 
 let pressedAt = null;
 
-$('sahne').addEventListener('pointerdown', (event) => {
+$('scene').addEventListener('pointerdown', (event) => {
   pressedAt = [event.clientX, event.clientY];
-  $('ipucu').hidden = true;
-  $('sonuc').innerHTML = '';
+  $('hint').hidden = true;
+  $('search-results').innerHTML = '';
 });
 
-$('sahne').addEventListener('pointermove', (event) => {
+$('scene').addEventListener('pointermove', (event) => {
   if (pressedAt && event.buttons && Math.hypot(event.clientX - pressedAt[0], event.clientY - pressedAt[1]) > 6) {
     state.flight = null;
     state.touched = true;
   }
 });
 
-$('sahne').addEventListener('pointerup', (event) => {
+$('scene').addEventListener('pointerup', (event) => {
   if (state.mode === 'film') {
     if (
       !state.filmJustPaused &&
@@ -88,14 +88,14 @@ $('sahne').addEventListener('pointerup', (event) => {
     return;
   }
   if (!pressedAt || event.button || Math.hypot(event.clientX - pressedAt[0], event.clientY - pressedAt[1]) > 6) return;
-  const box = $('sahne').getBoundingClientRect(),
+  const box = $('scene').getBoundingClientRect(),
     x = event.clientX - box.left,
     y = event.clientY - box.top;
   if (state.depthView > 0.4) {
     let nearest = -1,
       shortest = 18;
     for (let i = 0; i < catalogSize; i++) {
-      if (catalogYears[i] > uniforms.uYear.value || (catalogFixedDepth[i] && $('olculu').checked)) continue;
+      if (catalogYears[i] > uniforms.uYear.value || (catalogFixedDepth[i] && $('measured-only').checked)) continue;
       scratch.fromArray(catalogPositions, i * 3).project(camera);
       const distance =
         Math.hypot(((scratch.x + 1) / 2) * state.width - x, ((1 - scratch.y) / 2) * state.height - y) -
@@ -107,7 +107,7 @@ $('sahne').addEventListener('pointerup', (event) => {
     }
     if (nearest >= 0) {
       const row = catalogRows[nearest],
-        hint = $('ipucu');
+        hint = $('hint');
       hint.textContent = `M ${formatNumber(+row[3], 1)}, ${formatNumber(+row[2], 1)} ${t('km derinde', 'km deep')}${catalogFixedDepth[nearest] ? t(' (varsayılan)', ' (default value)') : ''}, ${formatDate(row[4])}`;
       hint.hidden = false;
       hint.style.transform = `translate(${clamp(x + 12, 8, state.width - hint.offsetWidth - 8)}px,${Math.max(8, y - 48)}px)`;
@@ -179,13 +179,13 @@ function faultText({ type, length, slipRate }) {
 
 let hoverQueued = 0;
 
-$('sahne').addEventListener('pointermove', (event) => {
+$('scene').addEventListener('pointermove', (event) => {
   if (event.pointerType === 'touch' || event.buttons || state.mode === 'film' || state.depthView > 0.3 || hoverQueued)
     return;
   hoverQueued = 1;
   requestAnimationFrame(() => {
     hoverQueued = 0;
-    const box = $('sahne').getBoundingClientRect(),
+    const box = $('scene').getBoundingClientRect(),
       x = event.clientX - box.left,
       y = event.clientY - box.top;
     scratch
@@ -193,7 +193,7 @@ $('sahne').addEventListener('pointermove', (event) => {
       .unproject(camera)
       .sub(camera.position);
     const rayLength = (0.05 - camera.position.y) / scratch.y,
-      hint = $('ipucu');
+      hint = $('hint');
     let faultId = -1;
     if (rayLength > 0) {
       const point = scratch.multiplyScalar(rayLength).add(camera.position),
@@ -209,7 +209,7 @@ $('sahne').addEventListener('pointermove', (event) => {
       }
     }
     const { quake, deaths } = (state.mode === 'overview' && nearestQuake(x, y)) || {};
-    $('sahne').style.cursor = quake ? 'pointer' : '';
+    $('scene').style.cursor = quake ? 'pointer' : '';
     if (quake) faultId = -1;
     faultUniforms.uF.value = faultId;
     if (quake) {
@@ -229,7 +229,7 @@ $('sahne').addEventListener('pointermove', (event) => {
   });
 });
 
-$('sahne').addEventListener('pointerleave', () => {
+$('scene').addEventListener('pointerleave', () => {
   faultUniforms.uF.value = -1;
-  if (state.depthView < 0.3) $('ipucu').hidden = true;
+  if (state.depthView < 0.3) $('hint').hidden = true;
 });

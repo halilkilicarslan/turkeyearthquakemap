@@ -70,7 +70,7 @@ export const mapLabels = [
 ];
 
 export function updateDistances(time) {
-  const box = $('fkm'),
+  const box = $('film-distance'),
     counter = counters.find(({ start, end }) => time >= start && time < end);
   if (counter) {
     const length = counter.length(time);

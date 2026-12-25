@@ -5,7 +5,7 @@ import { $, isPhone } from '../utils.js';
 import { MAX_SOURCES } from '../geo.js';
 
 export const renderer = new THREE.WebGLRenderer({
-  canvas: $('sahne'),
+  canvas: $('scene'),
   antialias: true,
   powerPreference: 'high-performance',
 });
