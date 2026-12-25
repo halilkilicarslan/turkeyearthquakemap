@@ -16,7 +16,7 @@ import { showTerrainStop, terrainStop } from '../modes/terrain.js';
 import { setCatalogYear, showDepth } from '../modes/depth.js';
 import { lastTrigger, showTrigger, triggerAt } from '../modes/trigger.js';
 import { showPlace } from '../modes/place.js';
-import { refreshRecent, selectRecentById, showRecent } from '../modes/recent.js';
+import { choosePeriod, refreshRecent, selectRecentById, showRecent } from '../modes/recent.js';
 import { shareView } from '../address.js';
 
 $('quake-list').innerHTML = EARTHQUAKES.map((quake, i) => {
@@ -156,6 +156,9 @@ $('open-trigger').onclick = () => showTrigger();
 
 $('open-recent').onclick = () => showRecent();
 
+for (const button of $('menu').querySelectorAll('[data-period]'))
+  button.onclick = () => choosePeriod(button.dataset.period);
+
 $('open-terrain').onclick = () => showTerrainStop(terrainStop);
 
 $('stop-list').onclick = (event) => {
@@ -191,6 +194,10 @@ $('card').addEventListener('click', (event) => {
     $('card').querySelector('.card-details').hidden = !state.detailsOpen;
     button.setAttribute('aria-expanded', state.detailsOpen);
     button.firstChild.textContent = detailsLabel();
+    return;
+  }
+  if ('period' in data) {
+    choosePeriod(data.period);
     return;
   }
   if ('recent' in data) {

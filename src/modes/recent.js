@@ -4,7 +4,7 @@ import { $, escapeHtml, formatNumber, isPhone } from '../utils.js';
 import { distanceToOutline, findPlace } from '../geo.js';
 import { state } from '../state.js';
 import { districts, districtsReady, provinces } from '../data.js';
-import { RECENT_DAYS, RECENT_MAGNITUDE, REFRESH_MS, fetchRecent } from '../recent-feed.js';
+import { RECENT_DAYS, RECENT_MAGNITUDE, REFRESH_MS, fetchRecent, isNew } from '../recent-feed.js';
 import { recentPosition, recentUniforms, setRecentPoints } from '../scene/recent.js';
 import { flyTo } from '../camera.js';
 import { detailsButton, detailsPanel, setBreadcrumb, setPlayButton, shareButton } from '../ui/panel.js';
@@ -17,8 +17,13 @@ export const RECENT_TITLE = t('Son depremler', 'Recent earthquakes');
 
 const LIST_LENGTH = 5;
 
-/** Newest first, each with its place and its position in the scene. */
+/** The seven days, newest first, each with its place and its position in the scene. */
+let allQuakes = [];
+
+/** Those that the map shows: all of them or the last 24 hours. */
 export let recentQuakes = [];
+
+let onlyNew = false;
 
 export let selectedRecent = null;
 
@@ -38,7 +43,7 @@ const day = timeFormat({ day: 'numeric', month: 'short' });
 const dayAndClock = timeFormat({ day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
 
 /** The clock alone would be read as today. */
-const shortTime = ({ time }) => (Date.now() - time < 864e5 ? clock : day).format(time);
+const shortTime = ({ time }) => (isNew({ time }, Date.now()) ? clock : day).format(time);
 
 const magnitudeText = ({ magnitude }) => `M ${formatNumber(magnitude, 1)}`;
 
@@ -94,9 +99,12 @@ function cardText() {
     magnitude = formatNumber(RECENT_MAGNITUDE);
   return (
     `<p data-message aria-live="polite">${t(
-      `Son ${RECENT_DAYS} günde ${magnitude} ve üzeri ${count} deprem. Parlak olanlar son 24 saatten.`,
-      `${count} earthquakes of magnitude ${magnitude} or more in ${RECENT_DAYS} days. The bright ones are from the last 24 hours.`,
+      `Son ${onlyNew ? '24 saatte' : `${RECENT_DAYS} günde`} ${magnitude} ve üzeri ${count} deprem.`,
+      `Earthquakes of magnitude ${magnitude} or more in the last ${onlyNew ? '24 hours' : `${RECENT_DAYS} days`}: ${count}.`,
     )}</p>` +
+    (onlyNew
+      ? ''
+      : `<p class="recent-key"><span class="new">${t('Son 24 saat', 'Last 24 hours')}</span><span>${t('Daha eski', 'Older')}</span></p>`) +
     `<p id="recent-selected" aria-live="polite">${selectedRecent ? escapeHtml(recentText(selectedRecent)) : ''}</p>` +
     (failed
       ? `<p class="note" role="status">${t(`Yenilenemedi, liste ${clock.format(updated)} itibarıyla.`, `Could not refresh, the list is from ${clock.format(updated)}.`)}</p>${retryButton()}`
@@ -115,14 +123,37 @@ function cardText() {
   );
 }
 
+const periodSwitch = () =>
+  `<div class="period" role="group" aria-label="${t('Dönem', 'Period')}">${[
+    ['day', t('24 saat', '24 hours')],
+    ['week', t('7 gün', '7 days')],
+  ]
+    .map(
+      ([period, label]) =>
+        `<button data-period="${period}" aria-pressed="${(period === 'day') === onlyNew}">${label}</button>`,
+    )
+    .join('')}</div>`;
+
 function renderCard() {
   const card = $('card'),
     scroll = card.scrollTop;
   card.innerHTML =
     `<div class="card-head recent-head"><h2>${RECENT_TITLE}</h2>${canShare && updated ? shareButton(t('Son depremlerin bağlantısını paylaş', 'Share a link to the recent earthquakes')) : ''}</div>` +
+    periodSwitch() +
     cardText();
   card.hidden = false;
   card.scrollTop = scroll;
+}
+
+/** Puts the chosen period on the map. */
+function showPeriod() {
+  const now = Date.now();
+  recentQuakes = onlyNew ? allQuakes.filter((quake) => isNew(quake, now)) : allQuakes;
+  selectedRecent = recentQuakes.find((quake) => quake.id === selectedRecent?.id) ?? null;
+  setRecentPoints(recentQuakes);
+  for (const button of $('menu').querySelectorAll('[data-period]'))
+    button.setAttribute('aria-pressed', state.mode === 'recent' && (button.dataset.period === 'day') === onlyNew);
+  markSelected();
 }
 
 function markSelected() {
@@ -133,17 +164,15 @@ function markSelected() {
 export function refreshRecent() {
   request ??= Promise.all([fetchRecent(), districtsReady])
     .then(([quakes]) => {
-      const known = new Map(recentQuakes.map((quake) => [quake.id, quake]));
-      recentQuakes = quakes.map((quake) => {
+      const known = new Map(allQuakes.map((quake) => [quake.id, quake]));
+      allQuakes = quakes.map((quake) => {
         const before = known.get(quake.id),
           moved = !before || before.lon !== quake.lon || before.lat !== quake.lat;
         return { ...quake, place: moved ? describePlace(quake) : before.place, position: recentPosition(quake) };
       });
-      selectedRecent = recentQuakes.find((quake) => quake.id === selectedRecent?.id) ?? null;
       updated = Date.now();
       failed = false;
-      setRecentPoints(recentQuakes);
-      markSelected();
+      showPeriod();
     })
     .catch((error) => {
       console.warn('Recent earthquakes:', error);
@@ -168,13 +197,12 @@ export function showRecent() {
   resetView();
   state.mode = 'recent';
   selectedRecent = null;
-  markSelected();
   // A list that is too old is not shown, not even until the new one arrives.
   if (Date.now() - updated >= 2 * REFRESH_MS) {
     updated = 0;
-    recentQuakes = [];
-    setRecentPoints([]);
+    allQuakes = [];
   }
+  showPeriod();
   failed = false;
   setBreadcrumb([RECENT_TITLE]);
   setPlayButton('');
@@ -185,6 +213,15 @@ export function showRecent() {
   if (state.width < 700) flyTo(35.15, 41.2, 13.6, 0.6);
   else flyTo(isPhone ? 33 : 33.6, 38.6, 16, 0.5);
   return Date.now() - updated >= REFRESH_MS ? refreshRecent() : Promise.resolve();
+}
+
+/** The buttons in the menu and in the card. Opens the view if another one is shown. */
+export function choosePeriod(period) {
+  onlyNew = period === 'day';
+  if (state.mode !== 'recent') return showRecent();
+  showPeriod();
+  renderCard();
+  $('card').querySelector(`[data-period="${period}"]`).focus({ preventScroll: true });
 }
 
 export function selectRecent(quake, fly = true) {

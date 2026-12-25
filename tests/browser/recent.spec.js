@@ -86,6 +86,29 @@ test('without EMSC the card says so, the map goes on and a second try works', as
   await expect(card.locator('[data-recent]')).toHaveCount(6);
 });
 
+test('24 hours or 7 days: chosen in the card and in the menu, the map follows', async ({ page }) => {
+  const { errors, source } = await openWith(page, FEATURES);
+  const shown = () => page.evaluate(() => __test.recentQuakes.map(({ id }) => id));
+  const card = page.locator('#card');
+  await page.locator('#menu-button').click();
+  await page.locator('#menu [data-period="day"]').click();
+  await expect(card.locator('[data-recent]')).toHaveCount(2);
+  await expect(card).toContainText('Son 24 saatte 2 ve üzeri 1 deprem');
+  expect(await shown()).toEqual(['aegean']);
+  await card.locator('[data-period="week"]').click();
+  expect(await shown()).toEqual(['aegean', 'konya', 'van']);
+  await expect(card.locator('[data-period="week"]')).toHaveAttribute('aria-pressed', 'true');
+  // An earthquake that is no longer shown does not stay selected.
+  await card.locator('[data-recent="van"]').first().click();
+  await card.locator('[data-period="day"]').click();
+  await expect(page.locator('#recent-selected')).toHaveText('');
+  await page.locator('#menu-button').click();
+  await page.locator('#menu [data-period="week"]').click();
+  expect(await shown()).toHaveLength(3);
+  expect(source.requests, 'both periods come from one answer').toBe(1);
+  expectNoErrors(errors);
+});
+
 test('a slow answer does not interrupt a visitor who has moved on', async ({ page }) => {
   const errors = await openMap(page);
   let release;

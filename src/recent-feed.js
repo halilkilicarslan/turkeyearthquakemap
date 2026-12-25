@@ -11,6 +11,9 @@ export const REFRESH_MS = 5 * 60_000;
 
 const DAY_MS = 864e5;
 
+/** From the last 24 hours. */
+export const isNew = ({ time }, now) => now - time < DAY_MS;
+
 const TIMEOUT_MS = 15_000;
 
 export function recentUrl(now) {

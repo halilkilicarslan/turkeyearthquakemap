@@ -1,7 +1,9 @@
-// Points of the earthquakes of the last seven days, blue to stand out from the orange faults. Those of the last 24 hours are brighter and send out a ring.
+// Points of the recent earthquakes. Those of the last 24 hours are red with a white rim and send out a ring, the older
+// ones are blue. Both stand out from the orange faults, and the rim tells them apart without the colour.
 import * as THREE from 'three';
 import { latToZ, lonToX } from '../geo.js';
 import { reducedMotion } from '../utils.js';
+import { isNew } from '../recent-feed.js';
 import { groundY } from './height.js';
 import { floatAttribute, scene, uniforms } from './scene.js';
 
@@ -25,23 +27,24 @@ export const recentPoints = new THREE.Points(
     vertexShader: `attribute vec3 aA;uniform float uSelected,uB,uW;varying float vNew,vS,vAge,vPhase;
       void main(){vS=abs(aA.x-uSelected)<.5?1.:0.;vNew=1.-step(1.,aA.z);vAge=aA.z;vPhase=fract(aA.x*.37);
       vec4 p=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*p;
-      float s=clamp(uW*pow(max(aA.y-1.,.6),1.35)*.62*uB/-p.z,6.,46.);gl_PointSize=s*(1.+max(vNew,vS)*1.6);}`,
+      float s=clamp(uW*pow(max(aA.y-1.,.6),1.35)*.62*uB/-p.z,mix(6.,11.,vNew),46.);gl_PointSize=s*(1.+max(vNew,vS)*1.6);}`,
     fragmentShader: `uniform float uZ,uFade,uRing;varying float vNew,vS,vAge,vPhase;
       void main(){float big=max(vNew,vS),r=length(gl_PointCoord-.5)*2.*(1.+big*1.6);
       float dot_=1.-smoothstep(.62,.78,r),edge=(1.-smoothstep(.86,1.,r))*.8;
-      vec3 c=mix(vec3(.86,1.,1.),vec3(.16,.62,.80),smoothstep(0.,3.,vAge));c=mix(c,vec3(1.),vS*.75);
-      float a=mix(1.,.62,smoothstep(1.,7.,vAge));a=mix(a,1.,vS);
-      vec4 point=vec4(c*dot_,1.)*edge*a;
+      vec3 c=mix(vec3(.16,.62,.80),vec3(1.,.10,.20),vNew);
+      float a=mix(mix(.85,.6,smoothstep(1.,7.,vAge)),1.,max(vNew,vS));
+      vec4 old=vec4(c*dot_,1.)*edge*a,fresh=vec4(mix(vec3(1.),c,dot_),1.)*(1.-smoothstep(.88,1.,r)),point=mix(old,fresh,vNew);
       float h=fract(uZ*.4+vPhase),ring=(1.-smoothstep(.0,.12,abs(r-1.-h*1.5)))*(1.-h)*vNew*uRing;
       float mark=(1.-smoothstep(.06,.16,abs(r-1.5)))*vS;
-      vec4 glow=vec4(c,1.)*clamp(ring*.75+mark,0.,1.);
+      vec4 glow=mix(vec4(c,1.)*ring,vec4(1.),clamp(mark,0.,1.));
       gl_FragColor=(point+glow*(1.-point.a))*uFade;}`,
   }),
 );
 
 recentPoints.frustumCulled = false;
 
-recentPoints.renderOrder = 6;
+// Above the glow of the ruptures.
+recentPoints.renderOrder = 9;
 
 recentPoints.visible = false;
 
@@ -49,10 +52,12 @@ scene.add(recentPoints);
 
 export const recentPosition = ({ lon, lat }) => new THREE.Vector3(lonToX(lon), groundY(lon, lat) + 0.02, latToZ(lat));
 
-/** The largest ones are drawn first, so that a small one in the same place stays visible. */
+/** The last 24 hours lie on top, and small ones on top of large ones in the same place. */
 export function setRecentPoints(quakes) {
   const now = Date.now(),
-    order = quakes.map((quake, i) => [quake, i]).sort((a, b) => b[0].magnitude - a[0].magnitude),
+    order = quakes
+      .map((quake, i) => [quake, i])
+      .sort(([a], [b]) => isNew(a, now) - isNew(b, now) || b.magnitude - a.magnitude),
     geometry = new THREE.BufferGeometry();
   geometry.setAttribute(
     'position',
