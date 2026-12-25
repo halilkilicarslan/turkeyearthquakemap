@@ -1,7 +1,8 @@
 // Window size and the areas labels must avoid.
 import { $ } from '../utils.js';
 import { state } from '../state.js';
-import { camera, renderer, uniforms } from '../scene/scene.js';
+import { camera } from '../scene/scene.js';
+import { updateDrawingSize } from '../scene/drawing-size.js';
 
 const PANELS = ['fyaz', 'fkont', 'izle', 'ust', 'b-menu', 'arac', 'in', 'yak', 'sol', 'sag'];
 
@@ -20,14 +21,9 @@ const measurePanels = () => {
 const resizeObserver = new ResizeObserver(() => {
   state.width = innerWidth;
   state.height = document.body.clientHeight;
-  renderer.setSize(state.width, state.height, false);
   camera.aspect = state.width / state.height;
   camera.updateProjectionMatrix();
-  if (state.composer) {
-    state.composer.setPixelRatio(renderer.getPixelRatio());
-    state.composer.setSize(state.width, state.height);
-  }
-  uniforms.uB.value = (state.height * renderer.getPixelRatio()) / (2 * Math.tan((camera.fov * Math.PI) / 360));
+  updateDrawingSize();
   measurePanels();
 });
 

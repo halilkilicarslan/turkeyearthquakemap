@@ -621,3 +621,14 @@ test('the language button opens the same district in the other language', async 
   await expect(page.locator('#kart h2')).toHaveText('Adıyaman Merkez');
   expectNoErrors(errors);
 });
+
+test('the timeline ends in the year of the newest earthquake', async ({ page }) => {
+  await page.route('**/data/earthquakes.csv', async (route) => {
+    const response = await route.fetch();
+    await route.fulfill({ response, body: `${(await response.text()).trim()}\n30,39,10,4.5,2031-01-02\n` });
+  });
+  await openMap(page);
+  await page.evaluate(() => __test.showOverview(false, 0));
+  await settle(page);
+  await expect(page.locator('#eks')).toContainText('2031');
+});

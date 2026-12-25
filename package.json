@@ -6,13 +6,13 @@
   "license": "MIT",
   "type": "module",
   "engines": {
-    "node": ">=22.12"
+    "node": ">=22.13"
   },
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "check": "prettier --check . && node scripts/check.mjs",
+    "check": "prettier --check . && eslint . && node scripts/check.mjs",
     "format": "prettier --write .",
     "test": "npm run test:data && npm run test:browser",
     "test:data": "node --test tests/data/*.test.mjs",
@@ -24,7 +24,10 @@
     "data:hazard": "node scripts/data/fetch-hazard.mjs && node scripts/data/build-hazard.mjs"
   },
   "devDependencies": {
+    "@eslint/js": "10.0.1",
     "@playwright/test": "1.66.1",
+    "eslint": "10.17.0",
+    "globals": "17.15.1",
     "pngjs": "7.0.0",
     "prettier": "3.10.3",
     "vite": "8.4.5"

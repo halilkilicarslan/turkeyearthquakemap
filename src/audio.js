@@ -134,7 +134,9 @@ export function createSound(context, output) {
         knockGain.disconnect();
         try {
           whiteNoise.disconnect(filter);
-        } catch (error) {}
+        } catch {
+          // The noise was already disconnected.
+        }
       };
     },
   };

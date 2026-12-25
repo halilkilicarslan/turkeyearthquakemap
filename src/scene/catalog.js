@@ -38,6 +38,9 @@ catalogRows.forEach((row, i) => {
 export const CATALOG_START = 1990,
   CATALOG_END = Math.ceil(catalogYears.at(-1) * 10) / 10;
 
+/** Year of the newest earthquake. The timeline of the overview ends here and moves on when the catalogue is refreshed. */
+export const CURRENT_YEAR = +catalogRows.at(-1)[4].slice(0, 4);
+
 const catalogGeometry = new THREE.BufferGeometry();
 
 catalogGeometry.setAttribute('position', floatAttribute(catalogPositions, 3));

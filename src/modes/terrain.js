@@ -49,7 +49,7 @@ export async function showTerrainStop(index) {
   if (!ground.heights) $('bolm').textContent = t('Arazi yükleniyor', 'Loading the terrain');
   try {
     await (patch ? loadPatch(patch) : loadTile(ground));
-  } catch (error) {
+  } catch {
     if ($('bolm'))
       $('bolm').textContent = t('Arazi yüklenemedi. Yeniden dene.', 'The terrain was not loaded. Try again.');
     return;

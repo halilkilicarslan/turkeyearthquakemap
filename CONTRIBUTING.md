@@ -55,7 +55,7 @@ Example: `data(1999): use the AFAD number of injured`
 ## Rules for code
 
 - Files, variables, functions and comments in English, user interface text in Turkish and English, see [Languages](README.md#how-it-works). A change to one text needs the same change to the other.
-- Prettier formats the code: `npm run format`
+- Prettier formats the code: `npm run format`. ESLint looks for mistakes and unused code, its rules are in `eslint.config.js`.
 - No files larger than 5 MB.
 - No keys, passwords or `.env` files.
 - Add desktop and phone screenshots to the pull request if anything looks different.
@@ -63,12 +63,12 @@ Example: `data(1999): use the AFAD number of injured`
 
 ## Running it locally
 
-You need Node.js 22.12 or newer.
+You need Node.js 22.13 or newer.
 
 ```sh
 npm ci
 npm run dev               # development server
-npm run check             # format, data and licence checks
+npm run check             # format, lint, data and licence checks
 npm run build             # production build
 npm test                  # data tests and browser tests, needs Google Chrome
 npm run data:hazard       # downloads the hazard data and writes it into the map
