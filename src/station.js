@@ -1,7 +1,7 @@
 // Virtual seismometer: arrival times and an illustrative motion curve.
 import { t } from './language.js';
 import { $, clamp } from './utils.js';
-import { S_WAVE_SPEED, distanceKm, latToZ, lonToX } from './geo.js';
+import { P_WAVE_SPEED, S_WAVE_SPEED, distanceKm, latToZ, lonToX } from './geo.js';
 import { state } from './state.js';
 import { CITIES } from './content/cities.js';
 import { groundY } from './scene/height.js';
@@ -29,7 +29,7 @@ export function placeStation(lon, lat, name) {
   for (const source of state.quake.sources) {
     const distance = Math.hypot(x - source[0], z - source[1]) * 100;
     sArrival = Math.min(sArrival, source[2] + distance / S_WAVE_SPEED);
-    pArrival = Math.min(pArrival, source[2] + distance / 6);
+    pArrival = Math.min(pArrival, source[2] + distance / P_WAVE_SPEED);
     closest = Math.min(closest, distance);
   }
   state.station = {

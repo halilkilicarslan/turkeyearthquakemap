@@ -1,7 +1,8 @@
 // Frame loop.
 import * as THREE from 'three';
 import { $, clamp, easeInOut, reducedMotion, smoothstep } from './utils.js';
-import { S_WAVE_SPEED, xToLon, zToLat } from './geo.js';
+import { xToLon, zToLat } from './geo.js';
+import { groundMotion, groundSway } from './shaking.js';
 import { isTour, state } from './state.js';
 import { EARTHQUAKES, isMajor } from './content/earthquakes.js';
 import { PATCHES, patchAt, tileAt } from './scene/height.js';
@@ -226,32 +227,25 @@ export function step(delta) {
     state.sinceRedraw = 0;
     updateTimeline();
   }
-  /* The camera shakes when the S wave reaches the point in view */
-  let shaking = 0;
-  if (state.quake && state.quake.time > 0 && state.quake.time < state.quake.end) {
-    const target = controls.target;
-    let sArrival = 1e9,
-      sourceDistance = 1e9;
-    for (const source of state.quake.sources) {
-      const distance = Math.hypot(target.x - source[0], target.z - source[1]) * 100;
-      sArrival = Math.min(sArrival, source[2] + distance / S_WAVE_SPEED);
-      sourceDistance = Math.min(sourceDistance, distance);
-    }
-    const elapsed = state.quake.time - sArrival;
-    shaking =
-      elapsed > 0
-        ? (Math.min(1, elapsed / 3) * Math.exp(-elapsed / 22) * state.quake.strength) / (1 + sourceDistance / 90)
-        : 0;
-    if (state.station) {
-      const elapsed = state.quake.time - state.station.sArrival;
-      stationMarker.material.uniforms.uV.value = elapsed > 0 ? 1.6 * Math.exp(-elapsed / 25) : 0;
-    }
+  /* The camera trembles with the P wave and shakes when the S wave reaches the point in view */
+  const motion = state.quake
+      ? groundMotion(state.quake, controls.target.x, controls.target.z)
+      : { tremor: 0, shaking: 0, peak: 0 },
+    size = state.quake?.size ?? 0,
+    sway =
+      motion.tremor + motion.shaking > 0.002 && state.shakeOn && !state.paused && !state.scrubbing
+        ? groundSway(uniforms.uZ.value, motion, size)
+        : null;
+  if (state.station && state.quake && state.quake.time > 0 && state.quake.time < state.quake.end) {
+    const elapsed = state.quake.time - state.station.sArrival;
+    stationMarker.material.uniforms.uV.value = elapsed > 0 ? 1.6 * Math.exp(-elapsed / 25) : 0;
   }
-  updateSound(
-    shaking / 1.5,
-    !!state.quake && state.quake.time > 0 && state.quake.time < state.quake.ruptureEnd,
-    (state.mode === 'earthquake' || state.mode === 'film') && state.lossProgress > 0,
-  );
+  updateSound({
+    ...motion,
+    size,
+    rupturing: !!state.quake && state.quake.time > 0 && state.quake.time < state.quake.ruptureEnd,
+    quiet: (state.mode === 'earthquake' || state.mode === 'film') && state.lossProgress > 0,
+  });
   {
     const ruler = $('ruler'),
       distance = camera.position.distanceTo(controls.target),
@@ -269,20 +263,16 @@ export function step(delta) {
       ruler.dataset.r = color;
       ruler.style.setProperty('--ruler-color', color);
     }
-    const tremble =
-      shaking > 0.02 && state.shakeOn && !state.paused
-        ? `translateX(${(shaking * 5 * Math.sin(uniforms.uZ.value * 47)).toFixed(1)}px)`
-        : '';
+    const tremble = sway && motion.shaking > 0.02 ? `translateX(${(sway[0] * 4).toFixed(1)}px)` : '';
     if (ruler.style.transform !== tremble) ruler.style.transform = tremble;
   }
   if (state.station) stationMarker.scale.setScalar(camera.position.distanceTo(stationMarker.position) * 0.055);
   const savedPosition = camera.position.clone();
-  if (shaking > 0.002 && state.shakeOn && !state.paused && !state.scrubbing) {
-    const time = uniforms.uZ.value,
-      amount = shaking * distance * 0.0032;
-    camera.position.x += amount * (Math.sin(time * 41) + 0.6 * Math.sin(time * 67 + 1));
-    camera.position.y += amount * 0.7 * Math.sin(time * 53 + 2);
-    camera.position.z += amount * 0.6 * Math.sin(time * 37 + 4);
+  if (sway) {
+    const amount = distance * 0.0032;
+    camera.position.x += amount * sway[0];
+    camera.position.y += amount * sway[1];
+    camera.position.z += amount * sway[2];
     camera.updateMatrixWorld();
   }
   updateAddress();

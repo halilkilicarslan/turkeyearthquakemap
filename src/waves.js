@@ -4,6 +4,7 @@ import { state } from './state.js';
 import { CITIES } from './content/cities.js';
 import { uniforms } from './scene/scene.js';
 import { waveSources } from './scene/ruptures.js';
+import { quakeSize } from './shaking.js';
 import { placeStation } from './station.js';
 
 /** Returns a function: the share of the rupture that has broken at a second of the earthquake. */
@@ -31,6 +32,7 @@ export function startQuake(parts, magnitude, playbackSpeed, publishedKm) {
     ruptures: parts,
     sources,
     strength: 0.8 + (magnitude - 5) * 0.52,
+    size: quakeSize(magnitude),
     ruptureEnd: Math.max(...parts.map((rupture) => rupture.end)),
   };
   state.quake.end = state.quake.ruptureEnd + 62;

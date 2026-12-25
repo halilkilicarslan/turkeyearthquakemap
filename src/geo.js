@@ -13,6 +13,8 @@ export const DEPTH_SCALE = 0.02;
 
 export const RUPTURE_SPEED = 3;
 
+export const P_WAVE_SPEED = 6;
+
 export const S_WAVE_SPEED = 3.5;
 
 export const MAX_SOURCES = 12;
