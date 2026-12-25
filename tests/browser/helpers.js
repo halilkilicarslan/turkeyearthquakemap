@@ -5,7 +5,7 @@ export const PAGES = { tr: '/test/index.html', en: '/test/en/index.html' };
 
 /**
  * Opens the test build with a fixed random seed and a stopped frame loop, so that every run shows the same thing.
- * With draw: false nothing is painted, which makes tests that only read text and state much faster.
+ * With draw: false nothing is painted, not even an empty frame, which makes tests that only read text and state much faster.
  */
 export async function openMap(page, { draw = false, path = PAGES.tr } = {}) {
   const errors = collectErrors(page);
@@ -15,7 +15,7 @@ export async function openMap(page, { draw = false, path = PAGES.tr } = {}) {
     let seed = 7;
     Math.random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     if (!shouldDraw)
-      for (const name of ['drawElements', 'drawArrays', 'drawElementsInstanced', 'drawArraysInstanced'])
+      for (const name of ['clear', 'drawElements', 'drawArrays', 'drawElementsInstanced', 'drawArraysInstanced'])
         WebGL2RenderingContext.prototype[name] = () => {};
   }, draw);
   await page.goto(path);

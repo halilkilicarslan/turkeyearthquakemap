@@ -53,13 +53,26 @@ export async function openPage(browser, url, { webFonts = false, ...options }) {
   return page;
 }
 
-/** Runs the code of a scene in the page and waits until everything in view has loaded. */
+/**
+ * Runs the code of a scene in the page and waits until everything in view has loaded.
+ * Only the last frame is painted: without a graphics card the frames nobody looks at took most of the time.
+ */
 export const showScene = (page, code) =>
   page.evaluate(`(async () => {
-    ${code}
-    __test.finishTransitions();
-    for (let i = 0; i < 3; i++) __test.step(.05);
-    await __test.tilesLoaded?.();
+    const gl = WebGL2RenderingContext.prototype;
+    const paint = {};
+    for (const name of ['clear', 'drawElements', 'drawArrays', 'drawElementsInstanced', 'drawArraysInstanced']) {
+      paint[name] = gl[name];
+      gl[name] = () => {};
+    }
+    try {
+      ${code}
+      __test.finishTransitions();
+      for (let i = 0; i < 3; i++) __test.step(.05);
+      await __test.tilesLoaded?.();
+    } finally {
+      Object.assign(gl, paint);
+    }
     __test.step(1);
     await new Promise((resolve) => setTimeout(resolve, 300));
   })()`);
