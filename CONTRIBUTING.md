@@ -75,6 +75,8 @@ npm run data:hazard       # downloads the hazard data and writes it into the map
 npm run data:earthquakes  # downloads the earthquakes since 1990, updates the counts and the texts
 ```
 
+The catalogue also refreshes itself: on the first day of a month `.github/workflows/refresh-catalogue.yml` opens a pull request with the new earthquakes. Press "Approve workflows to run" there, check the numbers and merge it. It can be started by hand in the Actions tab. If the branch `data/monthly-catalogue` still has an open pull request, it is replaced.
+
 ## Tests
 
 - **Data tests** (`tests/data/`): are the numbers consistent, are the files complete. No browser needed, `npm run test:data`.
