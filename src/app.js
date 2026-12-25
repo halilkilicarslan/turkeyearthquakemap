@@ -33,6 +33,7 @@ import './modes/recent.js';
 import './ui/labels.js';
 import './ui/timeline.js';
 import './ui/controls.js';
+import './ui/anniversary.js';
 import './ui/search.js';
 import './ui/pointer.js';
 import './ui/keyboard.js';
