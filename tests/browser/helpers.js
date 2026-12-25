@@ -15,7 +15,14 @@ export async function openMap(page, { draw = false, path = PAGES.tr } = {}) {
     let seed = 7;
     Math.random = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     if (!shouldDraw)
-      for (const name of ['clear', 'drawElements', 'drawArrays', 'drawElementsInstanced', 'drawArraysInstanced'])
+      for (const name of [
+        'clear',
+        'blitFramebuffer',
+        'drawElements',
+        'drawArrays',
+        'drawElementsInstanced',
+        'drawArraysInstanced',
+      ])
         WebGL2RenderingContext.prototype[name] = () => {};
   }, draw);
   await page.goto(path);

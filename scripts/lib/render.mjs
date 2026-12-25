@@ -61,7 +61,7 @@ export const showScene = (page, code) =>
   page.evaluate(`(async () => {
     const gl = WebGL2RenderingContext.prototype;
     const paint = {};
-    for (const name of ['clear', 'drawElements', 'drawArrays', 'drawElementsInstanced', 'drawArraysInstanced']) {
+    for (const name of ['clear', 'blitFramebuffer', 'drawElements', 'drawArrays', 'drawElementsInstanced', 'drawArraysInstanced']) {
       paint[name] = gl[name];
       gl[name] = () => {};
     }

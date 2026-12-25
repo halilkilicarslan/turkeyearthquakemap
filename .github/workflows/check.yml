@@ -49,9 +49,6 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - run: npm run test:browser -- --shard=${{ matrix.part }}/3
-        env:
-          # Share of the tests in each part. The last ones, the text of every screen, take the longest.
-          PWTEST_SHARD_WEIGHTS: '40:35:25'
       - name: Keep the results of failed tests
         if: failure()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
