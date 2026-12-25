@@ -11,7 +11,7 @@ import { OVERVIEW_END, showOverview } from '../modes/overview.js';
 import { zoomBy } from '../camera.js';
 import { detailsLabel, setHazard, setPlayButton, updateSpeedButton } from './panel.js';
 import { replayEarthquake, selectEarthquake, showEarthquake, toggleTerrainClose } from '../modes/earthquake.js';
-import { isStorySpeaking, setSound, soundOn, turnSoundOn } from '../film/sound.js';
+import { isStorySpeaking, setSound, soundOn } from '../film/sound.js';
 import { showTerrainStop, terrainStop } from '../modes/terrain.js';
 import { setCatalogYear, showDepth } from '../modes/depth.js';
 import { lastTrigger, showTrigger, triggerAt } from '../modes/trigger.js';

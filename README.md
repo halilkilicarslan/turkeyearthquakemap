@@ -27,7 +27,7 @@ An open source, interactive 3D map of earthquakes in Türkiye: the active faults
 
 ## Getting started
 
-You need Node.js 22.12 or newer.
+You need Node.js 22.13 or newer.
 
 ```sh
 npm ci

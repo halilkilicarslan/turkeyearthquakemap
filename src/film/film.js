@@ -214,7 +214,7 @@ export function updateFilm(delta) {
   updateAffected(time);
   updateDistances(time);
   /* captions */
-  let index = CAPTIONS.findIndex((caption) => filmTime >= caption[0] && filmTime < caption[1]);
+  const index = CAPTIONS.findIndex((caption) => filmTime >= caption[0] && filmTime < caption[1]);
   const captionBox = $('fyaz');
   if (index !== captionIndex) {
     captionIndex = index;

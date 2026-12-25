@@ -71,7 +71,7 @@ export function createRupture(path, start, delay = 0, maxDistance = 1e9, options
   const depth = options.bottomDepth || 18,
     dip = options.dip || 0;
   const allPoints = smoothLine(path, 2);
-  let [startIndex] = nearestPoint(allPoints, start),
+  const [startIndex] = nearestPoint(allPoints, start),
     distances = [0];
   for (let i = 1; i < allPoints.length; i++)
     distances.push(distances[i - 1] + distanceKm(allPoints[i - 1], allPoints[i]));
@@ -153,6 +153,17 @@ export function createRupture(path, start, delay = 0, maxDistance = 1e9, options
     curtain,
     end: delay + Math.max(...along.map(Math.abs)) / RUPTURE_SPEED,
   };
+}
+
+/** Takes ruptures of the "Trigger" view off the map and frees their memory. */
+export function removeRuptures(parts) {
+  for (const { group } of parts) {
+    scene.remove(group);
+    for (const mesh of group.children) {
+      mesh.geometry.dispose();
+      mesh.material.dispose();
+    }
+  }
 }
 
 /** Stands in where the rupture is unknown: waves start at the epicentre, nothing is drawn on the ground. */

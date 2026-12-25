@@ -45,7 +45,7 @@ export function updateAddress() {
     history.replaceState(null, '', link ? '#' + link : location.pathname + location.search);
     // A page that embeds the map can follow along.
     dispatchEvent(new HashChangeEvent('hashchange'));
-  } catch (error) {
+  } catch {
     // Browsers limit how often the address may change. The next view sets it again.
   }
 }
@@ -107,7 +107,7 @@ export async function shareView() {
   try {
     await navigator.clipboard.writeText(url);
     return t('Bağlantı kopyalandı', 'Link copied');
-  } catch (error) {
+  } catch {
     return t('Kopyalanamadı, adres çubuğundan al', 'Could not copy, take it from the address bar');
   }
 }

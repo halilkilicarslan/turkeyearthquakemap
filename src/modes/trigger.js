@@ -5,8 +5,7 @@ import { distanceKm, findPlace, nearestPoint, smoothLine } from '../geo.js';
 import { state } from '../state.js';
 import { CITIES } from '../content/cities.js';
 import { faults, provinces } from '../data.js';
-import { scene } from '../scene/scene.js';
-import { createRupture } from '../scene/ruptures.js';
+import { createRupture, removeRuptures } from '../scene/ruptures.js';
 import { flyTo } from '../camera.js';
 import { detailsButton, detailsPanel, setBreadcrumb, setPlayButton, updateSpeedButton } from '../ui/panel.js';
 import { resetView } from './reset.js';
@@ -34,15 +33,7 @@ export let lastTrigger = null;
 
 export function triggerAt(lon, lat) {
   lastTrigger = [lon, lat];
-  if (state.customRuptures) {
-    for (const rupture of state.customRuptures) {
-      scene.remove(rupture.group);
-      rupture.group.children.forEach((mesh) => {
-        mesh.geometry.dispose();
-        mesh.material.dispose();
-      });
-    }
-  }
+  if (state.customRuptures) removeRuptures(state.customRuptures);
   const magnitude = +$('mag').value,
     length = 10 ** (-3.55 + 0.74 * magnitude);
   let nearest = null,

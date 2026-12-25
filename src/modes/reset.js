@@ -2,7 +2,8 @@
 import { $ } from '../utils.js';
 import { state } from '../state.js';
 import { EARTHQUAKES } from '../content/earthquakes.js';
-import { controls, scene, uniforms } from '../scene/scene.js';
+import { controls, uniforms } from '../scene/scene.js';
+import { removeRuptures } from '../scene/ruptures.js';
 import { outlinePlace } from '../scene/borders.js';
 import { stationMarker } from '../scene/station-marker.js';
 import { setHazard } from '../ui/panel.js';
@@ -27,13 +28,7 @@ export function resetView() {
   state.waited = 0;
   uniforms.uT.value = -1;
   if (state.customRuptures) {
-    for (const rupture of state.customRuptures) {
-      scene.remove(rupture.group);
-      rupture.group.children.forEach((mesh) => {
-        mesh.geometry.dispose();
-        mesh.material.dispose();
-      });
-    }
+    removeRuptures(state.customRuptures);
     state.customRuptures = null;
   }
   $('kart').hidden = true;

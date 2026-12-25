@@ -7,7 +7,7 @@ import { TERRAIN_STOPS } from '../content/terrain-stops.js';
 import { terrainStop } from '../modes/terrain.js';
 import { EARTHQUAKES, TOTAL_DEATHS } from '../content/earthquakes.js';
 import { uniforms } from '../scene/scene.js';
-import { CATALOG_END, CATALOG_START, catalogMagnitudes, catalogYears } from '../scene/catalog.js';
+import { CATALOG_END, CATALOG_START, CURRENT_YEAR, catalogMagnitudes, catalogYears } from '../scene/catalog.js';
 import { OVERVIEW_END, overviewTimeAt, overviewYear } from '../modes/overview.js';
 import { setPlayButton } from './panel.js';
 import { stationMotion } from '../station.js';
@@ -92,9 +92,9 @@ export function updateTimeline() {
     subtitle = finished
       ? `${EARTHQUAKES.length} ${t('deprem', 'earthquakes')}, ${formatNumber(TOTAL_DEATHS)} ${t('can kaybı', 'deaths')}`
       : `${formatNumber(deathsUntil(year))} ${t('can kaybı', 'deaths')}`;
-    drawArea((year) => deathsUntil(year) / TOTAL_DEATHS, CHART_START, 2026, year, 'rgba(255,138,69,.62)');
+    drawArea((year) => deathsUntil(year) / TOTAL_DEATHS, CHART_START, CURRENT_YEAR, year, 'rgba(255,138,69,.62)');
     startLabel = String(CHART_START);
-    endLabel = '2026';
+    endLabel = String(CURRENT_YEAR);
   } else if (state.quake) {
     const time = clamp(state.quake.time, 0, state.quake.end),
       pointOnly = state.mode === 'earthquake' && EARTHQUAKES[state.selected].pointOnly;
@@ -202,8 +202,8 @@ export function updateTimeline() {
       const box = canvas.getBoundingClientRect(),
         fraction = clamp((event.clientX - box.left) / box.width);
       if (state.mode === 'overview') {
-        const year = CHART_START + fraction * (2026 - CHART_START);
-        state.overviewTime = year >= 2025.9 ? OVERVIEW_END : overviewTimeAt(year);
+        const year = CHART_START + fraction * (CURRENT_YEAR - CHART_START);
+        state.overviewTime = year >= CURRENT_YEAR - 0.1 ? OVERVIEW_END : overviewTimeAt(year);
       } else if (state.quake) {
         state.quake.time = fraction * state.quake.end;
         if (state.quake.time < state.quake.ruptureEnd + 40) {

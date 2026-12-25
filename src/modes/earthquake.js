@@ -27,7 +27,7 @@ const SHARE_BUTTON = shareButton(t('Bu depremin bağlantısını paylaş', 'Shar
 
 function renderEarthquakeCard(quake) {
   const losses = quake.losses,
-    damageRow = ([label, count], i) =>
+    damageRow = ([label], i) =>
       `<div><span>${escapeHtml(label)}<b id="kb${i}">0</b></span><u><i id="kc${i}" style="width:0"></i></u></div>`;
   $('kart').innerHTML =
     `<div class="bas"><h2>${escapeHtml(quake.name)}</h2>${canShare ? SHARE_BUTTON : ''}</div>` +
@@ -82,7 +82,7 @@ export async function toggleTerrainClose(button) {
   if (!patch.heights) label.textContent = t('Arazi yükleniyor', 'Loading the terrain');
   try {
     await loadPatch(patch);
-  } catch (error) {
+  } catch {
     label.textContent = t('Yüklenemedi, yeniden dene', 'Not loaded, try again');
     return;
   }

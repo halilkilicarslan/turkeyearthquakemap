@@ -6,6 +6,7 @@ import { isTour, state } from './state.js';
 import { EARTHQUAKES, isMajor } from './content/earthquakes.js';
 import { PATCHES, patchAt, tileAt } from './scene/height.js';
 import { camera, controls, renderer, scene, uniforms } from './scene/scene.js';
+import { updateDrawingSize } from './scene/drawing-size.js';
 import { mapMaterial } from './scene/map.js';
 import { loadPatch, patchGroups } from './scene/patches.js';
 import { updateTiles } from './scene/tiles.js';
@@ -309,12 +310,7 @@ export const loop = (time) => {
         if (qualityStep === 2 && state.composer) {
           state.composer = null;
         } else renderer.setPixelRatio(Math.max(1, renderer.getPixelRatio() * 0.72));
-        renderer.setSize(state.width, state.height, false);
-        if (state.composer) {
-          state.composer.setPixelRatio(renderer.getPixelRatio());
-          state.composer.setSize(state.width, state.height);
-        }
-        uniforms.uB.value = (state.height * renderer.getPixelRatio()) / (2 * Math.tan((camera.fov * Math.PI) / 360));
+        updateDrawingSize();
       }
     }
   }
