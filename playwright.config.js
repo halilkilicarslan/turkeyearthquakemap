@@ -8,7 +8,7 @@ export default defineConfig({
   timeout: 120_000,
   // Lets --shard split the tests of one file.
   fullyParallel: true,
-  workers: process.env.CI ? 4 : 1,
+  workers: process.env.CI ? 2 : 1,
   forbidOnly: !!process.env.CI,
   reporter: process.env.CI ? [['github'], ['list']] : 'list',
   use: {
