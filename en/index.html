@@ -33,6 +33,275 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="3D map of Türkiye, the North and East Anatolian faults glow orange" />
     <meta name="twitter:card" content="summary_large_image" />
+    <!-- For search engines: the site and its dataset. The licences are those of dataset/README.md. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://turkeyearthquakemap.app/#website",
+            "url": "https://turkeyearthquakemap.app/",
+            "name": "Türkiye Earthquake Map",
+            "alternateName": "Turkey Earthquake Map",
+            "description": "The faults of Türkiye, 103 deadly earthquakes since 1900 and a film with a narrator, on a 3D map.",
+            "inLanguage": "en",
+            "isAccessibleForFree": true,
+            "author": {
+              "@type": "Person",
+              "@id": "https://halilkilicarslan.com/#person",
+              "name": "Halil Kılıçarslan",
+              "url": "https://halilkilicarslan.com"
+            }
+          },
+          {
+            "@type": "Dataset",
+            "@id": "https://turkeyearthquakemap.app/#dataset",
+            "url": "https://turkeyearthquakemap.app/",
+            "sameAs": "https://github.com/halilkilicarslan/turkeyearthquakemap/tree/master/dataset",
+            "name": "Türkiye Earthquake Dataset",
+            "description": "103 deadly earthquakes since 1900 with the values of every source, the earthquakes of magnitude 3 and above since 1990, active faults, and the seismic hazard of 81 provinces and 973 districts. It describes past earthquakes and a published model of the hazard, it is no forecast and no basis for engineering or safety decisions. There is no common licence for all files: the values of Kandilli Observatory can be used if the source is named, commercial use needs the written permission of Boğaziçi University.",
+            "inLanguage": "en",
+            "keywords": ["earthquake", "Türkiye", "Turkey", "active fault", "seismic hazard", "deaths", "seismology"],
+            "creator": {
+              "@id": "https://halilkilicarslan.com/#person"
+            },
+            "isAccessibleForFree": true,
+            "license": "https://github.com/halilkilicarslan/turkeyearthquakemap/blob/master/dataset/README.md#terms",
+            "temporalCoverage": "1900/..",
+            "spatialCoverage": {
+              "@type": "Place",
+              "name": "Türkiye"
+            },
+            "distribution": [
+              {
+                "@type": "DataDownload",
+                "name": "events.csv",
+                "encodingFormat": "text/csv",
+                "contentUrl": "https://raw.githubusercontent.com/halilkilicarslan/turkeyearthquakemap/master/dataset/events.csv"
+              },
+              {
+                "@type": "DataDownload",
+                "name": "event_values.csv",
+                "encodingFormat": "text/csv",
+                "contentUrl": "https://raw.githubusercontent.com/halilkilicarslan/turkeyearthquakemap/master/dataset/event_values.csv"
+              },
+              {
+                "@type": "DataDownload",
+                "name": "deaths_by_area.csv",
+                "encodingFormat": "text/csv",
+                "contentUrl": "https://raw.githubusercontent.com/halilkilicarslan/turkeyearthquakemap/master/dataset/deaths_by_area.csv"
+              },
+              {
+                "@type": "DataDownload",
+                "name": "sources.csv",
+                "encodingFormat": "text/csv",
+                "contentUrl": "https://raw.githubusercontent.com/halilkilicarslan/turkeyearthquakemap/master/dataset/sources.csv"
+              },
+              {
+                "@type": "DataDownload",
+                "name": "shaking_maps.csv",
+                "encodingFormat": "text/csv",
+                "contentUrl": "https://raw.githubusercontent.com/halilkilicarslan/turkeyearthquakemap/master/dataset/shaking_maps.csv"
+              },
+              {
+                "@type": "DataDownload",
+                "name": "station_records.csv",
+                "encodingFormat": "text/csv",
+                "contentUrl": "https://raw.githubusercontent.com/halilkilicarslan/turkeyearthquakemap/master/dataset/station_records.csv"
+              },
+              {
+                "@type": "DataDownload",
+                "name": "catalogue_since_1990.csv",
+                "encodingFormat": "text/csv",
+                "contentUrl": "https://raw.githubusercontent.com/halilkilicarslan/turkeyearthquakemap/master/dataset/catalogue_since_1990.csv"
+              },
+              {
+                "@type": "DataDownload",
+                "name": "places.csv",
+                "encodingFormat": "text/csv",
+                "contentUrl": "https://raw.githubusercontent.com/halilkilicarslan/turkeyearthquakemap/master/dataset/places.csv"
+              },
+              {
+                "@type": "DataDownload",
+                "name": "events.json",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/halilkilicarslan/turkeyearthquakemap/master/dataset/events.json"
+              },
+              {
+                "@type": "DataDownload",
+                "name": "sources.json",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/halilkilicarslan/turkeyearthquakemap/master/dataset/sources.json"
+              },
+              {
+                "@type": "DataDownload",
+                "name": "catalogue_since_1990.json",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/halilkilicarslan/turkeyearthquakemap/master/dataset/catalogue_since_1990.json"
+              },
+              {
+                "@type": "DataDownload",
+                "name": "places.json",
+                "encodingFormat": "application/json",
+                "contentUrl": "https://raw.githubusercontent.com/halilkilicarslan/turkeyearthquakemap/master/dataset/places.json"
+              },
+              {
+                "@type": "DataDownload",
+                "name": "faults.geojson",
+                "encodingFormat": "application/geo+json",
+                "contentUrl": "https://raw.githubusercontent.com/halilkilicarslan/turkeyearthquakemap/master/dataset/faults.geojson"
+              },
+              {
+                "@type": "DataDownload",
+                "name": "ruptures.geojson",
+                "encodingFormat": "application/geo+json",
+                "contentUrl": "https://raw.githubusercontent.com/halilkilicarslan/turkeyearthquakemap/master/dataset/ruptures.geojson"
+              },
+              {
+                "@type": "DataDownload",
+                "name": "place_outlines.geojson",
+                "encodingFormat": "application/geo+json",
+                "contentUrl": "https://raw.githubusercontent.com/halilkilicarslan/turkeyearthquakemap/master/dataset/place_outlines.geojson"
+              }
+            ],
+            "hasPart": [
+              {
+                "@type": "Dataset",
+                "name": "Deadly earthquakes in Türkiye since 1900",
+                "description": "Date, place, magnitude, deaths and injured of 103 earthquakes with the source of every value. Where sources disagree, all values are given. The values of Kandilli can be used commercially only with written permission.",
+                "creditText": "Kandilli Observatory, NOAA NCEI, AFAD, papers and press",
+                "license": "https://github.com/halilkilicarslan/turkeyearthquakemap/blob/master/dataset/README.md#terms",
+                "isBasedOn": [
+                  "http://www.koeri.boun.edu.tr/sismo/2/deprem-bilgileri/buyuk-depremler/",
+                  "https://doi.org/10.7289/V5TD9V7K"
+                ],
+                "isAccessibleForFree": true,
+                "distribution": [
+                  {
+                    "@type": "DataDownload",
+                    "name": "events.csv",
+                    "encodingFormat": "text/csv",
+                    "contentUrl": "https://raw.githubusercontent.com/halilkilicarslan/turkeyearthquakemap/master/dataset/events.csv"
+                  },
+                  {
+                    "@type": "DataDownload",
+                    "name": "events.json",
+                    "encodingFormat": "application/json",
+                    "contentUrl": "https://raw.githubusercontent.com/halilkilicarslan/turkeyearthquakemap/master/dataset/events.json"
+                  },
+                  {
+                    "@type": "DataDownload",
+                    "name": "event_values.csv",
+                    "encodingFormat": "text/csv",
+                    "contentUrl": "https://raw.githubusercontent.com/halilkilicarslan/turkeyearthquakemap/master/dataset/event_values.csv"
+                  }
+                ]
+              },
+              {
+                "@type": "Dataset",
+                "name": "Earthquake catalogue of Türkiye and its surroundings since 1990",
+                "description": "Date, position, depth and magnitude of the earthquakes of magnitude 3 and above, from the USGS ComCat catalogue.",
+                "creditText": "USGS ComCat",
+                "license": "https://creativecommons.org/publicdomain/mark/1.0/",
+                "isBasedOn": "https://earthquake.usgs.gov/data/comcat/",
+                "isAccessibleForFree": true,
+                "distribution": [
+                  {
+                    "@type": "DataDownload",
+                    "name": "catalogue_since_1990.csv",
+                    "encodingFormat": "text/csv",
+                    "contentUrl": "https://raw.githubusercontent.com/halilkilicarslan/turkeyearthquakemap/master/dataset/catalogue_since_1990.csv"
+                  },
+                  {
+                    "@type": "DataDownload",
+                    "name": "catalogue_since_1990.json",
+                    "encodingFormat": "application/json",
+                    "contentUrl": "https://raw.githubusercontent.com/halilkilicarslan/turkeyearthquakemap/master/dataset/catalogue_since_1990.json"
+                  }
+                ]
+              },
+              {
+                "@type": "Dataset",
+                "name": "Active faults and earthquake ruptures of Türkiye",
+                "description": "Fault lines of the GEM global active faults database, and the ruptures of 14 earthquakes cut from these lines.",
+                "creditText": "GEM Global Active Faults Database, Styron and Pagani 2020",
+                "license": "https://creativecommons.org/licenses/by-sa/4.0/",
+                "isBasedOn": "https://github.com/GEMScienceTools/gem-global-active-faults",
+                "isAccessibleForFree": true,
+                "distribution": [
+                  {
+                    "@type": "DataDownload",
+                    "name": "faults.geojson",
+                    "encodingFormat": "application/geo+json",
+                    "contentUrl": "https://raw.githubusercontent.com/halilkilicarslan/turkeyearthquakemap/master/dataset/faults.geojson"
+                  },
+                  {
+                    "@type": "DataDownload",
+                    "name": "ruptures.geojson",
+                    "encodingFormat": "application/geo+json",
+                    "contentUrl": "https://raw.githubusercontent.com/halilkilicarslan/turkeyearthquakemap/master/dataset/ruptures.geojson"
+                  }
+                ]
+              },
+              {
+                "@type": "Dataset",
+                "name": "Seismic hazard of the provinces and districts of Türkiye",
+                "description": "Ground acceleration of the ESHM20 model, nearest fault and earthquakes nearby for 81 provinces and 973 districts. Places and borders are under ODbL 1.0, the hazard values under CC BY 4.0.",
+                "creditText": "© OpenStreetMap contributors, Overture Maps. ESHM20, Danciu et al. 2021",
+                "license": [
+                  "https://opendatacommons.org/licenses/odbl/1-0/",
+                  "https://creativecommons.org/licenses/by/4.0/"
+                ],
+                "isBasedOn": ["https://www.openstreetmap.org/copyright", "https://doi.org/10.12686/a15"],
+                "isAccessibleForFree": true,
+                "distribution": [
+                  {
+                    "@type": "DataDownload",
+                    "name": "places.csv",
+                    "encodingFormat": "text/csv",
+                    "contentUrl": "https://raw.githubusercontent.com/halilkilicarslan/turkeyearthquakemap/master/dataset/places.csv"
+                  },
+                  {
+                    "@type": "DataDownload",
+                    "name": "places.json",
+                    "encodingFormat": "application/json",
+                    "contentUrl": "https://raw.githubusercontent.com/halilkilicarslan/turkeyearthquakemap/master/dataset/places.json"
+                  },
+                  {
+                    "@type": "DataDownload",
+                    "name": "place_outlines.geojson",
+                    "encodingFormat": "application/geo+json",
+                    "contentUrl": "https://raw.githubusercontent.com/halilkilicarslan/turkeyearthquakemap/master/dataset/place_outlines.geojson"
+                  }
+                ]
+              },
+              {
+                "@type": "Dataset",
+                "name": "Station recordings of earthquakes in Türkiye",
+                "description": "Highest ground acceleration that seismic stations measured in the earthquakes of 2020 and 2023, with the source of each recording.",
+                "creditText": "AFAD Turkish National Strong Motion Network, ESM, GEOFON",
+                "license": "https://creativecommons.org/licenses/by/4.0/",
+                "isBasedOn": [
+                  "https://doi.org/10.7914/SN/TK",
+                  "https://doi.org/10.13127/esm.3",
+                  "https://doi.org/10.14470/TR560404"
+                ],
+                "isAccessibleForFree": true,
+                "distribution": [
+                  {
+                    "@type": "DataDownload",
+                    "name": "station_records.csv",
+                    "encodingFormat": "text/csv",
+                    "contentUrl": "https://raw.githubusercontent.com/halilkilicarslan/turkeyearthquakemap/master/dataset/station_records.csv"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap"
@@ -490,6 +759,13 @@
         Erzincan, Elazığ, Van and İzmir. The fault line comes from a general map and can be off the real trace at this
         distance. The shores of the lakes are from OpenStreetMap. The part of Lake Tuz that dries out in summer is drawn
         in the colour of salt.</p
+      >
+      <h3>Dataset</h3>
+      <p
+        >The earthquakes, the faults and the values of provinces and districts on this site can be downloaded as CSV,
+        JSON and GeoJSON
+        <a href="https://github.com/halilkilicarslan/turkeyearthquakemap/tree/master/dataset">on GitHub</a>. They have
+        no common licence, the terms of each file are given there.</p
       >
       <h3>Sources</h3>
       <p
