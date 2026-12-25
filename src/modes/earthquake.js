@@ -4,6 +4,7 @@ import { $, clamp, escapeHtml, formatNumber, reducedMotion, smoothstep } from '.
 import { distanceKm } from '../geo.js';
 import { state } from '../state.js';
 import { EARTHQUAKES } from '../content/earthquakes.js';
+import { SATELLITE_QUAKES } from '../content/satellite.js';
 import { CITIES } from '../content/cities.js';
 import { groundY, patchAt } from '../scene/height.js';
 import { loadPatch } from '../scene/patches.js';
@@ -38,6 +39,9 @@ function renderEarthquakeCard(quake) {
       (quake.voice ? `<button class="link-button" data-listen><span>${listenLabel()}</span></button>` : '') +
         (quake.terrainView
           ? `<button class="link-button" data-terrain><span>${t('Araziye yaklaş', 'Closer to the terrain')}</span></button>`
+          : '') +
+        (SATELLITE_QUAKES.includes(quake.id)
+          ? `<button class="link-button" data-satellite><span>${t('Uydu görüntüleri', 'Satellite images')}</span></button>`
           : ''),
     ) +
     (losses
