@@ -1,12 +1,4 @@
 event_id,available,reason_missing,usgs_event_id,west,east,south,north,stations,reports,file
-1939-erzincan,no,computed from a single point,iscgem902291,,,,,,,
-1942-niksar,no,computed from a single point,iscgem900592,,,,,,,
-1943-ladik,no,computed from a single point,iscgem900102,,,,,,,
-1944-gerede,no,computed from a single point,iscgem899277,,,,,,,
-1957-abant,no,computed from a single point,iscgem886602,,,,,,,
-1967-mudurnu,yes,,iscgem833573,25.2,42.3,35.3,42.5667,0,0,public/data/intensity/1967.png
-1992-erzincan,yes,,usp000547c,37.5,42.5,38.5,41.5,3,49,public/data/intensity/1992.png
-2011-van-ekim,yes,,usp000j9rr,37.0167,45.1833,35.3,42.6,38,20,public/data/intensity/2011.png
 1900-kagizman,no,not published,,,,,,,,
 1903-malazgirt,no,not published,,,,,,,,
 1903-gole,no,not published,,,,,,,,
@@ -26,11 +18,15 @@ event_id,available,reason_missing,usgs_event_id,west,east,south,north,stations,r
 1938-kirsehir,yes,,iscgem902444,30.5833,37.4167,36.8167,42.1,0,0,public/data/intensity/1938-04-19.png
 1939-dikili,yes,,iscgem902170,25.2,29.5167,37.4,40.9667,0,0,public/data/intensity/1939-09-22.png
 1939-tercan,no,not published,,,,,,,,
+1939-erzincan,no,computed from a single point,iscgem902291,,,,,,,
 1941-ercis,no,not published,,,,,,,,
 1941-erzincan,no,not published,,,,,,,,
 1942-bigadic,no,not published,,,,,,,,
 1942-osmancik,no,not published,,,,,,,,
+1942-niksar,no,computed from a single point,iscgem900592,,,,,,,
 1943-hendek,no,not published,,,,,,,,
+1943-ladik,no,computed from a single point,iscgem900102,,,,,,,
+1944-gerede,no,computed from a single point,iscgem899277,,,,,,,
 1944-gediz,no,not published,,,,,,,,
 1944-ayvalik,yes,,iscgem899568,25.2,31.0333,36.15,42.6,0,0,public/data/intensity/1944-10-06.png
 1945-ceyhan,no,not published,,,,,,,,
@@ -47,6 +43,7 @@ event_id,available,reason_missing,usgs_event_id,west,east,south,north,stations,r
 1955-soke,yes,,iscgem889750,25.2,30.75,35.3,40.2167,0,0,public/data/intensity/1955-07-16.png
 1956-eskisehir,yes,,iscgem887994,28.9,32.25,38.5833,41.1667,0,0,public/data/intensity/1956-02-20.png
 1957-fethiye,no,computed from a single point,iscgem886448,,,,,,,
+1957-abant,no,computed from a single point,iscgem886602,,,,,,,
 1959-hinis,no,not published,,,,,,,,
 1963-cinarcik,yes,,iscgem873085,27.1333,31.2833,39.1,42.2667,0,0,public/data/intensity/1963-09-18.png
 1964-malatya,no,centre more than 25 km away,iscgem866809,,,,,,,
@@ -55,6 +52,7 @@ event_id,available,reason_missing,usgs_event_id,west,east,south,north,stations,r
 1966-varto-mart,no,not published,,,,,,,,
 1966-varto-temmuz,no,not published,,,,,,,,
 1966-varto-agustos,yes,,iscgem844692,36.7667,45.2,35.3,42.6,0,391,public/data/intensity/1966-08-19.png
+1967-mudurnu,yes,,iscgem833573,25.2,42.3,35.3,42.5667,0,0,public/data/intensity/1967.png
 1967-pulumur,yes,,iscgem833748,38.5,42.4833,38.0167,41.0833,0,0,public/data/intensity/1967-07-26.png
 1968-bartin,yes,,iscgem816634,30.1333,34.9167,40.05,42.6,0,0,public/data/intensity/1968-09-03.png
 1969-alasehir,yes,,iscgem811616,25.2,32.6,35.4,41.5,0,0,public/data/intensity/1969-03-28.png
@@ -70,6 +68,7 @@ event_id,available,reason_missing,usgs_event_id,west,east,south,north,stations,r
 1986-dogansehir-mayis,yes,,usp0002thr,36.25,39.4167,36.7333,39.2333,2,0,public/data/intensity/1986-05-05.png
 1986-dogansehir-haziran,yes,,usp0002uuj,36.8,39.0667,37.1,38.9,2,0,public/data/intensity/1986-06-06.png
 1988-kars,yes,,usp0003pmm,39.8833,45.2,37.3167,42.6,2,294,public/data/intensity/1988-12-07.png
+1992-erzincan,yes,,usp000547c,37.5,42.5,38.5,41.5,3,49,public/data/intensity/1992.png
 1995-dinar,yes,,usp000749b,27.8833,32.4,36.25,39.85,7,0,public/data/intensity/1995-10-01.png
 1995-kigi,no,centre more than 25 km away,usp00078br,,,,,,,
 1996-mecitozu,no,centre more than 25 km away,usp0007nhs,,,,,,,
@@ -89,6 +88,7 @@ event_id,available,reason_missing,usgs_event_id,west,east,south,north,stations,r
 2005-sigacik,yes,,usp000e2bq,25.6167,27.9167,37.2333,39.0667,10,0,public/data/intensity/2005-10-21.png
 2010-karakocan,yes,,usp000h8x1,38.4,41.6333,37.5833,40.1167,12,0,public/data/intensity/2010-03-08.png
 2011-simav,yes,,usp000j1up,27.9667,30.2667,38.25,40.05,0,26,public/data/intensity/2011-05-19.png
+2011-van-ekim,yes,,usp000j9rr,37.0167,45.1833,35.3,42.6,38,20,public/data/intensity/2011.png
 2011-van-kasim,yes,,usp000jamz,42.1,44.3833,37.5167,39.3167,0,0,public/data/intensity/2011-11-09.png
 2019-silivri,yes,,us70005lkl,26.9833,29.35,40,41.8,8,105,public/data/intensity/2019-09-26.png
 2020-elazig,yes,,us60007ewc,35.1,43.2667,35.3,41.4167,22,34,public/data/intensity/2020a.png

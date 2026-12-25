@@ -195,6 +195,16 @@ const toCsv = (rows) => {
     .map((cells) => cells.map(cell).join(',') + '\n')
     .join('');
 };
+
+/** The same row for JSON: null for unknown, true and false for yes and no. */
+const YES_NO = { yes: true, no: false };
+const toRecord = (row) =>
+  Object.fromEntries(
+    Object.entries(row).map(([column, value]) => [column, value === '' ? null : (YES_NO[value] ?? value ?? null)]),
+  );
+// One record per line, so that a change of one earthquake is one line in a diff.
+const toJson = (records) => `[\n${records.map((record) => JSON.stringify(record)).join(',\n')}\n]\n`;
+
 const toGeoJson = (features) =>
   `{"type":"FeatureCollection","features":[\n${features.map((feature) => JSON.stringify(feature)).join(',\n')}\n]}\n`;
 const feature = (properties, type, coordinates) => ({
@@ -290,19 +300,21 @@ export function buildDataset() {
     ],
     shaking_maps: [
       'Which earthquake has a shaking map, or why it has none',
-      Object.entries(shakingMaps).map(([id, { missing, event, bounds = [], stations, reports }]) => ({
-        event_id: eventIds[id],
-        available: missing ? 'no' : 'yes',
-        reason_missing: NO_MAP[missing],
-        usgs_event_id: event,
-        west: bounds[0],
-        east: bounds[1],
-        south: bounds[2],
-        north: bounds[3],
-        stations,
-        reports,
-        file: missing ? '' : `public/data/intensity/${id}.png`,
-      })),
+      TURKISH_EARTHQUAKES.map(({ id }) => [id, shakingMaps[id]]).map(
+        ([id, { missing, event, bounds = [], stations, reports }]) => ({
+          event_id: eventIds[id],
+          available: missing ? 'no' : 'yes',
+          reason_missing: NO_MAP[missing],
+          usgs_event_id: event,
+          west: bounds[0],
+          east: bounds[1],
+          south: bounds[2],
+          north: bounds[3],
+          stations,
+          reports,
+          file: missing ? '' : `public/data/intensity/${id}.png`,
+        }),
+      ),
     ],
     station_records: [
       'Index of the station recordings',
@@ -355,6 +367,28 @@ export function buildDataset() {
     ),
   };
   for (const [name, [, rows]] of Object.entries(tables)) files[`${name}.csv`] = toCsv(rows);
+  // The JSON files come from the same rows. An earthquake holds everything that belongs to it.
+  const [, shakingRows] = tables.shaking_maps,
+    [, stationRows] = tables.station_records;
+  const of = (rows, eventId) =>
+    rows
+      .filter((row) => row.event_id === eventId)
+      .map((row) => {
+        const record = toRecord(row);
+        delete record.event_id; // it is in the earthquake that holds this record
+        return record;
+      });
+  files['events.json'] = toJson(
+    events.map((event) => ({
+      ...toRecord(event),
+      values: of(eventValues, event.event_id),
+      deaths_by_area: of(deathsByArea, event.event_id),
+      shaking_map: of(shakingRows, event.event_id)[0],
+      station_records: of(stationRows, event.event_id),
+    })),
+  );
+  for (const name of ['sources', 'catalogue_since_1990', 'places'])
+    files[`${name}.json`] = toJson(tables[name][1].map(toRecord));
   files['datapackage.json'] =
     JSON.stringify(
       {

@@ -58,6 +58,31 @@ test('dataset: the numbers are those of the site, unknown is not zero', () => {
   }
 });
 
+test('dataset: JSON and CSV say the same', () => {
+  const asText = (value) => (value === null ? '' : value === true ? 'yes' : value === false ? 'no' : String(value));
+  const same = (name, records, rows) => {
+    assert.equal(records.length, rows.length, name);
+    rows.forEach((row, i) => {
+      for (const [column, text] of Object.entries(row))
+        assert.equal(asText(records[i][column]), text, `${name} ${i}: ${column}`);
+    });
+  };
+  for (const name of ['events', 'sources', 'catalogue_since_1990', 'places'])
+    same(name, JSON.parse(files[`${name}.json`]), table(name));
+  const nested = JSON.parse(files['events.json']);
+  for (const [key, name] of [
+    ['values', 'event_values'],
+    ['deaths_by_area', 'deaths_by_area'],
+    ['shaking_map', 'shaking_maps'],
+    ['station_records', 'station_records'],
+  ])
+    same(
+      name,
+      nested.flatMap((event) => [event[key]].flat().map((row) => ({ event_id: event.event_id, ...row }))),
+      table(name),
+    );
+});
+
 test('dataset: values of Kandilli carry their terms', () => {
   for (const { event_id, source_id, terms } of values)
     assert.equal(/written permission/.test(terms), source_id.startsWith('kandilli'), event_id);

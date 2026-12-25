@@ -63,7 +63,7 @@ Full list with licences and known limits: [DATA_LICENSES.md](DATA_LICENSES.md). 
 | Borders, lakes, reservoirs     | © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, [Overture Maps](https://overturemaps.org)                                                                                                                                 |
 | Population                     | TÜİK, Address Based Population Registration System 2025                                                                                                                                                                                            |
 
-**As a dataset:** [`dataset/`](dataset/README.md) has the data as CSV and GeoJSON, with every value of every source for the 103 deadly earthquakes. It has no common licence, the values of Kandilli Observatory need permission for commercial use.
+**As a dataset:** [`dataset/`](dataset/README.md) has the data as CSV, JSON and GeoJSON, with every value of every source for the 103 deadly earthquakes. It has no common licence, the values of Kandilli Observatory need permission for commercial use.
 
 Papers behind the ruptures and the film:
 
@@ -128,7 +128,7 @@ Plain JavaScript modules, [three.js](https://threejs.org) and [Vite](https://vit
 | `src/film/`    | Film and sound                                                                               |
 | `src/ui/`      | Labels, charts, buttons, search, keyboard                                                    |
 | `public/data/` | Data files, see [DATA_LICENSES.md](DATA_LICENSES.md)                                         |
-| `dataset/`     | The same data as CSV and GeoJSON, written by `npm run data:dataset`                          |
+| `dataset/`     | The same data as CSV, JSON and GeoJSON, written by `npm run data:dataset`                    |
 | `scripts/`     | Checks and the scripts that build the terrain, the hazard layer and the earthquake catalogue |
 | `tests/`       | Data tests and browser tests                                                                 |
 
