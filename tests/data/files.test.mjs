@@ -57,4 +57,32 @@ test('earthquake catalogue: numbers and dates are readable', () => {
     assert.ok(+depth >= -5 && +depth < 250 && +magnitude >= 2 && +magnitude < 8, row);
     assert.ok(date >= '1990-01-01' && !Number.isNaN(Date.parse(date)), row);
   }
+  // The slider and the chart end at the last row.
+  const dates = rows.map((row) => row.split(',')[4]);
+  assert.deepEqual(dates, dates.toSorted());
+});
+
+test('the texts give the size and the last day of the catalogue', () => {
+  const rows = read('earthquakes.csv').trim().split('\n').slice(1);
+  const lastDay = new Date(rows.at(-1).split(',')[4]);
+  for (const [file, locale] of [
+    ['index.html', 'tr-TR'],
+    ['en/index.html', 'en-GB'],
+  ]) {
+    const text = readFileSync(file, 'utf8').replace(/\s+/g, ' ');
+    const day = lastDay.toLocaleDateString(locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+    assert.equal(text.split(rows.length.toLocaleString(locale)).length - 1, 2, `${file}: number of earthquakes`);
+    assert.ok(text.includes(day), `${file}: ${day}`);
+  }
+  assert.ok(
+    readFileSync('README.md', 'utf8').includes(`${rows.length.toLocaleString('en-GB')} earthquakes since 1990`),
+  );
+});
+
+test('earthquakes near a place add up', () => {
+  for (const place of [...provinces, ...districts]) {
+    const sum = place.quakesByPeriod.reduce((total, count) => total + count, 0);
+    assert.equal(sum, place.quakeCount, place.name);
+    assert.equal(!!place.strongestQuake, sum > 0, place.name);
+  }
 });

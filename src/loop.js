@@ -12,7 +12,7 @@ import { updateTiles } from './scene/tiles.js';
 import { faultUniforms, updateFaults } from './scene/faults.js';
 import { epicentreUniforms, epicentres } from './scene/epicentres.js';
 import { FILM_MARKS } from './content/film.js';
-import { catalogMaterial, catalogPoints } from './scene/catalog.js';
+import { CATALOG_END, catalogMaterial, catalogPoints } from './scene/catalog.js';
 import { depthFrame } from './scene/depth-frame.js';
 import { stationMarker } from './scene/station-marker.js';
 import { OVERVIEW_END, OVERVIEW_STEP, overviewStarts, showOverview } from './modes/overview.js';
@@ -212,9 +212,9 @@ export function step(delta) {
     }
   }
   if (state.mode === 'depth' && state.playing) {
-    const year = Math.min(2026.7, uniforms.uYear.value + delta * 1.7);
+    const year = Math.min(CATALOG_END, uniforms.uYear.value + delta * 1.7);
     setCatalogYear(year);
-    if (year >= 2026.7) {
+    if (year >= CATALOG_END) {
       state.playing = false;
       setPlayButton('play');
     }

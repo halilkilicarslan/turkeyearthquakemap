@@ -6,7 +6,7 @@ play: Watch in order
 
 ## Depth
 path: Türkiye | / | Depth
-card: Depth | 14,220 earthquakes. Light is shallow, purple is deep. | Less | Each point is at the depth recorded for the earthquake. In the southwest they go down with the plate that dives below the Aegean and the Mediterranean. Choose a point.
+card: Depth | 14,295 earthquakes. Light is shallow, purple is deep. | Less | Each point is at the depth recorded for the earthquake. In the southwest they go down with the plate that dives below the Aegean and the Mediterranean. Choose a point.
 counter: 1990
 play: Stop
 

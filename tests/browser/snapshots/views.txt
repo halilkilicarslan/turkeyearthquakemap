@@ -6,7 +6,7 @@ play: Sırayla izle
 
 ## Depth
 path: Türkiye | / | Derinlik
-card: Derinlik | 14.220 deprem. Açık renk sığ, mor derin. | Kısalt | Noktalar depremin kaydedildiği derinlikte. Güneybatıda, Ege ve Akdeniz'in altına dalan levhayla aşağı iner. Bir noktaya dokun.
+card: Derinlik | 14.295 deprem. Açık renk sığ, mor derin. | Kısalt | Noktalar depremin kaydedildiği derinlikte. Güneybatıda, Ege ve Akdeniz'in altına dalan levhayla aşağı iner. Bir noktaya dokun.
 counter: 1990
 play: Durdur
 

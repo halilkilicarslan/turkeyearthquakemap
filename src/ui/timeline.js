@@ -7,16 +7,17 @@ import { TERRAIN_STOPS } from '../content/terrain-stops.js';
 import { terrainStop } from '../modes/terrain.js';
 import { EARTHQUAKES, TOTAL_DEATHS } from '../content/earthquakes.js';
 import { uniforms } from '../scene/scene.js';
-import { catalogMagnitudes, catalogYears } from '../scene/catalog.js';
+import { CATALOG_END, CATALOG_START, catalogMagnitudes, catalogYears } from '../scene/catalog.js';
 import { OVERVIEW_END, overviewTimeAt, overviewYear } from '../modes/overview.js';
 import { setPlayButton } from './panel.js';
 import { stationMotion } from '../station.js';
 import { updateLosses } from '../modes/earthquake.js';
 
-const quarterCounts = new Array(147).fill(0);
+const quarterCounts = new Array(Math.ceil((CATALOG_END - CATALOG_START) * 4)).fill(0);
 
 catalogYears.forEach((year, i) => {
-  if (catalogMagnitudes[i] >= 4) quarterCounts[Math.min(146, Math.floor((year - 1990) * 4))]++;
+  if (catalogMagnitudes[i] >= 4)
+    quarterCounts[Math.min(quarterCounts.length - 1, Math.floor((year - CATALOG_START) * 4))]++;
 });
 
 const CHART_START = 1900;
@@ -132,14 +133,15 @@ export function updateTimeline() {
   } else if (state.mode === 'depth') {
     const year = uniforms.uYear.value,
       largest = Math.max(...quarterCounts);
-    title = String(Math.floor(year));
+    // The end is rounded up and can be the first day of the next year.
+    title = String(Math.floor(Math.min(year, catalogYears.at(-1))));
     subtitle = '';
     quarterCounts.forEach((count, i) => {
-      const quarter = 1990 + i / 4,
-        x = 9 + ((quarter - 1990) / 36.7) * (width - 18),
+      const quarter = CATALOG_START + i / 4,
+        x = 9 + ((quarter - CATALOG_START) / (CATALOG_END - CATALOG_START)) * (width - 18),
         barHeight = Math.max(1.5, Math.sqrt(count / largest) * (height - 12));
       context.fillStyle = quarter <= year ? '#ff8a45' : 'rgba(255,255,255,.28)';
-      context.fillRect(x, height - 10 - barHeight, Math.max(1.4, (width - 18) / 147 - 1), barHeight);
+      context.fillRect(x, height - 10 - barHeight, Math.max(1.4, (width - 18) / quarterCounts.length - 1), barHeight);
     });
   } else if (isTour()) {
     title = TERRAIN_STOPS[terrainStop].fault;

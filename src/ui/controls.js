@@ -6,7 +6,7 @@ import { state } from '../state.js';
 import { EARTHQUAKES, isMajor } from '../content/earthquakes.js';
 import { districts } from '../data.js';
 import { camera, controls, uniforms } from '../scene/scene.js';
-import { catalogMaterial } from '../scene/catalog.js';
+import { CATALOG_END, CATALOG_START, catalogMaterial } from '../scene/catalog.js';
 import { OVERVIEW_END, showOverview } from '../modes/overview.js';
 import { zoomBy } from '../camera.js';
 import { detailsLabel, setHazard, setPlayButton, updateSpeedButton } from './panel.js';
@@ -52,7 +52,7 @@ $('oyn').onclick = () => {
     else state.paused = !state.paused;
   } else if (state.mode === 'depth') {
     state.playing = !state.playing;
-    if (state.playing && uniforms.uYear.value >= 2026.6) setCatalogYear(1990);
+    if (state.playing && uniforms.uYear.value >= CATALOG_END - 0.1) setCatalogYear(CATALOG_START);
     setPlayButton(state.playing ? 'stop' : 'play');
   } else if (state.mode === 'trigger' && lastTrigger) {
     if (state.quake.time >= state.quake.end) triggerAt(...lastTrigger);

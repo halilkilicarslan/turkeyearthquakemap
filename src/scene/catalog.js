@@ -34,6 +34,10 @@ catalogRows.forEach((row, i) => {
   catalogFixedDepth[i] = [0, 5, 10, 33].includes(depthKm) ? 1 : 0;
 });
 
+// The rows are sorted by date. Rounded up, so that the last earthquake is inside the slider and the chart.
+export const CATALOG_START = 1990,
+  CATALOG_END = Math.ceil(catalogYears.at(-1) * 10) / 10;
+
 const catalogGeometry = new THREE.BufferGeometry();
 
 catalogGeometry.setAttribute('position', floatAttribute(catalogPositions, 3));

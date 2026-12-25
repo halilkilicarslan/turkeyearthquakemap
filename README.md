@@ -22,7 +22,7 @@ An open source, interactive 3D map of earthquakes in Türkiye: the active faults
 - **The film.** "Earthquake Belt: Türkiye" ("Deprem Kuşağı: Türkiye") tells the chain of earthquakes from Erzincan 1939 to İzmit 1999, February 2023 and the silent fault below the Sea of Marmara.
 - **Places shaped by the fault.** A tour of twelve lakes, valleys and plains, in the order of the faults.
 - **Provinces and districts.** Expected ground acceleration, distance to the nearest fault and the earthquakes since 1990 for 81 provinces and 973 districts.
-- **Below the ground.** 14,220 earthquakes since 1990 at their depth.
+- **Below the ground.** 14,295 earthquakes since 1990 at their depth.
 - **Trigger an earthquake.** Choose a place and a magnitude and see when the waves would arrive. This is an illustration, not a forecast.
 
 ## Getting started
@@ -48,7 +48,7 @@ Full list with licences and known limits: [DATA_LICENSES.md](DATA_LICENSES.md). 
 | Seismic hazard             | [ESHM20](https://doi.org/10.12686/a15), the 2020 European Seismic Hazard Model, Danciu et al. 2021. Peak ground acceleration on rock, 475 year return period                                                                                       |
 | Earthquakes with deaths    | [Kandilli Observatory, Büyük Depremler](http://www.koeri.boun.edu.tr/sismo/2/deprem-bilgileri/buyuk-depremler/), [NOAA NCEI Significant Earthquake Database](https://doi.org/10.7289/V5TD9V7K)                                                     |
 | Magnitudes and casualties  | AFAD, the disaster agency of Türkiye, for the 14 earthquakes with a rupture where it has a number. [AFAD table in the 2023 earthquake report](https://www.sbb.gov.tr/wp-content/uploads/2023/03/2023-Kahramanmaras-ve-Hatay-Depremleri-Raporu.pdf) |
-| Earthquakes since 1990     | USGS ComCat, from the collection [turkiye-deprem-verisi](https://github.com/Ayberkrk/turkiye-deprem-verisi)                                                                                                                                        |
+| Earthquakes since 1990     | [USGS ComCat](https://earthquake.usgs.gov/data/comcat/), magnitude 3 and above                                                                                                                                                                     |
 | Terrain                    | [Copernicus DEM](https://registry.opendata.aws/copernicus-dem/), 90 m for the whole country, 30 m in eight regions                                                                                                                                 |
 | Sea floor                  | [NOAA ETOPO 2022](https://www.ncei.noaa.gov/products/etopo-global-relief-model)                                                                                                                                                                    |
 | Land cover                 | [Natural Earth II](https://www.naturalearthdata.com)                                                                                                                                                                                               |
@@ -109,16 +109,16 @@ They are not recordings of an earthquake. They fade down while the narrator spea
 
 Plain JavaScript modules, [three.js](https://threejs.org) and [Vite](https://vite.dev), no framework.
 
-| Folder         | Content                                                            |
-| -------------- | ------------------------------------------------------------------ |
-| `src/content/` | Earthquakes, cities, film script, tour stops. The text is here     |
-| `src/scene/`   | The 3D scene: terrain, faults, ruptures, lights, aftershocks       |
-| `src/modes/`   | The views: overview, earthquake, depth, trigger, tour, province    |
-| `src/film/`    | Film and sound                                                     |
-| `src/ui/`      | Labels, charts, buttons, search, keyboard                          |
-| `public/data/` | Data files, see [DATA_LICENSES.md](DATA_LICENSES.md)               |
-| `scripts/`     | Checks and the scripts that build the terrain and the hazard layer |
-| `tests/`       | Data tests and browser tests                                       |
+| Folder         | Content                                                                                      |
+| -------------- | -------------------------------------------------------------------------------------------- |
+| `src/content/` | Earthquakes, cities, film script, tour stops. The text is here                               |
+| `src/scene/`   | The 3D scene: terrain, faults, ruptures, lights, aftershocks                                 |
+| `src/modes/`   | The views: overview, earthquake, depth, trigger, tour, province                              |
+| `src/film/`    | Film and sound                                                                               |
+| `src/ui/`      | Labels, charts, buttons, search, keyboard                                                    |
+| `public/data/` | Data files, see [DATA_LICENSES.md](DATA_LICENSES.md)                                         |
+| `scripts/`     | Checks and the scripts that build the terrain, the hazard layer and the earthquake catalogue |
+| `tests/`       | Data tests and browser tests                                                                 |
 
 The terrain loads in three steps: a small map of the whole country first, then detailed tiles where the visitor looks, then 30 m terrain in the close-ups. The film depends only on its current second, so it can be paused and scrubbed.
 
