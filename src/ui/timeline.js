@@ -39,7 +39,7 @@ const deathsUntil = (year) =>
 
 export function updateTimeline() {
   if (state.mode === 'film') return;
-  $('timeline').hidden = state.mode === 'place';
+  $('timeline').hidden = state.mode === 'place' || state.mode === 'recent';
   const canvas = $('chart'),
     pixelRatio = Math.min(devicePixelRatio || 1, 2),
     width = canvas.clientWidth,

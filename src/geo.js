@@ -107,3 +107,18 @@ const pointInRing = (ring, x, y) => {
 
 export const findPlace = (places, x, y) =>
   places.find((place) => place.outline.some((ring) => pointInRing(ring, x, y)));
+
+/** Kilometres from a point to the nearest border of a place. */
+export function distanceToOutline({ outline }, lon, lat) {
+  let shortest = Infinity;
+  for (const ring of outline)
+    for (let i = 0, j = ring.length - 2; i < ring.length; j = i, i += 2) {
+      const ax = (ring[j] - lon) * LON_SCALE,
+        ay = (ring[j + 1] - lat) * LAT_SCALE,
+        dx = (ring[i] - ring[j]) * LON_SCALE,
+        dy = (ring[i + 1] - ring[j + 1]) * LAT_SCALE,
+        along = Math.min(1, Math.max(0, -(ax * dx + ay * dy) / (dx * dx + dy * dy || 1)));
+      shortest = Math.min(shortest, Math.hypot(ax + along * dx, ay + along * dy));
+    }
+  return shortest * 100;
+}

@@ -12,6 +12,7 @@ import { loadPatch, patchGroups } from './scene/patches.js';
 import { updateTiles } from './scene/tiles.js';
 import { faultUniforms, updateFaults } from './scene/faults.js';
 import { epicentreUniforms, epicentres } from './scene/epicentres.js';
+import { recentPoints } from './scene/recent.js';
 import { FILM_MARKS } from './content/film.js';
 import { CATALOG_END, catalogMaterial, catalogPoints } from './scene/catalog.js';
 import { depthFrame } from './scene/depth-frame.js';
@@ -113,7 +114,8 @@ export function step(delta) {
     EARTHQUAKES[state.selected].aftershocks.visible = state.depthView < 0.4;
   for (const quake of EARTHQUAKES)
     for (const rupture of quake.ruptures) rupture.curtain.visible = state.depthView > 0.05;
-  epicentres.visible = state.depthView < 0.3 && state.mode !== 'trigger';
+  epicentres.visible = state.depthView < 0.3 && state.mode !== 'trigger' && state.mode !== 'recent';
+  recentPoints.visible = state.depthView < 0.3 && state.mode === 'recent';
   epicentreUniforms.uSelected.value = state.mode === 'earthquake' ? state.selected : -1;
   epicentreUniforms.uShown.value =
     state.mode === 'overview' && state.overviewTime < OVERVIEW_END
