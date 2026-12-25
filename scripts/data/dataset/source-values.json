@@ -1,0 +1,1090 @@
+{
+  "1939": {
+    "afad-tbmm-table": { "magnitude": 7.9, "type": "Ms", "deaths": 32962, "buildings": 116720 },
+    "kandilli": { "time": "01:57", "magnitude": 7.9, "type": "Ms", "deaths": 32968, "buildings": 116720 },
+    "noaa": {
+      "id": 6510,
+      "utc": "23:57",
+      "longitude": 39.586,
+      "latitude": 39.907,
+      "magnitude": 7.8,
+      "type": "Mw",
+      "deaths": 32700,
+      "injured": 100000
+    }
+  },
+  "1942": {
+    "afad-tbmm-table": { "magnitude": 7, "type": "Ms", "deaths": 3000, "buildings": 32000 },
+    "kandilli": { "time": "16:03", "magnitude": 7, "type": "Ms", "deaths": 3000, "buildings": 32000 },
+    "noaa": {
+      "id": 3725,
+      "utc": "14:03",
+      "longitude": 36.744,
+      "latitude": 40.907,
+      "magnitude": 7,
+      "type": "Mw",
+      "deaths": 1000
+    },
+    "erbaa-niksar-archive": { "deaths": 493, "injured": 773, "check": "listed" }
+  },
+  "1943": {
+    "afad-tbmm-table": { "magnitude": 7.2, "type": "Ms", "deaths": 2824, "buildings": 25000 },
+    "kandilli": { "time": "00:20", "magnitude": 7.2, "type": "Ms", "deaths": 4000, "buildings": 40000 },
+    "noaa": {
+      "id": 3764,
+      "utc": "22:20",
+      "longitude": 33.651,
+      "latitude": 40.867,
+      "magnitude": 7.5,
+      "type": "Mw",
+      "deaths": 4020,
+      "injured": 5000
+    }
+  },
+  "1944": {
+    "afad-tbmm-table": { "magnitude": 7.3, "type": "Ms", "deaths": 3959, "buildings": 20865 },
+    "kandilli": { "time": "05:22", "magnitude": 7.2, "type": "Ms", "deaths": 3959, "buildings": 20865 },
+    "noaa": {
+      "id": 3774,
+      "utc": "03:22",
+      "longitude": 32.998,
+      "latitude": 40.66,
+      "magnitude": 7.6,
+      "type": "Mw",
+      "deaths": 2381
+    }
+  },
+  "1957": {
+    "kandilli": { "time": "08:33", "magnitude": 7.1, "type": "Ms", "deaths": 52, "buildings": 5200 },
+    "noaa": {
+      "id": 4130,
+      "utc": "06:33",
+      "longitude": 31.09,
+      "latitude": 40.73,
+      "magnitude": 7.1,
+      "type": "Mw",
+      "deaths": 52
+    }
+  },
+  "1967": {
+    "kandilli": { "time": "18:56", "magnitude": 6.8, "type": "Ms", "deaths": 89, "buildings": 7116 },
+    "noaa": {
+      "id": 4403,
+      "utc": "16:57",
+      "longitude": 30.8,
+      "latitude": 40.751,
+      "magnitude": 7.3,
+      "type": "Mw",
+      "deaths": 86
+    }
+  },
+  "1992": {
+    "afad-tbmm-table": { "magnitude": 6.6, "type": "Mw", "deaths": 653, "buildings": 6702 },
+    "kandilli": { "time": "19:08", "magnitude": 6.8, "type": "Ms", "deaths": 653, "buildings": 8057 },
+    "noaa": {
+      "id": 5317,
+      "utc": "17:18",
+      "longitude": 39.605,
+      "latitude": 39.71,
+      "magnitude": 6.9,
+      "type": "Ms",
+      "deaths": 653,
+      "injured": 2000
+    }
+  },
+  "2011": {
+    "afad-tbmm-table": { "magnitude": 7.1, "type": "Mw", "deaths": 604, "buildings": 2337 },
+    "kandilli": { "time": "13:41", "magnitude": 7.2, "type": "Ms", "deaths": 644, "buildings": 17005 },
+    "noaa": {
+      "id": 9845,
+      "utc": "10:41",
+      "longitude": 43.513,
+      "latitude": 38.722,
+      "magnitude": 7.1,
+      "type": "Mw",
+      "deaths": 604,
+      "injured": 2608
+    }
+  },
+  "1900-07-12": {
+    "noaa": {
+      "id": 2574,
+      "utc": "06:25",
+      "longitude": 43.1,
+      "latitude": 40.3,
+      "magnitude": 5.9,
+      "type": "Ms",
+      "deaths": 140
+    }
+  },
+  "1903-04-29": {
+    "kandilli": { "time": "01:46", "magnitude": 6.7, "type": "Ms", "deaths": 600, "buildings": 450 },
+    "noaa": {
+      "id": 2649,
+      "utc": "23:46",
+      "longitude": 42.5,
+      "latitude": 39.1,
+      "magnitude": 6.3,
+      "type": "Ms",
+      "deaths": 3560
+    }
+  },
+  "1903-05-28": {
+    "noaa": {
+      "id": 2653,
+      "utc": "03:58",
+      "longitude": 42.7,
+      "latitude": 40.9,
+      "magnitude": 5.8,
+      "type": "Ms",
+      "deaths": 1000
+    }
+  },
+  "1912-08-09": {
+    "kandilli": { "time": "03:29", "magnitude": 7.3, "type": "Ms", "deaths": 216, "buildings": 5540 },
+    "noaa": {
+      "id": 2955,
+      "utc": "01:29",
+      "longitude": 27.121,
+      "latitude": 40.73,
+      "magnitude": 7.2,
+      "type": "Mw",
+      "deaths": 2800,
+      "injured": 7000
+    }
+  },
+  "1914-10-04": {
+    "kandilli": { "time": "00:07", "magnitude": 6.9, "type": "Ms", "deaths": 300, "buildings": 6000 },
+    "noaa": {
+      "id": 3016,
+      "utc": "22:06",
+      "longitude": 30.27,
+      "latitude": 37.82,
+      "magnitude": 7,
+      "type": "Ms",
+      "deaths": 4000,
+      "injured": 700
+    }
+  },
+  "1924-05-13": {
+    "noaa": {
+      "id": 9072,
+      "utc": "01:52",
+      "longitude": 42.8,
+      "latitude": 39.7,
+      "magnitude": 5.3,
+      "type": "Ms",
+      "deaths": 50
+    }
+  },
+  "1924-09-13": {
+    "afad-tbmm-table": { "magnitude": 6.8, "type": "Ms", "deaths": 161, "buildings": 97 },
+    "kandilli": { "time": "16:34", "magnitude": 6.8, "type": "Ms", "deaths": 60, "buildings": 380 },
+    "noaa": {
+      "id": 3252,
+      "utc": "14:34",
+      "longitude": 42,
+      "latitude": 40,
+      "magnitude": 6.8,
+      "type": "Ms",
+      "deaths": 60
+    }
+  },
+  "1925-01-09": {
+    "noaa": {
+      "id": 3257,
+      "utc": "17:38",
+      "longitude": 42.8,
+      "latitude": 41.2,
+      "magnitude": 5.8,
+      "type": "Ms",
+      "deaths": 200
+    }
+  },
+  "1925-08-07": {
+    "kandilli": { "time": "08:46", "magnitude": 5.9, "type": "Ms", "deaths": 3, "buildings": 2043 },
+    "noaa": {
+      "id": 3274,
+      "utc": "06:46",
+      "longitude": 30.5,
+      "latitude": 38,
+      "magnitude": 5.9,
+      "type": "Ms",
+      "deaths": 3
+    }
+  },
+  "1926-10-22": {
+    "kandilli": { "time": "21:59", "magnitude": 6, "type": "Ms", "deaths": 355 },
+    "noaa": {
+      "id": 3296,
+      "utc": "19:59",
+      "longitude": 43.771,
+      "latitude": 40.942,
+      "magnitude": 5.9,
+      "type": "Mw",
+      "deaths": 400,
+      "scope": "all countries"
+    }
+  },
+  "1928-03-31": {
+    "kandilli": { "time": "02:29", "magnitude": 6.5, "type": "Ms", "deaths": 50, "buildings": 2500 },
+    "noaa": {
+      "id": 3353,
+      "utc": "00:29",
+      "longitude": 27.4,
+      "latitude": 38.1,
+      "magnitude": 6.5,
+      "type": "Ms",
+      "deaths": 170,
+      "injured": 700
+    }
+  },
+  "1929-05-18": {
+    "kandilli": { "time": "08:37", "magnitude": 6.1, "type": "Ms", "deaths": 64, "buildings": 1357 },
+    "noaa": { "id": 3393, "utc": "06:37", "longitude": 37.9, "latitude": 40.2, "magnitude": 6.5, "deaths": 64 }
+  },
+  "1930-05-07": {
+    "kandilli": { "time": "00:34", "magnitude": 7.2, "type": "Ms", "deaths": 2514 },
+    "noaa": {
+      "id": 3412,
+      "utc": "22:34",
+      "longitude": 44.797,
+      "latitude": 38.094,
+      "magnitude": 7.1,
+      "type": "Mw",
+      "deaths": 2539,
+      "scope": "all countries"
+    }
+  },
+  "1933-07-19": { "kandilli": { "time": "22:07", "magnitude": 5.7, "type": "Ms", "deaths": 20, "buildings": 200 } },
+  "1935-01-04": {
+    "kandilli": { "time": "16:41", "magnitude": 6.4, "type": "Ms", "deaths": 5, "buildings": 600 },
+    "noaa": {
+      "id": 3540,
+      "utc": "14:41",
+      "longitude": 27.451,
+      "latitude": 40.62,
+      "magnitude": 6.4,
+      "type": "Mw",
+      "deaths": 5,
+      "injured": 30
+    }
+  },
+  "1935-05-01": {
+    "afad-tbmm-table": { "magnitude": 6, "type": "Ms", "deaths": 200, "buildings": 1300 },
+    "noaa": {
+      "id": 3549,
+      "utc": "10:24",
+      "longitude": 43.415,
+      "latitude": 40.566,
+      "magnitude": 6.1,
+      "type": "Mw",
+      "deaths": 540
+    }
+  },
+  "1938-04-19": {
+    "afad-tbmm-table": { "magnitude": 6.6, "type": "Ms", "deaths": 149, "buildings": 3860 },
+    "kandilli": { "time": "12:59", "magnitude": 6.6, "type": "Ms", "deaths": 160, "buildings": 4066 },
+    "noaa": {
+      "id": 3614,
+      "utc": "10:59",
+      "longitude": 33.911,
+      "latitude": 39.544,
+      "magnitude": 6.6,
+      "type": "Mw",
+      "deaths": 224
+    }
+  },
+  "1939-09-22": {
+    "kandilli": { "time": "02:36", "magnitude": 6.6, "type": "Ms", "deaths": 60, "buildings": 1235 },
+    "noaa": { "id": 3645, "utc": "00:37", "longitude": 26.8, "latitude": 39.1, "magnitude": 6.5, "deaths": 41 }
+  },
+  "1939-11-21": {
+    "kandilli": { "time": "10:48", "magnitude": 5.9, "type": "Ms", "deaths": 43 },
+    "noaa": { "id": 3647, "utc": "08:43", "longitude": 40.4, "latitude": 39.7, "magnitude": 5.9, "deaths": 13 }
+  },
+  "1941-09-10": {
+    "afad-tbmm-table": { "magnitude": 6, "type": "Ms", "deaths": 194 },
+    "kandilli": { "time": "23:53", "magnitude": 5.9, "type": "Ms", "deaths": 192, "buildings": 600 },
+    "noaa": {
+      "id": 3684,
+      "utc": "21:53",
+      "longitude": 43.444,
+      "latitude": 39.196,
+      "magnitude": 6,
+      "type": "Mw",
+      "deaths": 430
+    }
+  },
+  "1941-11-12": {
+    "kandilli": { "time": "12:04", "magnitude": 5.9, "type": "Ms", "deaths": 15 },
+    "noaa": { "id": 3687, "utc": "10:04", "longitude": 39.4, "latitude": 39.7, "magnitude": 5.9, "deaths": 15 }
+  },
+  "1942-11-15": {
+    "kandilli": { "time": "19:01", "magnitude": 6.1, "type": "Ms", "deaths": 16, "buildings": 2187 },
+    "noaa": { "id": 3718, "utc": "17:01", "longitude": 28.2, "latitude": 39.2, "magnitude": 6.1, "deaths": 16 }
+  },
+  "1942-11-21": {
+    "kandilli": { "time": "16:01", "magnitude": 5.5, "type": "Ms", "deaths": 2, "buildings": 150 },
+    "noaa": { "id": 3720, "utc": "14:01", "longitude": 34.6, "latitude": 40.3, "type": "Mw", "deaths": 17 }
+  },
+  "1943-06-20": {
+    "afad-tbmm-table": { "magnitude": 6.6, "type": "Ms", "deaths": 336, "buildings": 2240 },
+    "kandilli": { "time": "17:32", "magnitude": 6.6, "type": "Ms", "deaths": 336, "buildings": 2240 },
+    "noaa": {
+      "id": 3747,
+      "utc": "15:32",
+      "longitude": 30.525,
+      "latitude": 40.5,
+      "magnitude": 6.4,
+      "type": "Mw",
+      "deaths": 285
+    }
+  },
+  "1944-06-25": {
+    "kandilli": { "time": "06:16", "magnitude": 6, "type": "Ms", "deaths": 21, "buildings": 3476 },
+    "noaa": { "id": 3780, "utc": "04:16", "longitude": 29.3, "latitude": 38.9, "magnitude": 6, "deaths": 21 }
+  },
+  "1944-10-06": {
+    "kandilli": { "time": "04:34", "magnitude": 6.8, "type": "Ms", "deaths": 30, "buildings": 5500 },
+    "noaa": {
+      "id": 3789,
+      "utc": "02:34",
+      "longitude": 26.587,
+      "latitude": 39.509,
+      "magnitude": 6.7,
+      "type": "Mw",
+      "deaths": 30
+    }
+  },
+  "1945-03-20": {
+    "kandilli": { "time": "09:58", "magnitude": 6, "type": "Ms", "deaths": 13, "buildings": 2500 },
+    "noaa": {
+      "id": 3801,
+      "utc": "07:58",
+      "longitude": 35.859,
+      "latitude": 37.244,
+      "magnitude": 6.1,
+      "type": "Mw",
+      "deaths": 300
+    }
+  },
+  "1946-02-21": {
+    "kandilli": { "time": "17:43", "magnitude": 5.5, "type": "Ms", "deaths": 12, "buildings": 3349 },
+    "noaa": { "id": 3820, "utc": "15:43", "longitude": 31.8, "latitude": 38.2, "magnitude": 5.6, "deaths": 12 }
+  },
+  "1946-05-31": {
+    "afad-tbmm-table": { "magnitude": 5.9, "type": "Ms", "deaths": 839, "buildings": 1986 },
+    "kandilli": { "time": "05:12", "magnitude": 5.9, "type": "Ms", "deaths": 839, "buildings": 3000 },
+    "noaa": {
+      "id": 3825,
+      "utc": "03:12",
+      "longitude": 41.374,
+      "latitude": 39.23,
+      "magnitude": 5.9,
+      "type": "Mw",
+      "deaths": 840
+    }
+  },
+  "1949-07-23": {
+    "kandilli": { "time": "17:03", "magnitude": 6.6, "type": "Ms", "deaths": 7, "buildings": 865 },
+    "noaa": {
+      "id": 3907,
+      "utc": "15:03",
+      "longitude": 26.482,
+      "latitude": 38.718,
+      "magnitude": 6.5,
+      "type": "Mw",
+      "deaths": 7,
+      "injured": 435,
+      "scope": "all countries"
+    }
+  },
+  "1949-08-17": {
+    "afad-tbmm-table": { "magnitude": 6.7, "type": "Ms", "deaths": 450, "buildings": 3000 },
+    "kandilli": { "time": "20:44", "magnitude": 6.7, "type": "Ms", "deaths": 450, "buildings": 3500 },
+    "noaa": {
+      "id": 3917,
+      "utc": "18:44",
+      "longitude": 40.671,
+      "latitude": 39.503,
+      "magnitude": 6.8,
+      "type": "Mw",
+      "deaths": 320,
+      "injured": 355
+    }
+  },
+  "1951-04-08": { "kandilli": { "time": "23:38", "magnitude": 5.8, "type": "Ms", "deaths": 6, "buildings": 13 } },
+  "1951-08-13": {
+    "kandilli": { "time": "20:33", "magnitude": 6.9, "type": "Ms", "deaths": 50, "buildings": 3354 },
+    "noaa": {
+      "id": 3977,
+      "utc": "18:33",
+      "longitude": 33.4,
+      "latitude": 40.8,
+      "magnitude": 6.7,
+      "deaths": 54,
+      "injured": 150
+    }
+  },
+  "1952-01-03": {
+    "kandilli": { "time": "08:03", "magnitude": 5.8, "type": "Ms", "deaths": 41, "buildings": 701 },
+    "noaa": {
+      "id": 3989,
+      "utc": "06:03",
+      "longitude": 41.544,
+      "latitude": 40.029,
+      "magnitude": 5.7,
+      "type": "Mw",
+      "deaths": 103,
+      "injured": 250
+    }
+  },
+  "1952-10-22": {
+    "kandilli": { "time": "19:00", "magnitude": 5.6, "type": "Ms", "deaths": 10, "buildings": 617 },
+    "noaa": { "id": 4005, "longitude": 35.5, "latitude": 36.5, "magnitude": 5, "deaths": 20 }
+  },
+  "1953-03-18": {
+    "afad-tbmm-table": { "magnitude": 7.2, "type": "Ms", "deaths": 265, "buildings": 9670 },
+    "kandilli": { "time": "21:06", "magnitude": 7.2, "type": "Ms", "deaths": 265, "buildings": 6750 },
+    "noaa": {
+      "id": 4014,
+      "utc": "19:06",
+      "longitude": 27.648,
+      "latitude": 40.175,
+      "magnitude": 7.3,
+      "type": "Mw",
+      "deaths": 1070
+    }
+  },
+  "1953-09-07": { "kandilli": { "time": "05:58", "magnitude": 6, "type": "Ms", "deaths": 2, "buildings": 230 } },
+  "1955-07-16": {
+    "kandilli": { "time": "09:07", "magnitude": 6.8, "type": "Ms", "deaths": 23, "buildings": 470 },
+    "noaa": {
+      "id": 4076,
+      "utc": "07:07",
+      "longitude": 27.284,
+      "latitude": 37.617,
+      "magnitude": 6.6,
+      "type": "Mw",
+      "deaths": 23
+    }
+  },
+  "1956-02-20": {
+    "kandilli": { "time": "22:31", "magnitude": 6.4, "type": "Ms", "deaths": 1, "buildings": 2819 },
+    "noaa": { "id": 4092, "utc": "20:31", "longitude": 30.5, "latitude": 40, "magnitude": 5.8, "deaths": 4 }
+  },
+  "1957-04-25": {
+    "kandilli": { "time": "04:25", "magnitude": 7.1, "type": "Ms", "deaths": 67, "buildings": 3200 },
+    "noaa": {
+      "id": 4125,
+      "utc": "02:25",
+      "longitude": 28.699,
+      "latitude": 36.405,
+      "magnitude": 7.3,
+      "type": "Mw",
+      "deaths": 18,
+      "injured": 92
+    }
+  },
+  "1959-10-25": {
+    "noaa": { "id": 4206, "utc": "15:57", "longitude": 41.6, "latitude": 39.1, "magnitude": 6.2, "deaths": 18 }
+  },
+  "1963-09-18": {
+    "kandilli": { "time": "18:58", "magnitude": 6.3, "type": "Ms", "deaths": 1, "buildings": 230 },
+    "noaa": {
+      "id": 9995,
+      "utc": "16:58",
+      "longitude": 29.159,
+      "latitude": 40.698,
+      "magnitude": 6.2,
+      "type": "Mw",
+      "deaths": 1
+    }
+  },
+  "1964-06-14": {
+    "kandilli": { "time": "15:15", "magnitude": 6, "type": "Ms", "deaths": 8, "buildings": 847 },
+    "noaa": { "id": 4320, "utc": "12:16", "longitude": 38.3, "latitude": 38.1, "magnitude": 6.1, "deaths": 8 }
+  },
+  "1964-10-06": {
+    "kandilli": { "time": "16:31", "magnitude": 7, "type": "Ms", "deaths": 23, "buildings": 5398 },
+    "noaa": {
+      "id": 4329,
+      "utc": "14:31",
+      "longitude": 28.206,
+      "latitude": 40.203,
+      "magnitude": 6.8,
+      "type": "Mw",
+      "deaths": 19
+    }
+  },
+  "1965-06-13": { "kandilli": { "time": "22:01", "magnitude": 5.7, "type": "Ms", "deaths": 14, "buildings": 488 } },
+  "1966-03-07": {
+    "kandilli": { "time": "03:16", "magnitude": 5.6, "type": "Ms", "deaths": 14, "buildings": 1100 },
+    "noaa": { "id": 4358, "utc": "01:16", "longitude": 41.6, "latitude": 39.1, "magnitude": 6, "deaths": 10 }
+  },
+  "1966-07-12": {
+    "noaa": {
+      "id": 8337,
+      "utc": "00:04",
+      "longitude": 41.3,
+      "latitude": 38.9,
+      "magnitude": 4.6,
+      "type": "Ms",
+      "deaths": 12,
+      "injured": 20
+    }
+  },
+  "1966-08-19": {
+    "afad-tbmm-table": { "magnitude": 6.9, "type": "Ms", "deaths": 2394, "buildings": 20007 },
+    "kandilli": { "time": "14:22", "magnitude": 6.9, "type": "Ms", "deaths": 2396, "buildings": 20007 },
+    "noaa": {
+      "id": 4376,
+      "utc": "12:22",
+      "longitude": 41.572,
+      "latitude": 39.235,
+      "magnitude": 6.8,
+      "type": "Mw",
+      "deaths": 2394
+    }
+  },
+  "1967-07-26": {
+    "kandilli": { "time": "20:53", "magnitude": 5.9, "type": "Ms", "deaths": 97, "buildings": 1282 },
+    "noaa": { "id": 4404, "utc": "18:53", "longitude": 40.4, "latitude": 39.5, "magnitude": 6.2, "deaths": 97 }
+  },
+  "1968-09-03": {
+    "kandilli": { "time": "10:19", "magnitude": 6.5, "type": "Ms", "deaths": 29, "buildings": 2478 },
+    "noaa": {
+      "id": 4460,
+      "utc": "08:19",
+      "longitude": 32.3,
+      "latitude": 41.8,
+      "magnitude": 6.6,
+      "type": "Ms",
+      "deaths": 24,
+      "injured": 200
+    }
+  },
+  "1969-03-28": {
+    "kandilli": { "time": "03:48", "magnitude": 6.5, "type": "Ms", "deaths": 53, "buildings": 3072 },
+    "noaa": { "id": 4482, "utc": "01:48", "longitude": 28.4, "latitude": 38.6, "magnitude": 6.5, "deaths": 53 }
+  },
+  "1970-03-28": {
+    "afad-tbmm-table": { "magnitude": 7.2, "type": "Ms", "deaths": 1086, "buildings": 9452 },
+    "kandilli": { "time": "23:02", "magnitude": 7.2, "type": "Ms", "deaths": 1086, "buildings": 19291 },
+    "noaa": {
+      "id": 4523,
+      "utc": "21:02",
+      "longitude": 29.57,
+      "latitude": 39.098,
+      "magnitude": 7.2,
+      "type": "Mw",
+      "deaths": 1086,
+      "injured": 1174
+    }
+  },
+  "1971-05-12": {
+    "kandilli": { "time": "08:25", "magnitude": 5.9, "type": "Ms", "deaths": 57, "buildings": 3227 },
+    "noaa": {
+      "id": 4562,
+      "utc": "06:25",
+      "longitude": 29.8,
+      "latitude": 37.6,
+      "magnitude": 5.9,
+      "type": "Ms",
+      "deaths": 56,
+      "injured": 150
+    }
+  },
+  "1971-05-22": {
+    "afad-tbmm-table": { "magnitude": 6.8, "type": "Ms", "deaths": 878, "buildings": 5617 },
+    "kandilli": { "time": "18:43", "magnitude": 6.8, "type": "Ms", "deaths": 878, "buildings": 9111 },
+    "noaa": {
+      "id": 6800,
+      "utc": "16:43",
+      "longitude": 40.5,
+      "latitude": 38.8,
+      "magnitude": 6.7,
+      "type": "Ms",
+      "deaths": 995,
+      "injured": 9111,
+      "note": "Injured doubtful: the same number as the damaged buildings in Kandilli's table"
+    }
+  },
+  "1975-09-06": {
+    "afad-tbmm-table": { "magnitude": 6.6, "type": "Ms", "deaths": 2385, "buildings": 8149 },
+    "kandilli": { "time": "12:20", "magnitude": 6.6, "type": "Ms", "deaths": 2385, "buildings": 8149 },
+    "noaa": {
+      "id": 4697,
+      "utc": "09:20",
+      "longitude": 40.723,
+      "latitude": 38.474,
+      "magnitude": 6.7,
+      "type": "Ms",
+      "deaths": 2311,
+      "injured": 3372
+    }
+  },
+  "1976-11-24": {
+    "afad-tbmm-table": { "magnitude": 7, "type": "Mw", "deaths": 3840, "buildings": 9552 },
+    "kandilli": { "time": "14:22", "magnitude": 7.5, "type": "Ms", "deaths": 3840, "buildings": 9232 },
+    "noaa": {
+      "id": 4752,
+      "utc": "12:22",
+      "longitude": 44.03,
+      "latitude": 39.058,
+      "magnitude": 7,
+      "type": "Mw",
+      "deaths": 5000
+    }
+  },
+  "1977-03-25": {
+    "noaa": {
+      "id": 4767,
+      "utc": "02:39",
+      "longitude": 40.02,
+      "latitude": 38.56,
+      "magnitude": 4.9,
+      "type": "Ms",
+      "deaths": 30
+    }
+  },
+  "1983-07-05": {
+    "kandilli": { "time": "15:01", "magnitude": 6.1, "type": "Ms", "deaths": 3, "buildings": 85 },
+    "noaa": {
+      "id": 4981,
+      "utc": "12:01",
+      "longitude": 27.222,
+      "latitude": 40.324,
+      "magnitude": 6.1,
+      "type": "Ms",
+      "deaths": 5,
+      "injured": 26
+    }
+  },
+  "1983-10-30": {
+    "afad-tbmm-table": { "magnitude": 6.6, "type": "Mw", "deaths": 1155, "buildings": 3241 },
+    "kandilli": { "time": "07:12", "magnitude": 6.9, "type": "Ms", "deaths": 1155, "buildings": 3241 },
+    "noaa": {
+      "id": 4999,
+      "utc": "04:12",
+      "longitude": 42.187,
+      "latitude": 40.33,
+      "magnitude": 6.9,
+      "type": "Ms",
+      "deaths": 1342,
+      "injured": 1142
+    }
+  },
+  "1984-09-18": {
+    "kandilli": { "time": "15:26", "magnitude": 6.4, "type": "Ms", "deaths": 3, "buildings": 570 },
+    "noaa": {
+      "id": 5047,
+      "utc": "13:26",
+      "longitude": 42.219,
+      "latitude": 40.885,
+      "magnitude": 6.4,
+      "type": "Ms",
+      "deaths": 3,
+      "injured": 38
+    }
+  },
+  "1986-05-05": {
+    "kandilli": { "time": "06:35", "magnitude": 5.9, "type": "Ms", "deaths": 7, "buildings": 824 },
+    "noaa": {
+      "id": 5094,
+      "utc": "03:35",
+      "longitude": 37.806,
+      "latitude": 37.993,
+      "magnitude": 5.9,
+      "type": "Ms",
+      "deaths": 15,
+      "injured": 100
+    }
+  },
+  "1986-06-06": { "kandilli": { "time": "13:39", "magnitude": 5.6, "type": "Ms", "deaths": 1, "buildings": 1174 } },
+  "1988-12-07": {
+    "kandilli": { "time": "09:41", "magnitude": 6.9, "type": "Ms", "deaths": 4, "buildings": 546 },
+    "noaa": {
+      "id": 5184,
+      "utc": "07:41",
+      "longitude": 44.185,
+      "latitude": 40.987,
+      "magnitude": 6.8,
+      "type": "Ms",
+      "deaths": 25000,
+      "scope": "all countries"
+    }
+  },
+  "1995-10-01": {
+    "afad-tbmm-table": { "magnitude": 6.4, "type": "Mw", "deaths": 94, "buildings": 4909 },
+    "kandilli": { "time": "17:57", "magnitude": 6.1, "type": "Ms", "deaths": 90, "buildings": 14156 },
+    "noaa": {
+      "id": 5419,
+      "utc": "15:57",
+      "longitude": 30.134,
+      "latitude": 38.063,
+      "magnitude": 6.4,
+      "type": "Mw",
+      "deaths": 95,
+      "injured": 348
+    }
+  },
+  "1995-12-05": { "kandilli": { "time": "18:49", "magnitude": 5.7, "type": "Ms", "deaths": 1 } },
+  "1996-08-14": { "kandilli": { "time": "01:55", "magnitude": 5.6, "type": "Ms", "deaths": 1, "buildings": 2606 } },
+  "1997-01-22": { "kandilli": { "time": "17:57", "magnitude": 5.4, "type": "Ms", "deaths": 1, "buildings": 1841 } },
+  "1998-06-27": {
+    "afad-tbmm-table": { "magnitude": 6.2, "type": "Mw", "deaths": 145, "buildings": 10675 },
+    "kandilli": { "time": "16:55", "magnitude": 6.2, "type": "Ms", "deaths": 146, "buildings": 31463 },
+    "noaa": {
+      "id": 5497,
+      "utc": "13:55",
+      "longitude": 35.307,
+      "latitude": 36.878,
+      "magnitude": 6.3,
+      "type": "Mw",
+      "deaths": 145,
+      "injured": 1500
+    }
+  },
+  "1999a": {
+    "afad-tbmm-table": { "magnitude": 7.6, "type": "Mw", "deaths": 17480, "buildings": 66441 },
+    "kandilli": { "time": "03:01", "magnitude": 7.8, "type": "Ms", "deaths": 17480, "buildings": 73342 },
+    "noaa": {
+      "id": 5527,
+      "utc": "00:01",
+      "longitude": 29.97,
+      "latitude": 40.76,
+      "magnitude": 7.6,
+      "type": "Mw",
+      "deaths": 17118,
+      "injured": 50000
+    }
+  },
+  "1999b": {
+    "afad-tbmm-table": { "magnitude": 7.1, "type": "Mw", "deaths": 845, "buildings": 15389 },
+    "kandilli": { "time": "18:57", "magnitude": 7.5, "type": "Ms", "deaths": 763, "buildings": 35519 },
+    "noaa": {
+      "id": 5543,
+      "utc": "16:57",
+      "longitude": 31.161,
+      "latitude": 40.758,
+      "magnitude": 7.2,
+      "type": "Mw",
+      "deaths": 894,
+      "injured": 4948
+    }
+  },
+  "2000-06-06": {
+    "kandilli": { "time": "05:41", "magnitude": 6.1, "type": "Ms", "deaths": 1, "buildings": 1766 },
+    "noaa": {
+      "id": 5561,
+      "utc": "02:41",
+      "longitude": 32.992,
+      "latitude": 40.693,
+      "magnitude": 6,
+      "type": "Mw",
+      "deaths": 2,
+      "injured": 80
+    }
+  },
+  "2000-12-15": {
+    "kandilli": { "time": "18:44", "magnitude": 5.8, "type": "Ms", "deaths": 6, "buildings": 547 },
+    "noaa": {
+      "id": 5586,
+      "utc": "16:44",
+      "longitude": 31.351,
+      "latitude": 38.457,
+      "magnitude": 6,
+      "type": "Mw",
+      "deaths": 6,
+      "injured": 41
+    }
+  },
+  "2002-02-03": {
+    "kandilli": { "time": "09:11", "magnitude": 6.4, "type": "Ms", "deaths": 44, "buildings": 622 },
+    "noaa": {
+      "id": 5620,
+      "utc": "07:11",
+      "longitude": 31.271,
+      "latitude": 38.573,
+      "magnitude": 6.5,
+      "type": "Mw",
+      "deaths": 44,
+      "injured": 318
+    }
+  },
+  "2003-01-27": {
+    "kandilli": { "time": "07:26", "magnitude": 6.2, "type": "Ms", "deaths": 1, "buildings": 50 },
+    "noaa": {
+      "id": 5676,
+      "utc": "05:26",
+      "longitude": 39.878,
+      "latitude": 39.5,
+      "magnitude": 6.1,
+      "type": "Mw",
+      "deaths": 1
+    }
+  },
+  "2003-05-01": {
+    "afad-tbmm-table": { "magnitude": 6.3, "type": "Mw", "deaths": 184, "buildings": 7800 },
+    "kandilli": { "time": "03:27", "magnitude": 6.4, "type": "Ms", "deaths": 176, "buildings": 6000 },
+    "noaa": {
+      "id": 5692,
+      "utc": "00:27",
+      "longitude": 40.464,
+      "latitude": 39.007,
+      "magnitude": 6.4,
+      "type": "Mw",
+      "deaths": 177,
+      "injured": 521
+    }
+  },
+  "2004-03-25": {
+    "kandilli": { "time": "21:30", "magnitude": 5.6, "type": "Ms", "deaths": 9, "buildings": 1280 },
+    "noaa": {
+      "id": 5767,
+      "utc": "19:30",
+      "longitude": 40.812,
+      "latitude": 39.93,
+      "magnitude": 5.6,
+      "type": "Mw",
+      "deaths": 10,
+      "injured": 46
+    }
+  },
+  "2004-07-02": {
+    "kandilli": { "time": "01:30", "magnitude": 5.1, "type": "Ms", "deaths": 17, "buildings": 1000 },
+    "noaa": {
+      "id": 5787,
+      "utc": "22:30",
+      "longitude": 43.979,
+      "latitude": 39.766,
+      "magnitude": 5.1,
+      "type": "Mw",
+      "deaths": 18,
+      "injured": 21
+    }
+  },
+  "2004-08-11": {
+    "kandilli": { "time": "18:48", "magnitude": 5.9, "type": "Ms" },
+    "noaa": {
+      "id": 5797,
+      "utc": "15:48",
+      "longitude": 39.261,
+      "latitude": 38.377,
+      "magnitude": 5.7,
+      "type": "Mw",
+      "deaths": 1,
+      "injured": 11
+    }
+  },
+  "2005-01-25": {
+    "kandilli": { "time": "18:44", "magnitude": 5.9, "type": "Ms" },
+    "noaa": {
+      "id": 5841,
+      "utc": "16:44",
+      "longitude": 43.703,
+      "latitude": 37.622,
+      "magnitude": 5.9,
+      "type": "Mw",
+      "deaths": 2,
+      "injured": 22
+    }
+  },
+  "2005-10-21": {
+    "kandilli": { "time": "00:40", "magnitude": 5.9, "type": "Ms" },
+    "noaa": {
+      "id": 6779,
+      "utc": "21:40",
+      "longitude": 26.751,
+      "latitude": 38.152,
+      "magnitude": 5.9,
+      "type": "Mw",
+      "deaths": 1,
+      "injured": 15
+    }
+  },
+  "2010-03-08": {
+    "kandilli": { "time": "04:32", "magnitude": 6.1, "type": "Ms", "deaths": 42 },
+    "noaa": {
+      "id": 8892,
+      "utc": "02:32",
+      "longitude": 39.986,
+      "latitude": 38.864,
+      "magnitude": 6.1,
+      "type": "Mw",
+      "deaths": 51,
+      "injured": 100
+    }
+  },
+  "2011-05-19": {
+    "kandilli": { "time": "23:15", "magnitude": 5.9, "type": "Ms", "deaths": 3 },
+    "noaa": {
+      "id": 9833,
+      "utc": "21:12",
+      "longitude": 29.04,
+      "latitude": 39.12,
+      "magnitude": 4.3,
+      "type": "mb",
+      "deaths": 2,
+      "injured": 125
+    }
+  },
+  "2011-11-09": {
+    "kandilli": { "time": "21:23", "magnitude": 5.6, "type": "Ms", "deaths": 40 },
+    "noaa": {
+      "id": 9852,
+      "utc": "19:23",
+      "longitude": 43.229,
+      "latitude": 38.429,
+      "magnitude": 5.7,
+      "type": "Mw",
+      "deaths": 40
+    }
+  },
+  "2019-09-26": {
+    "noaa": {
+      "id": 10449,
+      "utc": "10:59",
+      "longitude": 28.173,
+      "latitude": 40.89,
+      "magnitude": 5.7,
+      "type": "Mw",
+      "deaths": 1,
+      "injured": 34
+    }
+  },
+  "2020a": {
+    "afad-tbmm-table": { "magnitude": 6.8, "type": "Mw", "deaths": 41, "buildings": 23286 },
+    "noaa": {
+      "id": 10475,
+      "utc": "17:55",
+      "longitude": 39.061,
+      "latitude": 38.431,
+      "magnitude": 6.7,
+      "type": "Mw",
+      "deaths": 41,
+      "injured": 1600
+    }
+  },
+  "2020-02-23": {
+    "noaa": {
+      "id": 10480,
+      "utc": "16:00",
+      "longitude": 44.367,
+      "latitude": 38.482,
+      "magnitude": 6,
+      "type": "Mw",
+      "deaths": 10,
+      "injured": 141,
+      "scope": "all countries"
+    }
+  },
+  "2020-06-14": {
+    "noaa": {
+      "id": 10504,
+      "utc": "14:24",
+      "longitude": 40.707,
+      "latitude": 39.423,
+      "magnitude": 5.9,
+      "type": "Mw",
+      "deaths": 1,
+      "injured": 35
+    }
+  },
+  "2020b": {
+    "afad-tbmm-table": { "magnitude": 6.6, "type": "Mw", "deaths": 117, "buildings": 718 },
+    "noaa": {
+      "id": 10521,
+      "utc": "11:51",
+      "longitude": 26.784,
+      "latitude": 37.897,
+      "magnitude": 7,
+      "type": "Mw",
+      "deaths": 117,
+      "injured": 1054
+    }
+  },
+  "2022-11-23": {
+    "afad-golyaka-2022": { "magnitude": 5.9, "type": "Mw" },
+    "noaa": {
+      "id": 10987,
+      "utc": "01:08",
+      "longitude": 30.983,
+      "latitude": 40.836,
+      "magnitude": 6.1,
+      "type": "Mw",
+      "deaths": 2,
+      "injured": 63
+    }
+  },
+  "2023a": {
+    "afad-tbmm-table": { "magnitude": 7.7, "type": "Mw" },
+    "noaa": {
+      "id": 10662,
+      "utc": "01:17",
+      "longitude": 37.042,
+      "latitude": 37.166,
+      "magnitude": 7.8,
+      "type": "Mw",
+      "deaths": 56697,
+      "injured": 119200,
+      "scope": "all countries, both earthquakes of 2023-02-06 together"
+    }
+  },
+  "2023b": {
+    "afad-tbmm-table": { "magnitude": 7.6, "type": "Mw", "deaths": 50096, "buildings": 262721 },
+    "noaa": { "id": 10663, "utc": "10:24", "longitude": 37.203, "latitude": 38.024, "magnitude": 7.5, "type": "Mw" }
+  },
+  "2023-02-20": {
+    "afad-tbmm-table": { "magnitude": 6.4, "type": "Mw", "deaths": 6, "buildings": 562 },
+    "noaa": {
+      "id": 10665,
+      "utc": "17:04",
+      "longitude": 36.017,
+      "latitude": 36.109,
+      "magnitude": 6.3,
+      "type": "Mw",
+      "deaths": 6,
+      "injured": 764,
+      "scope": "all countries"
+    }
+  },
+  "2023-02-27": {
+    "noaa": {
+      "id": 10667,
+      "utc": "09:04",
+      "longitude": 38.283,
+      "latitude": 38.229,
+      "magnitude": 5.2,
+      "type": "Mw",
+      "deaths": 2,
+      "injured": 260,
+      "scope": "all countries"
+    }
+  },
+  "2025-06-03": {
+    "noaa": {
+      "id": 10888,
+      "utc": "23:17",
+      "longitude": 28.232,
+      "latitude": 36.747,
+      "magnitude": 5.8,
+      "type": "Mw",
+      "deaths": 1
+    }
+  },
+  "2025-08-10": {
+    "noaa": {
+      "id": 10924,
+      "utc": "16:53",
+      "longitude": 28.069,
+      "latitude": 39.312,
+      "magnitude": 6.1,
+      "type": "Mw",
+      "deaths": 1,
+      "injured": 52
+    }
+  }
+}

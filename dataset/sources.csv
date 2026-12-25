@@ -1,0 +1,34 @@
+source_id,title,url,terms,kind
+afad-tbmm-table,"AFAD and TBMM 2021, table 6 (p. 23), Afet Yönetimi ÖİK report",https://www.sbb.gov.tr/wp-content/uploads/2025/08/Afet-Yonetimi-OIK-Raporu_bolum-basliklari-revize_01082025.pdf,no licence stated,official
+afad-7plus,"AFAD, earthquakes of 7.0 and above",https://www.afad.gov.tr/kurumlar/afad.gov.tr/39500/xfiles/deprem_nedir.pdf,no licence stated,official
+afad-golyaka-2022,"AFAD, preliminary report Gölyaka (Düzce) Mw 5.9",https://deprem.afad.gov.tr/assets/pdf/23kasim2022GolyakaDuzceMW59.pdf,no licence stated,official
+kandilli,"Kandilli Observatory (KOERI), Büyük Depremler",http://www.koeri.boun.edu.tr/sismo/2/deprem-bilgileri/buyuk-depremler/,"with attribution, commercial use only with written permission",scientific institution
+kandilli-bulanik-2011,"Kandilli Observatory, report on Bulanık 2011 (named on the card, no link recorded)",,"with attribution, commercial use only with written permission",scientific institution
+noaa,NOAA NCEI/WDS Global Significant Earthquake Database,https://doi.org/10.7289/V5TD9V7K,"unrestricted access, citation requested",scientific institution
+usgs-comcat,USGS ComCat,https://earthquake.usgs.gov/data/comcat/,public domain,scientific institution
+usgs-shakemap,USGS ShakeMap and Atlas v4,https://doi.org/10.5066/P98ATOGZ,public domain,scientific institution
+gem,"GEM Global Active Faults Database, Styron and Pagani 2020",https://github.com/GEMScienceTools/gem-global-active-faults,CC BY-SA 4.0,scientific institution
+eshm20,"ESHM20, Danciu et al. 2021",https://doi.org/10.12686/a15,CC BY 4.0,scientific institution
+osm,"OpenStreetMap contributors, Overture Maps",https://www.openstreetmap.org/copyright,ODbL 1.0,community
+afad-tk-esm,"AFAD Turkish National Strong Motion Network, processed by ESM 3.0",https://doi.org/10.7914/SN/TK,CC BY 4.0,official
+geofon,"GEOFON, GFZ",https://doi.org/10.14470/TR560404,CC BY 4.0,scientific institution
+erbaa-niksar-archive,"Erbaa and Niksar 1942, archive document",https://dergipark.org.tr/en/download/article-file/105747,not checked,academic
+ladik-1943,"1943 Ladik Depremi, statement in parliament of 13 December 1943",https://dergipark.org.tr/en/download/article-file/1090090,not checked,academic
+ozcelik-1944,"Özçelik, 1944 Bolu-Gerede",https://dergipark.org.tr/tr/download/article-file/355345,not checked,academic
+losses-1939-list,"1939, count by province",http://www.mustafaarmagan.com.tr/genel/tarihi-deprem-gercegi/,not checked,press or web page
+gecer-2021,Geçer 2021,https://dergipark.org.tr/en/download/article-file/1826090,not checked,academic
+abant-1957-wikipedia,"Wikipedia, 1957 Abant earthquake",https://en.wikipedia.org/wiki/1957_Abant_earthquake,CC BY-SA 4.0,press or web page
+jmo-1992,"JMO, official deaths and injured of 1992",https://jmo.org.tr/resimler/ekler/430142689f1e300_ek.pdf,not checked,professional body
+mitchell-1993,"Mitchell 1993, damage of 1992",https://hazards.colorado.edu/uploads/basicpage/QR57.pdf,not checked,academic
+afad-sakarya-1999,AFAD Sakarya,https://sakarya.afad.gov.tr/17-agustos-,no licence stated,official
+tbmm-1999-press,"Cumhuriyet, data of the parliament report on 1999",https://www.cumhuriyet.com.tr/haber/17-agustos-depremi-1999-ve-sonrasinda-neler-yasandi-kac-kisi-hayatini-kaybetti-1758895,not checked,press or web page
+provinces-1999-press,"Milliyet, 1999 by province",https://milliyet.com.tr/galeri/17-agustos-1999-golcuk-depremi-kac-siddetindeydi-17-agustos-golcuk-depreminde-kac-kisi-oldu-6991930,not checked,press or web page
+duzce-1999-press,"Cumhuriyet, Düzce",https://www.cumhuriyet.com.tr/haber/12-kasim-1999-duzce-depremi-21612,not checked,press or web page
+van-2011-wikipedia,"Wikipedia, statements of AFAD on Van",https://en.wikipedia.org/wiki/2011_Van_earthquakes,CC BY-SA 4.0,press or web page
+itu-van-2011,"İTÜ, Van 2011",https://web.itu.edu.tr/~eedmi/Van2011Eq/,not checked,academic
+afad-elazig-2020,"AFAD, Elazığ 2020",https://www.afad.gov.tr/elazig-depremi-sonrasi-yapilan-yardimlar-merkezicerik,no licence stated,official
+malatya-2020-press,"Hürriyet, survey in Malatya",https://www.hurriyet.com.tr/gundem/icisleri-bakanligi-elazig-depremi-sonrasi-yapilan-yardimlari-video-ile-anlatti-41451107,not checked,press or web page
+izmir-2020-press,"Ensonhaber, İzmir after one year",https://www.ensonhaber.com/gundem/izmir-depreminin-ustunden-1-yil-gecti,not checked,press or web page
+deaths-2023-press,"Halk TV, deaths and injured of 2023",https://halktv.com.tr/turkiye/6-subat-depremlerini-yasayan-6-ilin-nufusu-307-bin-814-azaldi-805466h,not checked,press or web page
+buildings-2023-press,"Milliyet, buildings of 2023",https://www.milliyet.com.tr/galeri/6-subat-depremlerinde-kac-bina-hasar-aldi-yikildi-6-subat-2023-kahramanmaras-depremlerinde-hafif-orta-ve-agir-hasarli-bina-sayisi-7074924,not checked,press or web page
+provinces-2023-press,"Tokat Haber, 2023 by province",https://www.tokathaber.com.tr/turkiyenin-en-kara-gunu-6-subat-depreminde-kac-kiyi-oldu,not checked,press or web page
