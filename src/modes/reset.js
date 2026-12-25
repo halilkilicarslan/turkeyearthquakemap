@@ -5,6 +5,7 @@ import { EARTHQUAKES } from '../content/earthquakes.js';
 import { controls, uniforms } from '../scene/scene.js';
 import { removeRuptures } from '../scene/ruptures.js';
 import { outlinePlace } from '../scene/borders.js';
+import { hideSatellite } from '../scene/satellite.js';
 import { stationMarker } from '../scene/station-marker.js';
 import { setHazard } from '../ui/panel.js';
 import { closeFilm } from '../film/film.js';
@@ -31,6 +32,10 @@ export function resetView() {
     removeRuptures(state.customRuptures);
     state.customRuptures = null;
   }
+  hideSatellite();
+  document.body.classList.remove('satellite');
+  $('swipe').hidden = true;
+  $('open-satellite').setAttribute('aria-pressed', 'false');
   $('card').hidden = true;
   $('hint').hidden = true;
   $('year-slider').hidden = $('measured-only-label').hidden = true;

@@ -48,6 +48,17 @@
     ></canvas>
     <div id="shade"></div>
     <div id="labels" aria-hidden="true"></div>
+    <div id="swipe" hidden
+      ><i></i><span id="swipe-before"></span><span id="swipe-after"></span
+      ><input
+        id="swipe-slider"
+        type="range"
+        min="0"
+        max="100"
+        step="0.1"
+        value="50"
+        aria-label="Border between the image before and the one after"
+    /></div>
     <div id="ruler" aria-hidden="true"><i></i></div>
     <button
       class="icon-button"
@@ -75,6 +86,9 @@
       >
       <button data-closes-menu id="open-terrain"
         ><b>Places shaped by the fault</b><small>Lakes, valleys, plains: 12 stops</small></button
+      >
+      <button data-closes-menu id="open-satellite"
+        ><b>Satellite images</b><small>Before and after the 2023 earthquakes</small></button
       >
       <button data-closes-menu id="open-depth"><b>Depth</b><small>14,295 earthquakes below the ground</small></button>
       <button data-closes-menu id="open-trigger"
@@ -197,6 +211,7 @@
       </div>
       <div id="quake-list"></div>
       <nav id="stop-list" aria-label="Stops" hidden></nav>
+      <nav id="satellite-list" aria-label="Places" hidden></nav>
     </div>
     <div id="hint" hidden></div>
     <div id="crossfade"></div>
@@ -383,12 +398,34 @@
         later and differ slightly from the value of AFAD. The place is the district that contains the epicentre or is
         nearest to it. This is not a warning system, the official information is at AFAD.</p
       >
+      <h3>Satellite images</h3>
+      <p
+        >The images are from the Sentinel-2 satellites of the European Copernicus programme, one dot is 10 metres.
+        Single buildings cannot be made out, so they are not a damage assessment. Every image after the earthquakes is
+        compared with an earlier one from the same season: 25 January 2023 for winter, 12 September 2022 for autumn. All
+        went through the same colour settings, nothing was adjusted for a single date. The texts say only what the image
+        shows or what a source says. Contains modified Copernicus Sentinel data 2022, 2023, 2024, 2026. Sources:
+        <a
+          href="https://www.memurlar.net/haber/1055771/vali-duyurdu-felaket-orayi-yerle-bir-etti-o-ilcemizi-tamamen-yikip-kaldiriyoruz.html"
+          >Nurdağı, the governor</a
+        >,
+        <a href="https://ensonhaber.com/adiyamanda-deprem-konutlariyla-yeni-bir-sehir-insa-edildi-h1558784"
+          >homes in İndere</a
+        >,
+        <a
+          href="https://www.dailysabah.com/business/transportation/fire-extinguished-at-turkiyes-quake-hit-iskenderun-port"
+          >start</a
+        >
+        and <a href="https://www.marinelink.com/news/iskenderun-port-resumes-operations-large-502829">end</a> of the
+        fire in İskenderun,
+        <a href="https://dergipark.org.tr/tr/download/article-file/4110875">the landslide near İslahiye</a>.</p
+      >
       <h3>The picture</h3>
       <p
         >The relief is real elevation data, exaggerated 5 times. Depth is exaggerated 2 times. The resolution is about 1
-        km from afar and 90 m for the whole country when you come closer. The colours are not a satellite photo: forest,
-        plain, rock and snow were derived from slope, height and land cover. The fine roughness of the ground is an
-        illustration. Light and shadow were calculated from the terrain.</p
+        km from afar and 90 m for the whole country when you come closer. Apart from the satellite images, the colours
+        are not a satellite photo: forest, plain, rock and snow were derived from slope, height and land cover. The fine
+        roughness of the ground is an illustration. Light and shadow were calculated from the terrain.</p
       >
       <p
         >The view "Closer to the terrain" has a resolution of 30 m: from İstanbul to Bolu, and around Maraş and Hatay,
