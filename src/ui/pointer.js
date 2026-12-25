@@ -19,7 +19,6 @@ import {
   catalogYears,
 } from '../scene/catalog.js';
 import { placeStation } from '../station.js';
-import { triggerAt } from '../modes/trigger.js';
 import { showPlace } from '../modes/place.js';
 import { chooseMovementAt } from '../modes/displacement.js';
 import { recentQuakes, recentText, selectRecent } from '../modes/recent.js';
@@ -132,11 +131,6 @@ $('scene').addEventListener('pointerup', (event) => {
   const point = direction.multiplyScalar(rayLength).add(camera.position),
     lon = xToLon(point.x),
     lat = zToLat(point.z);
-  if (state.mode === 'trigger') {
-    if (lon > BOUNDS.west + 0.3 && lon < BOUNDS.east - 0.3 && lat > BOUNDS.south + 0.2 && lat < BOUNDS.north - 0.2)
-      triggerAt(lon, lat);
-    return;
-  }
   if (state.mode === 'earthquake') {
     if (
       state.quake &&

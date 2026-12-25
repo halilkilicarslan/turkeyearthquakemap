@@ -58,13 +58,6 @@ for (const [language, path] of Object.entries(PAGES)) {
     await settle(page);
     await add('Depth');
 
-    await page.evaluate(() => __test.showTrigger());
-    await settle(page);
-    await add('Trigger, default');
-    await page.evaluate(() => __test.triggerAt(33.5, 38.5));
-    await steps(page, 100);
-    await add('Trigger, no fault nearby');
-
     await page.evaluate(() => __test.showDisplacement());
     await settle(page);
     await steps(page, 30, 0.2);

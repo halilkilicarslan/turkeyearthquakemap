@@ -25,7 +25,6 @@ const SCENES = {
   'earthquake-2023': `${quake('2023b')} __test.state.quake.time = __test.state.quake.end; __test.state.lossProgress = .99; __test.state.aftershockDay = 29;`,
   displacement: `await __test.showDisplacement?.(); __test.finishTransitions(); for (let i = 0; i < 30; i++) __test.step(.2);`,
   depth: `__test.showDepth(); __test.setCatalogYear(2026.7); __test.state.depthView = 1;`,
-  trigger: `__test.showTrigger(); __test.finishTransitions(); __test.step(.05); __test.state.quake.time = 25;`,
   'terrain-izmit': `await __test.showTerrainStop(1);`,
   'terrain-hatay': `await __test.showTerrainStop(__test.TERRAIN_STOPS.findIndex((stop) => (stop.name ?? stop[0]) === 'Hatay'));`,
   'close-van': `__test.showOverview(false, 0); __test.flyTo(42.9, 38.6, 2.2, .9, .1, 0);`,
