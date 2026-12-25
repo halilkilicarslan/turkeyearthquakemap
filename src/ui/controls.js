@@ -14,7 +14,6 @@ import { replayEarthquake, selectEarthquake, showEarthquake, toggleTerrainClose 
 import { isStorySpeaking, setSound, soundOn } from '../film/sound.js';
 import { showTerrainStop, terrainStop } from '../modes/terrain.js';
 import { setCatalogYear, showDepth } from '../modes/depth.js';
-import { lastTrigger, showTrigger, triggerAt } from '../modes/trigger.js';
 import { showPlace } from '../modes/place.js';
 import { chooseMagnitude, choosePeriod, refreshRecent, selectRecentById, showRecent } from '../modes/recent.js';
 import { shareView } from '../address.js';
@@ -57,9 +56,6 @@ $('play-button').onclick = () => {
     state.playing = !state.playing;
     if (state.playing && uniforms.uYear.value >= CATALOG_END - 0.1) setCatalogYear(CATALOG_START);
     setPlayButton(state.playing ? 'stop' : 'play');
-  } else if (state.mode === 'trigger' && lastTrigger) {
-    if (state.quake.time >= state.quake.end) triggerAt(...lastTrigger);
-    else state.paused = !state.paused;
   }
 };
 
@@ -174,8 +170,6 @@ addEventListener('keydown', (event) => {
 $('scene').addEventListener('pointerdown', () => toggleMenu(false));
 
 $('open-depth').onclick = () => showDepth();
-
-$('open-trigger').onclick = () => showTrigger();
 
 $('open-recent').onclick = () => showRecent();
 

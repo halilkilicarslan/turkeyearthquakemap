@@ -6,7 +6,6 @@ test('every menu entry opens its view', async ({ page }) => {
   const errors = await openMap(page);
   for (const [button, expected] of [
     ['#open-depth', 'depth'],
-    ['#open-trigger', 'trigger'],
     ['#open-recent', 'recent'],
     ['#open-terrain', 'place'],
     ['#open-overview', 'overview'],
@@ -869,7 +868,6 @@ test.describe('phone', () => {
       'showEarthquake("2023b")',
       'showEarthquake("1976-11-24")',
       'showDepth()',
-      'showTrigger()',
     ]) {
       await page.evaluate(`__test.${show}`);
       await settle(page);

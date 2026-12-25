@@ -3,7 +3,6 @@ import { $ } from '../utils.js';
 import { state } from '../state.js';
 import { EARTHQUAKES } from '../content/earthquakes.js';
 import { controls, uniforms } from '../scene/scene.js';
-import { removeRuptures } from '../scene/ruptures.js';
 import { outlinePlace } from '../scene/borders.js';
 import { recordingStations } from '../scene/recording-stations.js';
 import { stationMarker } from '../scene/station-marker.js';
@@ -31,14 +30,9 @@ export function resetView() {
   state.aftershockDay = 0;
   state.waited = 0;
   uniforms.uT.value = -1;
-  if (state.customRuptures) {
-    removeRuptures(state.customRuptures);
-    state.customRuptures = null;
-  }
   $('card').hidden = true;
   $('hint').hidden = true;
   $('year-slider').hidden = $('measured-only-label').hidden = true;
-  $('scene').classList.remove('pick-point');
   state.place = null;
   outlinePlace(null);
   state.depthTarget = 0;
@@ -58,6 +52,5 @@ export function resetView() {
   $('open-depth').setAttribute('aria-pressed', 'false');
   $('open-recent').setAttribute('aria-pressed', 'false');
   for (const button of $('menu').querySelectorAll('[data-period]')) button.setAttribute('aria-pressed', 'false');
-  $('open-trigger').setAttribute('aria-pressed', 'false');
   $('open-terrain').setAttribute('aria-pressed', 'false');
 }
