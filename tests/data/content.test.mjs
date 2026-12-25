@@ -313,3 +313,23 @@ test('both pages have the same elements', () => {
     [...readFileSync(file, 'utf8').matchAll(/<a[^>]*?href="(http[^"]+)"/g)].map((match) => match[1]);
   assert.deepEqual(links('en/index.html'), links('index.html'));
 });
+
+test('each page has its own address, and both name the same two addresses', () => {
+  const pages = ['index.html', 'en/index.html'].map((file) => readFileSync(file, 'utf8'));
+  const find = (page, pattern) => page.match(pattern)?.[1];
+  const alternates = (page) =>
+    Object.fromEntries(
+      [...page.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map((match) => match.slice(1)),
+    );
+  const [turkish, english] = pages.map((page) => find(page, /<link rel="canonical" href="([^"]+)"/));
+  const domains = [...readFileSync('wrangler.jsonc', 'utf8').matchAll(/"pattern": "([^"]+)"/g)].map(
+    (match) => match[1],
+  );
+  pages.forEach((page, index) => {
+    const address = [turkish, english][index];
+    assert.deepEqual(alternates(page), { tr: turkish, en: english, 'x-default': english });
+    assert.equal(find(page, /property="og:url" content="([^"]+)"/), address);
+    assert.equal(new URL(find(page, /property="og:image" content="([^"]+)"/)).host, new URL(address).host);
+    assert.ok(domains.includes(new URL(address).host), `${address} is not in wrangler.jsonc`);
+  });
+});
