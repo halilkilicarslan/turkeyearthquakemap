@@ -1,10 +1,634 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Only pages of this domain, see robots.txt. The addresses are those of the canonical tags, a test compares them. -->
+<!-- Only pages of this domain, see robots.txt. Written by scripts/pages/sitemaps.mjs, a test compares them. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://turkiyedepremharitasi.com/</loc>
     <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1900-kagizman/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1900-kagizman/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1900-kagizman/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1900-kagizman/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1903-malazgirt/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1903-malazgirt/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1903-malazgirt/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1903-malazgirt/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1903-gole/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1903-gole/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1903-gole/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1903-gole/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1912-murefte/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1912-murefte/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1912-murefte/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1912-murefte/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1914-burdur/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1914-burdur/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1914-burdur/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1914-burdur/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1924-erzurum/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1924-erzurum/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1924-erzurum/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1924-erzurum/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1924-horasan/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1924-horasan/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1924-horasan/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1924-horasan/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1925-ardahan/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1925-ardahan/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1925-ardahan/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1925-ardahan/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1925-dinar/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1925-dinar/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1925-dinar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1925-dinar/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1926-kars/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1926-kars/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1926-kars/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1926-kars/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1928-torbali/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1928-torbali/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1928-torbali/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1928-torbali/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1929-susehri/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1929-susehri/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1929-susehri/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1929-susehri/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1930-hakkari/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1930-hakkari/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1930-hakkari/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1930-hakkari/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1933-civril/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1933-civril/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1933-civril/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1933-civril/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1935-erdek/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1935-erdek/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1935-erdek/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1935-erdek/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1935-digor/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1935-digor/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1935-digor/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1935-digor/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1938-kirsehir/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1938-kirsehir/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1938-kirsehir/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1938-kirsehir/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1939-dikili/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1939-dikili/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1939-dikili/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1939-dikili/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1939-tercan/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1939-tercan/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1939-tercan/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1939-tercan/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1939-erzincan/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1939-erzincan/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1939-erzincan/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1939-erzincan/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1941-ercis/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1941-ercis/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1941-ercis/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1941-ercis/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1941-erzincan/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1941-erzincan/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1941-erzincan/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1941-erzincan/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1942-bigadic/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1942-bigadic/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1942-bigadic/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1942-bigadic/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1942-osmancik/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1942-osmancik/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1942-osmancik/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1942-osmancik/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1942-niksar/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1942-niksar/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1942-niksar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1942-niksar/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1943-hendek/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1943-hendek/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1943-hendek/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1943-hendek/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1943-ladik/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1943-ladik/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1943-ladik/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1943-ladik/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1944-gerede/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1944-gerede/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1944-gerede/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1944-gerede/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1944-gediz/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1944-gediz/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1944-gediz/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1944-gediz/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1944-ayvalik/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1944-ayvalik/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1944-ayvalik/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1944-ayvalik/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1945-ceyhan/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1945-ceyhan/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1945-ceyhan/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1945-ceyhan/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1946-ilgin/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1946-ilgin/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1946-ilgin/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1946-ilgin/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1946-varto/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1946-varto/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1946-varto/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1946-varto/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1949-karaburun/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1949-karaburun/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1949-karaburun/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1949-karaburun/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1949-karliova/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1949-karliova/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1949-karliova/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1949-karliova/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1951-iskenderun/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1951-iskenderun/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1951-iskenderun/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1951-iskenderun/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1951-kursunlu/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1951-kursunlu/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1951-kursunlu/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1951-kursunlu/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1952-pasinler/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1952-pasinler/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1952-pasinler/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1952-pasinler/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1952-ceyhan/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1952-ceyhan/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1952-ceyhan/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1952-ceyhan/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1953-yenice/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1953-yenice/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1953-yenice/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1953-yenice/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1953-kursunlu/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1953-kursunlu/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1953-kursunlu/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1953-kursunlu/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1955-soke/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1955-soke/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1955-soke/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1955-soke/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1956-eskisehir/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1956-eskisehir/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1956-eskisehir/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1956-eskisehir/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1957-fethiye/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1957-fethiye/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1957-fethiye/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1957-fethiye/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1957-abant/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1957-abant/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1957-abant/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1957-abant/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1959-hinis/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1959-hinis/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1959-hinis/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1959-hinis/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1963-cinarcik/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1963-cinarcik/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1963-cinarcik/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1963-cinarcik/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1964-malatya/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1964-malatya/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1964-malatya/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1964-malatya/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1964-manyas/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1964-manyas/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1964-manyas/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1964-manyas/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1965-denizli/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1965-denizli/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1965-denizli/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1965-denizli/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1966-varto-mart/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1966-varto-mart/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1966-varto-mart/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1966-varto-mart/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1966-varto-temmuz/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1966-varto-temmuz/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1966-varto-temmuz/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1966-varto-temmuz/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1966-varto-agustos/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1966-varto-agustos/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1966-varto-agustos/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1966-varto-agustos/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1967-mudurnu/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1967-mudurnu/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1967-mudurnu/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1967-mudurnu/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1967-pulumur/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1967-pulumur/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1967-pulumur/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1967-pulumur/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1968-bartin/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1968-bartin/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1968-bartin/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1968-bartin/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1969-alasehir/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1969-alasehir/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1969-alasehir/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1969-alasehir/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1970-gediz/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1970-gediz/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1970-gediz/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1970-gediz/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1971-burdur/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1971-burdur/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1971-burdur/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1971-burdur/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1971-bingol/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1971-bingol/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1971-bingol/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1971-bingol/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1975-lice/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1975-lice/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1975-lice/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1975-lice/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1976-caldiran/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1976-caldiran/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1976-caldiran/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1976-caldiran/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1977-palu/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1977-palu/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1977-palu/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1977-palu/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1983-biga/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1983-biga/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1983-biga/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1983-biga/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1983-horasan/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1983-horasan/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1983-horasan/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1983-horasan/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1984-olur/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1984-olur/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1984-olur/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1984-olur/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1986-dogansehir-mayis/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1986-dogansehir-mayis/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1986-dogansehir-mayis/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1986-dogansehir-mayis/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1986-dogansehir-haziran/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1986-dogansehir-haziran/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1986-dogansehir-haziran/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1986-dogansehir-haziran/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1988-kars/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1988-kars/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1988-kars/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1988-kars/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1992-erzincan/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1992-erzincan/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1992-erzincan/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1992-erzincan/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1995-dinar/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1995-dinar/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1995-dinar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1995-dinar/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1995-kigi/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1995-kigi/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1995-kigi/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1995-kigi/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1996-mecitozu/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1996-mecitozu/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1996-mecitozu/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1996-mecitozu/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1997-antakya/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1997-antakya/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1997-antakya/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1997-antakya/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1998-ceyhan/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1998-ceyhan/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1998-ceyhan/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1998-ceyhan/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1999-izmit/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1999-izmit/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1999-izmit/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1999-izmit/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/1999-duzce/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/1999-duzce/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/1999-duzce/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/1999-duzce/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/2000-orta/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/2000-orta/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/2000-orta/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/2000-orta/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/2000-sultandagi/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/2000-sultandagi/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/2000-sultandagi/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/2000-sultandagi/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/2002-cay/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/2002-cay/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/2002-cay/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/2002-cay/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/2003-pulumur/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/2003-pulumur/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/2003-pulumur/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/2003-pulumur/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/2003-bingol/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/2003-bingol/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/2003-bingol/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/2003-bingol/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/2004-askale/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/2004-askale/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/2004-askale/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/2004-askale/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/2004-dogubayazit/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/2004-dogubayazit/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/2004-dogubayazit/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/2004-dogubayazit/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/2004-sivrice/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/2004-sivrice/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/2004-sivrice/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/2004-sivrice/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/2005-hakkari/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/2005-hakkari/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/2005-hakkari/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/2005-hakkari/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/2005-sigacik/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/2005-sigacik/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/2005-sigacik/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/2005-sigacik/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/2010-karakocan/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/2010-karakocan/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/2010-karakocan/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/2010-karakocan/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/2011-simav/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/2011-simav/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/2011-simav/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/2011-simav/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/2011-van-ekim/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/2011-van-ekim/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/2011-van-ekim/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/2011-van-ekim/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/2011-van-kasim/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/2011-van-kasim/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/2011-van-kasim/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/2011-van-kasim/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/2019-silivri/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/2019-silivri/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/2019-silivri/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/2019-silivri/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/2020-elazig/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/2020-elazig/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/2020-elazig/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/2020-elazig/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/2020-baskale/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/2020-baskale/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/2020-baskale/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/2020-baskale/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/2020-karliova/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/2020-karliova/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/2020-karliova/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/2020-karliova/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/2020-izmir/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/2020-izmir/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/2020-izmir/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/2020-izmir/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/2022-golyaka/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/2022-golyaka/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/2022-golyaka/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/2022-golyaka/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/2023-pazarcik/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/2023-pazarcik/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/2023-pazarcik/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/2023-pazarcik/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/2023-pazarcik-ve-elbistan/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/2023-pazarcik-ve-elbistan/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/2023-pazarcik-ve-elbistan/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/2023-pazarcik-ve-elbistan/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/2023-hatay/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/2023-hatay/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/2023-hatay/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/2023-hatay/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/2023-yesilyurt/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/2023-yesilyurt/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/2023-yesilyurt/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/2023-yesilyurt/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/2025-marmaris/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/2025-marmaris/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/2025-marmaris/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/2025-marmaris/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/deprem/2025-sindirgi/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/2025-sindirgi/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/2025-sindirgi/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/2025-sindirgi/" />
   </url>
 </urlset>

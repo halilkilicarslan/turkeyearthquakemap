@@ -1,0 +1,303 @@
+:root {
+  color-scheme: dark;
+  --soft: rgba(255, 255, 255, 0.72);
+  --line: rgba(255, 255, 255, 0.2);
+  --hot: #ff8a45;
+  --cool: #9fe3f5;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 0 max(20px, env(safe-area-inset-right)) 56px max(20px, env(safe-area-inset-left));
+  background: #000;
+  color: #fff;
+  font-size: 17px;
+  line-height: 1.6;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+a {
+  color: var(--cool);
+  text-underline-offset: 3px;
+}
+:focus-visible {
+  outline: 2px solid var(--cool);
+  outline-offset: 3px;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  min-height: 64px;
+}
+header a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #fff;
+  font-weight: 650;
+  text-decoration: none;
+}
+header a:hover {
+  text-decoration: underline;
+}
+h1 {
+  margin: 28px 0 0;
+  font-size: clamp(38px, 7vw, 68px);
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+h2 {
+  margin: 56px 0 12px;
+  font-size: 26px;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+p {
+  max-width: 68ch;
+  margin: 0 0 14px;
+}
+.when {
+  margin: 14px 0 0;
+  font-size: 20px;
+}
+.names,
+.note,
+figcaption,
+footer {
+  color: var(--soft);
+  font-size: 15px;
+}
+.names {
+  margin: 4px 0 0;
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 22px 28px;
+  margin: 32px 0;
+}
+.facts div {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+}
+.facts dt {
+  color: var(--soft);
+  font-size: 15px;
+  line-height: 1.4;
+}
+.facts dd {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+figure {
+  margin: 0;
+}
+.map {
+  position: relative;
+  overflow: hidden;
+  background: #0a1418;
+}
+.map img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.map i {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  border: 2.5px solid #fff;
+  border-radius: 50%;
+  box-shadow:
+    0 0 4px #000,
+    inset 0 0 4px #000;
+}
+.map span {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 4px #000;
+}
+.map b {
+  position: absolute;
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 17px;
+  white-space: nowrap;
+  text-shadow:
+    0 0 3px #000,
+    0 0 5px #000,
+    0 0 9px #000;
+}
+/* The name of the earthquake beside the ring of its epicentre. */
+.map .at-epicentre {
+  background: none;
+  box-shadow: none;
+}
+.at-epicentre b {
+  margin: 0 5px;
+}
+.right b {
+  left: 10px;
+  top: -5px;
+}
+.left b {
+  right: 10px;
+  top: -5px;
+}
+.above b {
+  bottom: 10px;
+  left: 3px;
+  transform: translateX(-50%);
+}
+.below b {
+  top: 10px;
+  left: 3px;
+  transform: translateX(-50%);
+}
+@media (min-width: 700px) {
+  .map b {
+    font-size: 16px;
+  }
+  .map i {
+    width: 24px;
+    height: 24px;
+    margin: -12px 0 0 -12px;
+  }
+}
+@media (max-width: 699px) {
+  /* From edge to edge, a phone has no width to spare. */
+  .map {
+    margin: 0 -20px;
+  }
+}
+figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 10px;
+}
+.key {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.key i {
+  width: 22px;
+  border-top: 2px solid #a8562a;
+}
+.key i.is-rupture {
+  height: 4px;
+  border: 0;
+  background: #fff0d8;
+  box-shadow: 0 0 6px 2px #ff5a1f;
+}
+.key i.is-epicentre {
+  width: 13px;
+  height: 13px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+}
+.open-map {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  margin: 22px 0 6px;
+  padding: 0 22px;
+  background: var(--hot);
+  color: #000;
+  font-weight: 700;
+  text-decoration: none;
+}
+.open-map:hover {
+  background: #ffa36c;
+}
+table {
+  width: 100%;
+  max-width: 760px;
+  border-collapse: collapse;
+}
+th,
+td {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+  font-weight: 400;
+}
+td:not(:first-child),
+th:not(:first-child) {
+  padding-left: 16px;
+}
+thead th {
+  color: var(--soft);
+  font-size: 15px;
+}
+.number {
+  text-align: right;
+  white-space: nowrap;
+}
+.group th {
+  padding-top: 24px;
+  font-weight: 700;
+}
+.used td {
+  font-weight: 700;
+}
+table + .note {
+  margin-top: 12px;
+}
+.bar {
+  width: 46%;
+}
+.bar i {
+  display: block;
+  height: 10px;
+  margin-top: 9px;
+  min-width: 2px;
+  background: var(--hot);
+}
+ul {
+  max-width: 760px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+li {
+  padding: 8px 0;
+  overflow-wrap: anywhere;
+}
+.nearby li {
+  border-bottom: 1px solid var(--line);
+}
+.nearby small,
+.sources small {
+  display: block;
+  color: var(--soft);
+  font-size: 15px;
+}
+th small {
+  display: block;
+  color: var(--soft);
+  font-size: 15px;
+}
+footer {
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}

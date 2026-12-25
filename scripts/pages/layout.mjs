@@ -1,0 +1,85 @@
+// The frame of every page: head, links between the languages and the footer.
+import { readFileSync } from 'node:fs';
+
+const css = readFileSync(new URL('page.css', import.meta.url), 'utf8').replace(/\s*\n\s*/g, '');
+
+export const SITES = {
+  tr: { origin: 'https://turkiyedepremharitasi.com/', folder: 'deprem', map: '' },
+  en: { origin: 'https://turkeyearthquakemap.app/', folder: 'earthquake', map: 'en/' },
+};
+
+export const escape = (text) => String(text).replace(/[&<>"]/g, (char) => `&#${char.charCodeAt(0)};`);
+
+export const translate = (language) => (turkish, english) => (language === 'en' ? english : turkish);
+
+export const formatter =
+  (language) =>
+  (value, digits = 0) =>
+    value.toLocaleString(language === 'en' ? 'en-GB' : 'tr-TR', {
+      minimumFractionDigits: digits,
+      maximumFractionDigits: 2,
+    });
+
+/**
+ * A link within the site. Each language has its own domain, so the address is complete. Previews and local copies have
+ * both languages side by side, the script at the end of the page puts data-here in its place there.
+ * root leads from the page to the root of the site.
+ */
+export const inside = (language, root, path, here = path) =>
+  `href="${SITES[language].origin}${path}" data-here="${root}${here}"`;
+
+/** link: the part of the address after #, empty for the opening view */
+export const toMap = (language, root, link = '') =>
+  inside(language, root, link && `#${link}`, SITES[language].map + (link && `#${link}`));
+
+const HOSTS = Object.values(SITES).map(({ origin }) => new URL(origin).host);
+const LOCAL_LINKS = `if(!${JSON.stringify(HOSTS)}.includes(location.host))for(const a of document.querySelectorAll('[data-here]'))a.href=a.dataset.here`;
+
+/** paths: address of the page in each language, below the root and with a slash at the end */
+export function layout({ language, paths, title, heading, description, body, footer = '' }) {
+  const t = translate(language),
+    root = '../'.repeat(paths[language].split('/').length - 1),
+    other = t('en', 'tr'),
+    siteName = t('Türkiye Deprem Haritası', 'Türkiye Earthquake Map'),
+    addressIn = (code) => SITES[code].origin + paths[code];
+  return `<!doctype html>
+<html lang="${language}">
+<head>
+<meta charset="utf-8">
+<title>${escape(title)}</title>
+<meta name="description" content="${escape(description)}">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="${addressIn(language)}">
+<link rel="alternate" hreflang="tr" href="${addressIn('tr')}">
+<link rel="alternate" hreflang="en" href="${addressIn('en')}">
+<link rel="alternate" hreflang="x-default" href="${addressIn('en')}">
+<link rel="icon" type="image/svg+xml" href="${root}icon.svg">
+<link rel="apple-touch-icon" href="${root}touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:url" content="${addressIn(language)}">
+<meta property="og:locale" content="${t('tr_TR', 'en_GB')}">
+<meta property="og:site_name" content="${siteName}">
+<meta property="og:title" content="${escape(heading)}">
+<meta property="og:description" content="${escape(description)}">
+<meta property="og:image" content="${SITES[language].origin}${t('cover.jpg', 'cover-en.jpg')}">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap">
+<style>${css}</style>
+</head>
+<body>
+<header><a ${toMap(language, root)}>${siteName}</a><a ${inside(other, root, paths[other])} lang="${other}" hreflang="${other}">${t('English', 'Türkçe')}</a></header>
+<main>
+<h1>${escape(heading)}</h1>
+${body}
+</main>
+<footer>${footer}<p>${t(
+    'Burada olmuş depremler anlatılır. Gelecekteki depremler ya da bir binanın güvenliği hakkında bilgi verilmez. Bağımsız, açık kaynak bir projedir. Resmî bilgi için',
+    'This is about past earthquakes. It says nothing about future earthquakes or the safety of a building. It is an independent open source project. For official information see',
+  )} <a href="https://www.afad.gov.tr" rel="noopener">AFAD</a>.</p></footer>
+<script>${LOCAL_LINKS}</script>
+</body>
+</html>
+`;
+}

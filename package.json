@@ -20,8 +20,10 @@
     "test:update": "playwright test text --update-snapshots",
     "visual": "node scripts/visual-diff.mjs",
     "images": "vite build --mode test --outDir dist-test && node scripts/share-images.mjs dist-test",
+    "images:pages": "vite build --mode test --outDir dist-test && node scripts/pages/pictures.mjs dist-test && prettier --write scripts/pages/pictures.json",
     "data:earthquakes": "node scripts/data/refresh-earthquakes.mjs && npm run data:dataset",
     "data:dataset": "node scripts/data/dataset/build.mjs",
+    "data:sitemaps": "node scripts/pages/sitemaps.mjs",
     "data:intensity": "node scripts/data/build-intensity.mjs && prettier --write src/content/intensity.json",
     "data:hazard": "node scripts/data/fetch-hazard.mjs && node scripts/data/build-hazard.mjs"
   },

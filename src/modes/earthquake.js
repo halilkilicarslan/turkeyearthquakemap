@@ -9,6 +9,7 @@ import { CITIES } from '../content/cities.js';
 import { groundY, patchAt } from '../scene/height.js';
 import { intensityInfo, loadIntensity } from '../scene/intensity.js';
 import { intensityNote } from '../content/intensity.js';
+import { EARTHQUAKE_LINKS } from '../content/links.js';
 import { AFAD_VALUES } from '../content/afad.js';
 import { loadPatch } from '../scene/patches.js';
 import { flyTo } from '../camera.js';
@@ -29,6 +30,9 @@ import { loadStoryVoice, restartStoryVoice } from '../story-voice.js';
 import { canShare } from '../address.js';
 
 const SHARE_BUTTON = shareButton(t('Bu depremin bağlantısını paylaş', 'Share a link to this earthquake'));
+
+/** The page of this earthquake, see scripts/pages. The English map is one folder deeper or at the root of its domain. */
+const pageOf = (quake) => t('deprem/', '../earthquake/') + EARTHQUAKE_LINKS[EARTHQUAKES.indexOf(quake)] + '/';
 
 /** Line below the magnitude of the card, empty if AFAD has the same number. */
 function afadMagnitudeText({ id, magnitudeText }) {
@@ -102,6 +106,7 @@ function renderEarthquakeCard(quake) {
           ? `<p class="note">${escapeHtml([losses.note, scaleNote(quake)].filter(Boolean).join(' '))} ${t('Her ışık on can.', 'Each light is ten lives.')}</p>`
           : '') +
         `<p class="note">${escapeHtml(intensityNote(intensityInfo(quake)))}</p>` +
+        `<p class="note"><a href="${pageOf(quake)}">${t('Bütün sayılar ve kaynaklar', 'All numbers and sources')}</a></p>` +
         `<p class="note">${t('Haritaya dokun, o noktanın sarsıntısını gör.', 'Choose a point on the map to see how it was shaken.')}</p>`,
     );
   $('card').hidden = false;
