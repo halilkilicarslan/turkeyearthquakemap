@@ -18,9 +18,10 @@ export const epicentreIn = (link) => pictureOf(link).epicentre.map((share) => `$
 
 /**
  * Puts each name beside its town where it covers no other one, or leaves the town out.
- * The name of the earthquake stands at its epicentre, unless a town with the same name is in the picture.
+ * The epicentre has its label too, unless the town that gave the earthquake its name is in the picture. The name itself
+ * never stands there: the town can be far from the epicentre, Hakkâri 1930 has it in Iran.
  */
-export function placeNames(link, quakeName) {
+export function placeNames(link, quakeName, label) {
   const { epicentre, towns } = pictureOf(link),
     toPhone = ([left, top]) => [left * PHONE, top * HEIGHT],
     [ringX, ringY] = toPhone(epicentre),
@@ -31,7 +32,7 @@ export function placeNames(link, quakeName) {
       box[2] < PHONE - 2 &&
       box[3] < HEIGHT - 2 &&
       !taken.some((other) => box[0] < other[2] && box[2] > other[0] && box[1] < other[3] && box[3] > other[1]);
-  const named = towns.some(([name]) => name === quakeName) ? towns : [[quakeName, ...epicentre, true], ...towns];
+  const named = towns.some(([name]) => name === quakeName) ? towns : [[label, ...epicentre, true], ...towns];
   return named.flatMap(([name, left, top, isEpicentre = false]) => {
     const [x, y] = toPhone([left, top]),
       width = name.length * LETTER,

@@ -18,12 +18,12 @@ const ruptures = JSON.parse(readFileSync('public/data/ruptures.json', 'utf8'));
 
 // Close to the border the land around fades to black: degrees by which the camera moves towards Türkiye.
 const ASIDE = {
-  '1926-10-22': [-1.2, 0],
-  '1930-05-07': [-1.8, 0],
+  '1926-10-22': [-0.9, 0],
+  '1930-05-07': [-0.9, 0],
   '1968-09-03': [0, -0.5],
-  '1988-12-07': [-1.6, 0],
-  '2004-07-02': [-1, 0],
-  '2020-02-23': [-1.3, 0],
+  '1988-12-07': [-0.9, 0],
+  '2004-07-02': [-0.9, 0],
+  '2020-02-23': [-0.9, 0],
 };
 
 /** Middle of the points and the distance of the camera, so that the rupture fills about half of the picture. */

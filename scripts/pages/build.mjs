@@ -341,6 +341,7 @@ ${names.length ? `<p class="names">${t('Diğer adları', 'Also known as')}: ${na
 <div class="map"><img src="../../earthquakes/${linkOf(quake)}.webp" srcset="../../earthquakes/${linkOf(quake)}-small.webp 800w, ../../earthquakes/${linkOf(quake)}.webp ${PICTURE.width}w" sizes="(max-width: 1040px) 100vw, 1000px" width="${PICTURE.width}" height="${PICTURE.height}" fetchpriority="high" alt="${escape(pictureText)}"><i style="left:${epicentreLeft};top:${epicentreTop}"></i>${placeNames(
     linkOf(quake),
     nameIn(quake, language),
+    t('Merkez üssü', 'Epicentre'),
   )
     .map(
       ({ name, side, isEpicentre, left, top }) =>

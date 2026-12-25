@@ -5,6 +5,7 @@ import { test } from 'node:test';
 import { earthquakePage, earthquakePages, listPage, listPath, pagePath } from '../../scripts/pages/build.mjs';
 import { ROMAN, STRENGTH } from '../../scripts/pages/content.mjs';
 import { SITES } from '../../scripts/pages/layout.mjs';
+import { sitemap } from '../../scripts/pages/sitemaps.mjs';
 import { TURKISH_EARTHQUAKES } from '../../src/content/earthquakes.js';
 
 const LANGUAGES = ['tr', 'en'];
@@ -90,6 +91,25 @@ test('pages: the common losses of 6 February 2023 are on both pages and say so',
     assert.ok(text.includes(`${magnitude} Büyüklük`) || text.includes(`Büyüklük (Mw) ${magnitude}`), id);
     assert.ok(text.includes('53.537') && text.includes('Can kaybı, iki depremin toplamı'), id);
   }
+});
+
+test('pages: the sitemap of each domain names all of its pages, npm run data:sitemaps writes it', () => {
+  for (const language of LANGUAGES) {
+    const file = readFileSync(`public/sitemap-${language}.xml`, 'utf8');
+    assert.equal(file, sitemap(language));
+    const listed = [...file.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, address]) => address);
+    const canonical = [...pages.values()]
+      .filter((html) => html.includes(`<html lang="${language}">`))
+      .map((html) => html.match(/<link rel="canonical" href="([^"]+)">/)[1]);
+    assert.deepEqual(listed.toSorted(), [SITES[language].origin, ...canonical].toSorted());
+  }
+});
+
+test('pages: the epicentre is well inside every picture', () => {
+  const pictures = Object.entries(JSON.parse(readFileSync('scripts/pages/pictures.json', 'utf8')));
+  assert.equal(pictures.length, TURKISH_EARTHQUAKES.length);
+  for (const [link, { epicentre }] of pictures)
+    for (const share of epicentre) assert.ok(share > 0.1 && share < 0.9, `${link}: ${epicentre}`);
 });
 
 test('pages: every page has its picture in two sizes, small enough for a phone', () => {
