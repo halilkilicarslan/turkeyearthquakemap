@@ -66,7 +66,7 @@ function renderEarthquakeCard(quake) {
     damageRow = ([label], i) =>
       `<div><span>${escapeHtml(label)}<b id="loss-count-${i}">0</b></span><u><i id="loss-bar-${i}" style="width:0"></i></u></div>`;
   $('card').innerHTML =
-    `<div class="card-head"><h2>${escapeHtml(quake.name)}</h2>${canShare ? SHARE_BUTTON : ''}</div>` +
+    `<div class="card-scroll"><div class="card-head"><h2>${escapeHtml(quake.name)}</h2>${canShare ? SHARE_BUTTON : ''}</div>` +
     `<p id="quake-date" data-message aria-live="polite">${escapeHtml(quake.date)}, ${t(`${escapeHtml(quake.magnitudeText)} büyüklüğünde`, `magnitude ${escapeHtml(quake.magnitudeText)}`)}</p>` +
     afadLine(afadMagnitudeText(quake)) +
     `<div id="story">${quake.story.map((step) => `<p>${escapeHtml(step)}</p>`).join('')}</div>` +
@@ -106,9 +106,9 @@ function renderEarthquakeCard(quake) {
           ? `<p class="note">${escapeHtml([losses.note, scaleNote(quake)].filter(Boolean).join(' '))} ${t('Her ışık on can.', 'Each light is ten lives.')}</p>`
           : '') +
         `<p class="note">${escapeHtml(intensityNote(intensityInfo(quake)))}</p>` +
-        `<p class="note"><a href="${pageOf(quake)}">${t('Bütün sayılar ve kaynaklar', 'All numbers and sources')}</a></p>` +
         `<p class="note">${t('Haritaya dokun, o noktanın sarsıntısını gör.', 'Choose a point on the map to see how it was shaken.')}</p>`,
-    );
+    ) +
+    `</div><a class="page-link" href="${pageOf(quake)}">${t('Bütün sayılar ve kaynaklar', 'All numbers and sources')}</a>`;
   $('card').hidden = false;
   $('card').scrollTop = 0;
 }

@@ -69,6 +69,37 @@ test('the story of an earthquake follows the animation', async ({ page }) => {
   expectNoErrors(errors);
 });
 
+for (const [name, viewport] of Object.entries({
+  desktop: { width: 1280, height: 720 },
+  phone: { width: 360, height: 640 },
+  'phone held sideways': { width: 780, height: 330 },
+  'small phone held sideways': { width: 568, height: 320 },
+}))
+  test(`the link to the page of an earthquake is always in sight, ${name}`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    for (const [path, href] of [
+      [PAGES.tr, '/test/deprem/2023-pazarcik-ve-elbistan/'],
+      [PAGES.en, '/test/earthquake/2023-pazarcik-ve-elbistan/'],
+    ]) {
+      await openMap(page, { path });
+      const link = page.locator('#card .page-link');
+      for (const details of [false, true]) {
+        await page.evaluate((open) => {
+          __test.state.detailsOpen = open;
+          __test.showEarthquake('2023b');
+        }, details);
+        await settle(page);
+        const card = await page.locator('#card').boundingBox(),
+          box = await link.boundingBox();
+        expect(box.height).toBeGreaterThanOrEqual(44);
+        expect(box.y + box.height).toBeLessThanOrEqual(Math.min(card.y + card.height, viewport.height) + 1);
+        // Nothing lies on top of it.
+        await link.click({ trial: true });
+      }
+      expect(new URL(await link.evaluate((element) => element.href)).pathname).toBe(href);
+    }
+  });
+
 test('a link opens its earthquake and the address follows the map', async ({ page, context }) => {
   const errors = await openMap(page, { path: '/test/index.html#1999-izmit' });
   const selected = () => page.evaluate(() => __test.EARTHQUAKES[__test.state.selected].id);
