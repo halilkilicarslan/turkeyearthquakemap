@@ -300,6 +300,22 @@ test('choosing an earthquake starts its narrator, unless the sound was turned of
   expectNoErrors(errors);
 });
 
+test('the narrator plays on a silent iPhone only while the sound is on', async ({ page }) => {
+  // Only Safari has an audio session, the test brings its own.
+  await page.addInitScript(() =>
+    Object.defineProperty(navigator, 'audioSession', { value: { type: 'auto' }, configurable: true }),
+  );
+  await page.route('**/narration/*.mp3', (route) => route.fulfill(silence()));
+  const errors = await openMap(page);
+  const session = () => page.evaluate(() => navigator.audioSession.type);
+  expect(await session()).toBe('auto');
+  await press(page, '#quake-1');
+  expect(await session()).toBe('playback');
+  await page.locator('#card [data-listen]').click();
+  expect(await session()).toBe('auto');
+  expectNoErrors(errors);
+});
+
 test('the terrain tour has one list of places and leaves the hazard colours as they were', async ({ page }) => {
   const errors = await openMap(page);
   const heading = page.locator('#card h2');
