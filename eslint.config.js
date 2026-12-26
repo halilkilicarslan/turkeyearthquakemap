@@ -9,7 +9,13 @@ export default [
   { files: ['scripts/**', 'tests/**', '*.config.js'], languageOptions: { globals: globals.node } },
   // These also contain functions that run in the page, where src/test-hook.js adds __test.
   {
-    files: ['scripts/*.mjs', 'scripts/lib/**', 'scripts/pages/pictures.mjs', 'tests/browser/**'],
+    files: [
+      'scripts/*.mjs',
+      'scripts/lib/**',
+      'scripts/pages/pictures.mjs',
+      'scripts/pages/share-pictures.mjs',
+      'tests/browser/**',
+    ],
     languageOptions: { globals: { ...globals.browser, __test: 'readonly' } },
   },
 ];

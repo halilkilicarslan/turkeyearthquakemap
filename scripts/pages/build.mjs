@@ -395,6 +395,17 @@ ${[...listed, ...papers, ...mapSources].join('\n')}
     heading: title,
     description,
     body,
+    picture: { file: `earthquakes/${linkOf(quake)}-share.jpg`, alt: pictureText },
+    parents: [[t('Deprem listesi', 'List of earthquakes'), SITES[language].origin + listPath(language)]],
+    article: {
+      about: {
+        '@type': 'Place',
+        name: atDistrict
+          ? t('İlçe merkezi, merkez üssü kesin değil', 'Centre of the district, epicentre not certain')
+          : t('Merkez üssü, yaklaşık', 'Epicentre, approximate'),
+        geo: { '@type': 'GeoCoordinates', latitude: quake.epicentre[1], longitude: quake.epicentre[0] },
+      },
+    },
     footer: `<p><a ${inside(language, ROOT, listPath(language))}>${t("1900'den bugüne bütün depremler", 'All earthquakes since 1900')}</a></p>`,
   });
 }
