@@ -32,6 +32,12 @@ The view "Recent earthquakes" asks [EMSC](https://www.seismicportal.eu/fdsn-wsev
 
 EMSC was chosen over the direct sources in December 2026: the service of AFAD rejects requests that come from a page on another site, the list of Kandilli cannot be read by such a page either and needs written permission for commercial use, and USGS lists very few of the small earthquakes in Türkiye.
 
+## Faults
+
+The faults come from GEM, not from the official map of MTA, the General Directorate of Mineral Research and Exploration. MTA published a new active fault map in June 2026 and [raised the number of faults from 485 to 700](https://www.trthaber.com/haber/gundem/turkiye-diri-fay-haritasinda-fay-sayisi-700e-cikti-948939.html). The [map viewer of MTA](https://yerbilimleri.mta.gov.tr) shows it, but its legal notice reserves all rights, excludes commercial use and changes, and forbids copying, distributing or publishing any part of the data without written permission. Do not copy or trace it.
+
+[EFSM20](https://doi.org/10.13127/efsm20) (Basili et al. 2022, CC BY 4.0) was compared as an open alternative and not used. In the area of the map it has 303 faults with a total length of 17,800 km, GEM has 437 with 25,500 km. Both lie equally close to the ruptures of 6 February 2023, with a median distance of 0.8 km. Checked on 26 December 2026.
+
 ## Deadly earthquakes
 
 The website of Kandilli Observatory allows the use of its information if the source is named. Commercial use needs the written permission of Boğaziçi University (notice in the footer of the [table](http://www.koeri.boun.edu.tr/sismo/2/deprem-bilgileri/buyuk-depremler/), read on 25 December 2026). The MIT licence of the code does not change that. NOAA gives unrestricted access and asks to be cited. The reports of AFAD state no licence. `dataset/event_values.csv` says for every value which source it has.
