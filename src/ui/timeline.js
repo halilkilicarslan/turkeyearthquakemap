@@ -7,7 +7,7 @@ import { EXAGGERATION } from '../displacement.js';
 import { TERRAIN_STOPS } from '../content/terrain-stops.js';
 import { terrainStop } from '../modes/terrain.js';
 import { satelliteCredit } from '../modes/satellite.js';
-import { EARTHQUAKES, TOTAL_DEATHS } from '../content/earthquakes.js';
+import { EARTHQUAKES, TOTAL_DEATHS, TOTAL_DEATHS_RANGE } from '../content/earthquakes.js';
 import { uniforms } from '../scene/scene.js';
 import { CATALOG_END, CATALOG_START, CURRENT_YEAR, catalogMagnitudes, catalogYears } from '../scene/catalog.js';
 import { OVERVIEW_END, overviewTimeAt, overviewYear } from '../modes/overview.js';
@@ -43,6 +43,18 @@ const brokenText = (length) => `${formatNumber(Math.round(length))} ${t('km kır
 
 const deathsUntil = (year) =>
   EARTHQUAKES.reduce((sum, quake) => sum + (quake.time <= year ? (quake.losses?.deaths ?? 0) : 0), 0);
+
+/** The sources disagree, so a sum over several earthquakes is never shown to the last digit. */
+function aboutDeathsText(deaths) {
+  const step = deaths >= 10_000 ? 1000 : deaths >= 1000 ? 100 : 10,
+    rounded = formatNumber(Math.round(deaths / step) * step);
+  return deaths ? t(`yaklaşık ${rounded} can kaybı`, `about ${rounded} deaths`) : t('0 can kaybı', '0 deaths');
+}
+
+const deathsRangeText = () => {
+  const range = TOTAL_DEATHS_RANGE.map((deaths) => formatNumber(deaths));
+  return t(`yaklaşık ${range.join('–')} can kaybı`, `about ${range.join('–')} deaths`);
+};
 
 const NETWORKS = { TK: 'AFAD', GE: 'GEOFON' };
 
@@ -110,8 +122,8 @@ export function updateTimeline() {
       year = overviewYear(state.overviewTime);
     title = finished ? `${EARTHQUAKES[0].year}–${EARTHQUAKES.at(-1).year}` : String(Math.floor(year));
     subtitle = finished
-      ? `${EARTHQUAKES.length} ${t('deprem', 'earthquakes')}, ${formatNumber(TOTAL_DEATHS)} ${t('can kaybı', 'deaths')}`
-      : `${formatNumber(deathsUntil(year))} ${t('can kaybı', 'deaths')}`;
+      ? `${EARTHQUAKES.length} ${t('deprem', 'earthquakes')}, ${deathsRangeText()}`
+      : aboutDeathsText(deathsUntil(year));
     drawArea((year) => deathsUntil(year) / TOTAL_DEATHS, CHART_START, CURRENT_YEAR, year, 'rgba(255,138,69,.62)');
     startLabel = String(CHART_START);
     endLabel = String(CURRENT_YEAR);

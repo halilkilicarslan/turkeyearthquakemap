@@ -46,7 +46,7 @@ Images, waveforms and the hazard grid are not copied here. They are in `public/d
 - `date_local` and `time_local` are the time in Türkiye on that day, `date_utc` is UTC.
 - `magnitude_type` is Ms, Mw, mb or ML. Different types can differ by some tenths for the same earthquake.
 - `position_quality` is `district centre` where no epicentre was found.
-- `check` says how far a value was verified: `compared` = found in the source on 25 December 2026, `listed` = the site names this source, but the value was not compared again, `open` = no source is recorded for this value. `open` in a `_source` column means the same.
+- `check` says how far a value was verified: `compared` = found in the source on 25 or 26 December 2026, `listed` = the site names this source, but the value was not compared again, `open` = no source is recorded for this value. `open` in a `_source` column means the same.
 - The two earthquakes of 6 February 2023 have one common number of losses. It is in the row of the second one, so that a sum does not count it twice.
 - `losses_scope` and `scope` say what a number covers. NOAA often counts all countries.
 - Building counts do not measure the same thing in every source, do not compare them.

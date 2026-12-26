@@ -555,3 +555,9 @@ export const isMajor = (quake) => !quake.pointOnly || quake.losses.deaths >= 500
 for (const quake of EARTHQUAKES) quake.magnitude = +(quake.isFollowUp ? '7.6' : quake.magnitudeText.replace(',', '.'));
 
 export const TOTAL_DEATHS = EARTHQUAKES.reduce((sum, quake) => sum + (quake.losses?.deaths || 0), 0);
+
+/**
+ * The sum of the lowest and of the highest number that a source gives for each earthquake, in thousands. Only numbers
+ * for Türkiye count, and the number of the card always does. A data test compares it with dataset/.
+ */
+export const TOTAL_DEATHS_RANGE = [129_000, 153_000];

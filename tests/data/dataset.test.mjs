@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { buildDataset } from '../../scripts/data/dataset/build.mjs';
 import { AFAD_VALUES } from '../../src/content/afad.js';
-import { TOTAL_DEATHS, TURKISH_EARTHQUAKES } from '../../src/content/earthquakes.js';
+import { TOTAL_DEATHS, TOTAL_DEATHS_RANGE, TURKISH_EARTHQUAKES } from '../../src/content/earthquakes.js';
 
 const files = buildDataset();
 
@@ -57,6 +57,25 @@ test('dataset: the numbers are those of the site, unknown is not zero', () => {
         `${event_id}: ${field}`,
       );
   }
+});
+
+test('the range of the total comes from the lowest and highest values of the sources', () => {
+  const sums = [Math.min, Math.max].map((pick) =>
+    events.reduce((sum, { event_id, deaths }) => {
+      // The first earthquake of 6 February 2023 is counted with the second one.
+      if (!deaths) return sum;
+      const numbers = values
+        .filter((row) => row.event_id === event_id && row.field === 'deaths')
+        .filter((row) => row.shown_on_site === 'yes' || row.scope.startsWith('Türkiye'))
+        .map((row) => +row.value);
+      return sum + pick(...numbers);
+    }, 0),
+  );
+  assert.deepEqual(
+    sums.map((sum) => Math.round(sum / 1000) * 1000),
+    TOTAL_DEATHS_RANGE,
+  );
+  assert.ok(sums[0] < TOTAL_DEATHS && TOTAL_DEATHS < sums[1]);
 });
 
 test('dataset: JSON and CSV say the same', () => {

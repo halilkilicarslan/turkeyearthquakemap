@@ -32,6 +32,12 @@ The view "Recent earthquakes" asks [EMSC](https://www.seismicportal.eu/fdsn-wsev
 
 EMSC was chosen over the direct sources in December 2026: the service of AFAD rejects requests that come from a page on another site, the list of Kandilli cannot be read by such a page either and needs written permission for commercial use, and USGS lists very few of the small earthquakes in Türkiye.
 
+## Faults
+
+The faults come from GEM, not from the official map of MTA, the General Directorate of Mineral Research and Exploration. MTA published a new active fault map in June 2026 and [raised the number of faults from 485 to 700](https://www.trthaber.com/haber/gundem/turkiye-diri-fay-haritasinda-fay-sayisi-700e-cikti-948939.html). The [map viewer of MTA](https://yerbilimleri.mta.gov.tr) shows it, but its legal notice reserves all rights, excludes commercial use and changes, and forbids copying, distributing or publishing any part of the data without written permission. Do not copy or trace it.
+
+[EFSM20](https://doi.org/10.13127/efsm20) (Basili et al. 2022, CC BY 4.0) was compared as an open alternative and not used. In the area of the map it has 303 faults with a total length of 17,800 km, GEM has 437 with 25,500 km. Both lie equally close to the ruptures of 6 February 2023, with a median distance of 0.8 km. Checked on 26 December 2026.
+
 ## Deadly earthquakes
 
 The website of Kandilli Observatory allows the use of its information if the source is named. Commercial use needs the written permission of Boğaziçi University (notice in the footer of the [table](http://www.koeri.boun.edu.tr/sismo/2/deprem-bilgileri/buyuk-depremler/), read on 25 December 2026). The MIT licence of the code does not change that. NOAA gives unrestricted access and asks to be cited. The reports of AFAD state no licence. `dataset/event_values.csv` says for every value which source it has.
@@ -70,6 +76,7 @@ What the texts add to the images comes from: Nurdağı, [the governor on 14 Febr
 - **Hazard values** are the raw ESHM20 grid from the EFEHR service (`data/eshm20_pga_475.csv`): rock (vs30 800 m/s), mean value, annual probability of exceedance 0.002103. The grid has a step of 0.1 degrees, smaller details are interpolated. `hazard` is the mean inside the border, `highestHazard` the highest value. Do not use them for engineering. The official values are in AFAD's Turkish Earthquake Hazard Map.
 - **1939, deaths by province** come from a list of 32,741 people, the official total is 32,968.
 - **Sources disagree for 1942, 1943 and 1944.** 1942: AFAD 3,000, an archive document of 25 December 1942 says 493. 1943: 4,016 announced in parliament, AFAD 2,824. 1944: AFAD 3,959, the list by province adds up to 4,270.
+- **The total number of deaths is a range**, about 129,000 to 153,000 (`TOTAL_DEATHS_RANGE`): the sums of the lowest and of the highest value for Türkiye in `dataset/event_values.csv`, always including the value of the card. The values of the cards add up to 138,853. It is no statistical margin of error. The cards of 1992 (498 to 677) and Düzce 1999 (710 to 894) also name numbers without a recorded source, those are not in it.
 - **1957 and 1967** are not in AFAD's table of deadly earthquakes, their numbers come from secondary sources.
 - **Which earthquakes are included?** All earthquakes with deaths in the table [Büyük Depremler](http://www.koeri.boun.edu.tr/sismo/2/deprem-bilgileri/buyuk-depremler/) of the Kandilli Observatory. The table gives no deaths after July 2004, so earthquakes of 5.0 and above from the record of [NOAA NCEI](https://doi.org/10.7289/V5TD9V7K) were added for that time. For earlier years, earthquakes that only NOAA lists were added if at least 10 people died. Earthquakes without a known magnitude were left out.
 - **89 earthquakes have no rupture** (`src/content/point-earthquakes.js`), only their epicentre is shown. Position and number of injured come from NOAA, deaths and damage from Kandilli. For ten of them no epicentre was found, they are placed in the centre of the district. If the sources disagree, the card also gives the second number.
