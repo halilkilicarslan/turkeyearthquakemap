@@ -39,9 +39,11 @@ npm ci
 npm run dev
 ```
 
-`npm run build` writes the site to `dist/`. It runs on any static server, also in a subfolder. There is no server code, and the code in this repository does not track visitors. The font comes from Google Fonts and the recent earthquakes from EMSC, but only when a visitor opens that view. Everything else in the build comes from the site itself.
+`npm run build` writes the site to `dist/`. It runs on any static server, also in a subfolder. There is no server code, and the code in this repository does not track visitors. Everything in the build comes from the site itself, the font too. Only the view of the recent earthquakes asks another service, EMSC, when a visitor opens it.
 
 The live site does count visits: Cloudflare, which hosts it, adds the script of [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/) to the pages. It measures page views and loading times. According to Cloudflare it [stores nothing in the browser](https://developers.cloudflare.com/speed/observatory/rum-beacon/#privacy-information), no cookies either, and [does not fingerprint individuals](https://developers.cloudflare.com/web-analytics/data-metrics/core-web-vitals/#information-collected). The script is not part of this repository, a copy of your own does not have it unless you turn it on.
+
+What the live site processes is on its privacy page, [`/gizlilik/`](https://turkiyedepremharitasi.com/gizlilik/) and [`/privacy/`](https://turkeyearthquakemap.app/privacy/), written by [`scripts/pages/privacy.mjs`](scripts/pages/privacy.mjs). It has to change together with the settings in Cloudflare: "JavaScript detections" stays off in both zones, because it sets a cookie.
 
 The recordings of the narrator are not in the repository, see [Sound and narrator](#sound-and-narrator). Everything works without them.
 

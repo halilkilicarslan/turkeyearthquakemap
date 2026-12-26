@@ -5,6 +5,7 @@ import { test } from 'node:test';
 import { earthquakePage, earthquakePages, listPage, listPath, pagePath } from '../../scripts/pages/build.mjs';
 import { ROMAN, STRENGTH } from '../../scripts/pages/content.mjs';
 import { SITES } from '../../scripts/pages/layout.mjs';
+import { privacyPath } from '../../scripts/pages/privacy.mjs';
 import { sitemap } from '../../scripts/pages/sitemaps.mjs';
 import { TURKISH_EARTHQUAKES } from '../../src/content/earthquakes.js';
 
@@ -17,9 +18,13 @@ const words = (html) =>
     .replaceAll('&#34;', '"')
     .replace(/\s+/g, ' ');
 
-test('pages: one for each earthquake and a list, in each language, each names the other', () => {
-  assert.equal(pages.size, (TURKISH_EARTHQUAKES.length + 1) * 2);
-  const addresses = [listPath, ...TURKISH_EARTHQUAKES.map((quake) => (language) => pagePath(quake, language))];
+test('pages: one for each earthquake, a list and the privacy page, in each language, each names the other', () => {
+  assert.equal(pages.size, (TURKISH_EARTHQUAKES.length + 2) * 2);
+  const addresses = [
+    listPath,
+    privacyPath,
+    ...TURKISH_EARTHQUAKES.map((quake) => (language) => pagePath(quake, language)),
+  ];
   for (const pathIn of addresses)
     for (const language of LANGUAGES) {
       const html = pages.get(`${pathIn(language)}index.html`),
@@ -132,4 +137,19 @@ test('pages: the words for the intensity are those of the map', () => {
   ]);
   assert.deepEqual(STRENGTH.slice(1), onMap);
   assert.equal(ROMAN.length, STRENGTH.length);
+});
+
+test('pages: every page leads to the privacy page, and none asks another site for a file', () => {
+  for (const language of LANGUAGES) {
+    const address = SITES[language].origin + privacyPath(language);
+    for (const [path, html] of pages)
+      if (html.includes(`<html lang="${language}">`)) assert.ok(html.includes(address), path);
+  }
+  for (const file of ['index.html', 'en/index.html', 'src/fonts.css', 'src/styles.css'])
+    pages.set(file, readFileSync(file, 'utf8'));
+  for (const [path, html] of pages) {
+    assert.doesNotMatch(html, /<(script|img|iframe)[^>]+src="https?:/, path);
+    assert.doesNotMatch(html, /<link[^>]+rel="(stylesheet|preconnect|preload)"[^>]+href="https?:/, path);
+    assert.doesNotMatch(html, /url\(['"]?https?:/, path);
+  }
 });

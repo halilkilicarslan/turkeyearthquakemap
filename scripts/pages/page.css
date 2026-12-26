@@ -301,3 +301,22 @@ footer {
   padding-top: 20px;
   border-top: 1px solid var(--line);
 }
+.processing div {
+  max-width: 760px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.processing dt {
+  font-weight: 700;
+}
+.processing dd {
+  margin: 4px 0 0;
+}
+.rights {
+  margin-bottom: 14px;
+  padding-left: 20px;
+  list-style: disc;
+}
+.rights li {
+  padding: 3px 0;
+}

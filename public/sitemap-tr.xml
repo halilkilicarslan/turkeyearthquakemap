@@ -631,4 +631,10 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/2025-sindirgi/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/2025-sindirgi/" />
   </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/gizlilik/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/gizlilik/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/privacy/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/privacy/" />
+  </url>
 </urlset>
