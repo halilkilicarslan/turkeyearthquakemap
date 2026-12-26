@@ -5,6 +5,7 @@ import { test } from 'node:test';
 import { earthquakePage, earthquakePages, listPage, listPath, pagePath } from '../../scripts/pages/build.mjs';
 import { ROMAN, STRENGTH } from '../../scripts/pages/content.mjs';
 import { SITES } from '../../scripts/pages/layout.mjs';
+import { privacyPath } from '../../scripts/pages/privacy.mjs';
 import { notFoundPage } from '../../scripts/pages/not-found.mjs';
 import { PROVINCES, earthquakesOf, provinceListPath, provincePath } from '../../scripts/pages/places.mjs';
 import { PLACE_FILES, readPlaces } from '../../scripts/lib/places.mjs';
@@ -20,10 +21,11 @@ const words = (html) =>
     .replaceAll('&#34;', '"')
     .replace(/\s+/g, ' ');
 
-test('pages: one for each earthquake and each province and their lists, in each language, each names the other', () => {
-  assert.equal(pages.size, (TURKISH_EARTHQUAKES.length + PROVINCES.length + 2) * 2);
+test('pages: one for each earthquake and each province and their lists, the privacy page, in each language, each names the other', () => {
+  assert.equal(pages.size, (TURKISH_EARTHQUAKES.length + PROVINCES.length + 3) * 2);
   const addresses = [
     listPath,
+    privacyPath,
     ...TURKISH_EARTHQUAKES.map((quake) => (language) => pagePath(quake, language)),
     provinceListPath,
     ...PROVINCES.map((name) => (language) => provincePath(name, language)),
@@ -142,6 +144,22 @@ test('pages: the words for the intensity are those of the map', () => {
   assert.equal(ROMAN.length, STRENGTH.length);
 });
 
+test('pages: every page leads to the privacy page, and none asks another site for a file', () => {
+  for (const language of LANGUAGES) {
+    const address = SITES[language].origin + privacyPath(language);
+    for (const [path, html] of pages)
+      if (html.includes(`<html lang="${language}">`)) assert.ok(html.includes(address), path);
+  }
+  const files = new Map([...pages, ['404.html', notFoundPage()]]);
+  for (const file of ['index.html', 'en/index.html', 'src/fonts.css', 'src/styles.css'])
+    files.set(file, readFileSync(file, 'utf8'));
+  for (const [path, html] of files) {
+    assert.doesNotMatch(html, /<(script|img|iframe)[^>]+src="https?:/, path);
+    assert.doesNotMatch(html, /<link[^>]+rel="(stylesheet|preconnect|preload)"[^>]+href="https?:/, path);
+    assert.doesNotMatch(html, /url\(['"]?https?:/, path);
+  }
+});
+
 test('pages: a shared link shows the picture of its own earthquake', () => {
   for (const quake of TURKISH_EARTHQUAKES)
     for (const language of LANGUAGES) {
@@ -179,7 +197,7 @@ test('pages: an address that does not exist leads on in both languages and stays
   const html = notFoundPage();
   assert.match(html, /<meta name="robots" content="noindex">/);
   for (const language of LANGUAGES)
-    for (const target of ['', listPath(language)])
+    for (const target of ['', listPath(language), privacyPath(language)])
       assert.ok(html.includes(`href="${SITES[language].origin}${target}"`), target);
 });
 

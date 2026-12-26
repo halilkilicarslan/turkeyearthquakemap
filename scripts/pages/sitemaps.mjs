@@ -5,6 +5,7 @@ import { TURKISH_EARTHQUAKES } from '../../src/content/earthquakes.js';
 import { listPath, pagePath } from './build.mjs';
 import { SITES } from './layout.mjs';
 import { PROVINCES, provinceListPath, provincePath } from './places.mjs';
+import { privacyPath } from './privacy.mjs';
 
 const LANGUAGES = Object.keys(SITES);
 
@@ -15,6 +16,7 @@ const PATHS = [
   ...TURKISH_EARTHQUAKES.map((quake) => (language) => pagePath(quake, language)),
   provinceListPath,
   ...PROVINCES.map((name) => (language) => provincePath(name, language)),
+  privacyPath,
 ];
 
 export function sitemap(language) {
