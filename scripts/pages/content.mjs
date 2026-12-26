@@ -81,6 +81,7 @@ export const SCOPES = {
   'all countries': ['bütün ülkeler', 'all countries'],
   'both sides of the border': ['sınırın iki yanı', 'both sides of the border'],
   'Kars side only': ['yalnız Kars tarafı', 'Kars side only'],
+  'Düzce province only': ['yalnız Düzce ili', 'Düzce province only'],
   'Türkiye, both earthquakes of 2023-02-06 together': ['iki depremin toplamı', 'both earthquakes together'],
   'all countries, both earthquakes of 2023-02-06 together': [
     'bütün ülkeler, iki depremin toplamı',
@@ -90,6 +91,7 @@ export const SCOPES = {
 
 /** Notes on single values in dataset/. */
 export const VALUE_NOTES = {
+  'At least': ['en az', 'at least'],
   "Injured doubtful: the same number as the damaged buildings in Kandilli's table": [
     'şüpheli, Kandilli tablosundaki hasarlı bina sayısının aynısı',
     "doubtful, the same number as the damaged buildings in Kandilli's table",
@@ -137,9 +139,58 @@ export const SOURCE_NAMES = {
       'Milliyet (newspaper), 1999 by province, in Turkish',
     ],
   },
-  'afad-7plus': {
+  'imo-1999': {
+    short: ['İMO', 'İMO'],
+    title: [
+      'İnşaat Mühendisleri Odası (İMO) Uşak Şubesi, 1999 depreminin 20. yılı açıklaması',
+      'Chamber of Civil Engineers (İMO), Uşak branch, statement 20 years after 1999, in Turkish',
+    ],
+  },
+  'afad-table-2023': {
     short: ['AFAD', 'AFAD'],
-    title: ['AFAD, 7,0 ve üstü depremler', 'AFAD, earthquakes of 7.0 and above, in Turkish'],
+    title: [
+      '2023 Kahramanmaraş ve Hatay Depremleri Raporu, tablo 9 (s. 17), AFAD',
+      'AFAD, table 9 (p. 17) in the report on the earthquakes of 2023, in Turkish',
+    ],
+  },
+  'kandilli-history': {
+    short: ['Kandilli Rasathanesi, 1939-1999', 'Kandilli Observatory, 1939-1999'],
+    title: [
+      "Kandilli Rasathanesi, Kuzey Anadolu Fayı'nda 1939-1999 depremleri (İngilizce)",
+      'Kandilli Observatory, earthquakes on the North Anatolian Fault, 1939 to 1999',
+    ],
+  },
+  iisee: {
+    short: ['IISEE', 'IISEE'],
+    title: [
+      'IISEE (Japonya), Türkiye depremleri kataloğu (İngilizce)',
+      'IISEE (Japan), catalogue of damaging earthquakes in Türkiye',
+    ],
+  },
+  'mcgill-1946': {
+    short: ['Cumhuriyet, 8 Haziran 1946', 'Cumhuriyet, 8 June 1946'],
+    title: [
+      'McGill Üniversitesi, Earthquake Memory Türkiye, 8 Haziran 1946 tarihli Cumhuriyet gazetesinden (İngilizce)',
+      'McGill University, Earthquake Memory Türkiye, from the newspaper Cumhuriyet of 8 June 1946',
+    ],
+  },
+  'usgs-1992': {
+    short: ['USGS', 'USGS'],
+    title: ['USGS, 1992 Erzincan depreminin etkileri (İngilizce)', 'USGS, impact of the Erzincan earthquake of 1992'],
+  },
+  'meguro-nakano-1993': {
+    short: ['Meguro ve Nakano 1993', 'Meguro and Nakano 1993'],
+    title: [
+      'Meguro ve Nakano 1993, Tokyo Üniversitesi, Seisan Kenkyu 45 (3), Erzincan havzası (İngilizce)',
+      'Meguro and Nakano 1993, University of Tokyo, Seisan Kenkyu 45 (3), Erzincan basin',
+    ],
+  },
+  'ozmen-2000': {
+    short: ['Özmen 2000', 'Özmen 2000'],
+    title: [
+      'Özmen 2000, Düzce depreminin hasarı, Başbakanlık Kriz Merkezi sayıları',
+      'Özmen 2000, damage of the Düzce earthquake, numbers of the Prime Ministry Crisis Centre, in Turkish',
+    ],
   },
   'afad-golyaka-2022': {
     short: ['AFAD', 'AFAD'],
@@ -193,13 +244,19 @@ export const SOURCE_NAMES = {
     title: ["Wikipedia, AFAD'ın Van açıklamaları (İngilizce)", 'Wikipedia, statements of AFAD on Van'],
   },
   'itu-van-2011': { short: ['İTÜ', 'İTÜ'], title: ['İTÜ, Van 2011', 'İTÜ (Istanbul Technical University), Van 2011'] },
-  'afad-elazig-2020': {
-    short: ['AFAD', 'AFAD'],
-    title: ['AFAD, Elazığ depremi sonrası yapılan yardımlar', 'AFAD, Elazığ 2020, in Turkish'],
+  'elazig-2020-press': {
+    short: ['Milliyet', 'Milliyet'],
+    title: [
+      'Milliyet gazetesi, 2020 Elazığ depreminde illere göre can kaybı',
+      'Milliyet (newspaper), Elazığ 2020 by province, in Turkish',
+    ],
   },
   'malatya-2020-press': {
     short: ['Hürriyet', 'Hürriyet'],
-    title: ['Hürriyet gazetesi, Malatya hasar tespiti', 'Hürriyet (newspaper), survey in Malatya, in Turkish'],
+    title: [
+      'Hürriyet gazetesi, 2020 yaralı sayısı ve Elazığ ile Malatya hasar tespiti',
+      'Hürriyet (newspaper), injured of 2020 and surveys in Elazığ and Malatya, in Turkish',
+    ],
   },
   'izmir-2020-press': {
     short: ['Ensonhaber', 'Ensonhaber'],
@@ -208,9 +265,12 @@ export const SOURCE_NAMES = {
       'Ensonhaber (news site), İzmir after one year, in Turkish',
     ],
   },
-  'deaths-2023-press': {
-    short: ['Halk TV', 'Halk TV'],
-    title: ['Halk TV, 2023 can kaybı ve yaralı sayısı', 'Halk TV, deaths and injured of 2023, in Turkish'],
+  'trt-2023': {
+    short: ['TRT Haber', 'TRT Haber'],
+    title: [
+      "TRT Haber, İçişleri Bakanı'nın 2023 depremleri açıklaması",
+      'TRT Haber (public broadcaster), statement of the Minister of the Interior on 2023, in Turkish',
+    ],
   },
   'buildings-2023-press': {
     short: ['Milliyet', 'Milliyet'],
