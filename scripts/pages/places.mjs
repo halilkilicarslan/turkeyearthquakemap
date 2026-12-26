@@ -114,7 +114,7 @@ export function provincePage(name, language, { titleOf, pagePath }) {
   )}</p>
 ${
   quakes.length
-    ? `<table class="list"><thead><tr><th scope="col">${t('Deprem', 'Earthquake')}</th><th scope="col" class="number">${t('Büyüklük', 'Magnitude')}</th><th scope="col" class="number">${t('Can kaybı', 'Deaths')}</th><th scope="col" class="number">${t('Bu ilde', 'Here')}</th></tr></thead><tbody>
+    ? `<table class="list places-list"><thead><tr><th scope="col">${t('Deprem', 'Earthquake')}</th><th scope="col" class="number">${t('Büyüklük', 'Magnitude')}</th><th scope="col" class="number">${t('Can kaybı', 'Deaths')}</th><th scope="col" class="number">${t('Bu ilde', 'Here')}</th></tr></thead><tbody>
 ${quakes.map(quakeRow).join('\n')}
 </tbody></table>
 <p class="note">${t('– işareti, ile ait sayının sitede olmadığını gösterir, sıfır demek değildir.', 'A – means that the site has no number for the province, not that it was zero.')}${
@@ -179,7 +179,7 @@ ${quakeSection}
       'Ortalaması yüksek olandan düşük olana. Sıra, 973 ilçe içindeki yeridir. Düşük bir değer güvenli demek değildir.',
       'From the highest average to the lowest. The rank is that among the 973 districts. A low value does not mean safe.',
     )}</p>
-<table class="list"><thead><tr><th scope="col">${t('İlçe', 'District')}</th><th scope="col" class="number">${t('Ortalama', 'Average')}</th><th scope="col" class="number">${t('En yüksek', 'Highest')}</th><th scope="col" class="number">${t('Sıra', 'Rank')}</th></tr></thead><tbody>
+<table class="list places-list"><thead><tr><th scope="col">${t('İlçe', 'District')}</th><th scope="col" class="number">${t('Ortalama', 'Average')}</th><th scope="col" class="number">${t('En yüksek', 'Highest')}</th><th scope="col" class="number">${t('Sıra', 'Rank')}</th></tr></thead><tbody>
 ${own
   .map(
     (district) =>

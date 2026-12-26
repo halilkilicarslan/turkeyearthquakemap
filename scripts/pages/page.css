@@ -304,3 +304,16 @@ footer {
   padding-top: 20px;
   border-top: 1px solid var(--line);
 }
+/* Four columns on a narrow phone. */
+@media (max-width: 420px) {
+  .places-list {
+    font-size: 15px;
+  }
+  .places-list thead th {
+    font-size: 13px;
+  }
+  .places-list td:not(:first-child),
+  .places-list th:not(:first-child) {
+    padding-left: 8px;
+  }
+}
