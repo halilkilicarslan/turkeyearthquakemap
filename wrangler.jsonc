@@ -4,7 +4,7 @@
   // The name of the Worker in Cloudflare. It has to match the dashboard, not the name of the repository.
   "name": "turkiye-earthquake-map",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./dist" },
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" },
   // One address for each language. Rules in Cloudflare serve the English page at its root, see README.md.
   // The last one is the first address of the site. It stays so that old links work, Cloudflare redirects it.
   "routes": [

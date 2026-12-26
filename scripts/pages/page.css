@@ -201,6 +201,9 @@ figcaption {
   width: 22px;
   border-top: 2px solid #a8562a;
 }
+.key i.is-border {
+  border-color: #9fe3f5;
+}
 .key i.is-rupture {
   height: 4px;
   border: 0;
@@ -300,4 +303,23 @@ footer {
   margin-top: 56px;
   padding-top: 20px;
   border-top: 1px solid var(--line);
+}
+/* Four columns on a narrow phone. */
+@media (max-width: 420px) {
+  .places-list {
+    font-size: 15px;
+  }
+  .places-list thead th {
+    font-size: 13px;
+  }
+  .places-list td:not(:first-child),
+  .places-list th:not(:first-child) {
+    padding-left: 8px;
+  }
+}
+@media (max-width: 340px) {
+  .places-list td:not(:first-child),
+  .places-list th:not(:first-child) {
+    padding-left: 5px;
+  }
 }
