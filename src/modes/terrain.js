@@ -17,6 +17,9 @@ $('stop-list').innerHTML = TERRAIN_STOPS.map(
 
 export let terrainStop = 0;
 
+export const terrainTitle = () =>
+  `${TERRAIN_STOPS[terrainStop].name}, ${t('fayın şekillendirdiği yer', 'land shaped by a fault')}`;
+
 export async function showTerrainStop(index) {
   index = (index + TERRAIN_STOPS.length) % TERRAIN_STOPS.length;
   const { name, view, text } = TERRAIN_STOPS[index],

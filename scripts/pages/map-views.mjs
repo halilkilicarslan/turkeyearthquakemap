@@ -6,9 +6,13 @@ import { TURKISH_EARTHQUAKES } from '../../src/content/earthquakes.js';
 import { placeLink } from '../../src/content/links.js';
 import { mapPath } from '../../src/content/map-paths.js';
 import { SATELLITE_PLACES, satelliteLink } from '../../src/content/satellite.js';
+import { terrainStops } from '../../src/content/terrain-stops.js';
+import { FILM_LINK, documentaryPath } from './documentary.mjs';
 import { linkOf, pagePath, titleOf } from './build.mjs';
 import { SITES, escape, translate } from './layout.mjs';
 import { PROVINCES, provincePath } from './places.mjs';
+
+const STOPS = { tr: terrainStops(translate('tr')), en: terrainStops(translate('en')) };
 
 /** The views that have no other page: link, [title, description] in Turkish and in English */
 const OWN = [
@@ -34,6 +38,28 @@ const OWN = [
       'How many metres did the ground move in the earthquakes of February 2023? Satellite measurements on a 3D map, choose any point.',
     ],
   },
+  {
+    link: 'derinlik',
+    tr: [
+      'Derinlik',
+      "Depremler yerin kaç kilometre altında oluyor? Türkiye'de 1990'dan beri kaydedilen, 3 ve üzeri büyüklükteki depremler üç boyutlu haritada, yerin altında.",
+    ],
+    en: [
+      'Depth',
+      'How deep are the earthquakes of Türkiye? Those of magnitude 3 and above recorded since 1990, below the ground on a 3D map.',
+    ],
+  },
+  ...STOPS.tr.map((stop, i) => ({
+    link: stop.link,
+    tr: [
+      `${stop.name}, fayın şekillendirdiği yer`,
+      `${stop.name}: ${stop.sight}. Fayların araziyi nasıl şekillendirdiğini üç boyutlu haritada görün, ${STOPS.tr.length} duraklık tur.`,
+    ],
+    en: [
+      `${STOPS.en[i].name}, land shaped by a fault`,
+      `${STOPS.en[i].name}: ${STOPS.en[i].sight}. See how faults shaped the land on a 3D map, a tour of ${STOPS.en.length} stops.`,
+    ],
+  })),
   ...SATELLITE_PLACES.map((place) => ({
     link: satelliteLink(place),
     tr: [
@@ -58,6 +84,15 @@ export function mapViews(language) {
       canonical: (code) => mapPath(view.link, code),
       isOwn: true,
     })),
+    {
+      link: FILM_LINK,
+      title: t('Deprem Kuşağı: Türkiye', 'Earthquake Belt: Türkiye'),
+      description: t(
+        "Türkiye'nin depremlerini anlatan 5 dakikalık sesli belgeseli üç boyutlu haritada izleyin.",
+        'Watch the narrated 5 minute documentary about the earthquakes of Türkiye on the 3D map.',
+      ),
+      canonical: documentaryPath,
+    },
     ...TURKISH_EARTHQUAKES.map((quake) => {
       const title = titleOf(quake, language);
       return {

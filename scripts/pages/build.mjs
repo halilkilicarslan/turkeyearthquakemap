@@ -25,6 +25,8 @@ import {
 } from './content.mjs';
 import { SITES, escape, formatter, inside, layout, toMap, translate } from './layout.mjs';
 import { PROVINCES, provinceListPage, provinceListPath, provincePage, provincePath } from './places.mjs';
+import { documentaryPage, documentaryPath } from './documentary.mjs';
+import { methodsPage, methodsPath } from './methods.mjs';
 import { privacyPage, privacyPath } from './privacy.mjs';
 import { PICTURE, epicentreIn, placeNames } from './map.mjs';
 
@@ -470,6 +472,8 @@ ${quakes.map(row).join('\n')}
       ['son-depremler', t('son depremler', 'recent earthquakes')],
       ['2023-yer-hareketi', t("2023'te yer nasıl kaydı", 'how the ground moved in 2023')],
       ['uydu-antakya', t('uydu görüntüleri', 'satellite images')],
+      ['arazi-istanbul', t('fayın şekillendirdiği yerler', 'land shaped by faults')],
+      ['derinlik', t('depremlerin derinliği', 'depth of the earthquakes')],
     ]
       .map(([link, text]) => `<a ${toMap(language, root, link)}>${text}</a>`)
       .join(', ')}</p>`,
@@ -480,6 +484,8 @@ ${quakes.map(row).join('\n')}
 export const earthquakePages = () =>
   Object.keys(SITES).flatMap((language) => [
     { path: `${listPath(language)}index.html`, html: listPage(language) },
+    { path: `${documentaryPath(language)}index.html`, html: documentaryPage(language) },
+    { path: `${methodsPath(language)}index.html`, html: methodsPage(language) },
     { path: `${privacyPath(language)}index.html`, html: privacyPage(language) },
     ...TURKISH_EARTHQUAKES.map((quake) => ({
       path: `${pagePath(quake, language)}index.html`,

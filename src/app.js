@@ -59,8 +59,8 @@ state.height = document.body.clientHeight;
 camera.aspect = state.width / state.height;
 $('loading').remove();
 flyTo(35.15, 37.2, 19, 0.28, 0, 0);
-if (!openLink()) showOverview(true, 4);
 bindFilmControls();
+if (!openLink()) showOverview(true, 4);
 requestAnimationFrame(loop);
 
 if (import.meta.env.DEV || import.meta.env.MODE === 'test') import('./test-hook.js');

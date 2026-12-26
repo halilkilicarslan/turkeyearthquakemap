@@ -151,7 +151,7 @@ test('a slow answer does not interrupt a visitor who has moved on', async ({ pag
 });
 
 test('a link opens the recent earthquakes in both languages', async ({ page }) => {
-  await openMap(page, { path: '/test/index.html#son-depremler' });
+  await openMap(page, { path: '/test/harita/son-depremler/' });
   expect(await mode(page)).toBe('recent');
   await steps(page, 1);
   await expect(page).toHaveTitle('Son depremler · Türkiye Deprem Haritası');

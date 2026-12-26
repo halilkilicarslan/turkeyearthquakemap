@@ -1,7 +1,7 @@
 // Buttons and menu.
 import { t } from '../language.js';
 import * as THREE from 'three';
-import { $, escapeHtml } from '../utils.js';
+import { $, escapeHtml, onPlainClick } from '../utils.js';
 import { state } from '../state.js';
 import { EARTHQUAKES, isMajor } from '../content/earthquakes.js';
 import { districts } from '../data.js';
@@ -162,7 +162,7 @@ $('menu-button').onclick = () => toggleMenu(!$('menu').classList.contains('open'
 $('open-overview').onclick = () => showOverview(false);
 
 $('menu').addEventListener('click', (event) => {
-  const button = event.target.closest('button[data-closes-menu]');
+  const button = event.target.closest('[data-closes-menu]');
   if (button) {
     toggleMenu(false);
     $('menu-button').focus({ preventScroll: true });
@@ -293,7 +293,7 @@ document.addEventListener('fullscreenchange', () => {
     : t('Tam ekran', 'Full screen');
 });
 
-$('open-methods').onclick = () => $('methods').showModal();
+onPlainClick($('open-methods'), () => $('methods').showModal());
 
 $('methods-close').onclick = () => $('methods').close();
 

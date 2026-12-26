@@ -1,18 +1,21 @@
 // The address bar follows the open earthquake, province or district, so that a copied link opens it again.
 import { ROOT } from './assets.js';
 import { isEnglish, placeName, t } from './language.js';
-import { state } from './state.js';
+import { isTour, state } from './state.js';
 import { districts, districtsReady, provinces } from './data.js';
 import { EARTHQUAKES } from './content/earthquakes.js';
 import { EARTHQUAKE_LINKS, findEarthquakeLink, findPlaceLink, findProvinceOfLink, placeLink } from './content/links.js';
 import { isViewPath, linkIn, mapPath, otherQuery } from './content/map-paths.js';
 import { SATELLITE_PLACES, findSatelliteLink, satelliteLink } from './content/satellite.js';
 import { $ } from './utils.js';
-import { showOverview } from './modes/overview.js';
 import { showEarthquake } from './modes/earthquake.js';
 import { showPlace } from './modes/place.js';
 import { DISPLACEMENT_LINK, DISPLACEMENT_TITLE, showDisplacement } from './modes/displacement.js';
 import { satellitePlace, satelliteTitle, showSatellite } from './modes/satellite.js';
+import { DEPTH_LINK, DEPTH_TITLE, showDepth } from './modes/depth.js';
+import { showTerrainStop, terrainStop, terrainTitle } from './modes/terrain.js';
+import { TERRAIN_STOPS } from './content/terrain-stops.js';
+import { FILM_LINK, FILM_TITLE, startFilm } from './film/film.js';
 import { RECENT_LINK, RECENT_TITLE, showRecent } from './modes/recent.js';
 
 const siteTitle = document.querySelector('meta[property="og:site_name"]').content;
@@ -55,6 +58,9 @@ function current() {
   if (state.mode === 'displacement') return { link: DISPLACEMENT_LINK, title: DISPLACEMENT_TITLE };
   if (state.mode === 'satellite')
     return { link: satelliteLink(SATELLITE_PLACES[satellitePlace]), title: satelliteTitle() };
+  if (state.mode === 'depth') return { link: DEPTH_LINK, title: DEPTH_TITLE };
+  if (state.mode === 'film') return { link: FILM_LINK, title: FILM_TITLE };
+  if (isTour()) return { link: TERRAIN_STOPS[terrainStop].link, title: terrainTitle() };
   const { place } = state;
   if (!place) return { link: '', title: '' };
   const { name, province } = place;
@@ -81,41 +87,31 @@ export function updateAddress() {
   }
 }
 
-const openPlace = (place) => {
-  if (state.place !== place) showPlace(place);
-};
-
-/** Opens what the address names. False if there is no such earthquake or province. */
+/** Opens what the address names. False if it names nothing. */
 export function openLink() {
-  const link = linkIn(location);
-  waiting = null;
-  if (link === RECENT_LINK) {
-    if (state.mode !== 'recent') showRecent();
-    return true;
-  }
-  if (link === DISPLACEMENT_LINK) {
-    if (state.mode !== 'displacement') showDisplacement();
-    return true;
-  }
-  const image = findSatelliteLink(link);
-  if (image >= 0) {
-    if (state.mode !== 'satellite' || satellitePlace !== image) showSatellite(image);
-    return true;
-  }
-  const index = findEarthquakeLink(link);
-  if (index >= 0) {
-    if (state.mode !== 'earthquake' || state.selected !== index) showEarthquake(index);
-    return true;
-  }
-  const place = findPlaceLink(link, [...provinces, ...districts]);
-  if (place) {
-    openPlace(place);
+  const link = linkIn(location),
+    stop = TERRAIN_STOPS.findIndex((entry) => entry.link === link),
+    image = findSatelliteLink(link),
+    index = findEarthquakeLink(link),
+    place = findPlaceLink(link, [...provinces, ...districts]);
+  const open =
+    (link === RECENT_LINK && showRecent) ||
+    (link === DISPLACEMENT_LINK && showDisplacement) ||
+    (link === DEPTH_LINK && showDepth) ||
+    // Without a click there is no sound, so the film waits for one.
+    (link === FILM_LINK && (() => startFilm(true))) ||
+    (stop >= 0 && (() => showTerrainStop(stop))) ||
+    (image >= 0 && (() => showSatellite(image))) ||
+    (index >= 0 && (() => showEarthquake(index))) ||
+    (place && (() => showPlace(place)));
+  if (open) {
+    open();
     return true;
   }
   // The districts load after the first view. A district that does not exist leaves its province open.
   const province = findProvinceOfLink(link, provinces);
   if (!province) return false;
-  openPlace(province);
+  showPlace(province);
   if (!districts.length) {
     const request = (waiting = { link, province });
     districtsReady.then(() => {
@@ -129,20 +125,6 @@ export function openLink() {
   }
   return true;
 }
-
-/** The back button, or an old address with # typed into the open map */
-function followAddress() {
-  // The next frame corrects an address that names nothing or is written differently.
-  shown = null;
-  if (
-    !openLink() &&
-    !linkIn(location) &&
-    (['earthquake', 'recent', 'displacement', 'satellite'].includes(state.mode) || state.place)
-  )
-    showOverview(false);
-}
-addEventListener('popstate', followAddress);
-addEventListener('hashchange', followAddress);
 
 /** Inside a frame the address belongs to the page around it, a copied link would lead nowhere. */
 export const canShare = self === top;

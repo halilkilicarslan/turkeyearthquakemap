@@ -45,7 +45,7 @@ test('from the menu and from the card of 2023, with a link, and back', async ({ 
   expect(await mode(page)).toBe('overview');
   await expect(page.locator('#swipe')).toBeHidden();
   await expect(page.locator('#satellite-list')).toBeHidden();
-  await page.evaluate(() => (location.hash = '#uydu-islahiye'));
+  await openMap(page, { path: '/test/harita/uydu-islahiye/' });
   await expect(page.locator('#card h2')).toHaveText('İslahiye');
   expectNoErrors(errors);
 });

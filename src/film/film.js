@@ -1,7 +1,17 @@
 // The film: one camera, five minutes, cut to the narration. Everything depends on filmTime only, so it can be scrubbed.
 import { t } from '../language.js';
 import * as THREE from 'three';
-import { $, clamp, easeInOut, escapeHtml, formatNumber, isPhone, reducedMotion, smoothstep } from '../utils.js';
+import {
+  $,
+  onPlainClick,
+  clamp,
+  easeInOut,
+  escapeHtml,
+  formatNumber,
+  isPhone,
+  reducedMotion,
+  smoothstep,
+} from '../utils.js';
 import { latToZ, lonToX } from '../geo.js';
 import { state } from '../state.js';
 import { EARTHQUAKES } from '../content/earthquakes.js';
@@ -31,6 +41,9 @@ import {
 import { loadNarration, soundOn, turnSoundOn } from './sound.js';
 import { hideAffected, prepareAffected, updateAffected } from '../scene/affected.js';
 import { updateDistances } from './distance.js';
+
+export const FILM_LINK = 'belgesel';
+export const FILM_TITLE = t('Deprem Kuşağı: Türkiye', 'Earthquake Belt: Türkiye');
 
 const indexOf = (id) => EARTHQUAKES.findIndex((quake) => quake.id === id);
 
@@ -273,8 +286,25 @@ export function updateFilm(delta) {
   if (filmTime >= FILM_LENGTH && !state.paused && $('end-card').hidden) showEndCard();
 }
 
+/** Set while the title waits for the visitor to start the film. */
+let startPressed = null;
+
+function pressStart() {
+  if (!startPressed) return;
+  const start = startPressed;
+  startPressed = null;
+  $('film-start').hidden = true;
+  $('film-play').focus({ preventScroll: true });
+  turnSoundOn();
+  seekFilm(0); // The visitor may have turned the map in the meantime.
+  pauseFilm(false);
+  state.paused = true;
+  start();
+}
+
 export function pauseFilm(pause = !state.paused) {
   if (state.mode !== 'film') return;
+  if (startPressed) return pressStart();
   if (!pause && filmTime >= FILM_LENGTH) filmTime = 0;
   if (!pause && filmFreeLook) {
     filmPose(filmTime, filmPosition, filmTarget);
@@ -303,6 +333,7 @@ export function seekFilm(time) {
 }
 
 export function closeFilm() {
+  startPressed = null;
   document.body.classList.remove('film');
   $('film').hidden = $('end-card').hidden = true;
   faultUniforms.uF.value = -1;
@@ -316,7 +347,8 @@ export function closeFilm() {
 
 let filmRun = 0;
 
-export async function startFilm() {
+/** With waits it stays at its title until the visitor starts it. */
+export async function startFilm(waits = false) {
   const run = ++filmRun;
   resetView();
   state.mode = 'film';
@@ -331,13 +363,15 @@ export async function startFilm() {
   filmQuake = -1;
   state.lossProgress = 0;
   controls.enabled = false;
-  pauseFilm(false);
+  startPressed = null;
+  pauseFilm(waits);
   state.paused = true;
+  $('film-start').hidden = !waits;
   updateFilm(0);
   prepareAffected();
   $('film-blackout').style.opacity = 1;
   const titleShown = showTitle();
-  $('film-play').focus({ preventScroll: true });
+  $(waits ? 'film-start' : 'film-play').focus({ preventScroll: true });
   const terrain = isPhone
     ? [[29.95, 40.71]]
     : [
@@ -355,6 +389,8 @@ export async function startFilm() {
       done();
     }
   })().catch(() => {});
+  if (waits) await new Promise((resolve) => (startPressed = resolve));
+  if (state.mode !== 'film' || run !== filmRun) return;
   const voiceReady = Promise.resolve(soundOn && loadNarration()).then(done);
   await Promise.all([
     titleShown,
@@ -395,13 +431,13 @@ export function bindFilmControls() {
     ([what, who]) => `<dt>${escapeHtml(what)}</dt><dd>${escapeHtml(who)}</dd>`,
   ).join('');
   $('film-slider').max = FILM_LENGTH;
-  $('watch-film').onclick =
-    $('open-film').onclick =
-    $('end-card-replay').onclick =
-      () => {
-        turnSoundOn();
-        crossfade(startFilm);
-      };
+  const start = () => {
+    turnSoundOn();
+    crossfade(() => startFilm());
+  };
+  $('watch-film').onclick = $('end-card-replay').onclick = start;
+  onPlainClick($('open-film'), start);
+  $('film-start').onclick = pressStart;
   $('open-end-card').onclick = () => {
     $('end-card').hidden = false;
     $('end-card-title').focus({ preventScroll: true });

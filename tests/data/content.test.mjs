@@ -106,20 +106,19 @@ test('every province and district has a link of its own', () => {
     assert.equal(findPlaceLink(link, places), undefined, link);
 });
 
-test('links of places that people may have shared still work', () => {
-  for (const [link, name, province] of [
-    ['istanbul', 'İstanbul'],
-    ['ankara-golbasi', 'Gölbaşı', 'Ankara'],
-    ['adiyaman-golbasi', 'Gölbaşı', 'Adıyaman'],
-    ['adiyaman-merkez', 'Adıyaman Merkez', 'Adıyaman'],
-    ['hakkari-merkez', 'Hakkari Merkez', 'Hakkâri'],
-    ['istanbul-kagithane', 'Kâğıthane', 'İstanbul'],
-    ['samsun-19-mayis', '19 Mayıs', 'Samsun'],
-    ['Izmir-Konak', 'Konak', 'İzmir'],
+test('addresses of places that people may have shared still work', () => {
+  for (const [address, name, province] of [
+    ['map/istanbul/', 'İstanbul'],
+    ['harita/ankara/?ilce=golbasi', 'Gölbaşı', 'Ankara'],
+    ['map/adiyaman/?district=golbasi', 'Gölbaşı', 'Adıyaman'],
+    ['harita/adiyaman/?ilce=merkez', 'Adıyaman Merkez', 'Adıyaman'],
+    ['map/hakkari/?district=merkez', 'Hakkari Merkez', 'Hakkâri'],
+    ['harita/istanbul/?ilce=kagithane', 'Kâğıthane', 'İstanbul'],
+    ['map/samsun/?district=19-mayis', '19 Mayıs', 'Samsun'],
+    ['harita/Izmir/?ilce=Konak', 'Konak', 'İzmir'],
   ]) {
-    // Before December 2026 the link stood after #.
-    const place = findPlaceLink(linkIn(new URL(`https://turkeyearthquakemap.app/#${link}`)), places);
-    assert.deepEqual([place?.name, place?.province], [name, province], link);
+    const place = findPlaceLink(linkIn(new URL(address, 'https://turkeyearthquakemap.app')), places);
+    assert.deepEqual([place?.name, place?.province], [name, province], address);
   }
 });
 
