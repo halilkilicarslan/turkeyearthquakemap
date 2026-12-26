@@ -1,9 +1,9 @@
 import { defineConfig } from 'vite';
-import { earthquakePagesPlugin } from './scripts/pages/vite-plugin.mjs';
+import { earthquakePagesPlugin, mapViewsPlugin } from './scripts/pages/vite-plugin.mjs';
 
 export default defineConfig({
   base: './',
-  plugins: [earthquakePagesPlugin()],
+  plugins: [earthquakePagesPlugin(), mapViewsPlugin()],
   build: {
     target: 'es2022',
     // three.js alone is larger than the default 500 kB warning limit.

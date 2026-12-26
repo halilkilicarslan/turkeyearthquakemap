@@ -1,5 +1,6 @@
 // The frame of every page: head, links between the languages and the footer.
 import { readFileSync } from 'node:fs';
+import { mapPath } from '../../src/content/map-paths.js';
 import { SHARE_PICTURE } from './map.mjs';
 
 // The pages carry their style with them. Only the fonts are files, their address depends on the depth of the page.
@@ -14,6 +15,10 @@ export const SITES = {
 
 /** The privacy page of each language, written by privacy.mjs. Every other page links to it. */
 export const PRIVACY_PATHS = { tr: 'gizlilik/', en: 'privacy/' };
+
+/** The page about methods and sources, written by methods.mjs, and that about the film, written by documentary.mjs. */
+export const METHODS_PATHS = { tr: 'yontem-ve-kaynaklar/', en: 'methods-and-sources/' };
+export const DOCUMENTARY_PATHS = { tr: 'belgesel/', en: 'documentary/' };
 
 export const escape = (text) => String(text).replace(/[&<>"]/g, (char) => `&#${char.charCodeAt(0)};`);
 
@@ -35,9 +40,9 @@ export const formatter =
 export const inside = (language, root, path, here = path) =>
   `href="${SITES[language].origin}${path}" data-here="${root}${here}"`;
 
-/** link: the part of the address after #, empty for the opening view */
+/** link: 1999-izmit or ankara, empty for the opening view */
 export const toMap = (language, root, link = '') =>
-  inside(language, root, link && `#${link}`, SITES[language].map + (link && `#${link}`));
+  link ? inside(language, root, mapPath(link, language)) : inside(language, root, '', SITES[language].map);
 
 const HOSTS = Object.values(SITES).map(({ origin }) => new URL(origin).host);
 const LOCAL_LINKS = `if(!${JSON.stringify(HOSTS)}.includes(location.host))for(const a of document.querySelectorAll('[data-here]'))a.href=a.dataset.here`;
@@ -145,11 +150,14 @@ ${body}
 <footer>${footer}<p>${t(
     'Burada olmuş depremler anlatılır. Gelecekteki depremler ya da bir binanın güvenliği hakkında bilgi verilmez. Bağımsız, açık kaynak bir projedir. Resmî bilgi için',
     'This is about past earthquakes. It says nothing about future earthquakes or the safety of a building. It is an independent open source project. For official information see',
-  )} <a href="https://www.afad.gov.tr" rel="noopener">AFAD</a>.</p>${
-    paths === PRIVACY_PATHS
-      ? ''
-      : `<p><a ${inside(language, root, PRIVACY_PATHS[language])}>${t('Gizlilik ve KVKK', 'Privacy')}</a></p>`
-  }</footer>
+  )} <a href="https://www.afad.gov.tr" rel="noopener">AFAD</a>.</p><p>${[
+    [DOCUMENTARY_PATHS, t('Belgesel', 'Documentary')],
+    [METHODS_PATHS, t('Yöntem ve kaynaklar', 'Methods and sources')],
+    [PRIVACY_PATHS, t('Gizlilik ve KVKK', 'Privacy')],
+  ]
+    .filter(([target]) => target !== paths)
+    .map(([target, name]) => `<a ${inside(language, root, target[language])}>${name}</a>`)
+    .join(' · ')}</p></footer>
 <script>${LOCAL_LINKS}</script>
 </body>
 </html>

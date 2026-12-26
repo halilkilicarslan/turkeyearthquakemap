@@ -1,4 +1,5 @@
 // One earthquake: card, losses and terrain close-up.
+import { ROOT } from '../assets.js';
 import { t } from '../language.js';
 import { $, clamp, escapeHtml, formatNumber, reducedMotion, smoothstep } from '../utils.js';
 import { distanceKm } from '../geo.js';
@@ -31,8 +32,8 @@ import { canShare } from '../address.js';
 
 const SHARE_BUTTON = shareButton(t('Bu depremin bağlantısını paylaş', 'Share a link to this earthquake'));
 
-/** The page of this earthquake, see scripts/pages. The English map is one folder deeper or at the root of its domain. */
-const pageOf = (quake) => t('deprem/', '../earthquake/') + EARTHQUAKE_LINKS[EARTHQUAKES.indexOf(quake)] + '/';
+/** The page of this earthquake, see scripts/pages. */
+const pageOf = (quake) => ROOT + t('deprem/', 'earthquake/') + EARTHQUAKE_LINKS[EARTHQUAKES.indexOf(quake)] + '/';
 
 /** Line below the magnitude of the card, empty if AFAD has the same number. */
 function afadMagnitudeText({ id, magnitudeText }) {

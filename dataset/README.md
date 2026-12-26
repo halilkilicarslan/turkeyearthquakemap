@@ -41,7 +41,7 @@ Images, waveforms and the hazard grid are not copied here. They are in `public/d
 ## How to read it
 
 - **An empty cell means unknown**, never zero. In JSON it is `null`.
-- `event_id` is the link of the earthquake on the site, such as `1999-izmit` in `turkeyearthquakemap.app/#1999-izmit`. It connects the files and does not change. `source_id` connects to `sources.csv`, several are separated by `;`.
+- `event_id` is the link of the earthquake on the site, such as `1999-izmit` in `turkeyearthquakemap.app/map/1999-izmit/`. It connects the files and does not change. `source_id` connects to `sources.csv`, several are separated by `;`.
 - Coordinates are WGS 84 in degrees. Units: km for length and depth, m for slip, g for acceleration, mm per year for the slip rate of a fault. `pga_475` is the peak ground acceleration on rock with a return period of 475 years.
 - `date_local` and `time_local` are the time in Türkiye on that day, `date_utc` is UTC.
 - `magnitude_type` is Ms, Mw, mb or ML. Different types can differ by some tenths for the same earthquake.

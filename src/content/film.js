@@ -275,7 +275,7 @@ export const STILL_TIMES = [
   27.5, 49.5, 73.5, 93.5, 110, 121, 154.5, 167.5, 180.5, 195.5, 207.5, 245.1, 259.5, 276.1, 283, 297,
 ];
 
-const TURKISH_CAPTIONS = [
+export const TURKISH_CAPTIONS = [
   [1.2, 7.3, '', "Türkiye, Asya ile Avrupa'nın buluştuğu yerde, üç yanı denizlerle çevrili bir ülke."],
   [7.7, 12.4, '', 'Kuzeyinde Karadeniz, batısında Ege, güneyinde Akdeniz var.'],
   [12.7, 16.8, '', 'Doğuya gidildikçe Anadolu yükselir, dağlar sıklaşır.'],

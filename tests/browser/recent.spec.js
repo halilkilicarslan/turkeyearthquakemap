@@ -55,7 +55,7 @@ test('EMSC is asked only when the view is opened, and a click on a point selects
   await expect(page.locator('#card [data-recent]')).toHaveCount(6);
   await settle(page);
   expect(source.requests).toBe(1);
-  expect(new URL(page.url()).hash).toBe('#son-depremler');
+  await expect(page).toHaveURL('/test/harita/son-depremler/');
   const point = await page.evaluate(() => {
     const { position } = __test.recentQuakes.find(({ id }) => id === 'konya'),
       spot = position.clone().project(__test.camera);
@@ -66,7 +66,7 @@ test('EMSC is asked only when the view is opened, and a click on a point selects
   await page.keyboard.press('Escape');
   await steps(page, 1);
   expect(await mode(page)).toBe('overview');
-  expect(new URL(page.url()).hash).toBe('');
+  await expect(page).toHaveURL('/test/index.html');
   expectNoErrors(errors);
 });
 
@@ -151,12 +151,12 @@ test('a slow answer does not interrupt a visitor who has moved on', async ({ pag
 });
 
 test('a link opens the recent earthquakes in both languages', async ({ page }) => {
-  await openMap(page, { path: '/test/index.html#son-depremler' });
+  await openMap(page, { path: '/test/harita/son-depremler/' });
   expect(await mode(page)).toBe('recent');
   await steps(page, 1);
   await expect(page).toHaveTitle('Son depremler · Türkiye Deprem Haritası');
   await page.locator('#language').click();
-  await page.waitForURL(/\/en\/#son-depremler$/);
+  await page.waitForURL('/test/map/recent-earthquakes/');
   await expect(page.locator('#card h2')).toHaveText('Recent earthquakes');
 });
 

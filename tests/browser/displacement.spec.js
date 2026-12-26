@@ -8,7 +8,7 @@ test('the ground moves, and a click finds the point that was moved there', async
   const errors = await openMap(page);
   await page.evaluate(() => __test.showDisplacement());
   await settle(page);
-  expect(new URL(page.url()).hash).toBe('#2023-yer-hareketi');
+  await expect(page).toHaveURL('/test/harita/2023-yer-hareketi/');
   const slider = page.locator('#movement-slider');
   await expect(page.locator('#play-button')).toHaveAttribute('data-action', 'pause');
   await play(page);
@@ -59,7 +59,7 @@ test('the cards of 2023 lead there, a link too, and a failed download can be tri
   await expect(page.locator('#card [data-movement]')).toHaveCount(6);
   await steps(page, 1);
   await page.locator('#language').click();
-  await page.waitForURL(/\/en\/#2023-yer-hareketi$/);
+  await page.waitForURL('/test/map/2023-ground-movement/');
   await expect(page.locator('#card h2')).toHaveText('How the ground moved in 2023');
 });
 

@@ -8,13 +8,16 @@ import { flyTo } from '../camera.js';
 import { detailsButton, detailsPanel, setBreadcrumb, setPlayButton } from '../ui/panel.js';
 import { resetView } from './reset.js';
 
+export const DEPTH_LINK = 'derinlik';
+export const DEPTH_TITLE = t('Derinlik', 'Depth');
+
 $('year-slider').max = CATALOG_END;
 
 export function showDepth() {
   resetView();
   state.mode = 'depth';
   state.depthTarget = 1;
-  setBreadcrumb([t('Derinlik', 'Depth')]);
+  setBreadcrumb([DEPTH_TITLE]);
   flyTo(35.4, 38.3, isPhone ? 12 : 15, 1.2, -0.3, 2.6, -1.5);
   $('year-slider').hidden = $('measured-only-label').hidden = false;
   $('open-depth').setAttribute('aria-pressed', 'true');

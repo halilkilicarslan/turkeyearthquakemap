@@ -1,7 +1,7 @@
 // Buttons and menu.
-import { isEnglish, t } from '../language.js';
+import { t } from '../language.js';
 import * as THREE from 'three';
-import { $, escapeHtml } from '../utils.js';
+import { $, escapeHtml, onPlainClick } from '../utils.js';
 import { state } from '../state.js';
 import { EARTHQUAKES, isMajor } from '../content/earthquakes.js';
 import { districts } from '../data.js';
@@ -162,7 +162,7 @@ $('menu-button').onclick = () => toggleMenu(!$('menu').classList.contains('open'
 $('open-overview').onclick = () => showOverview(false);
 
 $('menu').addEventListener('click', (event) => {
-  const button = event.target.closest('button[data-closes-menu]');
+  const button = event.target.closest('[data-closes-menu]');
   if (button) {
     toggleMenu(false);
     $('menu-button').focus({ preventScroll: true });
@@ -293,16 +293,7 @@ document.addEventListener('fullscreenchange', () => {
     : t('Tam ekran', 'Full screen');
 });
 
-// On the live site each language has its own domain, named in the head of the page. The English page is served at the
-// root of its domain, where "../" would lead back to itself. Previews and local copies have both languages side by side.
-const linkInHead = (selector) => document.querySelector(`head link${selector}`).href;
-if (isEnglish && location.host === new URL(linkInHead('[rel=canonical]')).host)
-  $('language').href = linkInHead('[hreflang=tr]');
-
-// The other language opens the same earthquake, province or district.
-$('language').onclick = () => ($('language').hash = location.hash);
-
-$('open-methods').onclick = () => $('methods').showModal();
+onPlainClick($('open-methods'), () => $('methods').showModal());
 
 $('methods-close').onclick = () => $('methods').close();
 

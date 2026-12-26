@@ -5,11 +5,16 @@ import { test } from 'node:test';
 import { earthquakePage, earthquakePages, listPage, listPath, pagePath } from '../../scripts/pages/build.mjs';
 import { ROMAN, STRENGTH } from '../../scripts/pages/content.mjs';
 import { SITES } from '../../scripts/pages/layout.mjs';
+import { documentaryPath, filmText } from '../../scripts/pages/documentary.mjs';
+import { methodsPath } from '../../scripts/pages/methods.mjs';
 import { privacyPath } from '../../scripts/pages/privacy.mjs';
+import { OWN_VIEW_PATHS, mapViewPage, mapViews } from '../../scripts/pages/map-views.mjs';
 import { notFoundPage } from '../../scripts/pages/not-found.mjs';
 import { PROVINCES, earthquakesOf, provinceListPath, provincePath } from '../../scripts/pages/places.mjs';
 import { PLACE_FILES, readPlaces } from '../../scripts/lib/places.mjs';
 import { sitemap } from '../../scripts/pages/sitemaps.mjs';
+import { placeLink } from '../../src/content/links.js';
+import { linkIn, mapPath } from '../../src/content/map-paths.js';
 import { TURKISH_EARTHQUAKES } from '../../src/content/earthquakes.js';
 
 const LANGUAGES = ['tr', 'en'];
@@ -21,10 +26,12 @@ const words = (html) =>
     .replaceAll('&#34;', '"')
     .replace(/\s+/g, ' ');
 
-test('pages: one for each earthquake and each province and their lists, the privacy page, in each language, each names the other', () => {
-  assert.equal(pages.size, (TURKISH_EARTHQUAKES.length + PROVINCES.length + 3) * 2);
+test('pages: one for each earthquake and each province and their lists, the film, the methods, the privacy page, in each language, each names the other', () => {
+  assert.equal(pages.size, (TURKISH_EARTHQUAKES.length + PROVINCES.length + 5) * 2);
   const addresses = [
     listPath,
+    documentaryPath,
+    methodsPath,
     privacyPath,
     ...TURKISH_EARTHQUAKES.map((quake) => (language) => pagePath(quake, language)),
     provinceListPath,
@@ -51,11 +58,12 @@ test('pages: every title and description is there once', () => {
 });
 
 test('pages: links between the pages lead to a page', () => {
+  const views = new Set(LANGUAGES.flatMap((language) => mapViews(language).map(({ link }) => mapPath(link, language))));
   for (const [path, html] of pages)
     for (const [, language, target] of html.matchAll(
-      /href="https:\/\/(turkiyedepremharitasi\.com|turkeyearthquakemap\.app)\/([^"#]+\/)"/g,
+      /href="https:\/\/(turkiyedepremharitasi\.com|turkeyearthquakemap\.app)\/([^"#?]+\/)[^"]*"/g,
     ))
-      assert.ok(pages.has(`${target}index.html`), `${path} leads to ${language}/${target}`);
+      assert.ok(pages.has(`${target}index.html`) || views.has(target), `${path} leads to ${language}/${target}`);
 });
 
 test('pages: both languages have the same numbers in their tables', () => {
@@ -111,7 +119,9 @@ test('pages: the sitemap of each domain names all of its pages, npm run data:sit
     const canonical = [...pages.values()]
       .filter((html) => html.includes(`<html lang="${language}">`))
       .map((html) => html.match(/<link rel="canonical" href="([^"]+)">/)[1]);
-    assert.deepEqual(listed.toSorted(), [SITES[language].origin, ...canonical].toSorted());
+    const views = OWN_VIEW_PATHS.map((pathIn) => SITES[language].origin + pathIn(language));
+    assert.equal(views.length, 21);
+    assert.deepEqual(listed.toSorted(), [SITES[language].origin, ...views, ...canonical].toSorted());
   }
 });
 
@@ -219,4 +229,81 @@ test('pages: a province has its picture, all of its districts and a word of caut
     for (const quake of earthquakesOf(provinces.find((province) => province.name === name)))
       assert.ok(turkish.includes(`${SITES.tr.origin}${pagePath(quake, 'tr')}`), quake.id);
   }
+});
+
+test('map views: an address names its view', () => {
+  const districts = readPlaces(PLACE_FILES[1]);
+  const links = [...mapViews('tr').map(({ link }) => link), ...districts.map(placeLink)];
+  assert.equal(links.length, 21 + 1 + 103 + 81 + 973);
+  for (const language of LANGUAGES) {
+    const paths = links.map((link) => mapPath(link, language));
+    assert.equal(new Set(paths).size, links.length);
+    for (const [i, path] of paths.entries()) {
+      const { pathname, search } = new URL(path, 'https://example.org/folder/');
+      assert.equal(linkIn({ pathname, search }), links[i], path);
+    }
+  }
+  assert.equal(linkIn({ pathname: '/en/', search: '?day=2026-12-27' }), '');
+});
+
+test('map views: each has its own title and description, and one address for search engines', () => {
+  const seen = new Set();
+  for (const language of LANGUAGES) {
+    const map = readFileSync({ tr: 'index.html', en: 'en/index.html' }[language], 'utf8');
+    for (const view of mapViews(language)) {
+      const html = mapViewPage(map, view, language),
+        find = (pattern) => html.match(pattern)[1],
+        canonical = find(/<link rel="canonical" href="([^"]+)"/).replace(SITES[language].origin, '');
+      assert.ok(
+        view.isOwn ? canonical === mapPath(view.link, language) : pages.has(`${canonical}index.html`),
+        view.link,
+      );
+      for (const text of [find(/<title>([^<]+)</), find(/<meta name="description" content="([^"]+)"/)]) {
+        assert.ok(!seen.has(text), text);
+        seen.add(text);
+      }
+      assert.ok(view.description.length <= 160, `${view.link}: ${view.description.length} characters`);
+      if (view.picture) assert.ok(statSync(`public/${view.picture}`).size);
+      assert.doesNotMatch(html, /undefined|\[object/);
+      // Two folders deep: nothing may still be relative to the opening page.
+      assert.doesNotMatch(html, /\s(href|src)="(?!\.\.\/\.\.\/|[a-z]+:|[/#])/);
+    }
+  }
+});
+
+test('the page of the film has all its text, in chapters', () => {
+  for (const language of LANGUAGES) {
+    const chapters = filmText(language);
+    assert.ok(chapters.every(({ lines }) => lines.length));
+    // The heading of a chapter about an earthquake begins with its year, which its captions repeat.
+    for (const { heading, lines } of chapters) {
+      const year = heading.match(/^\d{4} /)?.[0].trim();
+      if (year)
+        assert.ok(
+          lines.some(({ headline, text }) => headline === year || text.includes(year)),
+          heading,
+        );
+    }
+    const html = pages.get(`${documentaryPath(language)}index.html`);
+    for (const deaths of [32_968, 53_537]) assert.ok(html.includes(deaths.toLocaleString(language)), `${deaths}`);
+    assert.doesNotMatch(body(html), /\*/);
+  }
+});
+
+test('the page of the methods has the whole text of the map', () => {
+  for (const [language, file] of Object.entries({ tr: 'index.html', en: 'en/index.html' })) {
+    const map = readFileSync(file, 'utf8'),
+      dialog = map.slice(map.indexOf('<dialog id="methods"'), map.indexOf('<button id="methods-close">')),
+      html = pages.get(`${methodsPath(language)}index.html`);
+    for (const tag of ['p', 'a', 'h3'])
+      assert.ok(html.split(`<${tag === 'h3' ? 'h2' : tag}`).length >= dialog.split(`<${tag}`).length, tag);
+  }
+});
+
+test('nothing on the site leads to an address with #', () => {
+  for (const [path, html] of [
+    ...pages,
+    ...['index.html', 'en/index.html'].map((file) => [file, readFileSync(file, 'utf8')]),
+  ])
+    assert.doesNotMatch(html, /href="[^"]*#/, path);
 });

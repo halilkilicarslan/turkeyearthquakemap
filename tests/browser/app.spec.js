@@ -126,16 +126,15 @@ for (const [name, viewport] of VIEWPORTS)
   });
 
 test('a link opens its earthquake and the address follows the map', async ({ page, context }) => {
-  const errors = await openMap(page, { path: '/test/index.html#1999-izmit' });
+  const errors = await openMap(page, { path: '/test/harita/1999-izmit/' });
   const selected = () => page.evaluate(() => __test.EARTHQUAKES[__test.state.selected].id);
-  const hash = () => new URL(page.url()).hash;
   expect(await mode(page)).toBe('earthquake');
   expect(await selected()).toBe('1999a');
   await expect(page).toHaveTitle('1999 İzmit depremi · Türkiye Deprem Haritası');
 
   await page.evaluate(() => __test.showEarthquake('2023b'));
   await steps(page, 1);
-  expect(hash()).toBe('#2023-pazarcik-ve-elbistan');
+  await expect(page).toHaveURL('/test/harita/2023-pazarcik-ve-elbistan/');
 
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   await page.locator('#card [data-share]').click();
@@ -143,37 +142,32 @@ test('a link opens its earthquake and the address follows the map', async ({ pag
   await expect(page.locator('#quake-date')).toHaveText('6 Şubat 2023, 7,7 ve 7,6 büyüklüğünde');
   expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(page.url());
 
-  await page.evaluate(() => (location.hash = '1966-varto-agustos'));
-  await expect.poll(selected).toBe('1966-08-19');
-
   await page.evaluate(() => __test.showDepth());
   await steps(page, 1);
-  expect(hash()).toBe('');
+  await expect(page).toHaveURL('/test/harita/derinlik/');
+  await expect(page).toHaveTitle('Derinlik · Türkiye Deprem Haritası');
+  await page.keyboard.press('Escape');
+  await steps(page, 1);
+  await expect(page).toHaveURL('/test/');
   await expect(page).toHaveTitle('Türkiye Deprem Haritası');
   expectNoErrors(errors);
 });
 
-test('a link to an unknown earthquake opens the overview', async ({ page }) => {
-  const errors = await openMap(page, { path: '/test/index.html#1999-nowhere' });
-  expect(await mode(page)).toBe('overview');
-  expect(new URL(page.url()).hash).toBe('');
-  expectNoErrors(errors);
-});
-
-const hashOf = (page) => new URL(page.url()).hash;
+/** The address without the folder of the build */
+const addressOf = (page) => page.url().replace(/^https?:\/\/[^/]+\/test\//, '');
 const placeShown = (page) =>
   page.evaluate(() => [__test.state.place?.name, __test.state.place?.province].filter(Boolean).join(', '));
 
-for (const [path, title, heading, copied] of [
-  ['/test/index.html', 'Gölbaşı, Ankara · Türkiye Deprem Haritası', 'Gölbaşı', 'Bağlantı kopyalandı'],
-  ['/test/en/index.html', 'Gölbaşı, Ankara · Türkiye Earthquake Map', 'Gölbaşı', 'Link copied'],
+for (const [home, folder, key, title, heading, copied] of [
+  ['', 'harita', 'ilce', 'Gölbaşı, Ankara · Türkiye Deprem Haritası', 'Gölbaşı', 'Bağlantı kopyalandı'],
+  ['en/', 'map', 'district', 'Gölbaşı, Ankara · Türkiye Earthquake Map', 'Gölbaşı', 'Link copied'],
 ])
-  test(`a link opens its district and the address follows the map, ${path}`, async ({ page, context }) => {
-    const errors = await openMap(page, { path: `${path}#ankara-golbasi` });
+  test(`a link opens its district and the address follows the map, ${folder}`, async ({ page, context }) => {
+    const errors = await openMap(page, { path: `/test/${folder}/ankara/?${key}=golbasi` });
     expect(await placeShown(page)).toBe('Gölbaşı, Ankara');
     await expect(page.locator('#card h2')).toHaveText(heading);
     await expect(page).toHaveTitle(title);
-    expect(hashOf(page)).toBe('#ankara-golbasi');
+    expect(addressOf(page)).toBe(`${folder}/ankara/?${key}=golbasi`);
 
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     const line = page.locator('#card [data-message]'),
@@ -186,14 +180,13 @@ for (const [path, title, heading, copied] of [
     // The breadcrumb leads to the province, the title of the page to the overview.
     await press(page, '#breadcrumb button:nth-of-type(2)');
     await steps(page, 1);
-    expect(hashOf(page)).toBe('#ankara');
+    expect(addressOf(page)).toBe(`${folder}/ankara/`);
     await page.keyboard.press('Escape');
     await steps(page, 1);
-    expect(hashOf(page)).toBe('');
-    // The tour of the terrain is not a place with a link.
+    expect(addressOf(page)).toBe(home);
     await press(page, '#open-terrain');
     await steps(page, 1);
-    expect(hashOf(page)).toBe('');
+    expect(addressOf(page)).toBe(`${folder}/${folder === 'map' ? 'terrain' : 'arazi'}-istanbul/`);
     expectNoErrors(errors);
   });
 
@@ -204,15 +197,15 @@ test('a district link shows its province until the districts are loaded', async 
     await held;
     await route.continue();
   });
-  const opened = openMap(page, { path: '/test/index.html#ankara-golbasi' });
+  const opened = openMap(page, { path: '/test/harita/ankara/?ilce=golbasi' });
   await page.waitForFunction(() => self.__test);
   await steps(page, 2);
   expect(await placeShown(page)).toBe('Ankara');
-  expect(hashOf(page), 'the link is not lost').toBe('#ankara-golbasi');
+  expect(addressOf(page), 'the link is not lost').toBe('harita/ankara/?ilce=golbasi');
   release();
   const errors = await opened;
   expect(await placeShown(page)).toBe('Gölbaşı, Ankara');
-  expect(hashOf(page)).toBe('#ankara-golbasi');
+  expect(addressOf(page)).toBe('harita/ankara/?ilce=golbasi');
   expectNoErrors(errors);
 });
 
@@ -223,49 +216,35 @@ test('a district that loads late does not interrupt the visitor', async ({ page 
     await held;
     await route.continue();
   });
-  const opened = openMap(page, { path: '/test/index.html#ankara-golbasi' });
+  const opened = openMap(page, { path: '/test/harita/ankara/?ilce=golbasi' });
   await page.waitForFunction(() => self.__test);
   await page.evaluate(() => __test.showEarthquake('1999a'));
   release();
   const errors = await opened;
   expect(await mode(page)).toBe('earthquake');
-  expect(hashOf(page)).toBe('#1999-izmit');
+  expect(addressOf(page)).toBe('harita/1999-izmit/');
   expectNoErrors(errors);
 });
 
-test('unknown places: the province if there is one, otherwise the view stays', async ({ page }) => {
-  const errors = await openMap(page, { path: '/test/index.html#ankara-nowhere' });
+test('an unknown district opens its province', async ({ page }) => {
+  const errors = await openMap(page, { path: '/test/harita/ankara/?ilce=nowhere' });
   expect(await placeShown(page)).toBe('Ankara');
-  expect(hashOf(page)).toBe('#ankara');
-
-  await page.evaluate(() => (location.hash = 'nowhere'));
-  await expect
-    .poll(async () => {
-      await steps(page, 1);
-      return hashOf(page);
-    })
-    .toBe('#ankara');
-  expect(await placeShown(page)).toBe('Ankara');
+  expect(addressOf(page)).toBe('harita/ankara/');
   expectNoErrors(errors);
 });
 
-test('the back button returns to the link before and then leaves the map', async ({ page }) => {
+test('the back button leaves the map, going forward opens the last view again', async ({ page }) => {
   await page.goto('/test/icon.svg');
-  const errors = await openMap(page, { path: '/test/index.html#1999-izmit' });
-  // Choosing on the map adds nothing to the history, a link that is opened does.
+  const errors = await openMap(page, { path: '/test/harita/1999-izmit/' });
+  // Choosing on the map adds nothing to the history.
   await page.evaluate(() => __test.showPlace(__test.provinces.find((place) => place.name === 'Konya')));
   await steps(page, 1);
-  await page.evaluate(() => (location.hash = 'konya-eregli'));
-  await expect.poll(() => placeShown(page)).toBe('Ereğli, Konya');
-  await steps(page, 1);
-  await page.goBack();
-  await expect.poll(() => placeShown(page)).toBe('Konya');
-  expect(hashOf(page)).toBe('#konya');
-  await page.goForward();
-  await expect.poll(() => placeShown(page)).toBe('Ereğli, Konya');
-  await page.goBack();
+  expect(addressOf(page)).toBe('harita/konya/');
   await page.goBack();
   await expect(page).toHaveURL(/icon\.svg$/);
+  await page.goForward();
+  await page.waitForFunction(() => self.__test);
+  await expect.poll(() => placeShown(page)).toBe('Konya');
   expectNoErrors(errors);
 });
 
@@ -742,7 +721,7 @@ for (const [language, lines] of [
     await button.click();
     await steps(page, 1);
     await expect(page.locator('#card h2')).toHaveText('Erzincan');
-    expect(hashOf(page)).toBe('#1939-erzincan');
+    expect(addressOf(page)).toMatch(/^(harita|map)\/1939-erzincan\/$/);
     await expect(button).toBeHidden();
     await page.keyboard.press('Escape');
     await steps(page, 1);
@@ -958,25 +937,25 @@ test('the language button opens the same earthquake in the other language', asyn
   await page.evaluate(() => __test.showEarthquake('1999a'));
   await settle(page);
   await page.locator('#language').click();
-  await page.waitForURL(/\/en\/#1999-izmit$/);
+  await page.waitForURL('/test/map/1999-izmit/');
   await page.waitForFunction(() => self.__test);
   await expect(page).toHaveTitle('1999 İzmit earthquake · Türkiye Earthquake Map');
   await page.locator('#language').click();
-  await page.waitForURL(/test\/#1999-izmit$/);
+  await page.waitForURL('/test/harita/1999-izmit/');
   await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
   expectNoErrors(errors);
 });
 
 test('the language button opens the same district in the other language', async ({ page }) => {
-  const errors = await openMap(page, { path: '/test/#adiyaman-merkez' });
+  const errors = await openMap(page, { path: '/test/harita/adiyaman/?ilce=merkez' });
   await expect(page.locator('#card h2')).toHaveText('Adıyaman Merkez');
   await page.locator('#language').click();
-  await page.waitForURL(/\/en\/#adiyaman-merkez$/);
+  await page.waitForURL('/test/map/adiyaman/?district=merkez');
   await expect(page.locator('#card h2')).toHaveText('Adıyaman (centre)');
   await steps(page, 1);
   await expect(page).toHaveTitle('Adıyaman (centre) · Türkiye Earthquake Map');
   await page.locator('#language').click();
-  await page.waitForURL(/test\/#adiyaman-merkez$/);
+  await page.waitForURL('/test/harita/adiyaman/?ilce=merkez');
   await expect(page.locator('#card h2')).toHaveText('Adıyaman Merkez');
   expectNoErrors(errors);
 });
@@ -995,17 +974,71 @@ test('on its own domain the English page works at the root and leads to the Turk
     await route.fulfill({ response: await page.request.get(path) });
   });
   await page.addInitScript(() => (self.__manualSteps = true));
-  await page.goto('https://turkeyearthquakemap.app/#1999-izmit');
+  await page.goto('https://turkeyearthquakemap.app/');
   await page.waitForFunction(() => self.__test);
+  await page.evaluate(() => __test.showEarthquake('1999a'));
   await steps(page, 1);
   await expect(page).toHaveTitle('1999 İzmit earthquake · Türkiye Earthquake Map');
-  await expect(page).toHaveURL('https://turkeyearthquakemap.app/#1999-izmit');
+  await expect(page).toHaveURL('https://turkeyearthquakemap.app/map/1999-izmit/');
   await page.locator('#language').click();
-  await page.waitForURL('https://turkiyedepremharitasi.com/#1999-izmit');
+  await page.waitForURL('https://turkiyedepremharitasi.com/harita/1999-izmit/');
   await page.waitForFunction(() => self.__test);
   await steps(page, 1);
   await expect(page).toHaveTitle('1999 İzmit depremi · Türkiye Deprem Haritası');
+  // Closing the view leads to the root of the domain, also from a page that was opened with a view.
+  await page.evaluate(() => __test.showOverview(false, 0));
+  await steps(page, 1);
+  await expect(page).toHaveURL('https://turkiyedepremharitasi.com/');
+  await expect(page.locator('#language')).toHaveAttribute('href', 'https://turkeyearthquakemap.app/');
+  await page.goto('https://turkeyearthquakemap.app/map/recent-earthquakes/');
+  await page.waitForFunction(() => self.__test);
+  await page.evaluate(() => __test.showOverview(false, 0));
+  await steps(page, 1);
+  await expect(page).toHaveURL('https://turkeyearthquakemap.app/');
   expectNoErrors(errors);
+});
+
+test('the address of a view opens it, and the links of the page lead to the right places', async ({ page }) => {
+  for (const [address, title, list, language] of [
+    ['harita/1999-izmit/', '1999 İzmit depremi · Türkiye Deprem Haritası', 'deprem/', 'map/1999-izmit/'],
+    [
+      'harita/ankara/?ilce=golbasi&ref=x',
+      'Gölbaşı, Ankara · Türkiye Deprem Haritası',
+      'deprem/',
+      'map/ankara/?district=golbasi',
+    ],
+    [
+      'harita/2023-yer-hareketi/',
+      "2023'te yer nasıl kaydı · Türkiye Deprem Haritası",
+      'deprem/',
+      'map/2023-ground-movement/',
+    ],
+    [
+      'map/satellite-antakya/',
+      'Antakya, satellite images · Türkiye Earthquake Map',
+      'earthquake/',
+      'harita/uydu-antakya/',
+    ],
+    ['map/istanbul/', 'İstanbul · Türkiye Earthquake Map', 'earthquake/', 'harita/istanbul/'],
+    ['harita/derinlik/', 'Derinlik · Türkiye Deprem Haritası', 'deprem/', 'map/depth/'],
+    [
+      'map/terrain-tuz-golu/',
+      'Lake Tuz, land shaped by a fault · Türkiye Earthquake Map',
+      'earthquake/',
+      'harita/arazi-tuz-golu/',
+    ],
+  ]) {
+    const errors = await openMap(page, { path: `/test/${address}` });
+    await expect(page).toHaveTitle(title);
+    // What else stands in the address stays, only its order may change.
+    expect(new URL(page.url()).pathname).toBe(`/test/${address.split('?')[0]}`);
+    expect(new URL(page.url()).searchParams.get('ref')).toBe(address.includes('ref') ? 'x' : null);
+    const target = (selector) =>
+      page.locator(selector).evaluate((link) => link.href.replace(`${location.origin}/test/`, ''));
+    expect(await target('#earthquake-list')).toBe(list);
+    expect(await target('#language')).toBe(language);
+    expectNoErrors(errors);
+  }
 });
 
 test('the timeline ends in the year of the newest earthquake', async ({ page }) => {
@@ -1017,4 +1050,44 @@ test('the timeline ends in the year of the newest earthquake', async ({ page }) 
   await page.evaluate(() => __test.showOverview(false, 0));
   await settle(page);
   await expect(page.locator('#chart-axis')).toContainText('2031');
+});
+
+test('the address of the film waits for a click, then plays with sound', async ({ page }) => {
+  const errors = await openMap(page, { path: '/test/harita/belgesel/' });
+  await expect(page).toHaveTitle('Deprem Kuşağı: Türkiye · Türkiye Deprem Haritası');
+  await expect(page.locator('#language')).toHaveJSProperty('href', 'http://localhost:4173/test/map/documentary/');
+  await steps(page, 20);
+  expect(await page.evaluate(() => __test.filmTime)).toBe(0);
+  const start = page.locator('#film-start');
+  await expect(start).toBeFocused();
+  await start.click();
+  await expect(start).toBeHidden();
+  await expect(page.locator('#film-title')).toHaveClass('gone', { timeout: 15_000 });
+  await steps(page, 20);
+  expect(await page.evaluate(() => __test.filmTime)).toBeGreaterThan(0.5);
+  expect(await page.evaluate(() => __test.narrationInfo().soundOn)).toBe(true);
+  await page.keyboard.press('Escape');
+  await steps(page, 1);
+  expect(await mode(page)).toBe('overview');
+  await expect(page).toHaveURL('/test/');
+  expectNoErrors(errors);
+});
+
+test('the film and the methods open on the map, their links lead to a page of their own', async ({ page }) => {
+  const errors = await openMap(page);
+  for (const [id, path, heading] of [
+    ['#open-film', 'belgesel/', 'Deprem Kuşağı: Türkiye'],
+    ['#open-methods', 'yontem-ve-kaynaklar/', 'Yöntem ve kaynaklar'],
+  ]) {
+    const address = await page.locator(id).evaluate((link) => link.href);
+    expect(address).toBe(`http://localhost:4173/test/${path}`);
+    const html = await (await page.request.get(address)).text();
+    expect(html).toContain(`<h1>${heading}</h1>`);
+  }
+  await press(page, '#open-film');
+  await expect.poll(() => mode(page)).toBe('film');
+  await steps(page, 1);
+  await expect(page).toHaveURL('/test/harita/belgesel/');
+  await expect(page.locator('#film-start')).toBeHidden();
+  expectNoErrors(errors);
 });

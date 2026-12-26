@@ -338,8 +338,8 @@
         <path class="bar-bottom" d="M4 17h16" /></svg
     ></button>
     <nav id="menu" aria-label="Menu" inert>
-      <button data-closes-menu id="open-film"
-        ><b>Earthquake Belt: Türkiye</b><small>Watch the film, 5 minutes</small></button
+      <a data-closes-menu id="open-film" href="../documentary/"
+        ><b>Earthquake Belt: Türkiye</b><small>Watch the film, 5 minutes</small></a
       >
       <button data-closes-menu id="open-overview"
         ><b>Map of Türkiye</b><small>Destructive earthquakes since 1900</small></button
@@ -362,7 +362,7 @@
       <hr />
       <button data-closes-menu class="secondary" id="open-end-card">What can you do?</button>
       <a class="secondary" id="earthquake-list" href="../earthquake/">List of earthquakes</a>
-      <button data-closes-menu class="secondary" id="open-methods">Methods and sources</button>
+      <a data-closes-menu class="secondary" id="open-methods" href="../methods-and-sources/">Methods and sources</a>
       <a class="secondary" id="privacy" href="../privacy/">Privacy</a>
       <a class="secondary" href="https://github.com/halilkilicarslan/turkeyearthquakemap" target="_blank" rel="noopener"
         >Open source on GitHub<svg viewBox="0 0 24 24" aria-hidden="true">
@@ -510,7 +510,8 @@
             pathLength="1"
             d="M0 40.8L4 39.6L8 39.5L12 40.5L16 39.1L20 40.2L24 40.7L28 39.2L32 39.7L36 40.8L40 39.5L44 40.7L48 39.8L52 39.0L56 40.6L60 39.0L64 39.6L68 40.7L72 39.2L76 40.8L80 39.8L84 39.3L88 40.3L92 40.0L96 39.1L100 40.7L104 39.2L108 39.8L112 40.3L116 39.5L120 40.9L124 40.8L128 39.2L132 40.3L136 40.1L140 39.3L144 40.5L148 35.9L152 41.8L156 45.9L160 34.8L164 40.7L168 42.6L172 36.6L176 45.0L180 37.7L184 38.5L188 42.9L192 35.4L196 39.7L200 38.9L204 37.4L208 43.3L212 39.7L216 36.7L220 42.0L224 38.1L228 41.0L232 41.7L236 38.5L240 40.0L244 42.9L248 37.0L252 49.8L256 35.2L260 33.1L264 53.8L268 22.9L272 56.9L276 52.5L280 26.2L284 61.6L288 46.9L292 30.4L296 59.6L300 34.7L304 30.2L308 51.3L312 26.9L316 47.4L320 53.4L324 26.1L328 51.0L332 35.9L336 29.4L340 52.5L344 34.6L348 44.7L352 43.0L356 30.6L360 39.1L364 37.3L368 32.4L372 46.5L376 34.8L380 37.5L384 48.0L388 33.1L392 36.3L396 45.7L400 34.1L404 43.3L408 41.3L412 35.6L416 43.6L420 40.4L424 37.7L428 44.6L432 36.7L436 37.5L440 43.6L444 35.7L448 41.7L452 39.6L456 37.4L460 44.8L464 37.0L468 40.8L472 42.6L476 36.7L480 43.6L484 40.9L488 38.6L492 41.0L496 39.3L500 38.3L504 42.5L508 39.3L512 41.4L516 40.6L520 37.9L524 42.2L528 40.9L532 39.1L536 41.5L540 40.7L544 38.9L548 41.9L552 39.8L556 39.3L560 40.5L564 38.7L568 41.6L572 40.0L576 38.7L580 41.3L584 38.9L588 39.5L592 41.6L596 38.8L600 40.9"
           /></svg
-      ></div>
+        ><button class="link-button" id="film-start" hidden><span>Start the film</span></button></div
+      >
       <div id="film-distance" aria-hidden="true"><strong></strong><span></span><small></small></div>
       <div id="film-credits"><p>Halil Kılıçarslan</p><strong>Data and sources</strong><dl></dl></div>
       <div id="film-caption" aria-live="polite"

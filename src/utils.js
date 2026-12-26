@@ -18,3 +18,11 @@ export const escapeHtml = (text) => String(text).replace(/[&<>"']/g, (char) => '
 export const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (2 - 2 * t) ** 3 / 2);
 
 export const smoothstep = (t) => t * t * (3 - 2 * t);
+
+/** For a link whose view opens without leaving the map. A new tab still gets the page that it leads to. */
+export const onPlainClick = (link, action) =>
+  link.addEventListener('click', (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    action();
+  });

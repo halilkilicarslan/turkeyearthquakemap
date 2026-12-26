@@ -194,8 +194,11 @@ button {
   font-size: 14px;
   color: var(--soft);
 }
-#menu > button[data-closes-menu]:not(.secondary) {
+#menu > [data-closes-menu]:not(.secondary) {
   padding: 9px 0;
+}
+#menu #open-film {
+  display: block;
 }
 #menu b {
   display: block;
@@ -212,7 +215,7 @@ button {
 #menu button[aria-pressed='true'] b {
   color: var(--hot);
 }
-#menu button:hover b,
+#menu :is(a, button):hover b,
 #menu .secondary:hover,
 #menu #author:hover {
   color: #ffd9b0;
@@ -458,6 +461,10 @@ button {
   stroke: var(--hot);
   stroke-width: 1.6;
   stroke-linejoin: round;
+}
+#film-start {
+  margin-top: 20px;
+  pointer-events: auto;
 }
 #film-title path {
   stroke-dasharray: 1;
