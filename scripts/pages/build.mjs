@@ -24,6 +24,7 @@ import {
   VALUE_NOTES,
 } from './content.mjs';
 import { SITES, escape, formatter, inside, layout, toMap, translate } from './layout.mjs';
+import { PROVINCES_WITH_PAGE, provincePage, provincePath } from './places.mjs';
 import { PICTURE, epicentreIn, placeNames } from './map.mjs';
 
 const readJson = (file) => JSON.parse(readFileSync(file, 'utf8'));
@@ -473,5 +474,9 @@ export const earthquakePages = () =>
     ...TURKISH_EARTHQUAKES.map((quake) => ({
       path: `${pagePath(quake, language)}index.html`,
       html: earthquakePage(quake.id, language),
+    })),
+    ...PROVINCES_WITH_PAGE.map((name) => ({
+      path: `${provincePath(name, language)}index.html`,
+      html: provincePage(name, language, { titleOf, pagePath }),
     })),
   ]);

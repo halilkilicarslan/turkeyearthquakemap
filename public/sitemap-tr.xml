@@ -631,4 +631,22 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/2025-sindirgi/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/2025-sindirgi/" />
   </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/il/istanbul/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/istanbul/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/istanbul/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/istanbul/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/il/hatay/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/hatay/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/hatay/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/hatay/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/il/konya/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/konya/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/konya/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/konya/" />
+  </url>
 </urlset>

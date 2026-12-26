@@ -201,6 +201,9 @@ figcaption {
   width: 22px;
   border-top: 2px solid #a8562a;
 }
+.key i.is-border {
+  border-color: #9fe3f5;
+}
 .key i.is-rupture {
   height: 4px;
   border: 0;
