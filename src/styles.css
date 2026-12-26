@@ -912,6 +912,10 @@ h1 {
 #card .afad {
   color: var(--soft);
 }
+#card .place-note {
+  margin-top: 12px;
+  font-size: 13px;
+}
 #card .afad {
   margin-top: 2px;
   font-size: 14px;

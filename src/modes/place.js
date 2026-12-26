@@ -12,6 +12,15 @@ import { setBreadcrumb, setPlayButton, shareButton } from '../ui/panel.js';
 import { resetView } from './reset.js';
 import { canShare } from '../address.js';
 
+const AFAD_MAP = '<a href="https://tdth.afad.gov.tr" target="_blank" rel="noopener">AFAD</a>';
+
+/** The numbers of the card come from open models, people must not take them for those of the authorities. */
+const unofficial = (isDistrict) =>
+  t(
+    `Resmî veri değildir, ${isDistrict ? 'ESHM20 modelinden ve GEM fay haritasından' : 'ESHM20 modelinden'} hesaplandı. Bir yerin ya da binanın güvenli olup olmadığını göstermez. Resmî tehlike haritası: ${AFAD_MAP}.`,
+    `Not official data, calculated from the ${isDistrict ? 'ESHM20 model and the GEM fault map' : 'ESHM20 model'}. It does not show whether a place or a building is safe. Official hazard map: ${AFAD_MAP}.`,
+  );
+
 export function showPlace(place, fly = true) {
   const isDistrict = !!place.province;
   resetView();
@@ -30,7 +39,9 @@ export function showPlace(place, fly = true) {
     `<div class="hazard-value"><strong>${formatNumber(place.hazard, 2)} g</strong><span data-message aria-live="polite">${t(`beklenen yer ivmesi,<br>${isDistrict ? '973 ilçe' : '81 il'} içinde ${place.rank}. sırada`, `expected ground acceleration,<br>number ${place.rank} of ${isDistrict ? '973 districts' : '81 provinces'}`)}</span></div>` +
     (isDistrict
       ? `<div class="list" style="margin-top:14px"><div><span>${t('En yakın fay', 'Nearest fault')}</span><b>${place.faultDistance < 1 ? t('içinden geçiyor', 'runs through it') : place.faultDistance + ' km'}</b></div></div>`
-      : '<div id="top-districts"></div>') +
+      : '') +
+    `<p class="note place-note">${unofficial(isDistrict)}</p>` +
+    (isDistrict ? '' : '<div id="top-districts"></div>') +
     `<h3>${t('Yer ivmesi', 'Ground acceleration')}</h3><div class="bars" style="margin-top:4px">${accelerationBar(t('Ortalama', 'Average'), place.hazard)}${accelerationBar(t('En yüksek yeri', 'Highest value'), place.highestHazard)}</div>` +
     `<h3>${t(`1990'dan beri 4 ve üzeri ${formatNumber(place.quakeCount)} deprem`, `Earthquakes of magnitude 4 or more since 1990: ${formatNumber(place.quakeCount)}`)}</h3><div class="columns">${place.quakesByPeriod.map((count, i) => `<div><b>${count}</b><i style="height:${Math.max(1, (count / mostQuakes) * 30)}px"></i><em>${1990 + i * 5}</em></div>`).join('')}</div>` +
     (place.strongestQuake
