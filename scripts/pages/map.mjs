@@ -8,6 +8,9 @@ const pictureOf = (link) => pictures[link] ?? { epicentre: [0.5, 0.5], towns: []
 
 export const PICTURE = { width: 1400, height: 840 };
 
+/** Of the picture for shared links, like public/cover.jpg. */
+export const SHARE_PICTURE = { width: 1200, height: 630 };
+
 // The names keep their size on every screen. They have to fit on the narrowest phone.
 const PHONE = 320; // px
 const HEIGHT = (PHONE * PICTURE.height) / PICTURE.width;

@@ -1,7 +1,8 @@
 // The frame of every page: head, links between the languages and the footer.
 import { readFileSync } from 'node:fs';
+import { SHARE_PICTURE } from './map.mjs';
 
-const css = readFileSync(new URL('page.css', import.meta.url), 'utf8').replace(/\s*\n\s*/g, '');
+export const css = readFileSync(new URL('page.css', import.meta.url), 'utf8').replace(/\s*\n\s*/g, '');
 
 export const SITES = {
   tr: { origin: 'https://turkiyedepremharitasi.com/', folder: 'deprem', map: '' },
@@ -35,13 +36,63 @@ export const toMap = (language, root, link = '') =>
 const HOSTS = Object.values(SITES).map(({ origin }) => new URL(origin).host);
 const LOCAL_LINKS = `if(!${JSON.stringify(HOSTS)}.includes(location.host))for(const a of document.querySelectorAll('[data-here]'))a.href=a.dataset.here`;
 
-/** paths: address of the page in each language, below the root and with a slash at the end */
-export function layout({ language, paths, title, heading, description, body, footer = '' }) {
+const AUTHOR = {
+  '@type': 'Person',
+  '@id': 'https://halilkilicarslan.com/#person',
+  name: 'Halil Kılıçarslan',
+  url: 'https://halilkilicarslan.com',
+};
+
+/** For search engines: where the page stands in the site, and what an article is about. */
+function structuredData({ language, address, siteName, heading, description, parents, article }) {
+  const { origin } = SITES[language];
+  const steps = [[siteName, origin], ...parents, [heading, address]];
+  const graph = [
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: steps.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
+    },
+  ];
+  if (article)
+    graph.push({
+      '@type': 'Article',
+      headline: heading,
+      description,
+      url: address,
+      mainEntityOfPage: address,
+      inLanguage: language,
+      isPartOf: { '@id': `${origin}#website` },
+      author: AUTHOR,
+      ...article,
+    });
+  // No "<" inside, so that no text can end the script.
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replaceAll('<', '\\u003c');
+}
+
+/**
+ * paths: address of the page in each language, below the root and with a slash at the end
+ * picture: file and description of the picture for shared links, otherwise that of the site
+ * parents: [name, address] of the pages between the map and this one
+ * article: more about the page for search engines, if it is an article
+ */
+export function layout({
+  language,
+  paths,
+  title,
+  heading,
+  description,
+  body,
+  footer = '',
+  picture,
+  parents = [],
+  article,
+}) {
   const t = translate(language),
     root = '../'.repeat(paths[language].split('/').length - 1),
     other = t('en', 'tr'),
     siteName = t('Türkiye Deprem Haritası', 'Türkiye Earthquake Map'),
-    addressIn = (code) => SITES[code].origin + paths[code];
+    addressIn = (code) => SITES[code].origin + paths[code],
+    image = SITES[language].origin + (picture?.file ?? t('cover.jpg', 'cover-en.jpg'));
   return `<!doctype html>
 <html lang="${language}">
 <head>
@@ -62,7 +113,20 @@ export function layout({ language, paths, title, heading, description, body, foo
 <meta property="og:site_name" content="${siteName}">
 <meta property="og:title" content="${escape(heading)}">
 <meta property="og:description" content="${escape(description)}">
-<meta property="og:image" content="${SITES[language].origin}${t('cover.jpg', 'cover-en.jpg')}">
+<meta property="og:image" content="${image}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="${SHARE_PICTURE.width}">
+<meta property="og:image:height" content="${SHARE_PICTURE.height}">
+${picture ? `<meta property="og:image:alt" content="${escape(picture.alt)}">\n` : ''}<meta name="robots" content="max-image-preview:large">
+<script type="application/ld+json">${structuredData({
+    language,
+    address: addressIn(language),
+    siteName,
+    heading,
+    description,
+    parents,
+    article: article && { image, ...article },
+  })}</script>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap">

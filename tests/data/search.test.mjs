@@ -74,3 +74,10 @@ test('structured data: both pages describe the same files under the same licence
   };
   assert.deepEqual(facts('en/index.html'), facts('index.html'));
 });
+
+test('the descriptions of the maps are short enough for a search result', () => {
+  for (const file of PAGES) {
+    const [, text] = read(file).match(/name="description"\s+content="([^"]+)"/);
+    assert.ok(text.length >= 70 && text.length <= 160, `${file}: ${text.length} characters`);
+  }
+});

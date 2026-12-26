@@ -5,6 +5,7 @@ import { test } from 'node:test';
 import { earthquakePage, earthquakePages, listPage, listPath, pagePath } from '../../scripts/pages/build.mjs';
 import { ROMAN, STRENGTH } from '../../scripts/pages/content.mjs';
 import { SITES } from '../../scripts/pages/layout.mjs';
+import { notFoundPage } from '../../scripts/pages/not-found.mjs';
 import { sitemap } from '../../scripts/pages/sitemaps.mjs';
 import { TURKISH_EARTHQUAKES } from '../../src/content/earthquakes.js';
 
@@ -132,4 +133,45 @@ test('pages: the words for the intensity are those of the map', () => {
   ]);
   assert.deepEqual(STRENGTH.slice(1), onMap);
   assert.equal(ROMAN.length, STRENGTH.length);
+});
+
+test('pages: a shared link shows the picture of its own earthquake', () => {
+  for (const quake of TURKISH_EARTHQUAKES)
+    for (const language of LANGUAGES) {
+      const html = earthquakePage(quake.id, language),
+        [, address] = html.match(/<meta property="og:image" content="([^"]+)">/),
+        link = pagePath(quake, language).split('/')[1];
+      assert.equal(address, `${SITES[language].origin}earthquakes/${link}-share.jpg`);
+      const { size } = statSync(`public/earthquakes/${link}-share.jpg`);
+      assert.ok(size > 10_000 && size < 250_000, `${link}: ${size} bytes`);
+    }
+});
+
+test('pages: structured data names the page, its place in the site and its picture', () => {
+  const graph = (html) => JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])['@graph'];
+  for (const [path, html] of pages) {
+    const [breadcrumb, article] = graph(html),
+      canonical = html.match(/<link rel="canonical" href="([^"]+)">/)[1],
+      steps = breadcrumb.itemListElement;
+    assert.deepEqual(
+      steps.map(({ position }) => position),
+      steps.map((_, i) => i + 1),
+    );
+    assert.equal(steps.at(-1).item, canonical);
+    for (const { item } of steps) assert.equal(new URL(item).host, new URL(canonical).host);
+    if (path.split('/').length < 3) continue;
+    assert.equal(steps.length, 3);
+    assert.ok(pages.has(`${new URL(steps[1].item).pathname.slice(1)}index.html`));
+    assert.equal(article['@type'], 'Article');
+    assert.equal(article.url, canonical);
+    assert.ok(html.includes(`<meta property="og:image" content="${article.image}">`));
+  }
+});
+
+test('pages: an address that does not exist leads on in both languages and stays out of the search', () => {
+  const html = notFoundPage();
+  assert.match(html, /<meta name="robots" content="noindex">/);
+  for (const language of LANGUAGES)
+    for (const target of ['', listPath(language)])
+      assert.ok(html.includes(`href="${SITES[language].origin}${target}"`), target);
 });
