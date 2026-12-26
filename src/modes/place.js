@@ -13,12 +13,16 @@ import { resetView } from './reset.js';
 import { canShare } from '../address.js';
 
 const AFAD_MAP = '<a href="https://tdth.afad.gov.tr" target="_blank" rel="noopener">AFAD</a>';
+const MTA_MAP = '<a href="https://yerbilimleri.mta.gov.tr" target="_blank" rel="noopener">MTA</a>';
 
-/** The numbers of the card come from open models, people must not take them for those of the authorities. */
+/**
+ * The numbers of the card come from open models, people must not take them for those of the authorities.
+ * The distance to a fault needs more: the map of MTA has faults that GEM does not have.
+ */
 const unofficial = (isDistrict) =>
   t(
-    `Resmî veri değildir, ${isDistrict ? 'ESHM20 modelinden ve GEM fay haritasından' : 'ESHM20 modelinden'} hesaplandı. Bir yerin ya da binanın güvenli olup olmadığını göstermez. Resmî tehlike haritası: ${AFAD_MAP}.`,
-    `Not official data, calculated from the ${isDistrict ? 'ESHM20 model and the GEM fault map' : 'ESHM20 model'}. It does not show whether a place or a building is safe. Official hazard map: ${AFAD_MAP}.`,
+    `Resmî veri değildir, ${isDistrict ? 'ESHM20 modelinden ve GEM fay haritasından' : 'ESHM20 modelinden'} hesaplandı. Bir yerin ya da binanın güvenli olup olmadığını göstermez. ${isDistrict ? "GEM'de olmayan yakın bir fay bulunabilir. " : ''}Resmî tehlike haritası: ${AFAD_MAP}.${isDistrict ? ` Resmî diri fay haritası: ${MTA_MAP}.` : ''}`,
+    `Not official data, calculated from the ${isDistrict ? 'ESHM20 model and the GEM fault map' : 'ESHM20 model'}. It does not show whether a place or a building is safe. ${isDistrict ? 'There may be a nearby fault that GEM does not have. ' : ''}Official hazard map: ${AFAD_MAP}.${isDistrict ? ` Official active fault map: ${MTA_MAP}.` : ''}`,
   );
 
 export function showPlace(place, fly = true) {
