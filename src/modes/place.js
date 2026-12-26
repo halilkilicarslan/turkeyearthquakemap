@@ -1,4 +1,5 @@
 // Province and district card.
+import { ROOT } from '../assets.js';
 import { placeLink } from '../content/links.js';
 import { formatDate, placeName, t } from '../language.js';
 import { $, clamp, escapeHtml, formatNumber } from '../utils.js';
@@ -26,8 +27,8 @@ const unofficial = (isDistrict) =>
     `Not official data, calculated from the ${isDistrict ? 'ESHM20 model and the GEM fault map' : 'ESHM20 model'}. It does not show whether a place or a building is safe. ${isDistrict ? 'There may be a nearby fault that GEM does not have. ' : ''}Official hazard map: ${AFAD_MAP}.${isDistrict ? ` Official active fault map: ${MTA_MAP}.` : ''}`,
   );
 
-/** The page of a province, see scripts/pages. The English map is one folder deeper or at the root of its domain. */
-const pageOf = (province) => `${t('il/', '../province/')}${placeLink(province)}/`;
+/** The page of a province, see scripts/pages. */
+const pageOf = (province) => `${ROOT}${t('il/', 'province/')}${placeLink(province)}/`;
 
 export function showPlace(place, fly = true) {
   const isDistrict = !!place.province;

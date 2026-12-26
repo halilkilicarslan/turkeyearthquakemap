@@ -1,5 +1,6 @@
 // The frame of every page: head, links between the languages and the footer.
 import { readFileSync } from 'node:fs';
+import { mapPath } from '../../src/content/map-paths.js';
 import { SHARE_PICTURE } from './map.mjs';
 
 // The pages carry their style with them. Only the fonts are files, their address depends on the depth of the page.
@@ -35,9 +36,9 @@ export const formatter =
 export const inside = (language, root, path, here = path) =>
   `href="${SITES[language].origin}${path}" data-here="${root}${here}"`;
 
-/** link: the part of the address after #, empty for the opening view */
+/** link: 1999-izmit or ankara, empty for the opening view */
 export const toMap = (language, root, link = '') =>
-  inside(language, root, link && `#${link}`, SITES[language].map + (link && `#${link}`));
+  link ? inside(language, root, mapPath(link, language)) : inside(language, root, '', SITES[language].map);
 
 const HOSTS = Object.values(SITES).map(({ origin }) => new URL(origin).host);
 const LOCAL_LINKS = `if(!${JSON.stringify(HOSTS)}.includes(location.host))for(const a of document.querySelectorAll('[data-here]'))a.href=a.dataset.here`;

@@ -6,6 +6,7 @@ import { EARTHQUAKES, toEnglish } from '../../src/content/earthquakes.js';
 import { anniversariesOn } from '../../src/content/anniversaries.js';
 import { ENGLISH_EARTHQUAKES } from '../../src/content/en/earthquakes.js';
 import { ENGLISH_CAPTIONS, ENGLISH_NARRATION_CUES } from '../../src/content/en/film.js';
+import { linkIn } from '../../src/content/map-paths.js';
 import {
   EARTHQUAKE_LINKS,
   findEarthquakeLink,
@@ -48,10 +49,10 @@ test('every earthquake has a link of its own', () => {
   assert.equal(new Set(EARTHQUAKE_LINKS).size, EARTHQUAKES.length);
   EARTHQUAKE_LINKS.forEach((link, i) => {
     assert.match(link, /^\d{4}(-[a-z0-9]+)+$/);
-    assert.equal(findEarthquakeLink('#' + link), i);
+    assert.equal(findEarthquakeLink(link), i);
   });
   assert.equal(findEarthquakeLink(''), -1);
-  assert.equal(findEarthquakeLink('#1999-nowhere'), -1);
+  assert.equal(findEarthquakeLink('1999-nowhere'), -1);
 });
 
 test('every earthquake is remembered on its day', () => {
@@ -89,19 +90,19 @@ test('links that people may have shared still work', () => {
     ['2011-van', '2011'],
     ['2023-pazarcik', '2023a'],
   ])
-    assert.equal(EARTHQUAKES[findEarthquakeLink('#' + link)]?.id, id, link);
+    assert.equal(EARTHQUAKES[findEarthquakeLink(link)]?.id, id, link);
 });
 
 test('every province and district has a link of its own', () => {
   assert.equal(new Set([...EARTHQUAKE_LINKS, ...places.map(placeLink)]).size, EARTHQUAKES.length + 81 + 973);
   for (const place of places) {
-    const link = '#' + placeLink(place);
-    assert.match(link, place.province ? /^#[a-z]+(-[a-z0-9]+)+$/ : /^#[a-z]+$/);
+    const link = placeLink(place);
+    assert.match(link, place.province ? /^[a-z]+(-[a-z0-9]+)+$/ : /^[a-z]+$/);
     assert.equal(findPlaceLink(link, places), place);
     assert.equal(findEarthquakeLink(link), -1);
     assert.equal(findProvinceOfLink(link, provinces).name, place.province ?? place.name);
   }
-  for (const link of ['', '#', '#nowhere', '#ankara-nowhere', '#golbasi', '#%'])
+  for (const link of ['', 'nowhere', 'ankara-nowhere', 'golbasi', '%'])
     assert.equal(findPlaceLink(link, places), undefined, link);
 });
 
@@ -116,7 +117,8 @@ test('links of places that people may have shared still work', () => {
     ['samsun-19-mayis', '19 Mayıs', 'Samsun'],
     ['Izmir-Konak', 'Konak', 'İzmir'],
   ]) {
-    const place = findPlaceLink('#' + link, places);
+    // Before December 2026 the link stood after #.
+    const place = findPlaceLink(linkIn(new URL(`https://turkeyearthquakemap.app/#${link}`)), places);
     assert.deepEqual([place?.name, place?.province], [name, province], link);
   }
 });

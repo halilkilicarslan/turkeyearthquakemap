@@ -38,7 +38,7 @@ const NEARBY = 5;
 const CITIES_SHOWN = 6;
 const WEAKEST = 3; // intensity, below that nobody would look for the place
 
-const linkOf = (quake) => EARTHQUAKE_LINKS[TURKISH_EARTHQUAKES.indexOf(quake)];
+export const linkOf = (quake) => EARTHQUAKE_LINKS[TURKISH_EARTHQUAKES.indexOf(quake)];
 export const pagePath = (quake, language) => `${SITES[language].folder}/${linkOf(quake)}/`;
 
 export const listPath = (language) => `${SITES[language].folder}/`;
@@ -57,7 +57,7 @@ const allNames = TURKISH_EARTHQUAKES.map(yearAndName);
 const isRepeated = (quake) => allNames.indexOf(yearAndName(quake)) !== allNames.lastIndexOf(yearAndName(quake));
 
 /** "1966 Varto depremi (19 Ağustos)" */
-function titleOf(quake, language) {
+export function titleOf(quake, language) {
   const { date } = language === 'en' ? toEnglish(quake) : quake,
     title = `${quake.year} ${nameIn(quake, language)} ${translate(language)('depremi', 'earthquake')}`;
   return isRepeated(quake) ? `${title} (${date.replace(/ \d+$/, '')})` : title;
@@ -465,7 +465,14 @@ ${quakes.map(row).join('\n')}
       "Hangi depremler var: Kandilli Rasathanesi'nin tablosundaki can kaybı olan depremler, eksik kalan yıllar için NOAA kaydı. Hakkâri 1930 sınırın iki yanındaki kaybı, Kars 1988 yalnız Kars tarafını sayar.",
       'Which earthquakes are here: those with deaths in the table of Kandilli Observatory, and the record of NOAA for what it lacks. Hakkari 1930 counts the deaths on both sides of the border, Kars 1988 only those on the side of Kars.',
     )}</p>`,
-    footer: `<p><a ${inside(language, root, provinceListPath(language))}>${t('İllere göre deprem tehlikesi', 'Seismic hazard by province')}</a></p>`,
+    footer: `<p><a ${inside(language, root, provinceListPath(language))}>${t('İllere göre deprem tehlikesi', 'Seismic hazard by province')}</a></p>
+<p>${t('3B haritada', 'On the 3D map')}: ${[
+      ['son-depremler', t('son depremler', 'recent earthquakes')],
+      ['2023-yer-hareketi', t("2023'te yer nasıl kaydı", 'how the ground moved in 2023')],
+      ['uydu-antakya', t('uydu görüntüleri', 'satellite images')],
+    ]
+      .map(([link, text]) => `<a ${toMap(language, root, link)}>${text}</a>`)
+      .join(', ')}</p>`,
   });
 }
 

@@ -28,7 +28,7 @@ test('from the menu and from the card of 2023, with a link, and back', async ({ 
   await press(page, '#open-satellite');
   await expect(page.locator('#swipe')).toBeVisible();
   await settle(page);
-  expect(new URL(page.url()).hash).toBe('#uydu-antakya');
+  await expect(page).toHaveURL('/test/harita/uydu-antakya/');
   await page.keyboard.press('ArrowRight');
   await expect(page.locator('#card h2')).toHaveText('Kahramanmaraş');
   // A tap on the picture stays in the view.

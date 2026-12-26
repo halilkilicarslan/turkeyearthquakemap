@@ -8,6 +8,54 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/" />
   </url>
   <url>
+    <loc>https://turkiyedepremharitasi.com/harita/son-depremler/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/harita/son-depremler/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/map/recent-earthquakes/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/map/recent-earthquakes/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/harita/2023-yer-hareketi/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/harita/2023-yer-hareketi/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/map/2023-ground-movement/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/map/2023-ground-movement/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/harita/uydu-antakya/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/harita/uydu-antakya/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/map/satellite-antakya/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/map/satellite-antakya/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/harita/uydu-kahramanmaras/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/harita/uydu-kahramanmaras/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/map/satellite-kahramanmaras/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/map/satellite-kahramanmaras/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/harita/uydu-nurdagi/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/harita/uydu-nurdagi/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/map/satellite-nurdagi/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/map/satellite-nurdagi/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/harita/uydu-adiyaman/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/harita/uydu-adiyaman/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/map/satellite-adiyaman/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/map/satellite-adiyaman/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/harita/uydu-iskenderun/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/harita/uydu-iskenderun/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/map/satellite-iskenderun/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/map/satellite-iskenderun/" />
+  </url>
+  <url>
+    <loc>https://turkiyedepremharitasi.com/harita/uydu-islahiye/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/harita/uydu-islahiye/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/map/satellite-islahiye/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/map/satellite-islahiye/" />
+  </url>
+  <url>
     <loc>https://turkiyedepremharitasi.com/deprem/</loc>
     <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/deprem/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/" />

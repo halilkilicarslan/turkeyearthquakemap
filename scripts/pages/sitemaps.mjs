@@ -3,6 +3,7 @@ import { writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { TURKISH_EARTHQUAKES } from '../../src/content/earthquakes.js';
 import { listPath, pagePath } from './build.mjs';
+import { OWN_VIEW_PATHS } from './map-views.mjs';
 import { SITES } from './layout.mjs';
 import { PROVINCES, provinceListPath, provincePath } from './places.mjs';
 import { privacyPath } from './privacy.mjs';
@@ -12,6 +13,7 @@ const LANGUAGES = Object.keys(SITES);
 /** Every address in both languages, the map first. */
 const PATHS = [
   () => '',
+  ...OWN_VIEW_PATHS,
   listPath,
   ...TURKISH_EARTHQUAKES.map((quake) => (language) => pagePath(quake, language)),
   provinceListPath,

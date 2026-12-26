@@ -1,4 +1,5 @@
-// The names in links: #1999-izmit, #ankara, #ankara-golbasi. Both languages use the same links.
+// The names in links: 1999-izmit, ankara, ankara-golbasi. Both languages use the same links.
+// map-paths.js makes the address of the map from them.
 import { TURKISH_EARTHQUAKES as EARTHQUAKES } from './earthquakes.js'; // in the same order
 
 /** Plain letters, digits and hyphens: "Çaldıran" becomes "caldiran". */
@@ -21,11 +22,10 @@ export const EARTHQUAKE_LINKS = EARTHQUAKES.map((quake, i) =>
 );
 
 /**
- * Position in EARTHQUAKES for the part of an address after #, or -1.
- * #1966-varto finds the first one of that year. A link stays valid when a second earthquake with its name is added.
+ * Position in EARTHQUAKES for a link, or -1.
+ * 1966-varto finds the first one of that year. A link stays valid when a second earthquake with its name is added.
  */
-export function findEarthquakeLink(hash) {
-  const link = hash.replace(/^#/, '').toLowerCase();
+export function findEarthquakeLink(link) {
   if (!link) return -1;
   const exact = EARTHQUAKE_LINKS.indexOf(link);
   return exact >= 0 ? exact : names.indexOf(link);
@@ -43,11 +43,8 @@ export function placeLink({ name, province }) {
   return own.startsWith(start) ? own : start + own;
 }
 
-/** The province or district for the part of an address after #, or undefined. */
-export function findPlaceLink(hash, places) {
-  const link = hash.replace(/^#/, '').toLowerCase();
-  return link ? places.find((place) => placeLink(place) === link) : undefined;
-}
+/** The province or district for a link, or undefined. */
+export const findPlaceLink = (link, places) => places.find((place) => placeLink(place) === link);
 
 /** The province for the link of one of its districts. Works before the districts are loaded. */
-export const findProvinceOfLink = (hash, provinces) => findPlaceLink(hash.split('-')[0], provinces);
+export const findProvinceOfLink = (link, provinces) => findPlaceLink(link.split('-')[0], provinces);

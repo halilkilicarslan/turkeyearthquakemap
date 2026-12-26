@@ -192,9 +192,8 @@ export const SATELLITE_QUAKES = ['2023a', '2023b'];
 
 export const satelliteFile = (place, date) => `satellite/${place.id}-${date}.webp`;
 
-/** #uydu-antakya, the same in both languages */
+/** uydu-antakya, see map-paths.js for the address */
 export const satelliteLink = ({ id }) => `uydu-${id}`;
 
-/** Position in SATELLITE_PLACES for the part of an address after #, or -1. */
-export const findSatelliteLink = (hash) =>
-  SATELLITE_PLACES.findIndex((place) => '#' + satelliteLink(place) === hash.toLowerCase());
+/** Position in SATELLITE_PLACES for a link, or -1. */
+export const findSatelliteLink = (link) => SATELLITE_PLACES.findIndex((place) => satelliteLink(place) === link);

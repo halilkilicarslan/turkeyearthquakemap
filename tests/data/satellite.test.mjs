@@ -40,7 +40,7 @@ test('before and after are on the two sides of 6 February 2023 and from the same
 });
 
 test('links', () => {
-  SATELLITE_PLACES.forEach((place, i) => assert.equal(findSatelliteLink('#' + satelliteLink(place)), i));
-  assert.equal(findSatelliteLink('#antakya'), -1);
+  SATELLITE_PLACES.forEach((place, i) => assert.equal(findSatelliteLink(satelliteLink(place)), i));
+  assert.equal(findSatelliteLink('antakya'), -1);
   assert.equal(findSatelliteLink(''), -1);
 });
