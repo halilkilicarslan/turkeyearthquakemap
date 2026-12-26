@@ -6,7 +6,7 @@ import { earthquakePage, earthquakePages, listPage, listPath, pagePath } from '.
 import { ROMAN, STRENGTH } from '../../scripts/pages/content.mjs';
 import { SITES } from '../../scripts/pages/layout.mjs';
 import { notFoundPage } from '../../scripts/pages/not-found.mjs';
-import { PROVINCES_WITH_PAGE, earthquakesOf, provincePath } from '../../scripts/pages/places.mjs';
+import { PROVINCES, earthquakesOf, provinceListPath, provincePath } from '../../scripts/pages/places.mjs';
 import { PLACE_FILES, readPlaces } from '../../scripts/lib/places.mjs';
 import { sitemap } from '../../scripts/pages/sitemaps.mjs';
 import { TURKISH_EARTHQUAKES } from '../../src/content/earthquakes.js';
@@ -20,12 +20,13 @@ const words = (html) =>
     .replaceAll('&#34;', '"')
     .replace(/\s+/g, ' ');
 
-test('pages: one for each earthquake and a list, in each language, each names the other', () => {
-  assert.equal(pages.size, (TURKISH_EARTHQUAKES.length + 1 + PROVINCES_WITH_PAGE.length) * 2);
+test('pages: one for each earthquake and each province and their lists, in each language, each names the other', () => {
+  assert.equal(pages.size, (TURKISH_EARTHQUAKES.length + PROVINCES.length + 2) * 2);
   const addresses = [
     listPath,
     ...TURKISH_EARTHQUAKES.map((quake) => (language) => pagePath(quake, language)),
-    ...PROVINCES_WITH_PAGE.map((name) => (language) => provincePath(name, language)),
+    provinceListPath,
+    ...PROVINCES.map((name) => (language) => provincePath(name, language)),
   ];
   for (const pathIn of addresses)
     for (const language of LANGUAGES) {
@@ -184,9 +185,10 @@ test('pages: an address that does not exist leads on in both languages and stays
 
 test('pages: a province has its picture, all of its districts and a word of caution', () => {
   const [provinces, districts] = PLACE_FILES.map(readPlaces);
+  assert.equal(PROVINCES.length, 81);
   const cells = (html) =>
     [...body(html).matchAll(/<td class="number">([^<]+)<\/td>/g)].map(([, text]) => text.replace(/[.,]/g, ''));
-  for (const name of PROVINCES_WITH_PAGE) {
+  for (const name of PROVINCES) {
     const [turkish, english] = LANGUAGES.map((language) => pages.get(`${provincePath(name, language)}index.html`)),
       link = provincePath(name, 'tr').split('/')[1];
     assert.deepEqual(cells(turkish), cells(english));

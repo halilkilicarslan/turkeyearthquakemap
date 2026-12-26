@@ -5,13 +5,14 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { placeLink } from '../../src/content/links.js';
 import { launch, openPage, serve, showScene } from '../lib/render.mjs';
 import { PICTURE, SHARE_PICTURE } from './map.mjs';
-import { PROVINCES_WITH_PAGE } from './places.mjs';
+import { PROVINCES } from './places.mjs';
 
 const [build, ...only] = process.argv.slice(2);
 if (!build) throw new Error('Usage: node scripts/pages/place-pictures.mjs <test build> [name of a province ...]');
 
 const FOLDER = 'public/places';
 const LIST = 'scripts/pages/place-pictures.json';
+const LARGEST = 250_000; // bytes, a mountainous province gets a lower quality
 const VIEW = { width: 1000, height: 600 };
 const FILES = [
   ['.webp', { ...PICTURE, type: 'image/webp', quality: 0.66 }],
@@ -58,7 +59,7 @@ try {
   const page = await openPage(browser, `${server.origin}/build/index.html`, { viewport: VIEW, deviceScaleFactor: 1.6 });
   await page.addStyleTag({ content: 'body *:not(#scene) { visibility: hidden !important; }' });
   const converter = await browser.newPage();
-  for (const name of only.length ? only : PROVINCES_WITH_PAGE) {
+  for (const name of only.length ? only : PROVINCES) {
     const link = placeLink({ name });
     // Without the colours of the hazard, the picture shows the land.
     await showScene(
@@ -81,7 +82,12 @@ try {
     pictures[link] = await page.evaluate(districtsIn, name);
     const source = `data:image/png;base64,${(await page.screenshot({ type: 'png' })).toString('base64')}`;
     for (const [ending, format] of FILES) {
-      const picture = Buffer.from(await converter.evaluate(encode, { source, ...format }), 'base64');
+      let { quality } = format,
+        picture;
+      do {
+        picture = Buffer.from(await converter.evaluate(encode, { source, ...format, quality }), 'base64');
+        quality -= 0.04;
+      } while (picture.length > LARGEST);
       writeFileSync(`${FOLDER}/${link}${ending}`, picture);
       console.log(`${link}${ending} ${Math.round(picture.length / 1024)} kB`);
     }

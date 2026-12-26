@@ -1,6 +1,7 @@
 // The page of a province, in both languages.
 //   /il/istanbul/        Turkish
 //   /province/istanbul/  English
+// /il/ and /province/ list all of them.
 // The numbers are those of the province card on the map, from public/data and dataset/. None is written here by hand.
 import { readFileSync } from 'node:fs';
 import { TURKISH_EARTHQUAKES, toEnglish } from '../../src/content/earthquakes.js';
@@ -9,9 +10,6 @@ import { PLACE_FILES, inside as isInside, readPlaces } from '../lib/places.mjs';
 import { SCOPES } from './content.mjs';
 import { SITES, escape, formatter, inside, layout, toMap, translate } from './layout.mjs';
 import { PICTURE, namesOn } from './map.mjs';
-
-/** The provinces that have a page. Each needs its picture: npm run images:provinces */
-export const PROVINCES_WITH_PAGE = ['İstanbul', 'Hatay', 'Konya'];
 
 const FOLDERS = { tr: 'il', en: 'province' };
 const ROOT = '../../';
@@ -24,6 +22,10 @@ const ruptures = JSON.parse(readFileSync('public/data/ruptures.json', 'utf8'));
 const pictures = JSON.parse(readFileSync('scripts/pages/place-pictures.json', 'utf8'));
 const eventOf = Object.fromEntries(events.map((event) => [event.site_id, event]));
 
+/** In the order of the alphabet. Each needs its picture: npm run images:provinces */
+export const PROVINCES = provinces.map(({ name }) => name).sort((a, b) => a.localeCompare(b, 'tr'));
+
+export const provinceListPath = (language) => `${FOLDERS[language]}/`;
 export const provincePath = (name, language) => `${FOLDERS[language]}/${placeLink({ name })}/`;
 
 /** Distance in km from a point to the border of a province, 0 inside it. */
@@ -42,6 +44,12 @@ function distanceTo({ outline }, [x, y]) {
     }
   return shortest * KM_PER_DEGREE;
 }
+
+const caution = (t) =>
+  `<p class="when">${t(
+    'Resmî veri değildir, ESHM20 modelinden hesaplandı. Bir yerin ya da binanın güvenli olup olmadığını göstermez. Resmî tehlike haritası:',
+    'Not official data, calculated from the ESHM20 model. It does not show whether a place or a building is safe. Official hazard map:',
+  )} <a href="https://tdth.afad.gov.tr" rel="noopener">AFAD</a>.</p>`;
 
 const deathsIn = (quake, { name }) => eventOf[quake.id].deaths_by_area.find((area) => area.province === name)?.deaths;
 
@@ -147,10 +155,8 @@ ${quakes.map(quakeRow).join('\n')}
       `The calculated seismic hazard in the ${own.length} districts of ${name}, its deadly earthquakes since 1900 and those recorded since 1990. With sources.`,
     ),
     picture: { file: `places/${link}-share.jpg`, alt: pictureText },
-    body: `<p class="when">${t(
-      'Resmî veri değildir, ESHM20 modelinden hesaplandı. Bir yerin ya da binanın güvenli olup olmadığını göstermez. Resmî tehlike haritası:',
-      'Not official data, calculated from the ESHM20 model. It does not show whether a place or a building is safe. Official hazard map:',
-    )} <a href="https://tdth.afad.gov.tr" rel="noopener">AFAD</a>.</p>
+    parents: [[t('İl listesi', 'List of provinces'), SITES[language].origin + provinceListPath(language)]],
+    body: `${caution(t)}
 <dl class="facts">${facts.map(([value, label]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>
 <figure>
 <div class="map"><img src="${ROOT}places/${link}.webp" srcset="${ROOT}places/${link}-small.webp 800w, ${ROOT}places/${link}.webp ${PICTURE.width}w" sizes="(max-width: 1040px) 100vw, 1000px" width="${PICTURE.width}" height="${PICTURE.height}" fetchpriority="high" alt="${escape(pictureText)}">${namesOn(
@@ -254,6 +260,39 @@ ${[
   ),
 ].join('\n')}
 </ul>`,
-    footer: `<p><a ${inside(language, ROOT, `${SITES[language].folder}/`)}>${t("1900'den bugüne bütün depremler", 'All earthquakes since 1900')}</a></p>`,
+    footer: `<p><a ${inside(language, ROOT, provinceListPath(language))}>${t('81 ilin listesi', 'All 81 provinces')}</a></p><p><a ${inside(language, ROOT, `${SITES[language].folder}/`)}>${t("1900'den bugüne bütün depremler", 'All earthquakes since 1900')}</a></p>`,
+  });
+}
+
+/** The list of all provinces in the order of the alphabet. */
+export function provinceListPage(language) {
+  const t = translate(language),
+    number = formatter(language),
+    root = '../',
+    heading = t('İllere göre deprem tehlikesi', 'Seismic hazard by province');
+  const row = (name) => {
+    const { hazard, highestHazard, rank } = provinces.find((province) => province.name === name);
+    return `<tr><th scope="row"><a ${inside(language, root, provincePath(name, language))}>${escape(name)}</a></th><td class="number">${number(hazard, 2)} g</td><td class="number">${number(highestHazard, 2)} g</td><td class="number">${number(rank)}</td></tr>`;
+  };
+  return layout({
+    language,
+    paths: { tr: provinceListPath('tr'), en: provinceListPath('en') },
+    title: t('İllere göre deprem tehlikesi: 81 ilin haritası', 'Seismic hazard by province: maps of all 81 in Türkiye'),
+    heading,
+    description: t(
+      "Türkiye'nin 81 ilinde hesaplanan yer ivmesi ve sıralaması. Her ilin haritası, ilçeleri ve geçmiş depremleri kendi sayfasında.",
+      'The calculated ground acceleration in the 81 provinces of Türkiye and their rank. Each has a page with its map, its districts and past earthquakes.',
+    ),
+    body: `${caution(t)}
+<a class="open-map" ${toMap(language, root)}>${t('3B haritayı aç', 'Open the 3D map')}</a>
+<p>${t(
+      "Değerler, 2020 Avrupa Sismik Tehlike Modeli'nin (ESHM20) kaya zemin için hesapladığı, 50 yılda yaklaşık yüzde 10 olasılıkla aşılan yer ivmesidir. Sıra, 81 il içinde ortalamaya göredir. Düşük bir değer güvenli demek değildir.",
+      'The values are the ground acceleration that the 2020 European Seismic Hazard Model (ESHM20) calculates for rock, exceeded with a probability of about 10 percent in 50 years. The rank is that among the 81 provinces, by the average. A low value does not mean safe.',
+    )}</p>
+<table class="list places-list"><thead><tr><th scope="col">${t('İl', 'Province')}</th><th scope="col" class="number">${t('Ortalama', 'Average')}</th><th scope="col" class="number">${t('En yüksek', 'Highest')}</th><th scope="col" class="number">${t('Sıra', 'Rank')}</th></tr></thead><tbody>
+${PROVINCES.map(row).join('\n')}
+</tbody></table>
+<p class="note">${t('Kaynak', 'Source')}: <a href="https://doi.org/10.12686/a15" rel="noopener">ESHM20</a>, ${t('Danciu ve diğerleri 2021', 'Danciu et al. 2021')}, CC BY 4.0</p>`,
+    footer: `<p><a ${inside(language, root, `${SITES[language].folder}/`)}>${t("1900'den bugüne bütün depremler", 'All earthquakes since 1900')}</a></p>`,
   });
 }
