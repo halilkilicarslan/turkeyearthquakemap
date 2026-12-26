@@ -1676,7 +1676,7 @@ input[type='range']::-moz-range-thumb {
   flex-wrap: wrap;
   margin-top: 4px;
 }
-/* The link to the page of the earthquake stays in sight below the text, however long that is. */
+/* The link to the page of the earthquake or the province stays in sight below the text, however long that is. */
 #card:has(> .page-link) {
   display: flex;
   flex-direction: column;

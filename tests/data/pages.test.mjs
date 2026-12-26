@@ -6,6 +6,8 @@ import { earthquakePage, earthquakePages, listPage, listPath, pagePath } from '.
 import { ROMAN, STRENGTH } from '../../scripts/pages/content.mjs';
 import { SITES } from '../../scripts/pages/layout.mjs';
 import { notFoundPage } from '../../scripts/pages/not-found.mjs';
+import { PROVINCES, earthquakesOf, provinceListPath, provincePath } from '../../scripts/pages/places.mjs';
+import { PLACE_FILES, readPlaces } from '../../scripts/lib/places.mjs';
 import { sitemap } from '../../scripts/pages/sitemaps.mjs';
 import { TURKISH_EARTHQUAKES } from '../../src/content/earthquakes.js';
 
@@ -18,9 +20,14 @@ const words = (html) =>
     .replaceAll('&#34;', '"')
     .replace(/\s+/g, ' ');
 
-test('pages: one for each earthquake and a list, in each language, each names the other', () => {
-  assert.equal(pages.size, (TURKISH_EARTHQUAKES.length + 1) * 2);
-  const addresses = [listPath, ...TURKISH_EARTHQUAKES.map((quake) => (language) => pagePath(quake, language))];
+test('pages: one for each earthquake and each province and their lists, in each language, each names the other', () => {
+  assert.equal(pages.size, (TURKISH_EARTHQUAKES.length + PROVINCES.length + 2) * 2);
+  const addresses = [
+    listPath,
+    ...TURKISH_EARTHQUAKES.map((quake) => (language) => pagePath(quake, language)),
+    provinceListPath,
+    ...PROVINCES.map((name) => (language) => provincePath(name, language)),
+  ];
   for (const pathIn of addresses)
     for (const language of LANGUAGES) {
       const html = pages.get(`${pathIn(language)}index.html`),
@@ -159,7 +166,7 @@ test('pages: structured data names the page, its place in the site and its pictu
     );
     assert.equal(steps.at(-1).item, canonical);
     for (const { item } of steps) assert.equal(new URL(item).host, new URL(canonical).host);
-    if (path.split('/').length < 3) continue;
+    if (!/^(deprem|earthquake)\/.+\//.test(path)) continue;
     assert.equal(steps.length, 3);
     assert.ok(pages.has(`${new URL(steps[1].item).pathname.slice(1)}index.html`));
     assert.equal(article['@type'], 'Article');
@@ -174,4 +181,24 @@ test('pages: an address that does not exist leads on in both languages and stays
   for (const language of LANGUAGES)
     for (const target of ['', listPath(language)])
       assert.ok(html.includes(`href="${SITES[language].origin}${target}"`), target);
+});
+
+test('pages: a province has its picture, all of its districts and a word of caution', () => {
+  const [provinces, districts] = PLACE_FILES.map(readPlaces);
+  assert.equal(PROVINCES.length, 81);
+  const cells = (html) =>
+    [...body(html).matchAll(/<td class="number">([^<]+)<\/td>/g)].map(([, text]) => text.replace(/[.,]/g, ''));
+  for (const name of PROVINCES) {
+    const [turkish, english] = LANGUAGES.map((language) => pages.get(`${provincePath(name, language)}index.html`)),
+      link = provincePath(name, 'tr').split('/')[1];
+    assert.deepEqual(cells(turkish), cells(english));
+    assert.match(words(turkish), /Resmî veri değildir.+güvenli olup olmadığını göstermez/);
+    assert.match(words(english), /Not official data.+does not show whether a place or a building is safe/);
+    const own = districts.filter((district) => district.province === name);
+    for (const district of own) assert.ok(turkish.includes(`>${district.name}</a>`), district.name);
+    for (const ending of ['.webp', '-small.webp', '-share.jpg'])
+      assert.ok(statSync(`public/places/${link}${ending}`).size < 260_000, link + ending);
+    for (const quake of earthquakesOf(provinces.find((province) => province.name === name)))
+      assert.ok(turkish.includes(`${SITES.tr.origin}${pagePath(quake, 'tr')}`), quake.id);
+  }
 });

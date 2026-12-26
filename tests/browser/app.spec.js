@@ -69,12 +69,13 @@ test('the story of an earthquake follows the animation', async ({ page }) => {
   expectNoErrors(errors);
 });
 
-for (const [name, viewport] of Object.entries({
+const VIEWPORTS = Object.entries({
   desktop: { width: 1280, height: 720 },
   phone: { width: 360, height: 640 },
   'phone held sideways': { width: 780, height: 330 },
   'small phone held sideways': { width: 568, height: 320 },
-}))
+});
+for (const [name, viewport] of VIEWPORTS)
   test(`the link to the page of an earthquake is always in sight, ${name}`, async ({ page }) => {
     await page.setViewportSize(viewport);
     for (const [path, href] of [
@@ -97,6 +98,30 @@ for (const [name, viewport] of Object.entries({
         await link.click({ trial: true });
       }
       expect(new URL(await link.evaluate((element) => element.href)).pathname).toBe(href);
+    }
+  });
+
+for (const [name, viewport] of VIEWPORTS)
+  test(`the card of a province and of a district links to the page of the province, ${name}`, async ({ page }) => {
+    await page.setViewportSize(viewport);
+    for (const [path, href] of [
+      [PAGES.tr, '/test/il/istanbul/'],
+      [PAGES.en, '/test/province/istanbul/'],
+    ]) {
+      await openMap(page, { path });
+      const link = page.locator('#card .page-link');
+      for (const place of ['İstanbul', 'Tuzla']) {
+        await page.evaluate((query) => {
+          __test.showPlace([...__test.provinces, ...__test.districts].find((entry) => entry.name === query));
+        }, place);
+        await settle(page);
+        const card = await page.locator('#card').boundingBox(),
+          box = await link.boundingBox();
+        expect(box.height).toBeGreaterThanOrEqual(44);
+        expect(box.y + box.height).toBeLessThanOrEqual(Math.min(card.y + card.height, viewport.height) + 1);
+        await link.click({ trial: true });
+        expect(new URL(await link.evaluate((element) => element.href)).pathname).toBe(href);
+      }
     }
   });
 

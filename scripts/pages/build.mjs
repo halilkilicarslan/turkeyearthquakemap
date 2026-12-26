@@ -24,6 +24,7 @@ import {
   VALUE_NOTES,
 } from './content.mjs';
 import { SITES, escape, formatter, inside, layout, toMap, translate } from './layout.mjs';
+import { PROVINCES, provinceListPage, provinceListPath, provincePage, provincePath } from './places.mjs';
 import { PICTURE, epicentreIn, placeNames } from './map.mjs';
 
 const readJson = (file) => JSON.parse(readFileSync(file, 'utf8'));
@@ -463,6 +464,7 @@ ${quakes.map(row).join('\n')}
       "Hangi depremler var: Kandilli Rasathanesi'nin tablosundaki can kaybı olan depremler, eksik kalan yıllar için NOAA kaydı. Hakkâri 1930 sınırın iki yanındaki kaybı, Kars 1988 yalnız Kars tarafını sayar.",
       'Which earthquakes are here: those with deaths in the table of Kandilli Observatory, and the record of NOAA for what it lacks. Hakkari 1930 counts the deaths on both sides of the border, Kars 1988 only those on the side of Kars.',
     )}</p>`,
+    footer: `<p><a ${inside(language, root, provinceListPath(language))}>${t('İllere göre deprem tehlikesi', 'Seismic hazard by province')}</a></p>`,
   });
 }
 
@@ -473,5 +475,10 @@ export const earthquakePages = () =>
     ...TURKISH_EARTHQUAKES.map((quake) => ({
       path: `${pagePath(quake, language)}index.html`,
       html: earthquakePage(quake.id, language),
+    })),
+    { path: `${provinceListPath(language)}index.html`, html: provinceListPage(language) },
+    ...PROVINCES.map((name) => ({
+      path: `${provincePath(name, language)}index.html`,
+      html: provincePage(name, language, { titleOf, pagePath }),
     })),
   ]);

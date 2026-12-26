@@ -631,4 +631,496 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/earthquake/2025-sindirgi/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/earthquake/2025-sindirgi/" />
   </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/adana/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/adana/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/adana/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/adana/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/adiyaman/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/adiyaman/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/adiyaman/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/adiyaman/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/afyonkarahisar/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/afyonkarahisar/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/afyonkarahisar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/afyonkarahisar/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/agri/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/agri/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/agri/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/agri/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/aksaray/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/aksaray/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/aksaray/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/aksaray/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/amasya/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/amasya/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/amasya/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/amasya/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/ankara/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/ankara/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/ankara/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/ankara/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/antalya/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/antalya/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/antalya/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/antalya/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/ardahan/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/ardahan/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/ardahan/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/ardahan/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/artvin/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/artvin/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/artvin/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/artvin/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/aydin/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/aydin/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/aydin/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/aydin/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/balikesir/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/balikesir/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/balikesir/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/balikesir/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/bartin/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/bartin/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/bartin/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/bartin/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/batman/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/batman/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/batman/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/batman/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/bayburt/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/bayburt/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/bayburt/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/bayburt/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/bilecik/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/bilecik/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/bilecik/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/bilecik/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/bingol/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/bingol/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/bingol/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/bingol/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/bitlis/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/bitlis/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/bitlis/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/bitlis/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/bolu/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/bolu/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/bolu/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/bolu/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/burdur/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/burdur/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/burdur/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/burdur/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/bursa/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/bursa/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/bursa/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/bursa/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/canakkale/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/canakkale/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/canakkale/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/canakkale/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/cankiri/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/cankiri/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/cankiri/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/cankiri/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/corum/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/corum/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/corum/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/corum/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/denizli/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/denizli/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/denizli/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/denizli/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/diyarbakir/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/diyarbakir/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/diyarbakir/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/diyarbakir/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/duzce/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/duzce/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/duzce/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/duzce/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/edirne/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/edirne/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/edirne/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/edirne/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/elazig/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/elazig/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/elazig/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/elazig/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/erzincan/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/erzincan/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/erzincan/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/erzincan/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/erzurum/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/erzurum/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/erzurum/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/erzurum/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/eskisehir/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/eskisehir/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/eskisehir/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/eskisehir/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/gaziantep/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/gaziantep/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/gaziantep/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/gaziantep/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/giresun/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/giresun/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/giresun/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/giresun/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/gumushane/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/gumushane/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/gumushane/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/gumushane/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/hakkari/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/hakkari/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/hakkari/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/hakkari/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/hatay/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/hatay/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/hatay/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/hatay/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/igdir/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/igdir/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/igdir/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/igdir/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/isparta/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/isparta/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/isparta/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/isparta/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/istanbul/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/istanbul/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/istanbul/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/istanbul/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/izmir/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/izmir/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/izmir/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/izmir/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/kahramanmaras/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/kahramanmaras/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/kahramanmaras/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/kahramanmaras/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/karabuk/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/karabuk/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/karabuk/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/karabuk/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/karaman/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/karaman/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/karaman/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/karaman/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/kars/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/kars/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/kars/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/kars/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/kastamonu/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/kastamonu/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/kastamonu/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/kastamonu/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/kayseri/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/kayseri/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/kayseri/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/kayseri/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/kirikkale/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/kirikkale/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/kirikkale/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/kirikkale/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/kirklareli/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/kirklareli/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/kirklareli/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/kirklareli/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/kirsehir/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/kirsehir/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/kirsehir/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/kirsehir/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/kilis/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/kilis/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/kilis/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/kilis/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/kocaeli/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/kocaeli/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/kocaeli/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/kocaeli/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/konya/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/konya/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/konya/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/konya/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/kutahya/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/kutahya/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/kutahya/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/kutahya/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/malatya/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/malatya/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/malatya/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/malatya/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/manisa/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/manisa/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/manisa/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/manisa/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/mardin/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/mardin/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/mardin/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/mardin/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/mersin/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/mersin/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/mersin/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/mersin/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/mugla/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/mugla/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/mugla/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/mugla/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/mus/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/mus/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/mus/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/mus/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/nevsehir/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/nevsehir/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/nevsehir/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/nevsehir/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/nigde/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/nigde/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/nigde/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/nigde/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/ordu/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/ordu/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/ordu/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/ordu/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/osmaniye/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/osmaniye/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/osmaniye/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/osmaniye/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/rize/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/rize/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/rize/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/rize/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/sakarya/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/sakarya/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/sakarya/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/sakarya/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/samsun/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/samsun/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/samsun/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/samsun/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/siirt/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/siirt/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/siirt/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/siirt/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/sinop/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/sinop/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/sinop/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/sinop/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/sivas/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/sivas/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/sivas/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/sivas/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/sanliurfa/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/sanliurfa/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/sanliurfa/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/sanliurfa/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/sirnak/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/sirnak/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/sirnak/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/sirnak/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/tekirdag/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/tekirdag/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/tekirdag/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/tekirdag/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/tokat/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/tokat/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/tokat/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/tokat/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/trabzon/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/trabzon/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/trabzon/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/trabzon/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/tunceli/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/tunceli/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/tunceli/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/tunceli/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/usak/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/usak/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/usak/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/usak/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/van/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/van/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/van/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/van/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/yalova/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/yalova/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/yalova/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/yalova/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/yozgat/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/yozgat/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/yozgat/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/yozgat/" />
+  </url>
+  <url>
+    <loc>https://turkeyearthquakemap.app/province/zonguldak/</loc>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://turkiyedepremharitasi.com/il/zonguldak/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://turkeyearthquakemap.app/province/zonguldak/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://turkeyearthquakemap.app/province/zonguldak/" />
+  </url>
 </urlset>

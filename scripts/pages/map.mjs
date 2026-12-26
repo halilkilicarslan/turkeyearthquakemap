@@ -26,16 +26,21 @@ export const epicentreIn = (link) => pictureOf(link).epicentre.map((share) => `$
  */
 export function placeNames(link, quakeName, label) {
   const { epicentre, towns } = pictureOf(link),
-    toPhone = ([left, top]) => [left * PHONE, top * HEIGHT],
     [ringX, ringY] = toPhone(epicentre),
-    taken = [[ringX - 7, ringY - 7, ringX + 7, ringY + 7]],
-    isFree = (box) =>
-      box[0] > 2 &&
-      box[1] > 2 &&
-      box[2] < PHONE - 2 &&
-      box[3] < HEIGHT - 2 &&
-      !taken.some((other) => box[0] < other[2] && box[2] > other[0] && box[1] < other[3] && box[3] > other[1]);
-  const named = towns.some(([name]) => name === quakeName) ? towns : [[label, ...epicentre, true], ...towns];
+    named = towns.some(([name]) => name === quakeName) ? towns : [[label, ...epicentre, true], ...towns];
+  return namesOn(named, [[ringX - 7, ringY - 7, ringX + 7, ringY + 7]]);
+}
+
+const toPhone = ([left, top]) => [left * PHONE, top * HEIGHT];
+
+/** Finds room for [name, left, top] in this order. taken: boxes that have to stay free, on the narrowest phone. */
+export function namesOn(named, taken = []) {
+  const isFree = (box) =>
+    box[0] > 2 &&
+    box[1] > 2 &&
+    box[2] < PHONE - 2 &&
+    box[3] < HEIGHT - 2 &&
+    !taken.some((other) => box[0] < other[2] && box[2] > other[0] && box[1] < other[3] && box[3] > other[1]);
   return named.flatMap(([name, left, top, isEpicentre = false]) => {
     const [x, y] = toPhone([left, top]),
       width = name.length * LETTER,
