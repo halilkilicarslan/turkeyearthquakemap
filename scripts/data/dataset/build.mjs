@@ -15,8 +15,9 @@ const DEFAULT_DEPTHS = [0, 5, 10, 33]; // km, the same list as in src/scene/cata
 const COMMERCIAL_LIMIT = 'attribution, commercial use only with written permission';
 const FEBRUARY_2023 = 'Türkiye, both earthquakes of 2023-02-06 together';
 
-/** The source with the same value as the site is named in this order. */
+/** The source with the same value as the site is named in this order, the others come after these. */
 const PRIORITY = ['afad-tbmm-table', 'afad-golyaka-2022', 'kandilli', 'noaa'];
+const priorityOf = ({ source_id }) => PRIORITY.indexOf(source_id) + 1 || Infinity;
 
 /** What the deaths and injured of the site cover, where it is not Türkiye. */
 const SITE_SCOPES = {
@@ -31,24 +32,35 @@ const NAMED_SOURCES = {
   1943: { deaths: 'ladik-1943', injured: 'ladik-1943', buildings: 'ladik-1943', areas: 'ladik-1943' },
   1944: { areas: 'ozcelik-1944' },
   1957: { injured: 'abant-1957-wikipedia' },
-  1967: { magnitude: 'afad-7plus' },
-  '1959-10-25': { deaths: 'kandilli-bulanik-2011', buildings: 'kandilli-bulanik-2011' },
   1992: { injured: 'jmo-1992', buildings: 'mitchell-1993' },
-  '1999a': { injured: 'afad-sakarya-1999', buildings: 'tbmm-1999-press', areas: 'provinces-1999-press' },
+  '1999a': { injured: 'afad-sakarya-1999', buildings: 'imo-1999', areas: 'provinces-1999-press' },
   '1999b': { injured: 'duzce-1999-press', buildings: 'duzce-1999-press' },
-  2011: { injured: 'van-2011-wikipedia', buildings: 'itu-van-2011' },
+  // One source for each number of buildings. 5,215 is 11,232 damaged less 6,017 uninhabitable ones.
+  2011: {
+    injured: 'van-2011-wikipedia',
+    buildings: ['itu-van-2011', 'van-2011-wikipedia', 'van-2011-wikipedia'],
+  },
   '2020a': {
-    injured: 'afad-elazig-2020',
-    buildings: 'afad-elazig-2020;malatya-2020-press',
-    areas: 'afad-elazig-2020',
+    injured: 'malatya-2020-press',
+    buildings: 'malatya-2020-press',
+    areas: 'elazig-2020-press',
   },
   '2020b': { injured: 'izmir-2020-press', buildings: 'izmir-2020-press' },
   '2023b': {
-    deaths: 'deaths-2023-press',
-    injured: 'deaths-2023-press',
+    deaths: 'trt-2023',
+    injured: 'trt-2023',
     buildings: 'buildings-2023-press',
     areas: 'provinces-2023-press',
   },
+};
+
+/** Epicentres that are not exactly those of NOAA. The site rounds some of them. */
+const POSITION_SOURCES = {
+  '1939-09-22': 'jmo-samos-2020',
+  1992: 'noaa',
+  '1999a': 'usgs-comcat',
+  2011: 'noaa',
+  '2020a': 'jmo-elazig-2020',
 };
 
 const NO_MAP = {
@@ -96,36 +108,39 @@ function valuesOf(quake, eventId, sourceValues, sources) {
       ...more,
     });
   };
-  for (const [source, entry] of Object.entries(sourceValues)) {
-    const { magnitude, type = '', deaths, injured, buildings, scope, note = '', check = 'compared' } = entry;
+  // A source with numbers for two areas has a list of entries.
+  for (const [source, entry] of Object.entries(sourceValues).flatMap(([id, list]) =>
+    [list].flat().map((e) => [id, e]),
+  )) {
+    const { magnitude, type = '', deaths, injured, buildings, scope, note = '', deathsNote = '' } = entry;
     // Only NOAA counts more than the site does, and says so in its scope.
-    const losses = { scope: scope ?? (source === 'noaa' ? 'Türkiye' : siteScope), check };
+    const losses = { scope: scope ?? (source === 'noaa' ? 'Türkiye' : siteScope) };
     add('magnitude', magnitude, source, { magnitude_type: type });
-    add('deaths', deaths, source, losses);
+    add('deaths', deaths, source, { ...losses, note: deathsNote });
     add('injured', injured, source, { ...losses, note });
     add('buildings', buildings, source, {
       ...losses,
-      category: source === 'kandilli' ? 'damaged' : 'collapsed or heavily damaged',
+      category: source.startsWith('kandilli') ? 'damaged' : 'collapsed or heavily damaged',
     });
   }
-  const show = (field, value, category = '') => {
+  const show = (field, value, category = '', source = named[field]) => {
     if (!value) return;
     const [same] = values
       .filter((entry) => entry.field === field && entry.value === value)
-      .sort((a, b) => PRIORITY.indexOf(a.source_id) - PRIORITY.indexOf(b.source_id));
-    if (same && !named[field]?.startsWith('kandilli')) same.shown_on_site = 'yes';
+      .sort((a, b) => (priorityOf(a) < priorityOf(b) ? -1 : 1));
+    if (same) same.shown_on_site = 'yes';
     else
-      add(field, value, named[field] ?? 'open', {
+      add(field, value, source ?? 'open', {
         category,
         shown_on_site: 'yes',
-        check: named[field] ? 'listed' : 'open',
+        check: source ? 'compared' : 'open',
       });
   };
   show('magnitude', magnitudeOf(quake));
   show('deaths', quake.losses?.deaths);
   show('injured', quake.losses?.injured);
-  for (const [label, count] of quake.losses?.buildings ?? [])
-    show('buildings', count, ENGLISH_BUILDINGS[label].toLowerCase());
+  for (const [i, [label, count]] of (quake.losses?.buildings ?? []).entries())
+    show('buildings', count, ENGLISH_BUILDINGS[label].toLowerCase(), [named.buildings].flat()[i] ?? named.buildings);
   for (const { source_id } of values)
     for (const source of source_id.split(';'))
       if (source !== 'open' && !sources[source]) throw new Error(`${quake.id}: unknown source ${source}`);
@@ -143,7 +158,14 @@ function eventOf(quake, eventId, values, { kandilli, noaa, ...others }, usgsId) 
     // The note says where no epicentre was found.
     atDistrict = /Merkez üssü kesin değil/.test(quake.losses?.note ?? ''),
     [longitude, latitude] = quake.epicentre,
-    atNoaa = noaa && Math.abs(noaa.longitude - longitude) < 0.002 && Math.abs(noaa.latitude - latitude) < 0.002;
+    atNoaa = noaa && Math.abs(noaa.longitude - longitude) < 0.002 && Math.abs(noaa.latitude - latitude) < 0.002,
+    positionSource = atNoaa ? 'noaa' : POSITION_SOURCES[quake.id];
+  // Where a rupture is drawn, the starting point was chosen for the map.
+  const positionQuality = atDistrict
+    ? 'district centre'
+    : positionSource || quake.pointOnly
+      ? 'epicentre'
+      : 'approximate start of the rupture';
   let timeSource = '';
   if (local)
     timeSource = kandilli?.time === local ? 'kandilli' : noaa?.utc && isLocalTimeOf(noaa.utc, local) ? 'noaa' : 'open';
@@ -162,8 +184,8 @@ function eventOf(quake, eventId, values, { kandilli, noaa, ...others }, usgsId) 
     time_source: timeSource,
     longitude,
     latitude,
-    position_quality: atDistrict ? 'district centre' : 'epicentre',
-    position_source: atDistrict ? '' : atNoaa ? 'noaa' : 'open',
+    position_quality: positionQuality,
+    position_source: positionQuality === 'epicentre' ? (positionSource ?? 'open') : '',
     magnitude: magnitude.value,
     magnitude_type: magnitude.magnitude_type,
     magnitude_source: magnitude.source_id,
@@ -248,7 +270,7 @@ export function buildDataset() {
           province: name,
           deaths,
           source_id: NAMED_SOURCES[quake.id].areas,
-          check: 'listed',
+          check: 'compared',
         });
   }
 

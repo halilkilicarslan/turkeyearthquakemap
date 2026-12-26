@@ -633,7 +633,7 @@ export const ENGLISH_EARTHQUAKES = {
       [3.66, 6.51],
       [10.67, 12.51],
     ],
-    note: 'Some sources say 86. The number of injured is between 332 and more than 400. Some sources give a magnitude of 6.8. No numbers by province were found, the lights are in one place.',
+    note: 'Some sources say 86. The number of injured is between 332 and more than 400. The magnitude of 7.1 is from the page of Kandilli on 1939 to 1999, AFAD has 6.8. No numbers by province were found, the lights are in one place.',
   },
   '1967-07-26': {
     story: [
@@ -893,7 +893,7 @@ export const ENGLISH_EARTHQUAKES = {
       [4.56, 8.6],
       [13.66, 15.57],
     ],
-    note: 'Sources give between 710 and 894 deaths. No numbers by province were found, the lights are in one place.',
+    note: 'Sources give a total between 763 and 894 deaths. 710 is the number for Düzce province alone. No numbers by province were found, the lights are in one place.',
   },
   '2000-06-06': {
     story: [

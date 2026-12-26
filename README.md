@@ -82,7 +82,7 @@ Papers behind the ruptures and the film:
 ## How the numbers are chosen
 
 - Every number has a source. If sources disagree, the card or the methods page gives the second number too.
-- AFAD magnitudes take priority. International catalogues differ slightly: USGS lists 7.8 for Pazarcık, AFAD 7.7.
+- AFAD magnitudes take priority. The one exception among the 14 earthquakes with a rupture is 1967: 7.1 from Kandilli, AFAD has 6.8. International catalogues differ slightly: USGS lists 7.8 for Pazarcık, AFAD 7.7.
 - Province totals are often older counts than the national total, so they do not always add up to it.
 - Without a published rupture there is no line on the map, only an epicentre.
 - Heights are exaggerated five times and depths two times, otherwise neither would be visible.

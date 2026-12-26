@@ -45,8 +45,8 @@ Images, waveforms and the hazard grid are not copied here. They are in `public/d
 - Coordinates are WGS 84 in degrees. Units: km for length and depth, m for slip, g for acceleration, mm per year for the slip rate of a fault. `pga_475` is the peak ground acceleration on rock with a return period of 475 years.
 - `date_local` and `time_local` are the time in Türkiye on that day, `date_utc` is UTC.
 - `magnitude_type` is Ms, Mw, mb or ML. Different types can differ by some tenths for the same earthquake.
-- `position_quality` is `district centre` where no epicentre was found.
-- `check` says how far a value was verified: `compared` = found in the source on 25 or 26 December 2026, `listed` = the site names this source, but the value was not compared again, `open` = no source is recorded for this value. `open` in a `_source` column means the same.
+- `position_quality` is `district centre` where no epicentre was found, and `approximate start of the rupture` where the site shows an approximate starting point near the drawn rupture. Neither has a `position_source`: do not use them as measured epicentres.
+- `check` says how far a value was verified: `compared` = found on 25 or 26 December 2026 in the source, or in one of them where several are named. `open` = no source is recorded for this value, at the moment there is none. `open` in a `_source` column means the same. A few numbers of buildings are sums or differences of numbers in the source (2011 Van, 2020 Elazığ).
 - The two earthquakes of 6 February 2023 have one common number of losses. It is in the row of the second one, so that a sum does not count it twice.
 - `losses_scope` and `scope` say what a number covers. NOAA often counts all countries.
 - Building counts do not measure the same thing in every source, do not compare them.
@@ -55,7 +55,10 @@ Images, waveforms and the hazard grid are not copied here. They are in `public/d
 
 - The site shows a different magnitude than AFAD for eight earthquakes: 1935 Digor, 1941 Erciş, 1976 Çaldıran, 1983 Horasan, 1995 Dinar, 2003 Bingöl, 2022 Gölyaka and 2023 Hatay. Both values are in `event_values.csv` and on the card.
 - The number of deaths differs from the table of AFAD for eleven, most of all for 1924 Horasan (60, AFAD 161), 1935 Digor (540, AFAD 200) and 1943 Ladik (4,016, AFAD 2,824).
-- The source of the epicentre is not recorded for 15 earthquakes.
+- Ten of the 14 earthquakes with a rupture have an approximate start instead of a measured epicentre, 3 to 55 km from the epicentre of NOAA.
+- The magnitude of 1967 Mudurnu (7.1) is from an older page of Kandilli. AFAD and the table of Kandilli have 6.8.
+- For Düzce 1999, 710 deaths are those of Düzce province alone. The total in the same source is 763, other totals go up to 894.
+- Some sources are press articles that quote an official statement or report, see `kind` in `sources.csv`.
 - NOAA gives 9,111 injured for Bingöl 1971. That is doubtful, it is the number of damaged buildings in the table of Kandilli.
 - The catalogue has no event ids, times or magnitude types yet, the faults have no ids of GEM.
 - More in [Known limits of the data](../DATA_LICENSES.md#known-limits-of-the-data).

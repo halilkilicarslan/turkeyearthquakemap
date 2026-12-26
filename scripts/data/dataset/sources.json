@@ -5,12 +5,6 @@
     "terms": "no licence stated",
     "kind": "official"
   },
-  "afad-7plus": {
-    "title": "AFAD, earthquakes of 7.0 and above",
-    "url": "https://www.afad.gov.tr/kurumlar/afad.gov.tr/39500/xfiles/deprem_nedir.pdf",
-    "terms": "no licence stated",
-    "kind": "official"
-  },
   "afad-golyaka-2022": {
     "title": "AFAD, preliminary report Gölyaka (Düzce) Mw 5.9",
     "url": "https://deprem.afad.gov.tr/assets/pdf/23kasim2022GolyakaDuzceMW59.pdf",
@@ -24,8 +18,8 @@
     "kind": "scientific institution"
   },
   "kandilli-bulanik-2011": {
-    "title": "Kandilli Observatory, report on Bulanık 2011 (named on the card, no link recorded)",
-    "url": "",
+    "title": "Kandilli Observatory, report on the Bulanık earthquake of 22 February 2011",
+    "url": "http://www.koeri.boun.edu.tr/sismo/Depremler/onemliler/22_02_2011_Bulanik_MUS_Depremi/22_02_2011_Bulanik_MUS_Depremi.htm",
     "terms": "with attribution, commercial use only with written permission",
     "kind": "scientific institution"
   },
@@ -161,14 +155,8 @@
     "terms": "not checked",
     "kind": "academic"
   },
-  "afad-elazig-2020": {
-    "title": "AFAD, Elazığ 2020",
-    "url": "https://www.afad.gov.tr/elazig-depremi-sonrasi-yapilan-yardimlar-merkezicerik",
-    "terms": "no licence stated",
-    "kind": "official"
-  },
   "malatya-2020-press": {
-    "title": "Hürriyet, survey in Malatya",
+    "title": "Hürriyet, injured of 2020 and surveys in Elazığ and Malatya",
     "url": "https://www.hurriyet.com.tr/gundem/icisleri-bakanligi-elazig-depremi-sonrasi-yapilan-yardimlari-video-ile-anlatti-41451107",
     "terms": "not checked",
     "kind": "press or web page"
@@ -176,12 +164,6 @@
   "izmir-2020-press": {
     "title": "Ensonhaber, İzmir after one year",
     "url": "https://www.ensonhaber.com/gundem/izmir-depreminin-ustunden-1-yil-gecti",
-    "terms": "not checked",
-    "kind": "press or web page"
-  },
-  "deaths-2023-press": {
-    "title": "Halk TV, deaths and injured of 2023",
-    "url": "https://halktv.com.tr/turkiye/6-subat-depremlerini-yasayan-6-ilin-nufusu-307-bin-814-azaldi-805466h",
     "terms": "not checked",
     "kind": "press or web page"
   },
@@ -194,6 +176,78 @@
   "provinces-2023-press": {
     "title": "Tokat Haber, 2023 by province",
     "url": "https://www.tokathaber.com.tr/turkiyenin-en-kara-gunu-6-subat-depreminde-kac-kiyi-oldu",
+    "terms": "not checked",
+    "kind": "press or web page"
+  },
+  "afad-table-2023": {
+    "title": "AFAD, table 9 (p. 17) in the 2023 earthquake report",
+    "url": "https://www.sbb.gov.tr/wp-content/uploads/2023/03/2023-Kahramanmaras-ve-Hatay-Depremleri-Raporu.pdf",
+    "terms": "no licence stated",
+    "kind": "official"
+  },
+  "kandilli-history": {
+    "title": "Kandilli Observatory, earthquakes on the North Anatolian Fault 1939 to 1999",
+    "url": "http://www.koeri.boun.edu.tr/depremmuh/eqspecials/kocaeli/eqhistory.htm",
+    "terms": "with attribution, commercial use only with written permission",
+    "kind": "scientific institution"
+  },
+  "iisee": {
+    "title": "IISEE, Building Research Institute of Japan, catalogue of damaging earthquakes in Türkiye",
+    "url": "https://iisee.kenken.go.jp/net/hara/turkey.htm",
+    "terms": "not checked",
+    "kind": "scientific institution"
+  },
+  "mcgill-1946": {
+    "title": "McGill University, Earthquake Memory Türkiye, Cumhuriyet of 8 June 1946",
+    "url": "https://www.mcgill.ca/earthquake-memory-turkiye/node/61",
+    "terms": "not checked",
+    "kind": "academic"
+  },
+  "usgs-1992": {
+    "title": "USGS, impact of the Erzincan earthquake of 1992",
+    "url": "https://earthquake.usgs.gov/earthquakes/eventpage/usp000547c/impact",
+    "terms": "public domain",
+    "kind": "scientific institution"
+  },
+  "meguro-nakano-1993": {
+    "title": "Meguro and Nakano 1993, Seisan Kenkyu 45 (3)",
+    "url": "https://repository.dl.itc.u-tokyo.ac.jp/record/18887/files/sk045003006.pdf",
+    "terms": "not checked",
+    "kind": "academic"
+  },
+  "ozmen-2000": {
+    "title": "Özmen 2000, damage of the Düzce earthquake, numbers of the Prime Ministry Crisis Centre",
+    "url": "https://deprem.gazi.edu.tr/posts/download?id=43441",
+    "terms": "not checked",
+    "kind": "academic"
+  },
+  "imo-1999": {
+    "title": "Chamber of Civil Engineers (İMO), Uşak branch, damage of 1999",
+    "url": "https://www.imo.org.tr/TR,65263/imo-usak-subemizin--17-agustos-1999-depreminin-20-yili-ile-ilgili-yapmis-oldugu-basin-aciklamasi.html",
+    "terms": "not checked",
+    "kind": "professional body"
+  },
+  "jmo-elazig-2020": {
+    "title": "JMO, report on Elazığ 2020, epicentre of AFAD",
+    "url": "https://www.jmo.org.tr/resimler/ekler/9027f5c3aa4712a_ek.pdf",
+    "terms": "not checked",
+    "kind": "professional body"
+  },
+  "elazig-2020-press": {
+    "title": "Milliyet, Elazığ 2020 by province",
+    "url": "https://www.milliyet.com.tr/gundem/elazigda-41-kisinin-yasamini-yitirdigi-depreminin-raporu-yayimlandi-6273918",
+    "terms": "not checked",
+    "kind": "press or web page"
+  },
+  "jmo-samos-2020": {
+    "title": "JMO İzmir, report on Samos 2020, table of earlier earthquakes",
+    "url": "https://www.jmo.org.tr/resimler/ekler/8aa5d8a5b8c4a1f_ek.pdf",
+    "terms": "not checked",
+    "kind": "professional body"
+  },
+  "trt-2023": {
+    "title": "TRT Haber, statement of the Minister of the Interior on 2023",
+    "url": "https://www.trthaber.com/haber/gundem/bakan-yerlikaya-asrin-felaketini-asrin-dayanismasina-donusturduk-834903.html",
     "terms": "not checked",
     "kind": "press or web page"
   }
