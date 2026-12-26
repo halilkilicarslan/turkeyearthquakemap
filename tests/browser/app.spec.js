@@ -742,7 +742,7 @@ for (const [language, lines] of [
     await button.click();
     await steps(page, 1);
     await expect(page.locator('#card h2')).toHaveText('Erzincan');
-    expect(addressOf(page)).toMatch(/^(harita|map)\/1939-erzincan\/\?day=/);
+    expect(addressOf(page)).toMatch(/^(harita|map)\/1939-erzincan\/$/);
     await expect(button).toBeHidden();
     await page.keyboard.press('Escape');
     await steps(page, 1);
