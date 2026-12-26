@@ -317,3 +317,9 @@ footer {
     padding-left: 8px;
   }
 }
+@media (max-width: 340px) {
+  .places-list td:not(:first-child),
+  .places-list th:not(:first-child) {
+    padding-left: 5px;
+  }
+}
