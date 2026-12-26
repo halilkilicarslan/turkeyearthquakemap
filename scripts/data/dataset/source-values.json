@@ -52,7 +52,8 @@
       "magnitude": 7.6,
       "type": "Mw",
       "deaths": 2381
-    }
+    },
+    "ozcelik-1944": { "deaths": 4270 }
   },
   "1957": {
     "kandilli": { "time": "08:33", "magnitude": 7.1, "type": "Ms", "deaths": 52, "buildings": 5200 },
@@ -759,7 +760,8 @@
       "type": "Mw",
       "deaths": 17118,
       "injured": 50000
-    }
+    },
+    "tbmm-1999-press": { "deaths": 18373 }
   },
   "1999b": {
     "afad-tbmm-table": { "magnitude": 7.1, "type": "Mw", "deaths": 845, "buildings": 15389 },
