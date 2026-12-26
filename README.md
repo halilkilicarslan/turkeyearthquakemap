@@ -39,7 +39,9 @@ npm ci
 npm run dev
 ```
 
-`npm run build` writes the site to `dist/`. It runs on any static server, also in a subfolder. There is no server code and no tracking. The font comes from Google Fonts and the recent earthquakes from EMSC, but only when a visitor opens that view. Everything else comes from the site itself.
+`npm run build` writes the site to `dist/`. It runs on any static server, also in a subfolder. There is no server code, and the code in this repository does not track visitors. The font comes from Google Fonts and the recent earthquakes from EMSC, but only when a visitor opens that view. Everything else in the build comes from the site itself.
+
+The live site does count visits: Cloudflare, which hosts it, adds the script of [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/) to the pages. It measures page views and loading times. According to Cloudflare it [stores nothing in the browser](https://developers.cloudflare.com/speed/observatory/rum-beacon/#privacy-information), no cookies either, and [does not fingerprint individuals](https://developers.cloudflare.com/web-analytics/data-metrics/core-web-vitals/#information-collected). The script is not part of this repository, a copy of your own does not have it unless you turn it on.
 
 The recordings of the narrator are not in the repository, see [Sound and narrator](#sound-and-narrator). Everything works without them.
 
@@ -146,6 +148,7 @@ The app was ported from a working prototype. Names in the code and in the data f
 The live site runs on [Cloudflare Workers static assets](https://developers.cloudflare.com/workers/static-assets/), set up in `wrangler.jsonc`:
 
 - Cloudflare builds every commit on `master` with `npm run build` and deploys `dist/`. Headers are in `public/_headers`.
+- Cloudflare Web Analytics is turned on for both domains in the Cloudflare dashboard, not in `wrangler.jsonc`. Cloudflare adds its script when it delivers a page, see [Getting started](#getting-started).
 - Every pull request from this repository gets its own preview address, without the recordings of the narrator.
 - The recordings of the narrator are not in the repository, so a second Worker, `earthquake-audio`, serves `/narration*` on the same address. New recordings are uploaded there by hand. It needs a route for each domain, `turkiyedepremharitasi.com/narration*` and `turkeyearthquakemap.app/narration*`.
 - Each language has its own domain, and both domains serve the same files. `turkiyedepremharitasi.com/` is the Turkish page. `turkeyearthquakemap.app/` is the English one: a URL rewrite rule in Cloudflare serves the files of `/en/` there, without changing the address.
