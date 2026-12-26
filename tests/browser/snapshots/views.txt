@@ -1,7 +1,7 @@
 ## Overview
 path: 1900'den bugüne
 counter: 1900–2025
-detail: 103 deprem, 138.853 can kaybı
+detail: 103 deprem, yaklaşık 129.000–153.000 can kaybı
 play: Sırayla izle
 
 ## Depth

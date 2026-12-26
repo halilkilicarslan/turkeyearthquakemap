@@ -1,7 +1,7 @@
 ## Overview
 path: From 1900 to today
 counter: 1900–2025
-detail: 103 earthquakes, 138,853 deaths
+detail: 103 earthquakes, about 129,000–153,000 deaths
 play: Watch in order
 
 ## Depth

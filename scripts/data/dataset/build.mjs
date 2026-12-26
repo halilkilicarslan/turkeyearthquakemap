@@ -1,7 +1,7 @@
 // Writes the open dataset in dataset/ from the content of the site and the values of its sources.
 //   npm run data:dataset
 // source-values.json holds what each source says about an earthquake, copied from the source and compared by hand on
-// 25 December 2026. sources.json holds the sources and their terms. Nothing is downloaded here.
+// 25 and 26 December 2026. sources.json holds the sources and their terms. Nothing is downloaded here.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
 import { TURKISH_EARTHQUAKES } from '../../../src/content/earthquakes.js';
