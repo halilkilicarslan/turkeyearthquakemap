@@ -8,7 +8,7 @@ import { PRIVACY_PATHS, layout, translate } from './layout.mjs';
 /** Day of the last change of the text, in both languages. */
 const UPDATED = '2026-12-26';
 
-/** How to reach the controller. Cloudflare Email Routing forwards it to a mailbox at Google, the text names both. */
+/** How to reach the controller. The mailbox is at Google, the text says so. */
 const CONTACT = { text: 'info@turkiyedepremharitasi.com', href: 'mailto:info@turkiyedepremharitasi.com' };
 
 const link = (text, href) => `<a href="${href}" rel="noopener">${text}</a>`;
@@ -57,7 +57,7 @@ export function privacyPage(language) {
         'Yalnız siz yazarsanız: adresiniz ve mesajınızda yazdıklarınız.',
         'Only if you write: your address and what you say in the message.',
       ),
-      t('Cloudflare (e-postayı iletir), Google (posta kutusu)', 'Cloudflare (forwards the e-mail), Google (mailbox)'),
+      t('Google (posta kutusu)', 'Google (mailbox)'),
     ],
   ];
   const rights = t(
