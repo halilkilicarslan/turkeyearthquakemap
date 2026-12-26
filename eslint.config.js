@@ -14,6 +14,7 @@ export default [
       'scripts/lib/**',
       'scripts/pages/pictures.mjs',
       'scripts/pages/share-pictures.mjs',
+      'scripts/pages/place-pictures.mjs',
       'tests/browser/**',
     ],
     languageOptions: { globals: { ...globals.browser, __test: 'readonly' } },
