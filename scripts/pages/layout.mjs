@@ -2,12 +2,18 @@
 import { readFileSync } from 'node:fs';
 import { SHARE_PICTURE } from './map.mjs';
 
-export const css = readFileSync(new URL('page.css', import.meta.url), 'utf8').replace(/\s*\n\s*/g, '');
+// The pages carry their style with them. Only the fonts are files, their address depends on the depth of the page.
+const readCss = (file) => readFileSync(new URL(file, import.meta.url), 'utf8').replace(/\s*\n\s*/g, '');
+export const css = readCss('page.css');
+export const fonts = readCss('../../src/fonts.css');
 
 export const SITES = {
   tr: { origin: 'https://turkiyedepremharitasi.com/', folder: 'deprem', map: '' },
   en: { origin: 'https://turkeyearthquakemap.app/', folder: 'earthquake', map: 'en/' },
 };
+
+/** The privacy page of each language, written by privacy.mjs. Every other page links to it. */
+export const PRIVACY_PATHS = { tr: 'gizlilik/', en: 'privacy/' };
 
 export const escape = (text) => String(text).replace(/[&<>"]/g, (char) => `&#${char.charCodeAt(0)};`);
 
@@ -128,9 +134,7 @@ ${picture ? `<meta property="og:image:alt" content="${escape(picture.alt)}">\n` 
     article: article && { image, ...article },
   })}</script>
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap">
-<style>${css}</style>
+<style>${fonts.replaceAll('url(/', `url(${root}`)}${css}</style>
 </head>
 <body>
 <header><a ${toMap(language, root)}>${siteName}</a><a ${inside(other, root, paths[other])} lang="${other}" hreflang="${other}">${t('English', 'Türkçe')}</a></header>
@@ -141,7 +145,11 @@ ${body}
 <footer>${footer}<p>${t(
     'Burada olmuş depremler anlatılır. Gelecekteki depremler ya da bir binanın güvenliği hakkında bilgi verilmez. Bağımsız, açık kaynak bir projedir. Resmî bilgi için',
     'This is about past earthquakes. It says nothing about future earthquakes or the safety of a building. It is an independent open source project. For official information see',
-  )} <a href="https://www.afad.gov.tr" rel="noopener">AFAD</a>.</p></footer>
+  )} <a href="https://www.afad.gov.tr" rel="noopener">AFAD</a>.</p>${
+    paths === PRIVACY_PATHS
+      ? ''
+      : `<p><a ${inside(language, root, PRIVACY_PATHS[language])}>${t('Gizlilik ve KVKK', 'Privacy')}</a></p>`
+  }</footer>
 <script>${LOCAL_LINKS}</script>
 </body>
 </html>
