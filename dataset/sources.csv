@@ -1,9 +1,8 @@
 source_id,title,url,terms,kind
 afad-tbmm-table,"AFAD and TBMM 2021, table 6 (p. 23), Afet Yönetimi ÖİK report",https://www.sbb.gov.tr/wp-content/uploads/2025/08/Afet-Yonetimi-OIK-Raporu_bolum-basliklari-revize_01082025.pdf,no licence stated,official
-afad-7plus,"AFAD, earthquakes of 7.0 and above",https://www.afad.gov.tr/kurumlar/afad.gov.tr/39500/xfiles/deprem_nedir.pdf,no licence stated,official
 afad-golyaka-2022,"AFAD, preliminary report Gölyaka (Düzce) Mw 5.9",https://deprem.afad.gov.tr/assets/pdf/23kasim2022GolyakaDuzceMW59.pdf,no licence stated,official
 kandilli,"Kandilli Observatory (KOERI), Büyük Depremler",http://www.koeri.boun.edu.tr/sismo/2/deprem-bilgileri/buyuk-depremler/,"with attribution, commercial use only with written permission",scientific institution
-kandilli-bulanik-2011,"Kandilli Observatory, report on Bulanık 2011 (named on the card, no link recorded)",,"with attribution, commercial use only with written permission",scientific institution
+kandilli-bulanik-2011,"Kandilli Observatory, report on the Bulanık earthquake of 22 February 2011",http://www.koeri.boun.edu.tr/sismo/Depremler/onemliler/22_02_2011_Bulanik_MUS_Depremi/22_02_2011_Bulanik_MUS_Depremi.htm,"with attribution, commercial use only with written permission",scientific institution
 noaa,NOAA NCEI/WDS Global Significant Earthquake Database,https://doi.org/10.7289/V5TD9V7K,"unrestricted access, citation requested",scientific institution
 usgs-comcat,USGS ComCat,https://earthquake.usgs.gov/data/comcat/,public domain,scientific institution
 usgs-shakemap,USGS ShakeMap and Atlas v4,https://doi.org/10.5066/P98ATOGZ,public domain,scientific institution
@@ -26,9 +25,19 @@ provinces-1999-press,"Milliyet, 1999 by province",https://milliyet.com.tr/galeri
 duzce-1999-press,"Cumhuriyet, Düzce",https://www.cumhuriyet.com.tr/haber/12-kasim-1999-duzce-depremi-21612,not checked,press or web page
 van-2011-wikipedia,"Wikipedia, statements of AFAD on Van",https://en.wikipedia.org/wiki/2011_Van_earthquakes,CC BY-SA 4.0,press or web page
 itu-van-2011,"İTÜ, Van 2011",https://web.itu.edu.tr/~eedmi/Van2011Eq/,not checked,academic
-afad-elazig-2020,"AFAD, Elazığ 2020",https://www.afad.gov.tr/elazig-depremi-sonrasi-yapilan-yardimlar-merkezicerik,no licence stated,official
-malatya-2020-press,"Hürriyet, survey in Malatya",https://www.hurriyet.com.tr/gundem/icisleri-bakanligi-elazig-depremi-sonrasi-yapilan-yardimlari-video-ile-anlatti-41451107,not checked,press or web page
+malatya-2020-press,"Hürriyet, injured of 2020 and surveys in Elazığ and Malatya",https://www.hurriyet.com.tr/gundem/icisleri-bakanligi-elazig-depremi-sonrasi-yapilan-yardimlari-video-ile-anlatti-41451107,not checked,press or web page
 izmir-2020-press,"Ensonhaber, İzmir after one year",https://www.ensonhaber.com/gundem/izmir-depreminin-ustunden-1-yil-gecti,not checked,press or web page
-deaths-2023-press,"Halk TV, deaths and injured of 2023",https://halktv.com.tr/turkiye/6-subat-depremlerini-yasayan-6-ilin-nufusu-307-bin-814-azaldi-805466h,not checked,press or web page
 buildings-2023-press,"Milliyet, buildings of 2023",https://www.milliyet.com.tr/galeri/6-subat-depremlerinde-kac-bina-hasar-aldi-yikildi-6-subat-2023-kahramanmaras-depremlerinde-hafif-orta-ve-agir-hasarli-bina-sayisi-7074924,not checked,press or web page
 provinces-2023-press,"Tokat Haber, 2023 by province",https://www.tokathaber.com.tr/turkiyenin-en-kara-gunu-6-subat-depreminde-kac-kiyi-oldu,not checked,press or web page
+afad-table-2023,"AFAD, table 9 (p. 17) in the 2023 earthquake report",https://www.sbb.gov.tr/wp-content/uploads/2023/03/2023-Kahramanmaras-ve-Hatay-Depremleri-Raporu.pdf,no licence stated,official
+kandilli-history,"Kandilli Observatory, earthquakes on the North Anatolian Fault 1939 to 1999",http://www.koeri.boun.edu.tr/depremmuh/eqspecials/kocaeli/eqhistory.htm,"with attribution, commercial use only with written permission",scientific institution
+iisee,"IISEE, Building Research Institute of Japan, catalogue of damaging earthquakes in Türkiye",https://iisee.kenken.go.jp/net/hara/turkey.htm,not checked,scientific institution
+mcgill-1946,"McGill University, Earthquake Memory Türkiye, Cumhuriyet of 8 June 1946",https://www.mcgill.ca/earthquake-memory-turkiye/node/61,not checked,academic
+usgs-1992,"USGS, impact of the Erzincan earthquake of 1992",https://earthquake.usgs.gov/earthquakes/eventpage/usp000547c/impact,public domain,scientific institution
+meguro-nakano-1993,"Meguro and Nakano 1993, Seisan Kenkyu 45 (3)",https://repository.dl.itc.u-tokyo.ac.jp/record/18887/files/sk045003006.pdf,not checked,academic
+ozmen-2000,"Özmen 2000, damage of the Düzce earthquake, numbers of the Prime Ministry Crisis Centre",https://deprem.gazi.edu.tr/posts/download?id=43441,not checked,academic
+imo-1999,"Chamber of Civil Engineers (İMO), Uşak branch, damage of 1999","https://www.imo.org.tr/TR,65263/imo-usak-subemizin--17-agustos-1999-depreminin-20-yili-ile-ilgili-yapmis-oldugu-basin-aciklamasi.html",not checked,professional body
+jmo-elazig-2020,"JMO, report on Elazığ 2020, epicentre of AFAD",https://www.jmo.org.tr/resimler/ekler/9027f5c3aa4712a_ek.pdf,not checked,professional body
+elazig-2020-press,"Milliyet, Elazığ 2020 by province",https://www.milliyet.com.tr/gundem/elazigda-41-kisinin-yasamini-yitirdigi-depreminin-raporu-yayimlandi-6273918,not checked,press or web page
+jmo-samos-2020,"JMO İzmir, report on Samos 2020, table of earlier earthquakes",https://www.jmo.org.tr/resimler/ekler/8aa5d8a5b8c4a1f_ek.pdf,not checked,professional body
+trt-2023,"TRT Haber, statement of the Minister of the Interior on 2023",https://www.trthaber.com/haber/gundem/bakan-yerlikaya-asrin-felaketini-asrin-dayanismasina-donusturduk-834903.html,not checked,press or web page

@@ -140,7 +140,7 @@ speed: 9×
 
 ## 1967, before the waves
 path: Türkiye | / | 1967 Mudurnu
-card: Mudurnu Vadisi | 22 Temmuz 1967, 7,1 büyüklüğünde | On yıl sonra sıra Mudurnu Vadisi'ndeydi. | 22 Temmuz akşamı, saat 18.57'de, fay vadi boyunca Sakarya yönünde kırıldı. | 7,1 büyüklüğündeki depremin yıkımı Adapazarı'na da ulaştı, 89 kişi hayatını kaybetti. Zincirin batısında artık İzmit vardı. Orası 32 yıl daha sessiz kalacaktı. | Dinle | Araziye yaklaş | Kısalt | 0 | can kaybı | Hasarlı bina | 0 | Bazı kaynaklarda 86. Yaralı sayısı kaynaklarda 332 ile 400 üstü arasında. Büyüklüğü 6,8 veren kaynaklar da var. İl dağılımı bulunamadı, ışıklar tek noktada. Her ışık on can. | Sarsıntı renkleri: USGS ShakeMap. Yalnız model hesabıdır, bu depremden ölçüm kullanılmadı. | Haritaya dokun, o noktanın sarsıntısını gör. | Bütün sayılar ve kaynaklar
+card: Mudurnu Vadisi | 22 Temmuz 1967, 7,1 büyüklüğünde | On yıl sonra sıra Mudurnu Vadisi'ndeydi. | 22 Temmuz akşamı, saat 18.57'de, fay vadi boyunca Sakarya yönünde kırıldı. | 7,1 büyüklüğündeki depremin yıkımı Adapazarı'na da ulaştı, 89 kişi hayatını kaybetti. Zincirin batısında artık İzmit vardı. Orası 32 yıl daha sessiz kalacaktı. | Dinle | Araziye yaklaş | Kısalt | 0 | can kaybı | Hasarlı bina | 0 | Bazı kaynaklarda 86. Yaralı sayısı kaynaklarda 332 ile 400 üstü arasında. 7,1 büyüklüğü Kandilli'nin 1939-1999 sayfasından, AFAD 6,8 veriyor. İl dağılımı bulunamadı, ışıklar tek noktada. Her ışık on can. | Sarsıntı renkleri: USGS ShakeMap. Yalnız model hesabıdır, bu depremden ölçüm kullanılmadı. | Haritaya dokun, o noktanın sarsıntısını gör. | Bütün sayılar ve kaynaklar
 counter: 0. saniye
 detail: 3 km kırıldı
 station: Bolu, dalga 58 km ötede
@@ -150,7 +150,7 @@ speed: 2×
 
 ## 1967, losses
 path: Türkiye | / | 1967 Mudurnu
-card: Mudurnu Vadisi | 22 Temmuz 1967, 7,1 büyüklüğünde | On yıl sonra sıra Mudurnu Vadisi'ndeydi. | 22 Temmuz akşamı, saat 18.57'de, fay vadi boyunca Sakarya yönünde kırıldı. | 7,1 büyüklüğündeki depremin yıkımı Adapazarı'na da ulaştı, 89 kişi hayatını kaybetti. Zincirin batısında artık İzmit vardı. Orası 32 yıl daha sessiz kalacaktı. | Dinle | Araziye yaklaş | Kısalt | 89 | can kaybı | Hasarlı bina | 7.116 | Bazı kaynaklarda 86. Yaralı sayısı kaynaklarda 332 ile 400 üstü arasında. Büyüklüğü 6,8 veren kaynaklar da var. İl dağılımı bulunamadı, ışıklar tek noktada. Her ışık on can. | Sarsıntı renkleri: USGS ShakeMap. Yalnız model hesabıdır, bu depremden ölçüm kullanılmadı. | Haritaya dokun, o noktanın sarsıntısını gör. | Bütün sayılar ve kaynaklar
+card: Mudurnu Vadisi | 22 Temmuz 1967, 7,1 büyüklüğünde | On yıl sonra sıra Mudurnu Vadisi'ndeydi. | 22 Temmuz akşamı, saat 18.57'de, fay vadi boyunca Sakarya yönünde kırıldı. | 7,1 büyüklüğündeki depremin yıkımı Adapazarı'na da ulaştı, 89 kişi hayatını kaybetti. Zincirin batısında artık İzmit vardı. Orası 32 yıl daha sessiz kalacaktı. | Dinle | Araziye yaklaş | Kısalt | 89 | can kaybı | Hasarlı bina | 7.116 | Bazı kaynaklarda 86. Yaralı sayısı kaynaklarda 332 ile 400 üstü arasında. 7,1 büyüklüğü Kandilli'nin 1939-1999 sayfasından, AFAD 6,8 veriyor. İl dağılımı bulunamadı, ışıklar tek noktada. Her ışık on can. | Sarsıntı renkleri: USGS ShakeMap. Yalnız model hesabıdır, bu depremden ölçüm kullanılmadı. | Haritaya dokun, o noktanın sarsıntısını gör. | Bütün sayılar ve kaynaklar
 counter: 70. saniye
 detail: 80 km kırıldı
 station: Bolu, 23. saniyede sarsıldı
@@ -240,7 +240,7 @@ speed: 12×
 
 ## 1999b, before the waves
 path: Türkiye | / | 1999 Düzce
-card: Düzce | 12 Kasım 1999, 7,1 büyüklüğünde | Bölge, 87 gün önceki depremin yaralarını sarıyordu. | 12 Kasım akşamı, saat 18.57'de, fay İzmit kırığının bittiği yerden doğuya doğru yaklaşık 40 kilometre daha kırıldı. | 7,1 büyüklüğündeki depremde en ağır yıkım Düzce ve Kaynaşlı'daydı. 845 kişi hayatını kaybetti, 4.948 kişi yaralandı. 1939'da başlayan zincirin son büyük halkası bu oldu. | Dinle | Araziye yaklaş | Kısalt | 0 | can kaybı | 0 | yaralı | Yıkık veya ağır hasarlı konut | 0 | Yıkık veya ağır hasarlı işyeri | 0 | Can kaybı kaynaklarda 710 ile 894 arasında. İl dağılımı bulunamadı, ışıklar tek noktada. Her ışık on can. | Sarsıntı renkleri: USGS ShakeMap. Model hesabıdır, 62 istasyonun ölçümüyle ve sahadan 32 şiddet bilgisiyle düzeltildi. | Haritaya dokun, o noktanın sarsıntısını gör. | Bütün sayılar ve kaynaklar
+card: Düzce | 12 Kasım 1999, 7,1 büyüklüğünde | Bölge, 87 gün önceki depremin yaralarını sarıyordu. | 12 Kasım akşamı, saat 18.57'de, fay İzmit kırığının bittiği yerden doğuya doğru yaklaşık 40 kilometre daha kırıldı. | 7,1 büyüklüğündeki depremde en ağır yıkım Düzce ve Kaynaşlı'daydı. 845 kişi hayatını kaybetti, 4.948 kişi yaralandı. 1939'da başlayan zincirin son büyük halkası bu oldu. | Dinle | Araziye yaklaş | Kısalt | 0 | can kaybı | 0 | yaralı | Yıkık veya ağır hasarlı konut | 0 | Yıkık veya ağır hasarlı işyeri | 0 | Kaynaklarda toplam can kaybı 763 ile 894 arasında. 710, yalnız Düzce ilinin sayısı. İl dağılımı bulunamadı, ışıklar tek noktada. Her ışık on can. | Sarsıntı renkleri: USGS ShakeMap. Model hesabıdır, 62 istasyonun ölçümüyle ve sahadan 32 şiddet bilgisiyle düzeltildi. | Haritaya dokun, o noktanın sarsıntısını gör. | Bütün sayılar ve kaynaklar
 counter: 0. saniye
 detail: 1 km kırıldı
 station: İzmit, dalga 93 km ötede
@@ -250,7 +250,7 @@ speed: 2×
 
 ## 1999b, losses
 path: Türkiye | / | 1999 Düzce
-card: Düzce | 12 Kasım 1999, 7,1 büyüklüğünde | Bölge, 87 gün önceki depremin yaralarını sarıyordu. | 12 Kasım akşamı, saat 18.57'de, fay İzmit kırığının bittiği yerden doğuya doğru yaklaşık 40 kilometre daha kırıldı. | 7,1 büyüklüğündeki depremde en ağır yıkım Düzce ve Kaynaşlı'daydı. 845 kişi hayatını kaybetti, 4.948 kişi yaralandı. 1939'da başlayan zincirin son büyük halkası bu oldu. | Dinle | Araziye yaklaş | Kısalt | 845 | can kaybı | 4.948 | yaralı | Yıkık veya ağır hasarlı konut | 12.939 | Yıkık veya ağır hasarlı işyeri | 2.450 | Can kaybı kaynaklarda 710 ile 894 arasında. İl dağılımı bulunamadı, ışıklar tek noktada. Her ışık on can. | Sarsıntı renkleri: USGS ShakeMap. Model hesabıdır, 62 istasyonun ölçümüyle ve sahadan 32 şiddet bilgisiyle düzeltildi. | Haritaya dokun, o noktanın sarsıntısını gör. | Bütün sayılar ve kaynaklar
+card: Düzce | 12 Kasım 1999, 7,1 büyüklüğünde | Bölge, 87 gün önceki depremin yaralarını sarıyordu. | 12 Kasım akşamı, saat 18.57'de, fay İzmit kırığının bittiği yerden doğuya doğru yaklaşık 40 kilometre daha kırıldı. | 7,1 büyüklüğündeki depremde en ağır yıkım Düzce ve Kaynaşlı'daydı. 845 kişi hayatını kaybetti, 4.948 kişi yaralandı. 1939'da başlayan zincirin son büyük halkası bu oldu. | Dinle | Araziye yaklaş | Kısalt | 845 | can kaybı | 4.948 | yaralı | Yıkık veya ağır hasarlı konut | 12.939 | Yıkık veya ağır hasarlı işyeri | 2.450 | Kaynaklarda toplam can kaybı 763 ile 894 arasında. 710, yalnız Düzce ilinin sayısı. İl dağılımı bulunamadı, ışıklar tek noktada. Her ışık on can. | Sarsıntı renkleri: USGS ShakeMap. Model hesabıdır, 62 istasyonun ölçümüyle ve sahadan 32 şiddet bilgisiyle düzeltildi. | Haritaya dokun, o noktanın sarsıntısını gör. | Bütün sayılar ve kaynaklar
 counter: 30. gün
 detail: 69 artçı
 station: İzmit, 31. saniyede sarsıldı

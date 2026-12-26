@@ -25,7 +25,8 @@
       "type": "Mw",
       "deaths": 1000
     },
-    "erbaa-niksar-archive": { "deaths": 493, "injured": 773, "check": "listed" }
+    "erbaa-niksar-archive": { "deaths": 493, "injured": 773 },
+    "iisee": { "deaths": 3000, "injured": 6300 }
   },
   "1943": {
     "afad-tbmm-table": { "magnitude": 7.2, "type": "Ms", "deaths": 2824, "buildings": 25000 },
@@ -53,7 +54,8 @@
       "type": "Mw",
       "deaths": 2381
     },
-    "ozcelik-1944": { "deaths": 4270 }
+    "ozcelik-1944": { "deaths": 4270 },
+    "iisee": { "deaths": 3959, "injured": 7000 }
   },
   "1957": {
     "kandilli": { "time": "08:33", "magnitude": 7.1, "type": "Ms", "deaths": 52, "buildings": 5200 },
@@ -77,7 +79,9 @@
       "magnitude": 7.3,
       "type": "Mw",
       "deaths": 86
-    }
+    },
+    "afad-table-2023": { "magnitude": 6.8, "type": "Ms" },
+    "kandilli-history": { "magnitude": 7.1, "type": "Ms" }
   },
   "1992": {
     "afad-tbmm-table": { "magnitude": 6.6, "type": "Mw", "deaths": 653, "buildings": 6702 },
@@ -91,7 +95,9 @@
       "type": "Ms",
       "deaths": 653,
       "injured": 2000
-    }
+    },
+    "usgs-1992": { "deaths": 498, "injured": 2000, "deathsNote": "At least" },
+    "meguro-nakano-1993": { "deaths": 677 }
   },
   "2011": {
     "afad-tbmm-table": { "magnitude": 7.1, "type": "Mw", "deaths": 604, "buildings": 2337 },
@@ -257,7 +263,9 @@
       "scope": "all countries"
     }
   },
-  "1933-07-19": { "kandilli": { "time": "22:07", "magnitude": 5.7, "type": "Ms", "deaths": 20, "buildings": 200 } },
+  "1933-07-19": {
+    "kandilli": { "time": "22:07", "magnitude": 5.7, "type": "Ms", "deaths": 20, "buildings": 200 }
+  },
   "1935-01-04": {
     "kandilli": { "time": "16:41", "magnitude": 6.4, "type": "Ms", "deaths": 5, "buildings": 600 },
     "noaa": {
@@ -385,7 +393,8 @@
       "magnitude": 5.9,
       "type": "Mw",
       "deaths": 840
-    }
+    },
+    "mcgill-1946": { "deaths": 833, "injured": 349 }
   },
   "1949-07-23": {
     "kandilli": { "time": "17:03", "magnitude": 6.6, "type": "Ms", "deaths": 7, "buildings": 865 },
@@ -415,7 +424,9 @@
       "injured": 355
     }
   },
-  "1951-04-08": { "kandilli": { "time": "23:38", "magnitude": 5.8, "type": "Ms", "deaths": 6, "buildings": 13 } },
+  "1951-04-08": {
+    "kandilli": { "time": "23:38", "magnitude": 5.8, "type": "Ms", "deaths": 6, "buildings": 13 }
+  },
   "1951-08-13": {
     "kandilli": { "time": "20:33", "magnitude": 6.9, "type": "Ms", "deaths": 50, "buildings": 3354 },
     "noaa": {
@@ -458,7 +469,9 @@
       "deaths": 1070
     }
   },
-  "1953-09-07": { "kandilli": { "time": "05:58", "magnitude": 6, "type": "Ms", "deaths": 2, "buildings": 230 } },
+  "1953-09-07": {
+    "kandilli": { "time": "05:58", "magnitude": 6, "type": "Ms", "deaths": 2, "buildings": 230 }
+  },
   "1955-07-16": {
     "kandilli": { "time": "09:07", "magnitude": 6.8, "type": "Ms", "deaths": 23, "buildings": 470 },
     "noaa": {
@@ -489,7 +502,8 @@
     }
   },
   "1959-10-25": {
-    "noaa": { "id": 4206, "utc": "15:57", "longitude": 41.6, "latitude": 39.1, "magnitude": 6.2, "deaths": 18 }
+    "noaa": { "id": 4206, "utc": "15:57", "longitude": 41.6, "latitude": 39.1, "magnitude": 6.2, "deaths": 18 },
+    "kandilli-bulanik-2011": { "magnitude": 5.3, "type": "Mw", "deaths": 12, "injured": 10, "buildings": 1000 }
   },
   "1963-09-18": {
     "kandilli": { "time": "18:58", "magnitude": 6.3, "type": "Ms", "deaths": 1, "buildings": 230 },
@@ -519,7 +533,9 @@
       "deaths": 19
     }
   },
-  "1965-06-13": { "kandilli": { "time": "22:01", "magnitude": 5.7, "type": "Ms", "deaths": 14, "buildings": 488 } },
+  "1965-06-13": {
+    "kandilli": { "time": "22:01", "magnitude": 5.7, "type": "Ms", "deaths": 14, "buildings": 488 }
+  },
   "1966-03-07": {
     "kandilli": { "time": "03:16", "magnitude": 5.6, "type": "Ms", "deaths": 14, "buildings": 1100 },
     "noaa": { "id": 4358, "utc": "01:16", "longitude": 41.6, "latitude": 39.1, "magnitude": 6, "deaths": 10 }
@@ -703,7 +719,9 @@
       "injured": 100
     }
   },
-  "1986-06-06": { "kandilli": { "time": "13:39", "magnitude": 5.6, "type": "Ms", "deaths": 1, "buildings": 1174 } },
+  "1986-06-06": {
+    "kandilli": { "time": "13:39", "magnitude": 5.6, "type": "Ms", "deaths": 1, "buildings": 1174 }
+  },
   "1988-12-07": {
     "kandilli": { "time": "09:41", "magnitude": 6.9, "type": "Ms", "deaths": 4, "buildings": 546 },
     "noaa": {
@@ -731,9 +749,15 @@
       "injured": 348
     }
   },
-  "1995-12-05": { "kandilli": { "time": "18:49", "magnitude": 5.7, "type": "Ms", "deaths": 1 } },
-  "1996-08-14": { "kandilli": { "time": "01:55", "magnitude": 5.6, "type": "Ms", "deaths": 1, "buildings": 2606 } },
-  "1997-01-22": { "kandilli": { "time": "17:57", "magnitude": 5.4, "type": "Ms", "deaths": 1, "buildings": 1841 } },
+  "1995-12-05": {
+    "kandilli": { "time": "18:49", "magnitude": 5.7, "type": "Ms", "deaths": 1 }
+  },
+  "1996-08-14": {
+    "kandilli": { "time": "01:55", "magnitude": 5.6, "type": "Ms", "deaths": 1, "buildings": 2606 }
+  },
+  "1997-01-22": {
+    "kandilli": { "time": "17:57", "magnitude": 5.4, "type": "Ms", "deaths": 1, "buildings": 1841 }
+  },
   "1998-06-27": {
     "afad-tbmm-table": { "magnitude": 6.2, "type": "Mw", "deaths": 145, "buildings": 10675 },
     "kandilli": { "time": "16:55", "magnitude": 6.2, "type": "Ms", "deaths": 146, "buildings": 31463 },
@@ -761,7 +785,7 @@
       "deaths": 17118,
       "injured": 50000
     },
-    "tbmm-1999-press": { "deaths": 18373 }
+    "tbmm-1999-press": { "deaths": 18373, "injured": 48901 }
   },
   "1999b": {
     "afad-tbmm-table": { "magnitude": 7.1, "type": "Mw", "deaths": 845, "buildings": 15389 },
@@ -775,7 +799,11 @@
       "type": "Mw",
       "deaths": 894,
       "injured": 4948
-    }
+    },
+    "ozmen-2000": [
+      { "deaths": 763, "injured": 4948 },
+      { "deaths": 710, "injured": 4151, "scope": "Düzce province only" }
+    ]
   },
   "2000-06-06": {
     "kandilli": { "time": "05:41", "magnitude": 6.1, "type": "Ms", "deaths": 1, "buildings": 1766 },

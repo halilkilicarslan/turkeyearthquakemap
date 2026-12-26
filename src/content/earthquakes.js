@@ -211,7 +211,7 @@ const DETAILED_EARTHQUAKES = [
       buildings: [['Hasarlı bina', 7116]],
       provinces: [['Mudurnu', 30.8, 40.62, 89]],
       note:
-        'Bazı kaynaklarda 86. Yaralı sayısı kaynaklarda 332 ile 400 üstü arasında. Büyüklüğü 6,8 veren kaynaklar da var. ' +
+        "Bazı kaynaklarda 86. Yaralı sayısı kaynaklarda 332 ile 400 üstü arasında. 7,1 büyüklüğü Kandilli'nin 1939-1999 sayfasından, AFAD 6,8 veriyor. " +
         SINGLE_POINT_NOTE,
     },
   },
@@ -320,7 +320,7 @@ const DETAILED_EARTHQUAKES = [
         ['Yıkık veya ağır hasarlı işyeri', 2450],
       ],
       provinces: [['Düzce', 31.16, 40.84, 845]],
-      note: 'Can kaybı kaynaklarda 710 ile 894 arasında. ' + SINGLE_POINT_NOTE,
+      note: 'Kaynaklarda toplam can kaybı 763 ile 894 arasında. 710, yalnız Düzce ilinin sayısı. ' + SINGLE_POINT_NOTE,
     },
   },
   {
