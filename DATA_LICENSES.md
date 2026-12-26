@@ -20,15 +20,23 @@ The [MIT licence](LICENSE) covers only the **code** in this repository. The data
 | `public/data/displacement-2023.png`                                                                                                  | Ground movement in the earthquakes of February 2023, medians of 1 km built with `scripts/data/displacement`  | [Nergizci et al. 2025](https://doi.org/10.5281/zenodo.14927371), [paper](https://doi.org/10.1029/2025JB031421), from Copernicus Sentinel-1 data                                                         | CC BY 4.0, changed: reduced and filtered                                                 |
 | `public/data/fault-trace-2023.json`                                                                                                  | Simplified rupture of the earthquakes of 6 February 2023, coordinates rounded by `scripts/data/displacement` | [USGS, Reitman et al. 2023](https://doi.org/10.5066/P985I7U2), version 1.1                                                                                                                              | Public domain (USGS)                                                                     |
 
-`public/cover.jpg`, `public/cover-en.jpg`, `docs/*.jpg` and `public/earthquakes/*` are screenshots of the app (`npm run images`, `npm run images:pages`). The data and terrain in them come from the sources above, name the sources if you share them.
+`public/cover.jpg`, `public/cover-en.jpg`, `docs/*.jpg`, `public/earthquakes/*` and `public/places/*` are screenshots of the app (`npm run images`, `npm run images:pages`, `npm run images:provinces`). The data and terrain in them come from the sources above, name the sources if you share them.
 
 `public/icon.svg` and `public/touch-icon.png` show the outline of Türkiye (© OpenStreetMap contributors, Overture Maps) and the North and East Anatolian faults (GEM GAF-DB), both strongly simplified.
+
+`public/fonts/plus-jakarta-sans-*` is the font [Plus Jakarta Sans](https://github.com/tokotype/PlusJakartaSans), © 2020 The Plus Jakarta Sans Project Authors, under the [SIL Open Font License 1.1](public/fonts/OFL.txt). The two files are version 12 from Google Fonts, Latin and Latin Extended.
 
 ## Read live, not stored
 
 The view "Recent earthquakes" asks [EMSC](https://www.seismicportal.eu/fdsn-wsevent.html), the Euro-Mediterranean Seismological Centre, for the last 7 days. The browser of the visitor does this, no copy is kept in this repository or on the site. The data is under CC BY 4.0, name EMSC as the source ([terms](https://seismicportal.eu/terms.html)). The values are preliminary and can differ from those of AFAD.
 
 EMSC was chosen over the direct sources in December 2026: the service of AFAD rejects requests that come from a page on another site, the list of Kandilli cannot be read by such a page either and needs written permission for commercial use, and USGS lists very few of the small earthquakes in Türkiye.
+
+## Faults
+
+The faults come from GEM, not from the official map of MTA, the General Directorate of Mineral Research and Exploration. MTA published a new active fault map in June 2026 and [raised the number of faults from 485 to 700](https://www.trthaber.com/haber/gundem/turkiye-diri-fay-haritasinda-fay-sayisi-700e-cikti-948939.html). The [map viewer of MTA](https://yerbilimleri.mta.gov.tr) shows it, but its legal notice reserves all rights, excludes commercial use and changes, and forbids copying, distributing or publishing any part of the data without written permission. Do not copy or trace it.
+
+[EFSM20](https://doi.org/10.13127/efsm20) (Basili et al. 2022, CC BY 4.0) was compared as an open alternative and not used. In the area of the map it has 303 faults with a total length of 17,800 km, GEM has 437 with 25,500 km. Both lie equally close to the ruptures of 6 February 2023, with a median distance of 0.8 km. Checked on 26 December 2026.
 
 ## Deadly earthquakes
 

@@ -5,6 +5,10 @@ import { test } from 'node:test';
 import { earthquakePage, earthquakePages, listPage, listPath, pagePath } from '../../scripts/pages/build.mjs';
 import { ROMAN, STRENGTH } from '../../scripts/pages/content.mjs';
 import { SITES } from '../../scripts/pages/layout.mjs';
+import { privacyPath } from '../../scripts/pages/privacy.mjs';
+import { notFoundPage } from '../../scripts/pages/not-found.mjs';
+import { PROVINCES, earthquakesOf, provinceListPath, provincePath } from '../../scripts/pages/places.mjs';
+import { PLACE_FILES, readPlaces } from '../../scripts/lib/places.mjs';
 import { sitemap } from '../../scripts/pages/sitemaps.mjs';
 import { TURKISH_EARTHQUAKES } from '../../src/content/earthquakes.js';
 
@@ -17,9 +21,15 @@ const words = (html) =>
     .replaceAll('&#34;', '"')
     .replace(/\s+/g, ' ');
 
-test('pages: one for each earthquake and a list, in each language, each names the other', () => {
-  assert.equal(pages.size, (TURKISH_EARTHQUAKES.length + 1) * 2);
-  const addresses = [listPath, ...TURKISH_EARTHQUAKES.map((quake) => (language) => pagePath(quake, language))];
+test('pages: one for each earthquake and each province and their lists, the privacy page, in each language, each names the other', () => {
+  assert.equal(pages.size, (TURKISH_EARTHQUAKES.length + PROVINCES.length + 3) * 2);
+  const addresses = [
+    listPath,
+    privacyPath,
+    ...TURKISH_EARTHQUAKES.map((quake) => (language) => pagePath(quake, language)),
+    provinceListPath,
+    ...PROVINCES.map((name) => (language) => provincePath(name, language)),
+  ];
   for (const pathIn of addresses)
     for (const language of LANGUAGES) {
       const html = pages.get(`${pathIn(language)}index.html`),
@@ -132,4 +142,81 @@ test('pages: the words for the intensity are those of the map', () => {
   ]);
   assert.deepEqual(STRENGTH.slice(1), onMap);
   assert.equal(ROMAN.length, STRENGTH.length);
+});
+
+test('pages: every page leads to the privacy page, and none asks another site for a file', () => {
+  for (const language of LANGUAGES) {
+    const address = SITES[language].origin + privacyPath(language);
+    for (const [path, html] of pages)
+      if (html.includes(`<html lang="${language}">`)) assert.ok(html.includes(address), path);
+  }
+  const files = new Map([...pages, ['404.html', notFoundPage()]]);
+  for (const file of ['index.html', 'en/index.html', 'src/fonts.css', 'src/styles.css'])
+    files.set(file, readFileSync(file, 'utf8'));
+  for (const [path, html] of files) {
+    assert.doesNotMatch(html, /<(script|img|iframe)[^>]+src="https?:/, path);
+    assert.doesNotMatch(html, /<link[^>]+rel="(stylesheet|preconnect|preload)"[^>]+href="https?:/, path);
+    assert.doesNotMatch(html, /url\(['"]?https?:/, path);
+  }
+});
+
+test('pages: a shared link shows the picture of its own earthquake', () => {
+  for (const quake of TURKISH_EARTHQUAKES)
+    for (const language of LANGUAGES) {
+      const html = earthquakePage(quake.id, language),
+        [, address] = html.match(/<meta property="og:image" content="([^"]+)">/),
+        link = pagePath(quake, language).split('/')[1];
+      assert.equal(address, `${SITES[language].origin}earthquakes/${link}-share.jpg`);
+      const { size } = statSync(`public/earthquakes/${link}-share.jpg`);
+      assert.ok(size > 10_000 && size < 250_000, `${link}: ${size} bytes`);
+    }
+});
+
+test('pages: structured data names the page, its place in the site and its picture', () => {
+  const graph = (html) => JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/)[1])['@graph'];
+  for (const [path, html] of pages) {
+    const [breadcrumb, article] = graph(html),
+      canonical = html.match(/<link rel="canonical" href="([^"]+)">/)[1],
+      steps = breadcrumb.itemListElement;
+    assert.deepEqual(
+      steps.map(({ position }) => position),
+      steps.map((_, i) => i + 1),
+    );
+    assert.equal(steps.at(-1).item, canonical);
+    for (const { item } of steps) assert.equal(new URL(item).host, new URL(canonical).host);
+    if (!/^(deprem|earthquake)\/.+\//.test(path)) continue;
+    assert.equal(steps.length, 3);
+    assert.ok(pages.has(`${new URL(steps[1].item).pathname.slice(1)}index.html`));
+    assert.equal(article['@type'], 'Article');
+    assert.equal(article.url, canonical);
+    assert.ok(html.includes(`<meta property="og:image" content="${article.image}">`));
+  }
+});
+
+test('pages: an address that does not exist leads on in both languages and stays out of the search', () => {
+  const html = notFoundPage();
+  assert.match(html, /<meta name="robots" content="noindex">/);
+  for (const language of LANGUAGES)
+    for (const target of ['', listPath(language), privacyPath(language)])
+      assert.ok(html.includes(`href="${SITES[language].origin}${target}"`), target);
+});
+
+test('pages: a province has its picture, all of its districts and a word of caution', () => {
+  const [provinces, districts] = PLACE_FILES.map(readPlaces);
+  assert.equal(PROVINCES.length, 81);
+  const cells = (html) =>
+    [...body(html).matchAll(/<td class="number">([^<]+)<\/td>/g)].map(([, text]) => text.replace(/[.,]/g, ''));
+  for (const name of PROVINCES) {
+    const [turkish, english] = LANGUAGES.map((language) => pages.get(`${provincePath(name, language)}index.html`)),
+      link = provincePath(name, 'tr').split('/')[1];
+    assert.deepEqual(cells(turkish), cells(english));
+    assert.match(words(turkish), /Resmî veri değildir.+güvenli olup olmadığını göstermez/);
+    assert.match(words(english), /Not official data.+does not show whether a place or a building is safe/);
+    const own = districts.filter((district) => district.province === name);
+    for (const district of own) assert.ok(turkish.includes(`>${district.name}</a>`), district.name);
+    for (const ending of ['.webp', '-small.webp', '-share.jpg'])
+      assert.ok(statSync(`public/places/${link}${ending}`).size < 260_000, link + ending);
+    for (const quake of earthquakesOf(provinces.find((province) => province.name === name)))
+      assert.ok(turkish.includes(`${SITES.tr.origin}${pagePath(quake, 'tr')}`), quake.id);
+  }
 });

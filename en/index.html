@@ -6,7 +6,7 @@
     <title>Türkiye Earthquake Map</title>
     <meta
       name="description"
-      content="Interactive 3D map of earthquakes in Türkiye: active faults, 103 deadly earthquakes since 1900, how the great ruptures ran, deaths and damage, the seismic hazard of 81 provinces and their districts, earthquakes below the ground, and a five minute film with a narrator."
+      content="Interactive 3D earthquake map of Türkiye (Turkey): active faults, 103 deadly earthquakes since 1900, the hazard of 81 provinces and a narrated film."
     />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="theme-color" content="#000000" />
@@ -302,11 +302,7 @@
         ]
       }
     </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="stylesheet" href="/src/fonts.css" />
     <link rel="stylesheet" href="/src/styles.css" />
   </head>
   <body>
@@ -367,6 +363,7 @@
       <button data-closes-menu class="secondary" id="open-end-card">What can you do?</button>
       <a class="secondary" id="earthquake-list" href="../earthquake/">List of earthquakes</a>
       <button data-closes-menu class="secondary" id="open-methods">Methods and sources</button>
+      <a class="secondary" id="privacy" href="../privacy/">Privacy</a>
       <a class="secondary" href="https://github.com/halilkilicarslan/turkeyearthquakemap" target="_blank" rel="noopener"
         >Open source on GitHub<svg viewBox="0 0 24 24" aria-hidden="true">
           <path d="M8 16 16.500 7.500M9.500 7.500h7v7" /></svg
@@ -782,7 +779,8 @@
         <a href="https://hazard.efehr.org/en/Documentation/specific-hazard-models/europe/eshm2020-overview">ESHM20</a>,
         Danciu et al. 2021, CC BY 4.0.<br />
         Faults: <a href="https://github.com/GEMScienceTools/gem-global-active-faults">GEM GAF-DB</a>, Styron and Pagani
-        2020, CC BY-SA 4.0. This is not the 2026 map of MTA.<br />
+        2020, CC BY-SA 4.0. This is not the 2026 map of MTA, which counts 700 active faults and may not be published
+        without permission. <a href="https://yerbilimleri.mta.gov.tr">The map of MTA</a>.<br />
         Earthquakes: <a href="https://earthquake.usgs.gov/data/comcat/">USGS ComCat</a>.<br />
         Shaking intensity:
         <a href="https://doi.org/10.5066/P98ATOGZ">USGS ShakeMap Atlas v4</a>, and USGS ShakeMap after 2020.<br />

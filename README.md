@@ -39,9 +39,11 @@ npm ci
 npm run dev
 ```
 
-`npm run build` writes the site to `dist/`. It runs on any static server, also in a subfolder. There is no server code, and the code in this repository does not track visitors. The font comes from Google Fonts and the recent earthquakes from EMSC, but only when a visitor opens that view. Everything else in the build comes from the site itself.
+`npm run build` writes the site to `dist/`. It runs on any static server, also in a subfolder. There is no server code, and the code in this repository does not track visitors. Everything in the build comes from the site itself, the font too. Only the view of the recent earthquakes asks another service, EMSC, when a visitor opens it.
 
 The live site does count visits: Cloudflare, which hosts it, adds the script of [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/) to the pages. It measures page views and loading times. According to Cloudflare it [stores nothing in the browser](https://developers.cloudflare.com/speed/observatory/rum-beacon/#privacy-information), no cookies either, and [does not fingerprint individuals](https://developers.cloudflare.com/web-analytics/data-metrics/core-web-vitals/#information-collected). The script is not part of this repository, a copy of your own does not have it unless you turn it on.
+
+What the live site processes is on its privacy page, [`/gizlilik/`](https://turkiyedepremharitasi.com/gizlilik/) and [`/privacy/`](https://turkeyearthquakemap.app/privacy/), written by [`scripts/pages/privacy.mjs`](scripts/pages/privacy.mjs). It has to change together with the settings in Cloudflare: "JavaScript detections" stays off in both zones, because it sets a cookie.
 
 The recordings of the narrator are not in the repository, see [Sound and narrator](#sound-and-narrator). Everything works without them.
 
@@ -137,7 +139,9 @@ Plain JavaScript modules, [three.js](https://threejs.org) and [Vite](https://vit
 
 The terrain loads in three steps: a small map of the whole country first, then detailed tiles where the visitor looks, then 30 m terrain in the close-ups. The film depends only on its current second, so it can be paused and scrubbed.
 
-**Pages of the earthquakes.** `scripts/pages/` writes them with every build, from `src/content/` and `dataset/`. Names and notes that only the pages need are in [`scripts/pages/content.mjs`](scripts/pages/content.mjs). After a new earthquake, `npm run data:sitemaps` adds its page to the sitemaps. `npm run images:pages` draws their pictures from the 3D map into `public/earthquakes/`, the names of the towns lie on top as text. Both domains serve the pages of both languages, their `canonical` address names the right domain.
+**Pages of the earthquakes.** `scripts/pages/` writes them with every build, from `src/content/` and `dataset/`. Names and notes that only the pages need are in [`scripts/pages/content.mjs`](scripts/pages/content.mjs). After a new earthquake, `npm run data:sitemaps` adds its page to the sitemaps. `npm run images:pages` draws their pictures from the 3D map into `public/earthquakes/`, the names of the towns lie on top as text. The smaller `-share.jpg` beside each is what a shared link shows. An address that does not exist gets `404.html`, written by `scripts/pages/not-found.mjs`.
+
+**Pages of provinces.** Each of the 81 provinces has one at `/il/<name>/` and `/province/<name>/`, `/il/` and `/province/` list them. The cards of provinces and districts link there. `scripts/pages/places.mjs` writes them from the numbers of the province cards, `npm run images:provinces` draws their pictures into `public/places/`. Both domains serve the pages of both languages, their `canonical` address names the right domain.
 
 **Languages.** `index.html` is the Turkish page, `en/index.html` the English one. Both run the same code, and [`src/language.js`](src/language.js) picks the text: short ones stand side by side as `t('Dinle', 'Listen')`, the stories and captions are in `src/content/en/`. The tests check that both pages have the same elements and that both texts have the same numbers.
 

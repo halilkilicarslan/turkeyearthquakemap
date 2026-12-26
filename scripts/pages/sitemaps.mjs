@@ -4,11 +4,20 @@ import { pathToFileURL } from 'node:url';
 import { TURKISH_EARTHQUAKES } from '../../src/content/earthquakes.js';
 import { listPath, pagePath } from './build.mjs';
 import { SITES } from './layout.mjs';
+import { PROVINCES, provinceListPath, provincePath } from './places.mjs';
+import { privacyPath } from './privacy.mjs';
 
 const LANGUAGES = Object.keys(SITES);
 
 /** Every address in both languages, the map first. */
-const PATHS = [() => '', listPath, ...TURKISH_EARTHQUAKES.map((quake) => (language) => pagePath(quake, language))];
+const PATHS = [
+  () => '',
+  listPath,
+  ...TURKISH_EARTHQUAKES.map((quake) => (language) => pagePath(quake, language)),
+  provinceListPath,
+  ...PROVINCES.map((name) => (language) => provincePath(name, language)),
+  privacyPath,
+];
 
 export function sitemap(language) {
   const entries = PATHS.map((pathIn) => {
