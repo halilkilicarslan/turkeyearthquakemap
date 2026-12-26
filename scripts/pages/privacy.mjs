@@ -8,8 +8,8 @@ import { PRIVACY_PATHS, layout, translate } from './layout.mjs';
 /** Day of the last change of the text, in both languages. */
 const UPDATED = '2026-12-26';
 
-/** How to reach the controller. */
-const CONTACT = { text: 'halilkilicarslan.com', href: 'https://halilkilicarslan.com' };
+/** How to reach the controller. Cloudflare Email Routing forwards it to a mailbox at Google, the text names both. */
+const CONTACT = { text: 'info@turkiyedepremharitasi.com', href: 'mailto:info@turkiyedepremharitasi.com' };
 
 const link = (text, href) => `<a href="${href}" rel="noopener">${text}</a>`;
 const CLOUDFLARE_POLICY = 'https://www.cloudflare.com/privacypolicy/';
@@ -57,7 +57,7 @@ export function privacyPage(language) {
         'Yalnız siz yazarsanız: adresiniz ve mesajınızda yazdıklarınız.',
         'Only if you write: your address and what you say in the message.',
       ),
-      t('Kullandığınız iletişim hizmeti', 'The service you use to write'),
+      t('Cloudflare (e-postayı iletir), Google (posta kutusu)', 'Cloudflare (forwards the e-mail), Google (mailbox)'),
     ],
   ];
   const rights = t(
@@ -110,8 +110,8 @@ export function privacyPage(language) {
       )
       .join('\n')}</dl>
 <p>${t(
-      'Veriler, siz sayfayı açtığınızda otomatik yolla toplanır. Hukuki sebep, siteyi çalıştırmak, korumak ve kullanımını toplu olarak görmek için duyulan meşru menfaattir (KVKK madde 5/2-f). Verileriniz satılmaz, reklam için kullanılmaz.',
-      'The data is collected automatically when you open a page. The legal basis is the legitimate interest in running and protecting the site and in seeing totals of its use (Article 5/2-f of the Turkish law on personal data, KVKK, and Article 6(1)(f) GDPR). Your data is not sold and not used for advertising.',
+      'Veriler, siz sayfayı açtığınızda otomatik yolla, bize yazdığınızda e-postayla toplanır. Hukuki sebep, siteyi çalıştırmak, korumak, kullanımını toplu olarak görmek ve mesajları cevaplamak için duyulan meşru menfaattir (KVKK madde 5/2-f). Verileriniz satılmaz, reklam için kullanılmaz.',
+      'The data is collected automatically when you open a page, and by e-mail when you write. The legal basis is the legitimate interest in running and protecting the site, in seeing totals of its use and in answering messages (Article 5/2-f of the Turkish law on personal data, KVKK, and Article 6(1)(f) GDPR). Your data is not sold and not used for advertising.',
     )}</p>
 <h2>${t('Çerezler', 'Cookies')}</h2>
 <p>${t(
@@ -120,8 +120,8 @@ export function privacyPage(language) {
     )}</p>
 <h2>${t('Yurt dışı ve saklama süresi', 'Other countries and storage')}</h2>
 <p>${t(
-      `Site, merkezi ABD'de olan Cloudflare'in dünyaya yayılmış sunucularından sunulur. EMSC'nin merkezi Fransa'dadır. Bu yüzden yukarıdaki veriler yurt dışında işlenebilir. Cloudflare'in verileri ne kadar sakladığını ${link('kendi gizlilik politikası', CLOUDFLARE_POLICY)} anlatır. Sitenin ayrı bir veri tabanı yoktur.`,
-      `The site is delivered from the servers of Cloudflare around the world, its head office is in the USA. EMSC is based in France. The data above can therefore be processed outside your country. How long Cloudflare keeps data is explained in ${link('its privacy policy', CLOUDFLARE_POLICY)}. The site has no database of its own.`,
+      `Site, merkezi ABD'de olan Cloudflare'in dünyaya yayılmış sunucularından sunulur. EMSC'nin merkezi Fransa'dadır, yazdığınız e-posta ABD merkezli Google'ın sunucularında durur. Bu yüzden yukarıdaki veriler yurt dışında işlenebilir. Cloudflare'in verileri ne kadar sakladığını ${link('kendi gizlilik politikası', CLOUDFLARE_POLICY)} anlatır. Sitenin ayrı bir veri tabanı yoktur.`,
+      `The site is delivered from the servers of Cloudflare around the world, its head office is in the USA. EMSC is based in France. E-mail that you send is kept on the servers of Google, a company based in the USA. The data above can therefore be processed outside your country. How long Cloudflare keeps data is explained in ${link('its privacy policy', CLOUDFLARE_POLICY)}. The site has no database of its own.`,
     )}</p>
 <h2>${t('Haklarınız', 'Your rights')}</h2>
 <p>${t("KVKK madde 11'e göre şu haklara sahipsiniz:", 'Article 11 of the KVKK gives you these rights:')}</p>
