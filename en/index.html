@@ -64,7 +64,10 @@
             "inLanguage": "en",
             "keywords": ["earthquake", "Türkiye", "Turkey", "active fault", "seismic hazard", "deaths", "seismology"],
             "creator": {
-              "@id": "https://halilkilicarslan.com/#person"
+              "@type": "Person",
+              "@id": "https://halilkilicarslan.com/#person",
+              "name": "Halil Kılıçarslan",
+              "url": "https://halilkilicarslan.com"
             },
             "isAccessibleForFree": true,
             "license": "https://github.com/halilkilicarslan/turkeyearthquakemap/blob/master/dataset/README.md#terms",
@@ -171,6 +174,23 @@
                 "name": "Deadly earthquakes in Türkiye since 1900",
                 "description": "Date, place, magnitude, deaths and injured of 103 earthquakes with the source of every value. Where sources disagree, all values are given. The values of Kandilli can be used commercially only with written permission.",
                 "creditText": "Kandilli Observatory, NOAA NCEI, AFAD, papers and press",
+                "creator": [
+                  {
+                    "@type": "Organization",
+                    "name": "Kandilli Observatory and Earthquake Research Institute",
+                    "sameAs": "https://ror.org/012set728"
+                  },
+                  {
+                    "@type": "Organization",
+                    "name": "NOAA National Centers for Environmental Information",
+                    "sameAs": "https://ror.org/04r0wrp59"
+                  },
+                  {
+                    "@type": "Organization",
+                    "name": "Disaster and Emergency Management Authority (AFAD)",
+                    "sameAs": "https://ror.org/00s8zfe75"
+                  }
+                ],
                 "license": "https://github.com/halilkilicarslan/turkeyearthquakemap/blob/master/dataset/README.md#terms",
                 "isBasedOn": [
                   "http://www.koeri.boun.edu.tr/sismo/2/deprem-bilgileri/buyuk-depremler/",
@@ -203,6 +223,11 @@
                 "name": "Earthquake catalogue of Türkiye and its surroundings since 1990",
                 "description": "Date, position, depth and magnitude of the earthquakes of magnitude 3 and above, from the USGS ComCat catalogue.",
                 "creditText": "USGS ComCat",
+                "creator": {
+                  "@type": "Organization",
+                  "name": "U.S. Geological Survey",
+                  "sameAs": "https://ror.org/035a68863"
+                },
                 "license": "https://creativecommons.org/publicdomain/mark/1.0/",
                 "isBasedOn": "https://earthquake.usgs.gov/data/comcat/",
                 "isAccessibleForFree": true,
@@ -226,6 +251,22 @@
                 "name": "Active faults and earthquake ruptures of Türkiye",
                 "description": "Fault lines of the GEM global active faults database, and the ruptures of 14 earthquakes cut from these lines.",
                 "creditText": "GEM Global Active Faults Database, Styron and Pagani 2020",
+                "creator": [
+                  {
+                    "@type": "Person",
+                    "name": "Richard Styron",
+                    "givenName": "Richard",
+                    "familyName": "Styron",
+                    "sameAs": "https://orcid.org/0000-0002-2374-9431"
+                  },
+                  {
+                    "@type": "Person",
+                    "name": "Marco Pagani",
+                    "givenName": "Marco",
+                    "familyName": "Pagani",
+                    "sameAs": "https://orcid.org/0000-0001-8125-1925"
+                  }
+                ],
                 "license": "https://creativecommons.org/licenses/by-sa/4.0/",
                 "isBasedOn": "https://github.com/GEMScienceTools/gem-global-active-faults",
                 "isAccessibleForFree": true,
@@ -249,6 +290,23 @@
                 "name": "Seismic hazard of the provinces and districts of Türkiye",
                 "description": "Ground acceleration of the ESHM20 model, nearest fault and earthquakes nearby for 81 provinces and 973 districts. Places and borders are under ODbL 1.0, the hazard values under CC BY 4.0.",
                 "creditText": "© OpenStreetMap contributors, Overture Maps. ESHM20, Danciu et al. 2021",
+                "creator": [
+                  {
+                    "@type": "Organization",
+                    "name": "OpenStreetMap contributors",
+                    "url": "https://www.openstreetmap.org/copyright"
+                  },
+                  {
+                    "@type": "Organization",
+                    "name": "Overture Maps Foundation",
+                    "url": "https://overturemaps.org"
+                  },
+                  {
+                    "@type": "Organization",
+                    "name": "European Facilities for Earthquake Hazard and Risk (EFEHR)",
+                    "url": "https://efehr.org"
+                  }
+                ],
                 "license": [
                   "https://opendatacommons.org/licenses/odbl/1-0/",
                   "https://creativecommons.org/licenses/by/4.0/"
@@ -281,6 +339,23 @@
                 "name": "Station recordings of earthquakes in Türkiye",
                 "description": "Highest ground acceleration that seismic stations measured in the earthquakes of 2020 and 2023, with the source of each recording.",
                 "creditText": "AFAD Turkish National Strong Motion Network, ESM, GEOFON",
+                "creator": [
+                  {
+                    "@type": "Organization",
+                    "name": "Disaster and Emergency Management Authority (AFAD)",
+                    "sameAs": "https://ror.org/00s8zfe75"
+                  },
+                  {
+                    "@type": "Organization",
+                    "name": "Observatories and Research Facilities for European Seismology (ORFEUS)",
+                    "sameAs": "https://ror.org/01v801w64"
+                  },
+                  {
+                    "@type": "Organization",
+                    "name": "GEOFON, GFZ Helmholtz Centre for Geosciences",
+                    "sameAs": "https://ror.org/04z8jg394"
+                  }
+                ],
                 "license": "https://creativecommons.org/licenses/by/4.0/",
                 "isBasedOn": [
                   "https://doi.org/10.7914/SN/TK",

@@ -63,13 +63,37 @@ test('structured data: every part of the dataset has a licence, and its files ex
   }
 });
 
+test('structured data: the dataset and every part name who made them', () => {
+  const site = 'https://halilkilicarslan.com/#person';
+  for (const file of PAGES) {
+    const dataset = find(file, 'Dataset');
+    assert.equal(dataset.creator['@id'], site);
+    for (const { name, creator } of [dataset, ...dataset.hasPart]) {
+      const creators = [creator ?? []].flat();
+      assert.ok(creators.length, `${name}: no creator`);
+      for (const one of creators) {
+        assert.ok(['Person', 'Organization'].includes(one['@type']) && one.name, `${name}: creator`);
+        assert.ok(one.sameAs || one.url, `${one.name}: no link`);
+        // The parts are data of others, the author of the site did not make them.
+        if (name !== dataset.name) assert.notEqual(one['@id'], site, name);
+      }
+    }
+  }
+});
+
 test('structured data: both pages describe the same files under the same licences', () => {
   const facts = (file) => {
     const { hasPart, distribution, license } = find(file, 'Dataset');
     return [
       distribution,
       license,
-      hasPart.map((part) => ({ files: part.distribution, licence: part.license, from: part.isBasedOn })),
+      hasPart.map((part) => ({
+        files: part.distribution,
+        licence: part.license,
+        from: part.isBasedOn,
+        // The names can be translated, the links are the same.
+        by: [part.creator].flat().map((one) => one.sameAs ?? one.url),
+      })),
     ];
   };
   assert.deepEqual(facts('en/index.html'), facts('index.html'));
