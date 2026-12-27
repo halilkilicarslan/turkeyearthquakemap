@@ -14,7 +14,7 @@ import {
   readPosted,
 } from '../../scripts/x-posts/quakes.mjs';
 import { BOUNDS } from '../../src/geo.js';
-import { authorization, connect, readKeys } from '../../scripts/x-posts/x-api.mjs';
+import { connect, readKeys, signIn } from '../../scripts/x-posts/x-api.mjs';
 
 const NOW = Date.parse('2026-12-27T21:30:00Z');
 const MINUTE = 60_000;
@@ -121,22 +121,43 @@ test('X posts: a post tells the time of its earthquake, also around New Year', (
   assert.equal(readPosted({ text: 'Hello', created_at: '2026-12-27T21:06:00Z' }), null);
 });
 
-const KEYS = { apiKey: 'key', apiSecret: 'secret', accessToken: '1-token', accessSecret: 'other' };
+const KEYS = { clientId: 'id', clientSecret: 'secret', refreshToken: 'first' };
 
-test('X posts: requests are signed', () => {
-  // The code gives the signature of the example in the documentation of X as well.
-  const header = authorization(
-    'GET',
-    'https://api.x.com/2/users/1/tweets?exclude=replies,retweets&max_results=5',
-    KEYS,
-    {
-      nonce: 'nonce',
-      timestamp: 1,
-    },
-  );
-  assert.match(header, /^OAuth oauth_consumer_key="key", /);
-  assert.match(header, /oauth_signature="q5TNLcIbYDsJYRy7u60uhCW64DE%3D"$/);
-  assert.throws(() => readKeys({ X_API_KEY: 'key' }), /X_API_SECRET, X_ACCESS_TOKEN, X_ACCESS_SECRET/);
+/** Notes what happens in which order. */
+function signInWith({ check = () => {}, save = () => {}, status = 200 } = {}) {
+  const steps = [];
+  const secrets = {
+    check: () => (steps.push('check'), check()),
+    save: (value) => (steps.push(`save ${value}`), save(steps)),
+  };
+  const send = async (url, { headers, body }) => {
+    steps.push(`${new URL(url).pathname} ${new URLSearchParams(body).get('refresh_token')}`);
+    assert.equal(headers.authorization, `Basic ${Buffer.from('id:secret').toString('base64')}`);
+    return Response.json({ access_token: 'access', refresh_token: 'second' }, { status });
+  };
+  return { steps, token: signIn(KEYS, secrets, send) };
+}
+const fail = () => {
+  throw new Error('GitHub is down');
+};
+
+test('X posts: the next refresh token is stored before the access token is used', async () => {
+  const { steps, token } = signInWith();
+  assert.equal(await token, 'access');
+  assert.deepEqual(steps, ['check', '/2/oauth2/token first', 'save second']);
+  assert.throws(() => readKeys({ X_CLIENT_ID: 'id' }), /X_CLIENT_SECRET, X_REFRESH_TOKEN, X_SECRETS_TOKEN/);
+});
+
+test('X posts: a refresh token is not used up if its successor cannot be stored', async () => {
+  const blocked = signInWith({ check: fail });
+  await assert.rejects(blocked.token, /GitHub is down/);
+  assert.deepEqual(blocked.steps, ['check']);
+
+  const once = signInWith({ save: (steps) => steps.length < 4 && fail() });
+  assert.equal(await once.token, 'access');
+  const never = signInWith({ save: fail });
+  await assert.rejects(never.token, /connect\.mjs/);
+  await assert.rejects(signInWith({ status: 400 }).token, /400/);
 });
 
 test('X posts: a call that fails is not repeated and nothing after it is sent', async () => {
@@ -149,14 +170,17 @@ test('X posts: a call that fails is not repeated and nothing after it is sent', 
       return Response.json({ data: { id: '7', sent: body } });
     };
   const content = { text: 'text', alt: 'alt', picture: Buffer.from('picture') };
-  assert.equal(await connect(KEYS, answer()).post(content), '7');
+  assert.equal(await connect('access', answer()).post(content), '7');
   assert.deepEqual(calls.splice(0), ['POST /2/media/upload', 'POST /2/media/metadata', 'POST /2/tweets']);
-  await assert.rejects(connect(KEYS, answer(1)).post(content), /503/);
+  await assert.rejects(connect('access', answer(1)).post(content), /503/);
   assert.equal(calls.length, 1);
 });
 
 test('X posts: if the earlier posts cannot be read, that is an error and not an empty list', async () => {
-  const posts = (body, status) => connect(KEYS, async () => Response.json(body, { status })).posts(NOW);
+  const posts = (body, status) =>
+    connect('access', async (url) =>
+      url.endsWith('/users/me') ? Response.json({ data: { id: '1' } }) : Response.json(body, { status }),
+    ).posts(NOW);
   assert.deepEqual(await posts({ meta: { result_count: 0 } }), []);
   await assert.rejects(posts({ title: 'CreditsDepleted' }, 402), /402/);
   await assert.rejects(posts({ errors: [{ title: 'Forbidden' }] }), /Forbidden/);

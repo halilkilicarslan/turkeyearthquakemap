@@ -1,76 +1,97 @@
-// The few calls of the X API that the posts need, signed with OAuth 1.0a: https://docs.x.com/x-api
-import { createHmac, randomBytes } from 'node:crypto';
+// The few calls of the X API that the posts need: https://docs.x.com/x-api
+// An app signs in with OAuth 2.0. Its access token lasts two hours. A new one costs the refresh token, which works only
+// once: X answers with the next one, which has to be stored before anything else happens.
+import { execFileSync } from 'node:child_process';
 
 const API = 'https://api.x.com/2';
 const TIMEOUT_MS = 30_000;
 
-const encode = (text) =>
-  encodeURIComponent(text).replace(/[!'()*]/g, (letter) => `%${letter.charCodeAt(0).toString(16).toUpperCase()}`);
+/** Never repeats a call: a post whose answer got lost may be online. The next run sees it among the posts. */
+async function call(send, method, path, headers, body) {
+  const response = await send(`${API}${path}`, { method, headers, body, signal: AbortSignal.timeout(TIMEOUT_MS) });
+  const text = await response.text();
+  if (!response.ok) throw new Error(`X: ${method} ${path.split('?')[0]} answered ${response.status}: ${text}`);
+  return JSON.parse(text);
+}
 
-/** The Authorization header. A JSON body is not part of the signature, the query is. */
-export function authorization(method, url, keys, { nonce, timestamp } = {}) {
-  const { origin, pathname, searchParams } = new URL(url);
-  const oauth = {
-    oauth_consumer_key: keys.apiKey,
-    oauth_nonce: nonce ?? randomBytes(16).toString('hex'),
-    oauth_signature_method: 'HMAC-SHA1',
-    oauth_timestamp: String(timestamp ?? Math.floor(Date.now() / 1000)),
-    oauth_token: keys.accessToken,
-    oauth_version: '1.0',
+/** Trades a code or a refresh token for new tokens. */
+export async function requestTokens({ clientId, clientSecret }, grant, send = fetch) {
+  const headers = {
+    authorization: `Basic ${Buffer.from(`${clientId}:${clientSecret}`).toString('base64')}`,
+    'content-type': 'application/x-www-form-urlencoded',
   };
-  const parameters = [...searchParams, ...Object.entries(oauth)]
-    .map(([key, value]) => `${encode(key)}=${encode(value)}`)
-    .sort()
-    .join('&');
-  const signature = createHmac('sha1', `${encode(keys.apiSecret)}&${encode(keys.accessSecret)}`)
-    .update([method, encode(origin + pathname), encode(parameters)].join('&'))
-    .digest('base64');
-  return `OAuth ${Object.entries({ ...oauth, oauth_signature: signature })
-    .map(([key, value]) => `${key}="${encode(value)}"`)
-    .join(', ')}`;
+  const answer = await call(send, 'POST', '/oauth2/token', headers, new URLSearchParams(grant).toString());
+  if (!answer.access_token || !answer.refresh_token) throw new Error('X: an answer without both tokens');
+  return { access: answer.access_token, refresh: answer.refresh_token };
 }
 
 const NAMES = {
-  apiKey: 'X_API_KEY',
-  apiSecret: 'X_API_SECRET',
-  accessToken: 'X_ACCESS_TOKEN',
-  accessSecret: 'X_ACCESS_SECRET',
+  clientId: 'X_CLIENT_ID',
+  clientSecret: 'X_CLIENT_SECRET',
+  refreshToken: 'X_REFRESH_TOKEN',
+  secretsToken: 'X_SECRETS_TOKEN',
+  repository: 'GITHUB_REPOSITORY',
 };
 
 export function readKeys(environment) {
   const missing = Object.values(NAMES).filter((name) => !environment[name]);
-  if (missing.length) throw new Error(`Missing secrets: ${missing.join(', ')}`);
+  if (missing.length) throw new Error(`Missing: ${missing.join(', ')}`);
   return Object.fromEntries(Object.entries(NAMES).map(([key, name]) => [key, environment[name].trim()]));
 }
 
-export function connect(keys, send = fetch) {
-  /** Never tried twice: a post whose answer got lost may be online. The next run sees it among the posts. */
-  async function call(method, path, body) {
-    const url = `${API}${path}`;
-    const response = await send(url, {
-      method,
-      headers: {
-        authorization: authorization(method, url, keys),
-        ...(body && { 'content-type': 'application/json' }),
-      },
-      body: body && JSON.stringify(body),
-      signal: AbortSignal.timeout(TIMEOUT_MS),
+/** The secrets of the repository on GitHub, where the refresh token is kept. */
+export function repositorySecrets({ secretsToken, repository }) {
+  const gh = (args, input) =>
+    execFileSync('gh', args, {
+      env: { ...process.env, GH_TOKEN: secretsToken },
+      input,
+      stdio: ['pipe', 'pipe', 'inherit'],
     });
-    const text = await response.text();
-    if (!response.ok) throw new Error(`X: ${method} ${path.split('?')[0]} answered ${response.status}: ${text}`);
-    return JSON.parse(text);
-  }
+  return {
+    check: () => gh(['api', `repos/${repository}/actions/secrets/public-key`]),
+    save: (value) => gh(['secret', 'set', NAMES.refreshToken, '--repo', repository], value),
+  };
+}
+
+const SAVE_ATTEMPTS = 3;
+
+/** A new access token. The refresh token is used only if its successor can be stored. */
+export async function signIn(keys, secrets = repositorySecrets(keys), send = fetch) {
+  secrets.check();
+  const { access, refresh } = await requestTokens(
+    keys,
+    { grant_type: 'refresh_token', refresh_token: keys.refreshToken },
+    send,
+  );
+  for (let attempt = 1; ; attempt++)
+    try {
+      secrets.save(refresh);
+      return access;
+    } catch (error) {
+      if (attempt === SAVE_ATTEMPTS)
+        throw new Error('The refresh token was not stored. Run scripts/x-posts/connect.mjs again.', { cause: error });
+    }
+}
+
+export function connect(accessToken, send = fetch) {
+  const headers = { authorization: `Bearer ${accessToken}` };
+  const get = (path) => call(send, 'GET', path, headers);
+  const post = (path, body) =>
+    call(send, 'POST', path, { ...headers, 'content-type': 'application/json' }, JSON.stringify(body));
 
   return {
-    /** The posts of this account since a time. An access token starts with the number of its account. */
+    account: async () => (await get('/users/me')).data,
+
+    /** The posts of this account since a time. */
     async posts(since) {
+      const { id } = await this.account();
       const query = new URLSearchParams({
         max_results: 100,
         start_time: `${new Date(since).toISOString().slice(0, 19)}Z`,
         exclude: 'replies,retweets',
         'post.fields': 'created_at',
       });
-      const { data = [], errors } = await call('GET', `/users/${keys.accessToken.split('-')[0]}/tweets?${query}`);
+      const { data = [], errors } = await get(`/users/${id}/tweets?${query}`);
       if (errors?.length) throw new Error(`X: ${JSON.stringify(errors)}`);
       // Without the times nothing shows what was already posted.
       if (data.some(({ created_at }) => !created_at)) throw new Error('X: a post without its time');
@@ -78,12 +99,12 @@ export function connect(keys, send = fetch) {
     },
 
     async post({ text, alt, picture }) {
-      const { data: media } = await call('POST', '/media/upload', {
+      const { data: media } = await post('/media/upload', {
         media: picture.toString('base64'),
         media_category: 'tweet_image',
       });
-      await call('POST', '/media/metadata', { id: media.id, metadata: { alt_text: { text: alt } } });
-      const { data } = await call('POST', '/tweets', { text, media: { media_ids: [media.id] } });
+      await post('/media/metadata', { id: media.id, metadata: { alt_text: { text: alt } } });
+      const { data } = await post('/tweets', { text, media: { media_ids: [media.id] } });
       return data.id;
     },
   };

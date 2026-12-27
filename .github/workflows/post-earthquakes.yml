@@ -12,7 +12,7 @@ on:
 permissions:
   contents: read
 
-# Two runs at the same time could post the same earthquake.
+# Two runs at the same time could post the same earthquake, and use the same refresh token.
 concurrency:
   group: post-earthquakes
 
@@ -36,21 +36,17 @@ jobs:
       - name: Is there an earthquake to post?
         id: find
         env:
-          X_API_KEY: ${{ secrets.X_API_KEY }}
-          X_API_SECRET: ${{ secrets.X_API_SECRET }}
-          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
-          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
-        run: node scripts/x-posts/find.mjs "$RUNNER_TEMP/quake.json" $MODE
+          X_CLIENT_ID: ${{ secrets.X_CLIENT_ID }}
+          X_CLIENT_SECRET: ${{ secrets.X_CLIENT_SECRET }}
+          X_REFRESH_TOKEN: ${{ secrets.X_REFRESH_TOKEN }}
+          # A token of GitHub that may write the secrets of this repository: the refresh token changes with every use.
+          X_SECRETS_TOKEN: ${{ secrets.X_SECRETS_TOKEN }}
+        run: node scripts/x-posts/find.mjs "$RUNNER_TEMP/quake.json" "$RUNNER_TEMP/x-token" $MODE
       - if: steps.find.outputs.found == 'true'
         run: npm ci --ignore-scripts && npx vite build --mode test --outDir dist-test
       - name: Draw the picture and post
         if: steps.find.outputs.found == 'true'
-        env:
-          X_API_KEY: ${{ secrets.X_API_KEY }}
-          X_API_SECRET: ${{ secrets.X_API_SECRET }}
-          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
-          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
-        run: node scripts/x-posts/post.mjs dist-test "$RUNNER_TEMP/quake.json" "$RUNNER_TEMP/picture.jpg" $MODE
+        run: node scripts/x-posts/post.mjs dist-test "$RUNNER_TEMP/quake.json" "$RUNNER_TEMP/x-token" "$RUNNER_TEMP/picture.jpg" $MODE
       - name: Keep the picture of the trial
         if: steps.find.outputs.found == 'true' && github.event_name == 'workflow_dispatch'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
