@@ -1,0 +1,60 @@
+name: Post earthquakes on X
+
+# Posts earthquakes of magnitude 4.5 and above on the X account of the map, see "Posts on X" in README.md.
+# Runs on schedule only while the repository variable X_POSTS_ENABLED is "true". Started by hand it is a trial: it draws the
+# latest earthquake, posts nothing and keeps the picture with the run.
+on:
+  schedule:
+    # Not at full hours, when GitHub is busiest. Five minutes is the shortest interval, runs can be late.
+    - cron: '3-58/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Two runs at the same time could post the same earthquake.
+concurrency:
+  group: post-earthquakes
+
+jobs:
+  post:
+    name: post
+    if: github.event_name == 'workflow_dispatch' || vars.X_POSTS_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      MODE: ${{ github.event_name == 'workflow_dispatch' && '--trial' || '' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      # Most runs end here, before anything is installed.
+      - name: Is there an earthquake to post?
+        id: find
+        env:
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+        run: node scripts/x-posts/find.mjs "$RUNNER_TEMP/quake.json" $MODE
+      - if: steps.find.outputs.found == 'true'
+        run: npm ci --ignore-scripts && npx vite build --mode test --outDir dist-test
+      - name: Draw the picture and post
+        if: steps.find.outputs.found == 'true'
+        env:
+          X_API_KEY: ${{ secrets.X_API_KEY }}
+          X_API_SECRET: ${{ secrets.X_API_SECRET }}
+          X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
+          X_ACCESS_SECRET: ${{ secrets.X_ACCESS_SECRET }}
+        run: node scripts/x-posts/post.mjs dist-test "$RUNNER_TEMP/quake.json" "$RUNNER_TEMP/picture.jpg" $MODE
+      - name: Keep the picture of the trial
+        if: steps.find.outputs.found == 'true' && github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: picture
+          path: ${{ runner.temp }}/picture.jpg
+          retention-days: 14

@@ -30,6 +30,8 @@ The [MIT licence](LICENSE) covers only the **code** in this repository. The data
 
 The view "Recent earthquakes" asks [EMSC](https://www.seismicportal.eu/fdsn-wsevent.html), the Euro-Mediterranean Seismological Centre, for the last 7 days. The browser of the visitor does this, no copy is kept in this repository or on the site. The data is under CC BY 4.0, name EMSC as the source ([terms](https://seismicportal.eu/terms.html)). The values are preliminary and can differ from those of AFAD.
 
+The automatic posts on X (`scripts/x-posts/`) use the same service and name EMSC in the text and in the picture.
+
 EMSC was chosen over the direct sources in December 2026: the service of AFAD rejects requests that come from a page on another site, the list of Kandilli cannot be read by such a page either and needs written permission for commercial use, and USGS lists very few of the small earthquakes in Türkiye.
 
 ## Faults

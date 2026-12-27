@@ -166,6 +166,17 @@ The live site runs on [Cloudflare Workers static assets](https://developers.clou
 
 For a copy of your own, change `name` and `routes` in `wrangler.jsonc`, and the address in the `canonical`, `alternate`, `og:url` and `og:image` tags and the structured data of `index.html` and `en/index.html`, in `public/robots.txt` and in `public/sitemap-*.xml`.
 
+## Posts on X
+
+[`post-earthquakes.yml`](.github/workflows/post-earthquakes.yml) posts recent earthquakes on the X account of the map, with a picture drawn from the 3D map. The code is in `scripts/x-posts/`, nothing of it is part of the site.
+
+- **Which ones:** magnitude 4.5 and above on the map, from EMSC, 10 to 90 minutes after the earthquake. At most 6 posts in 24 hours, beyond that only magnitude 5.5 and above.
+- **What they say:** magnitude, place and time in Turkish and English, that the first data may change, AFAD for official information and EMSC as the source. Nothing about damage or victims. It is not a warning system: GitHub starts the runs every five minutes at best, often later.
+- **Memory:** there is none besides the account itself. Before a post the last 24 hours of the account are read. If that fails, nothing is posted. An automatic post deleted within 90 minutes would be posted again, so turn the posts off first.
+- **On and off:** the repository variable `X_POSTS_ENABLED` has to be `true`. The keys are the repository secrets `X_API_KEY`, `X_API_SECRET`, `X_ACCESS_TOKEN` and `X_ACCESS_SECRET`, of an app with the permission to read and write.
+- **Trial:** "Run workflow" in the Actions tab draws the latest earthquake and posts nothing. If the keys are there, it also checks that they can read the account.
+- GitHub turns off scheduled workflows after 60 days without activity in the repository.
+
 ## What this map is not
 
 The map shows past earthquakes and published scientific models. It does not predict earthquakes and does not say whether a building is safe. It is an independent project and not the official Turkish Earthquake Hazard Map. For official information see [AFAD](https://www.afad.gov.tr).

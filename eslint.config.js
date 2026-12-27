@@ -13,6 +13,7 @@ export default [
       'scripts/*.mjs',
       'scripts/lib/**',
       'scripts/pages/pictures.mjs',
+      'scripts/x-posts/picture.mjs',
       'scripts/pages/share-pictures.mjs',
       'scripts/pages/place-pictures.mjs',
       'tests/browser/**',
