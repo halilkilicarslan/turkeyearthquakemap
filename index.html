@@ -67,7 +67,10 @@
             "inLanguage": "tr",
             "keywords": ["deprem", "Türkiye", "diri fay", "deprem tehlikesi", "can kaybı", "sismoloji"],
             "creator": {
-              "@id": "https://halilkilicarslan.com/#person"
+              "@type": "Person",
+              "@id": "https://halilkilicarslan.com/#person",
+              "name": "Halil Kılıçarslan",
+              "url": "https://halilkilicarslan.com"
             },
             "isAccessibleForFree": true,
             "license": "https://github.com/halilkilicarslan/turkeyearthquakemap/blob/master/dataset/README.md#terms",
@@ -174,6 +177,23 @@
                 "name": "Türkiye'de can kaybı olan depremler, 1900'den bugüne",
                 "description": "103 depremin tarihi, yeri, büyüklüğü, can kaybı ve yaralı sayısı, her değerin kaynağıyla. Kaynaklar ayrıştığında bütün değerler yer alır. Kandilli'nin değerleri ticari amaçla ancak yazılı izinle kullanılabilir.",
                 "creditText": "Kandilli Rasathanesi, NOAA NCEI, AFAD, makaleler ve basın",
+                "creator": [
+                  {
+                    "@type": "Organization",
+                    "name": "Kandilli Rasathanesi ve Deprem Araştırma Enstitüsü",
+                    "sameAs": "https://ror.org/012set728"
+                  },
+                  {
+                    "@type": "Organization",
+                    "name": "NOAA National Centers for Environmental Information",
+                    "sameAs": "https://ror.org/04r0wrp59"
+                  },
+                  {
+                    "@type": "Organization",
+                    "name": "Afet ve Acil Durum Yönetimi Başkanlığı (AFAD)",
+                    "sameAs": "https://ror.org/00s8zfe75"
+                  }
+                ],
                 "license": "https://github.com/halilkilicarslan/turkeyearthquakemap/blob/master/dataset/README.md#terms",
                 "isBasedOn": [
                   "http://www.koeri.boun.edu.tr/sismo/2/deprem-bilgileri/buyuk-depremler/",
@@ -206,6 +226,11 @@
                 "name": "Türkiye ve çevresinin deprem kataloğu, 1990'dan bugüne",
                 "description": "Büyüklüğü 3 ve üzeri depremlerin tarihi, yeri, derinliği ve büyüklüğü, USGS ComCat kataloğundan.",
                 "creditText": "USGS ComCat",
+                "creator": {
+                  "@type": "Organization",
+                  "name": "U.S. Geological Survey",
+                  "sameAs": "https://ror.org/035a68863"
+                },
                 "license": "https://creativecommons.org/publicdomain/mark/1.0/",
                 "isBasedOn": "https://earthquake.usgs.gov/data/comcat/",
                 "isAccessibleForFree": true,
@@ -229,6 +254,22 @@
                 "name": "Türkiye'nin diri fayları ve deprem kırıkları",
                 "description": "GEM küresel diri fay veri tabanından fay çizgileri ve bu çizgilerden kesilmiş 14 depremin kırığı.",
                 "creditText": "GEM Global Active Faults Database, Styron ve Pagani 2020",
+                "creator": [
+                  {
+                    "@type": "Person",
+                    "name": "Richard Styron",
+                    "givenName": "Richard",
+                    "familyName": "Styron",
+                    "sameAs": "https://orcid.org/0000-0002-2374-9431"
+                  },
+                  {
+                    "@type": "Person",
+                    "name": "Marco Pagani",
+                    "givenName": "Marco",
+                    "familyName": "Pagani",
+                    "sameAs": "https://orcid.org/0000-0001-8125-1925"
+                  }
+                ],
                 "license": "https://creativecommons.org/licenses/by-sa/4.0/",
                 "isBasedOn": "https://github.com/GEMScienceTools/gem-global-active-faults",
                 "isAccessibleForFree": true,
@@ -252,6 +293,23 @@
                 "name": "Türkiye'nin il ve ilçelerinde deprem tehlikesi",
                 "description": "81 il ve 973 ilçe için ESHM20 modelinden yer ivmesi, en yakın fay ve yakındaki depremler. Yerler ve sınırlar ODbL 1.0, tehlike değerleri CC BY 4.0 lisanslıdır.",
                 "creditText": "© OpenStreetMap katkıcıları, Overture Maps. ESHM20, Danciu ve diğ. 2021",
+                "creator": [
+                  {
+                    "@type": "Organization",
+                    "name": "OpenStreetMap katkıcıları",
+                    "url": "https://www.openstreetmap.org/copyright"
+                  },
+                  {
+                    "@type": "Organization",
+                    "name": "Overture Maps Foundation",
+                    "url": "https://overturemaps.org"
+                  },
+                  {
+                    "@type": "Organization",
+                    "name": "European Facilities for Earthquake Hazard and Risk (EFEHR)",
+                    "url": "https://efehr.org"
+                  }
+                ],
                 "license": [
                   "https://opendatacommons.org/licenses/odbl/1-0/",
                   "https://creativecommons.org/licenses/by/4.0/"
@@ -284,6 +342,23 @@
                 "name": "Türkiye'deki depremlerin istasyon kayıtları",
                 "description": "Sismik istasyonların 2020 ve 2023 depremlerinde ölçtüğü en yüksek yer ivmesi ve kaydın kaynağı.",
                 "creditText": "AFAD Türkiye Ulusal Kuvvetli Yer Hareketi Ağı, ESM, GEOFON",
+                "creator": [
+                  {
+                    "@type": "Organization",
+                    "name": "Afet ve Acil Durum Yönetimi Başkanlığı (AFAD)",
+                    "sameAs": "https://ror.org/00s8zfe75"
+                  },
+                  {
+                    "@type": "Organization",
+                    "name": "Observatories and Research Facilities for European Seismology (ORFEUS)",
+                    "sameAs": "https://ror.org/01v801w64"
+                  },
+                  {
+                    "@type": "Organization",
+                    "name": "GEOFON, GFZ Helmholtz Centre for Geosciences",
+                    "sameAs": "https://ror.org/04z8jg394"
+                  }
+                ],
                 "license": "https://creativecommons.org/licenses/by/4.0/",
                 "isBasedOn": [
                   "https://doi.org/10.7914/SN/TK",
