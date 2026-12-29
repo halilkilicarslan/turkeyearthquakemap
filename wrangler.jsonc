@@ -1,10 +1,17 @@
-// Hosting on Cloudflare: the built site as static files, without server code. Cloudflare builds and deploys every
-// commit on master. The recordings of the narrator are not part of it, a second Worker serves /narration*.
+// Hosting on Cloudflare: the built site as static files and one small script, worker/index.js, for the list of SİSMAR.
+// Cloudflare builds and deploys every commit on master. The recordings of the narrator are not part of it, a second Worker serves /narration*.
 {
   // The name of the Worker in Cloudflare. It has to match the dashboard, not the name of the repository.
   "name": "turkiye-earthquake-map",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./dist", "not_found_handling": "404-page" },
+  "main": "worker/index.js",
+  // Only this address runs the script and counts towards the daily request limit. Static files do not.
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/sismar"],
+  },
   // One address for each language. Rules in Cloudflare serve the English page at its root, see README.md.
   // The last one is the first address of the site. It stays so that old links work, Cloudflare redirects it.
   "routes": [

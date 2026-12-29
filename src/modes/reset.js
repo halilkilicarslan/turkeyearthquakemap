@@ -57,6 +57,7 @@ export function resetView() {
   $('open-depth').setAttribute('aria-pressed', 'false');
   $('open-recent').setAttribute('aria-pressed', 'false');
   $('open-displacement').setAttribute('aria-pressed', 'false');
-  for (const button of $('menu').querySelectorAll('[data-period]')) button.setAttribute('aria-pressed', 'false');
+  for (const button of $('menu').querySelectorAll('[data-period], [data-source]'))
+    button.setAttribute('aria-pressed', 'false');
   $('open-terrain').setAttribute('aria-pressed', 'false');
 }

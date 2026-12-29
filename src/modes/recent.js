@@ -1,10 +1,11 @@
 // The earthquakes of the last seven days, read live. The rest of the map does not need them.
 import { placeName, t } from '../language.js';
 import { $, escapeHtml, formatNumber, isPhone } from '../utils.js';
+import { ROOT } from '../assets.js';
 import { distanceToOutline, findPlace } from '../geo.js';
 import { state } from '../state.js';
 import { districts, districtsReady, provinces } from '../data.js';
-import { RECENT_DAYS, RECENT_MAGNITUDE, REFRESH_MS, fetchRecent, isNew } from '../recent-feed.js';
+import { RECENT_DAYS, RECENT_MAGNITUDE, REFRESH_MS, SOURCES, fetchRecent, isNew } from '../recent-feed.js';
 import { recentPosition, recentUniforms, setRecentPoints } from '../scene/recent.js';
 import { flyTo } from '../camera.js';
 import { detailsButton, detailsPanel, setBreadcrumb, setPlayButton, shareButton } from '../ui/panel.js';
@@ -17,8 +18,15 @@ export const RECENT_TITLE = t('Son depremler', 'Recent earthquakes');
 
 const LIST_LENGTH = 5;
 
-/** The seven days, newest first, each with its place and its position in the scene. */
-let allQuakes = [];
+/**
+ * What is known from each source. quakes: the seven days, newest first, each with its position in the scene.
+ * updated: the time of the last answer, 0 without a list.
+ */
+const feeds = Object.fromEntries(
+  Object.keys(SOURCES).map((name) => [name, { quakes: [], updated: 0, failed: false, request: null }]),
+);
+
+let source = 'emsc';
 
 /** Those that the map shows, after the choice of period and magnitude. */
 export let recentQuakes = [];
@@ -30,12 +38,6 @@ const MAGNITUDES = [RECENT_MAGNITUDE, 3, 4, 5];
 let smallest = RECENT_MAGNITUDE;
 
 export let selectedRecent = null;
-
-let updated = 0;
-
-let failed = false;
-
-let request = null;
 
 const timeFormat = (options) =>
   new Intl.DateTimeFormat(t('tr-TR', 'en-GB'), { timeZone: 'Europe/Istanbul', ...options });
@@ -52,7 +54,7 @@ const shortTime = ({ time }) => (isNew({ time }, Date.now()) ? clock : day).form
 const magnitudeText = ({ magnitude }) => `M ${formatNumber(magnitude, 1)}`;
 
 /** The district below the epicentre, otherwise the nearest one and how far away it is. */
-function describePlace({ lon, lat }) {
+function findPlaceName({ lon, lat }) {
   const places = districts.length ? districts : provinces,
     name = (place) => (place.province ? `${placeName(place.name)}, ${place.province}` : place.name),
     inside = findPlace(places, lon, lat);
@@ -70,33 +72,93 @@ function describePlace({ lon, lat }) {
   return t(`${name(nearest)} (${km} km uzağında)`, `${km} km from ${name(nearest)}`);
 }
 
+const UNCERTAIN = t('Kesinliği düşük', 'Low certainty');
+
+const placeNames = new Map();
+
+/** Looked up only for the earthquakes that are named: for hundreds at once it would stop the map for a moment. */
+function placeOf(quake) {
+  const key = `${quake.lon},${quake.lat}`;
+  if (!placeNames.has(key)) placeNames.set(key, findPlaceName(quake));
+  return placeNames.get(key);
+}
+
 /** One line for the card and for the hint next to the pointer. */
 export const recentText = (quake) =>
-  `${magnitudeText(quake)}, ${quake.place}, ${dayAndClock.format(quake.time)}` +
+  `${magnitudeText(quake)}, ${placeOf(quake)}, ${dayAndClock.format(quake.time)}` +
   (Number.isFinite(quake.depth)
     ? t(`, ${formatNumber(quake.depth)} km derinde`, `, ${formatNumber(quake.depth)} km deep`)
-    : '');
+    : '') +
+  (quake.uncertain ? `, ${UNCERTAIN.toLocaleLowerCase(t('tr', 'en'))}` : '');
 
 const OFFICIAL = t(
   'Resmî bilgi için <a href="https://deprem.afad.gov.tr/last-earthquakes.html" target="_blank" rel="noopener">AFAD</a>.',
   'For official information see <a href="https://deprem.afad.gov.tr/last-earthquakes.html" target="_blank" rel="noopener">AFAD</a>.',
 );
 
+/** How each source is named and explained below the list. */
+const EXPLAINED = {
+  emsc: (time) =>
+    t(
+      `Kaynak: <a href="https://www.seismicportal.eu" target="_blank" rel="noopener">EMSC</a>, CC BY 4.0. Güncelleme ${time}, saatler Türkiye saatidir. İlk değerler sonradan değişebilir, AFAD'ınkinden biraz farklı olabilir. Bu bir uyarı sistemi değildir.`,
+      `Source: <a href="https://www.seismicportal.eu" target="_blank" rel="noopener">EMSC</a>, CC BY 4.0. Updated ${time}, all times are in Türkiye time. First values can change later and differ slightly from those of AFAD. This is not a warning system.`,
+    ),
+  sismar: (time) =>
+    t(
+      `Güncelleme ${time}, saatler Türkiye saatidir. SİSMAR depremleri istasyon kayıtlarından kendiliğinden hesaplar. Küçük depremleri EMSC'den daha çok gösterir. Değerler sonradan değişebilir, bir deprem listeden çıkabilir. İçi boş noktaların kesinliği düşüktür: SİSMAR çözümü zayıf (D) saymış, yalnız ilk çözümü vermiş ya da büyüklüğü yalnız P dalgasından bulmuştur. Bu bir uyarı sistemi değildir.`,
+      `Updated ${time}, all times are in Türkiye time. SİSMAR computes earthquakes automatically from the records of seismic stations. It shows more of the small ones than EMSC. Values can change later, and an earthquake can leave the list. Hollow points have a low certainty: SİSMAR grades the solution as weak (D), has only a first solution, or found the magnitude from the P wave alone. This is not a warning system.`,
+    ),
+};
+
+/** Always visible: the name of SİSMAR can be taken for that of an institution. */
+const sourceNote = () =>
+  source === 'sismar'
+    ? `<p class="note">${t(
+        'Kaynak: <a href="https://berat623.github.io/Deprem/" target="_blank" rel="noopener">SİSMAR</a>, bağımsız bir proje, resmî kurum değil.',
+        'Source: <a href="https://berat623.github.io/Deprem/" target="_blank" rel="noopener">SİSMAR</a>, an independent project, not an official institution.',
+      )} ${OFFICIAL}</p>`
+    : '';
+
+const uncertainMark = `<i class="uncertain" role="img" aria-label="${UNCERTAIN}" title="${UNCERTAIN}"></i>`;
+
 const listOf = (quakes, withTime = false) =>
   `<div class="list recent-list">${quakes
     .map(
       (quake) =>
-        `<button data-recent="${escapeHtml(quake.id)}" aria-pressed="${quake === selectedRecent}"><span>${escapeHtml(quake.place)}</span><b>${withTime ? `${shortTime(quake)} · ` : ''}${magnitudeText(quake)}</b></button>`,
+        `<button data-recent="${escapeHtml(quake.id)}" aria-pressed="${quake === selectedRecent}"><span>${quake.uncertain ? uncertainMark : ''}${escapeHtml(placeOf(quake))}</span><b>${withTime ? `${shortTime(quake)} · ` : ''}${magnitudeText(quake)}</b></button>`,
     )
     .join('')}</div>`;
 
 const retryButton = () =>
   `<div class="card-actions"><button class="link-button" data-retry><span>${t('Yeniden dene', 'Try again')}</span></button></div>`;
 
+/** What the points on the map mean, as far as they differ. */
+function pointKey() {
+  const uncertain = recentQuakes.filter((quake) => quake.uncertain).length,
+    parts = [
+      ...(onlyNew
+        ? []
+        : [`<span class="new">${t('Son 24 saat', 'Last 24 hours')}</span>`, `<span>${t('Daha eski', 'Older')}</span>`]),
+      ...(uncertain ? [`<span class="uncertain">${UNCERTAIN}: ${formatNumber(uncertain)}</span>`] : []),
+    ];
+  return parts.length ? `<p class="recent-key">${parts.join('')}</p>` : '';
+}
+
 function cardText() {
+  const { updated, failed } = feeds[source];
   if (!updated)
     return failed
-      ? `<p role="status">${t('Son depremler şu an alınamıyor. Haritanın geri kalanı çalışıyor.', 'The recent earthquakes are not available right now. The rest of the map works.')}</p>${retryButton()}<p class="note">${OFFICIAL}</p>`
+      ? `<p role="status">${
+          source === 'emsc'
+            ? t(
+                'Son depremler şu an alınamıyor. Haritanın geri kalanı çalışıyor.',
+                'The recent earthquakes are not available right now. The rest of the map works.',
+              )
+            : t(
+                "SİSMAR'ın listesi şu an alınamıyor. EMSC'yi seçebilirsin.",
+                'The list of SİSMAR is not available right now. You can choose EMSC.',
+              )
+        }</p>${retryButton()}${sourceNote() || `<p class="note">${OFFICIAL}</p>`}`
       : `<p role="status">${t('Son depremler yükleniyor', 'Loading the recent earthquakes')}</p>`;
   const strongest = recentQuakes.toSorted((a, b) => b.magnitude - a.magnitude).slice(0, LIST_LENGTH),
     count = formatNumber(recentQuakes.length),
@@ -115,9 +177,7 @@ function cardText() {
             `No earthquakes of magnitude ${magnitude} or more in the last ${englishPeriod}.`,
           )
     }</p>` +
-    (onlyNew
-      ? ''
-      : `<p class="recent-key"><span class="new">${t('Son 24 saat', 'Last 24 hours')}</span><span>${t('Daha eski', 'Older')}</span></p>`) +
+    pointKey() +
     `<p id="recent-selected" aria-live="polite">${selectedRecent ? escapeHtml(recentText(selectedRecent)) : ''}</p>` +
     (failed
       ? `<p class="note" role="status">${t(`Yenilenemedi, liste ${clock.format(updated)} itibarıyla.`, `Could not refresh, the list is from ${clock.format(updated)}.`)}</p>${retryButton()}`
@@ -126,12 +186,10 @@ function cardText() {
       ? `<h3>${t('En büyükleri', 'The largest')}</h3>${listOf(strongest)}` +
         `<h3>${t('En yenileri', 'The latest')}</h3>${listOf(recentQuakes.slice(0, LIST_LENGTH), true)}`
       : '') +
+    sourceNote() +
     detailsButton() +
     detailsPanel(
-      `<p class="note">${t(
-        `Kaynak: <a href="https://www.seismicportal.eu" target="_blank" rel="noopener">EMSC</a>, CC BY 4.0. Güncelleme ${clock.format(updated)}, saatler Türkiye saatidir. İlk değerler sonradan değişebilir, AFAD'ınkinden biraz farklı olabilir. Bu bir uyarı sistemi değildir.`,
-        `Source: <a href="https://www.seismicportal.eu" target="_blank" rel="noopener">EMSC</a>, CC BY 4.0. Updated ${clock.format(updated)}, all times are in Türkiye time. First values can change later and differ slightly from those of AFAD. This is not a warning system.`,
-      )} ${OFFICIAL}</p>`,
+      `<p class="note">${EXPLAINED[source](clock.format(updated))}${source === 'emsc' ? ` ${OFFICIAL}` : ''}</p>`,
     )
   );
 }
@@ -158,13 +216,18 @@ const filters = () =>
     'magnitude',
     MAGNITUDES.map((value) => [value, `${value}+`, t(`Büyüklük ${value} ve üzeri`, `Magnitude ${value} or more`)]),
     smallest,
+  )}</div><div class="magnitude-filter"><span aria-hidden="true">${t('Kaynak', 'Source')}</span>${choice(
+    t('Kaynak', 'Source'),
+    'source',
+    Object.entries(SOURCES).map(([key, { name }]) => [key, name]),
+    source,
   )}</div></div>`;
 
 function renderCard() {
   const card = $('card'),
     scroll = card.scrollTop;
   card.innerHTML =
-    `<div class="card-head recent-head"><h2>${RECENT_TITLE}</h2>${canShare && updated ? shareButton(t('Son depremlerin bağlantısını paylaş', 'Share a link to the recent earthquakes')) : ''}</div>` +
+    `<div class="card-head recent-head"><h2>${RECENT_TITLE}</h2>${canShare && feeds[source].updated ? shareButton(t('Son depremlerin bağlantısını paylaş', 'Share a link to the recent earthquakes')) : ''}</div>` +
     filters() +
     cardText();
   card.hidden = false;
@@ -174,11 +237,13 @@ function renderCard() {
 /** Puts the chosen period and magnitudes on the map. */
 function applyFilters() {
   const now = Date.now();
-  recentQuakes = allQuakes.filter((quake) => quake.magnitude >= smallest && (!onlyNew || isNew(quake, now)));
+  recentQuakes = feeds[source].quakes.filter((quake) => quake.magnitude >= smallest && (!onlyNew || isNew(quake, now)));
   selectedRecent = recentQuakes.find((quake) => quake.id === selectedRecent?.id) ?? null;
   setRecentPoints(recentQuakes);
   for (const button of $('menu').querySelectorAll('[data-period]'))
     button.setAttribute('aria-pressed', state.mode === 'recent' && (button.dataset.period === 'day') === onlyNew);
+  for (const button of $('menu').querySelectorAll('[data-source]'))
+    button.setAttribute('aria-pressed', state.mode === 'recent' && button.dataset.source === source);
   markSelected();
 }
 
@@ -186,50 +251,54 @@ function markSelected() {
   recentUniforms.uSelected.value = recentQuakes.indexOf(selectedRecent);
 }
 
-/** Reads the list again. Two calls at the same time share one request. */
+/** Reads the list of the chosen source again. Two calls at the same time share one request. */
 export function refreshRecent() {
-  request ??= Promise.all([fetchRecent(), districtsReady])
+  const asked = source,
+    feed = feeds[asked];
+  feed.request ??= Promise.all([fetchRecent(SOURCES[asked], ROOT), districtsReady])
     .then(([quakes]) => {
-      const known = new Map(allQuakes.map((quake) => [quake.id, quake]));
-      allQuakes = quakes.map((quake) => {
-        const before = known.get(quake.id),
-          moved = !before || before.lon !== quake.lon || before.lat !== quake.lat;
-        return { ...quake, place: moved ? describePlace(quake) : before.place, position: recentPosition(quake) };
-      });
-      updated = Date.now();
-      failed = false;
-      applyFilters();
+      feed.quakes = quakes.map((quake) => ({ ...quake, position: recentPosition(quake) }));
+      feed.updated = Date.now();
+      feed.failed = false;
+      if (source === asked) applyFilters();
     })
     .catch((error) => {
       console.warn('Recent earthquakes:', error);
-      failed = true;
+      feed.failed = true;
     })
     .finally(() => {
-      request = null;
-      if (state.mode === 'recent') renderCard();
+      feed.request = null;
+      if (state.mode === 'recent' && source === asked) renderCard();
     });
-  return request;
+  return feed.request;
 }
 
 const refreshIfOld = () => {
-  if (state.mode === 'recent' && !document.hidden && Date.now() - updated >= REFRESH_MS) refreshRecent();
+  if (state.mode === 'recent' && !document.hidden && Date.now() - feeds[source].updated >= REFRESH_MS) refreshRecent();
 };
 
 setInterval(refreshIfOld, REFRESH_MS / 5);
 
 document.addEventListener('visibilitychange', refreshIfOld);
 
+/** A list that is too old is not shown, not even until the new one arrives. */
+function dropOldList() {
+  const feed = feeds[source];
+  if (Date.now() - feed.updated >= 2 * REFRESH_MS) {
+    feed.updated = 0;
+    feed.quakes = [];
+  }
+  feed.failed = false;
+}
+
+const askIfOld = () => (Date.now() - feeds[source].updated >= REFRESH_MS ? refreshRecent() : Promise.resolve());
+
 export function showRecent() {
   resetView();
   state.mode = 'recent';
   selectedRecent = null;
-  // A list that is too old is not shown, not even until the new one arrives.
-  if (Date.now() - updated >= 2 * REFRESH_MS) {
-    updated = 0;
-    allQuakes = [];
-  }
+  dropOldList();
   applyFilters();
-  failed = false;
   setBreadcrumb([RECENT_TITLE]);
   setPlayButton('');
   $('open-recent').setAttribute('aria-pressed', 'true');
@@ -238,7 +307,7 @@ export function showRecent() {
   // The card covers the west of the country, on a phone the north.
   if (state.width < 700) flyTo(35.15, 41.2, 13.6, 0.6);
   else flyTo(isPhone ? 33 : 33.6, 38.6, 16, 0.5);
-  return Date.now() - updated >= REFRESH_MS ? refreshRecent() : Promise.resolve();
+  return askIfOld();
 }
 
 /** Draws the new choice and keeps the focus on its button. */
@@ -253,6 +322,18 @@ export function choosePeriod(period) {
   onlyNew = period === 'day';
   if (state.mode === 'recent') updateFilters(`[data-period="${period}"]`);
   else showRecent();
+}
+
+export function chooseSource(name) {
+  source = name;
+  if (state.mode !== 'recent') {
+    showRecent();
+    return;
+  }
+  selectedRecent = null;
+  dropOldList();
+  updateFilters(`[data-source="${name}"]`);
+  askIfOld();
 }
 
 export function chooseMagnitude(magnitude) {

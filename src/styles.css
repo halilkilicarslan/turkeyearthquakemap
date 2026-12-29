@@ -1423,8 +1423,10 @@ input[type='range']::-moz-range-thumb {
 }
 .menu-period {
   display: flex;
+  align-items: center;
   gap: 20px;
   margin-top: -8px;
+  font-size: 14px;
 }
 #menu .menu-period button {
   width: auto;
@@ -1476,10 +1478,12 @@ input[type='range']::-moz-range-thumb {
 }
 .recent-key {
   display: flex;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 4px 16px;
   padding-left: 2px;
   font-size: 14px;
 }
+.recent-list .uncertain,
 .recent-key span::before {
   content: '';
   display: inline-block;
@@ -1493,6 +1497,15 @@ input[type='range']::-moz-range-thumb {
 .recent-key .new::before {
   background: #ff1a33;
   box-shadow: 0 0 0 2px #fff;
+}
+.recent-list .uncertain,
+.recent-key .uncertain::before {
+  background: none;
+  box-sizing: border-box;
+  width: 12px;
+  height: 12px;
+  border: 3px solid #ffa314;
+  box-shadow: none;
 }
 .recent-list > button {
   gap: 12px;

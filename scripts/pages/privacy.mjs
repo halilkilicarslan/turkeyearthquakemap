@@ -6,7 +6,7 @@
 import { PRIVACY_PATHS, layout, translate } from './layout.mjs';
 
 /** Day of the last change of the text, in both languages. */
-const UPDATED = '2026-12-26';
+const UPDATED = '2026-12-29';
 
 /** How to reach the controller. The mailbox is at Google, the text says so. */
 const CONTACT = { text: 'info@turkiyedepremharitasi.com', href: 'mailto:info@turkiyedepremharitasi.com' };
@@ -46,8 +46,8 @@ export function privacyPage(language) {
     [
       t('Son depremleri göstermek', 'Showing the recent earthquakes'),
       t(
-        "Yalnız “Son depremler” görünümünü açarsanız: tarayıcınız listeyi doğrudan EMSC'den ister, EMSC bu sırada IP adresinizi görür.",
-        'Only if you open the view “Recent earthquakes”: your browser asks EMSC for the list directly, and EMSC sees your IP address.',
+        "Yalnız “Son depremler” görünümünü açarsanız: tarayıcınız listeyi doğrudan EMSC'den ister, EMSC bu sırada IP adresinizi görür. Kaynak olarak SİSMAR'ı seçerseniz liste bu sitenin Cloudflare'deki sunucusundan gelir, SİSMAR IP adresinizi görmez.",
+        'Only if you open the view “Recent earthquakes”: your browser asks EMSC for the list directly, and EMSC sees your IP address. If you choose SİSMAR as the source, the list comes from the server of this site at Cloudflare, and SİSMAR does not see your IP address.',
       ),
       link(t('EMSC, Avrupa-Akdeniz Sismoloji Merkezi', 'EMSC, Euro-Mediterranean Seismological Centre'), EMSC),
     ],

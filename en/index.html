@@ -424,6 +424,11 @@
         ><button data-closes-menu class="secondary" data-period="day">Last 24 hours</button
         ><button data-closes-menu class="secondary" data-period="week">Last 7 days</button></div
       >
+      <div class="menu-period" role="group" aria-label="Source"
+        ><span aria-hidden="true">Source</span
+        ><button data-closes-menu class="secondary" data-source="emsc">EMSC</button
+        ><button data-closes-menu class="secondary" data-source="sismar">SİSMAR</button></div
+      >
       <button data-closes-menu id="open-displacement"
         ><b>How the ground moved in 2023</b><small>Measured by satellite on both sides of the fault</small></button
       >
@@ -798,6 +803,14 @@
         later and differ slightly from the value of AFAD. The place is the district that contains the epicentre or is
         nearest to it. This is not a warning system, the official information is at AFAD.</p
       >
+      <p
+        >SİSMAR can be chosen as a second source. It is an independent project, not an official institution. It computes
+        earthquakes automatically from the records of seismic stations and shows more of the small ones than EMSC. Its
+        list comes through the server of this site, which keeps it for one minute at most. Earthquakes that SİSMAR
+        grades as weak (D), that have only a first solution, or whose magnitude comes from the P wave alone are hollow
+        points on the map. On 29 December 2026 it had 715 earthquakes of magnitude 2 and more in the area of the map in
+        7 days. Of the 89 graded as weak, only 2 were found at EMSC.</p
+      >
       <h3>How the ground moved in 2023</h3>
       <p
         >The movement to the east, to the north and up, computed from passes of the Sentinel-1 radar satellites between
@@ -863,7 +876,8 @@
         Earthquakes: <a href="https://earthquake.usgs.gov/data/comcat/">USGS ComCat</a>.<br />
         Shaking intensity:
         <a href="https://doi.org/10.5066/P98ATOGZ">USGS ShakeMap Atlas v4</a>, and USGS ShakeMap after 2020.<br />
-        Recent earthquakes: <a href="https://www.seismicportal.eu">EMSC</a>, CC BY 4.0.<br />
+        Recent earthquakes: <a href="https://www.seismicportal.eu">EMSC</a>, CC BY 4.0, and
+        <a href="https://berat623.github.io/Deprem/">SİSMAR</a>.<br />
         Ground movement of 2023: <a href="https://doi.org/10.5281/zenodo.14927371">Nergizci et al. 2025</a>, CC BY 4.0,
         <a href="https://doi.org/10.1029/2025JB031421">paper</a>. Line of the rupture:
         <a href="https://doi.org/10.5066/P985I7U2">USGS, Reitman et al. 2023</a>.<br />
