@@ -20,7 +20,7 @@ import { showTerrainStop } from './modes/terrain.js';
 import { showDepth, setCatalogYear } from './modes/depth.js';
 import { showPlace } from './modes/place.js';
 import { chooseMovementAt, showDisplacement } from './modes/displacement.js';
-import { choosePeriod, chooseSource, recentQuakes, refreshRecent, showRecent } from './modes/recent.js';
+import { choosePeriod, recentQuakes, refreshRecent, showRecent } from './modes/recent.js';
 import { chooseSatelliteDate, showSatellite } from './modes/satellite.js';
 import { setCleanView } from './ui/controls.js';
 import { setSound, narrationInfo } from './film/sound.js';
@@ -75,7 +75,6 @@ self.__test = {
   showDisplacement,
   chooseMovementAt,
   choosePeriod,
-  chooseSource,
   refreshRecent,
   get recentQuakes() {
     return recentQuakes;

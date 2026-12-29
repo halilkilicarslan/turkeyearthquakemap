@@ -191,12 +191,6 @@ $('open-displacement').onclick = () => showDisplacement();
 
 $('open-recent').onclick = () => showRecent();
 
-for (const button of $('menu').querySelectorAll('[data-period]'))
-  button.onclick = () => choosePeriod(button.dataset.period);
-
-for (const button of $('menu').querySelectorAll('[data-source]'))
-  button.onclick = () => chooseSource(button.dataset.source);
-
 $('open-terrain').onclick = () => showTerrainStop(terrainStop);
 
 $('stop-list').onclick = (event) => {

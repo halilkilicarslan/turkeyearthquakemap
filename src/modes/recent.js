@@ -240,10 +240,6 @@ function applyFilters() {
   recentQuakes = feeds[source].quakes.filter((quake) => quake.magnitude >= smallest && (!onlyNew || isNew(quake, now)));
   selectedRecent = recentQuakes.find((quake) => quake.id === selectedRecent?.id) ?? null;
   setRecentPoints(recentQuakes);
-  for (const button of $('menu').querySelectorAll('[data-period]'))
-    button.setAttribute('aria-pressed', state.mode === 'recent' && (button.dataset.period === 'day') === onlyNew);
-  for (const button of $('menu').querySelectorAll('[data-source]'))
-    button.setAttribute('aria-pressed', state.mode === 'recent' && button.dataset.source === source);
   markSelected();
 }
 
@@ -317,19 +313,13 @@ function updateFilters(button) {
   $('card').querySelector(button).focus({ preventScroll: true });
 }
 
-/** The buttons in the menu and in the card. Opens the view if another one is shown. */
 export function choosePeriod(period) {
   onlyNew = period === 'day';
-  if (state.mode === 'recent') updateFilters(`[data-period="${period}"]`);
-  else showRecent();
+  updateFilters(`[data-period="${period}"]`);
 }
 
 export function chooseSource(name) {
   source = name;
-  if (state.mode !== 'recent') {
-    showRecent();
-    return;
-  }
   selectedRecent = null;
   dropOldList();
   updateFilters(`[data-source="${name}"]`);

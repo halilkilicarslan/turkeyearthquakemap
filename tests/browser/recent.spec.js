@@ -43,6 +43,13 @@ async function answerSismar(page, solutions) {
   return source;
 }
 
+/** Waits for the list of EMSC first: it draws the card again, and a click on a button of the old card would be lost. */
+async function openSismar(page) {
+  await press(page, '#open-recent');
+  await expect(page.locator('#card [data-recent="aegean"]').first()).toBeVisible();
+  await press(page, '#card [data-source="sismar"]');
+}
+
 /** The map with EMSC behind a switch: a list of earthquakes, or null for a service that is down. */
 async function openWith(page, features, options) {
   await page.clock.setFixedTime(NOW);
@@ -118,12 +125,12 @@ test('without EMSC the card says so, the map goes on and a second try works', as
   await expect(card.locator('[data-recent]')).toHaveCount(2);
 });
 
-test('24 hours or 7 days: chosen in the card and in the menu, the map follows', async ({ page }) => {
+test('24 hours or 7 days: chosen in the card, the map follows', async ({ page }) => {
   const { errors, source } = await openWith(page, FEATURES);
   const shown = () => page.evaluate(() => __test.recentQuakes.map(({ id }) => id));
   const card = page.locator('#card');
   await page.locator('#menu-button').click();
-  await page.locator('#menu [data-period="day"]').click();
+  await page.locator('#open-recent').click();
   await expect(card.locator('[data-recent]')).toHaveCount(2);
   await expect(card).toContainText('Son 24 saatte 2 ve üzeri 1 deprem');
   expect(await shown()).toEqual(['aegean']);
@@ -134,8 +141,7 @@ test('24 hours or 7 days: chosen in the card and in the menu, the map follows', 
   await card.locator('[data-recent="van"]').first().click();
   await card.locator('[data-period="day"]').click();
   await expect(page.locator('#recent-selected')).toHaveText('');
-  await page.locator('#menu-button').click();
-  await page.locator('#menu [data-period="week"]').click();
+  await card.locator('[data-period="week"]').click();
   expect(await shown()).toHaveLength(3);
   expect(source.requests, 'both periods come from one answer').toBe(1);
   expectNoErrors(errors);
@@ -145,7 +151,8 @@ test('the magnitude filter changes the map and works together with the period', 
   const { errors, source } = await openWith(page, FEATURES);
   const card = page.locator('#card');
   const shown = () => page.evaluate(() => __test.recentQuakes.map(({ id }) => id));
-  await press(page, '#menu [data-period="week"]');
+  await press(page, '#open-recent');
+  await card.locator('[data-period="week"]').click();
   await expect(card.locator('[data-recent]')).toHaveCount(6);
   await card.locator('[data-magnitude="3"]').click();
   expect(await shown()).toEqual(['konya', 'van']);
@@ -165,7 +172,7 @@ for (const [language, path] of Object.entries(PAGES))
     const { errors } = await openWith(page, FEATURES, { path });
     await answerSismar(page, SOLUTIONS);
     await page.evaluate(() => (__test.state.detailsOpen = true));
-    await press(page, '#menu [data-source="sismar"]');
+    await openSismar(page);
     await expect(page.locator('#card [data-recent="weak"]').first()).toBeVisible();
     await settle(page);
     const text = [`## 24 hours\n${await visibleText(page)}`];
@@ -209,7 +216,7 @@ test('without SİSMAR the card says so and EMSC can still be chosen', async ({ p
   await openWith(page, FEATURES);
   const sismar = await answerSismar(page, null),
     card = page.locator('#card');
-  await press(page, '#menu [data-source="sismar"]');
+  await openSismar(page);
   await expect(card).toContainText("SİSMAR'ın listesi şu an alınamıyor");
   sismar.solutions = SOLUTIONS;
   await card.locator('[data-retry]').click();
@@ -228,7 +235,7 @@ test('an answer of SİSMAR that comes late does not replace the list of EMSC', a
   });
   const card = page.locator('#card'),
     answered = page.waitForResponse('**/api/sismar');
-  await press(page, '#menu [data-source="sismar"]');
+  await openSismar(page);
   await expect(card).toContainText('Son depremler yükleniyor');
   await card.locator('[data-source="emsc"]').click();
   await expect(card.locator('[data-recent="aegean"]').first()).toBeVisible();
