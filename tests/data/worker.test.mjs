@@ -141,11 +141,56 @@ for (const [name, broken] of [
     assert.equal(asked.length, 2);
   });
 
-test('an error after a good list is not hidden behind the old list', async () => {
+const slow = () => {
+  let release;
+  const held = new Promise((resolve) => (release = resolve));
+  answer = async () => {
+    await held;
+    return Response.json([{ id: '2' }]);
+  };
+  return release;
+};
+
+test('while SİSMAR fails, the last list goes on with its time for ten minutes, not longer', async () => {
   await dataCentre()();
   answer = () => new Response('no', { status: 503 });
+  for (let minute = 1; minute < 10; minute++) {
+    wait(60);
+    const response = await dataCentre()();
+    assert.deepEqual(await response.json(), LIST);
+    assert.equal(Date.parse(response.headers.get('Last-Modified')), START);
+    assert.equal(asked.length, minute + 1);
+  }
   wait(60);
   assert.equal((await dataCentre()()).status, 502);
+});
+
+test('a visitor waits three seconds for a slow SİSMAR, then gets the last list, and later ones the new list', async () => {
+  await dataCentre()();
+  wait(60);
+  mock.timers.reset();
+  mock.timers.enable({ apis: ['Date', 'setTimeout'], now: START + 60_000 });
+  const release = slow(),
+    visitors = [dataCentre()(), dataCentre()()];
+  await new Promise(setImmediate);
+  wait(3);
+  for (const response of await Promise.all(visitors)) assert.deepEqual(await response.json(), LIST);
+  assert.equal(asked.length, 2);
+  release();
+  await new Promise(setImmediate);
+  await new Promise(setImmediate);
+  assert.deepEqual(await (await dataCentre()()).json(), [{ id: '2' }]);
+  assert.equal(asked.length, 2);
+});
+
+test('without a list everyone waits for the one slow answer', async () => {
+  const release = slow(),
+    visitors = [dataCentre()(), dataCentre()()];
+  await new Promise(setImmediate);
+  wait(45);
+  release();
+  for (const response of await Promise.all(visitors)) assert.deepEqual(await response.json(), [{ id: '2' }]);
+  assert.equal(asked.length, 1);
 });
 
 test('the limit holds when Cloudflare stops the object, also in the middle of a request', async () => {
@@ -160,7 +205,7 @@ test('the limit holds when Cloudflare stops the object, also in the middle of a 
   await new Promise(setImmediate);
   assert.equal(asked.length, 2);
   restart();
-  assert.equal((await dataCentre()()).status, 502);
+  assert.deepEqual(await (await dataCentre()()).json(), LIST);
   assert.equal(asked.length, 2);
 });
 

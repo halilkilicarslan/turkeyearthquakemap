@@ -17,8 +17,6 @@ const DAY_MS = 864e5;
 /** From the last 24 hours. */
 export const isNew = ({ time }, now) => now - time < DAY_MS;
 
-const TIMEOUT_MS = 15_000;
-
 export function recentUrl(now) {
   const query = new URLSearchParams({
     format: 'json',
@@ -83,15 +81,19 @@ export function parseSismar(answer, now) {
 
 /** The first one is shown until the visitor chooses. Root: where the site begins. */
 export const SOURCES = {
-  emsc: { name: 'EMSC', url: recentUrl, parse: parseEmsc },
-  sismar: { name: 'SİSMAR', url: (now, root) => root + SISMAR_PATH, parse: parseSismar },
+  emsc: { name: 'EMSC', url: recentUrl, parse: parseEmsc, timeout: 15_000 },
+  // Longer than worker/sismar-list.js waits for SİSMAR.
+  sismar: { name: 'SİSMAR', url: (now, root) => root + SISMAR_PATH, parse: parseSismar, timeout: 55_000 },
 };
 
-export async function fetchRecent({ name, url, parse }, root) {
+/** updated: when the source gave the list. The server of this site can hand on one that is some minutes old. */
+export async function fetchRecent({ name, url, parse, timeout }, root) {
   const now = Date.now(),
-    response = await fetch(url(now, root), { signal: AbortSignal.timeout(TIMEOUT_MS), credentials: 'omit' });
+    response = await fetch(url(now, root), { signal: AbortSignal.timeout(timeout), credentials: 'omit' });
   // 204 is the answer of EMSC when nothing was found.
-  if (response.status === 204) return [];
+  if (response.status === 204) return { quakes: [], updated: now };
   if (!response.ok) throw new Error(`${name}: ${response.status}`);
-  return parse(await response.json(), now);
+  const quakes = parse(await response.json(), now),
+    modified = name === SOURCES.sismar.name ? Date.parse(response.headers.get('Last-Modified')) : NaN;
+  return { quakes, updated: modified < now ? modified : Date.now() };
 }

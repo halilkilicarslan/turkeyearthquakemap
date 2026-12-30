@@ -20,7 +20,7 @@ const LIST_LENGTH = 5;
 
 /**
  * What is known from each source. quakes: the seven days, newest first, each with its position in the scene.
- * updated: the time of the last answer, 0 without a list.
+ * updated: the time of the list, 0 without one.
  */
 const feeds = Object.fromEntries(
   Object.keys(SOURCES).map((name) => [name, { quakes: [], updated: 0, failed: false, request: null }]),
@@ -159,7 +159,9 @@ function cardText() {
                 'The list of SİSMAR is not available right now. You can choose EMSC.',
               )
         }</p>${retryButton()}${sourceNote() || `<p class="note">${OFFICIAL}</p>`}`
-      : `<p role="status">${t('Son depremler yükleniyor', 'Loading the recent earthquakes')}</p>`;
+      : `<p role="status">${t('Son depremler yükleniyor', 'Loading the recent earthquakes')}${
+          source === 'sismar' ? t(', bir dakika kadar sürebilir', ', this can take up to a minute') : ''
+        }</p>`;
   const strongest = recentQuakes.toSorted((a, b) => b.magnitude - a.magnitude).slice(0, LIST_LENGTH),
     count = formatNumber(recentQuakes.length),
     magnitude = formatNumber(smallest),
@@ -252,9 +254,9 @@ export function refreshRecent() {
   const asked = source,
     feed = feeds[asked];
   feed.request ??= Promise.all([fetchRecent(SOURCES[asked], ROOT), districtsReady])
-    .then(([quakes]) => {
+    .then(([{ quakes, updated }]) => {
       feed.quakes = quakes.map((quake) => ({ ...quake, position: recentPosition(quake) }));
-      feed.updated = Date.now();
+      feed.updated = updated;
       feed.failed = false;
       if (source === asked) applyFilters();
     })
