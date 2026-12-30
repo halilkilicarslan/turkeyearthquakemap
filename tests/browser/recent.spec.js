@@ -236,7 +236,7 @@ test('an answer of SİSMAR that comes late does not replace the list of EMSC', a
   const card = page.locator('#card'),
     answered = page.waitForResponse('**/api/sismar');
   await openSismar(page);
-  await expect(card).toContainText('Son depremler yükleniyor');
+  await expect(card).toContainText('bir dakika kadar sürebilir');
   await card.locator('[data-source="emsc"]').click();
   await expect(card.locator('[data-recent="aegean"]').first()).toBeVisible();
   release();
@@ -244,6 +244,15 @@ test('an answer of SİSMAR that comes late does not replace the list of EMSC', a
   await page.evaluate(() => __test.refreshRecent());
   expect(await page.evaluate(() => __test.recentQuakes.map(({ id }) => id))).toEqual(['aegean']);
   await expect(card.locator('[data-source="emsc"]')).toHaveAttribute('aria-pressed', 'true');
+});
+
+test('the card names the time of the list, not the time of the answer', async ({ page }) => {
+  await openWith(page, FEATURES);
+  await page.route('**/api/sismar', (route) =>
+    route.fulfill({ json: SOLUTIONS, headers: { 'Last-Modified': 'Fri, 25 Dec 2026 09:54:00 GMT' } }),
+  );
+  await openSismar(page);
+  await expect(page.locator('#card')).toContainText('Güncelleme 12:54');
 });
 
 test('a slow answer does not interrupt a visitor who has moved on', async ({ page }) => {
