@@ -99,6 +99,7 @@ On GitHub the browser tests run in three parts at the same time, and `check` tur
 | `src/ui/`      | Labels, charts, buttons, search, mouse and keyboard                          |
 | `src/film/`    | Film and sound                                                               |
 | `src/state.js` | State that several modules change                                            |
+| `worker/`      | The script of the live site that hands on the list of SİSMAR                 |
 | `src/app.js`   | The start. The order of the imports is the order in which the scene is built |
 
 ## Contributions written with AI

@@ -1,6 +1,9 @@
-// The earthquakes of the last days from EMSC, the Euro-Mediterranean Seismological Centre. It collects the reports of
-// AFAD, Kandilli and others, allows other sites to read them and gives them under CC BY 4.0. No browser needed here.
+// The earthquakes of the last days from two sources. No browser needed here.
+// EMSC, the Euro-Mediterranean Seismological Centre, collects the reports of AFAD, Kandilli and others, allows other
+// sites to read them and gives them under CC BY 4.0. SİSMAR is an independent project that computes earthquakes from
+// the records of seismic stations by itself. Its list comes through worker/index.js.
 import { BOUNDS } from './geo.js';
+import { SISMAR_PATH } from '../worker/sismar.js';
 
 export const RECENT_DAYS = 7;
 
@@ -32,36 +35,63 @@ export function recentUrl(now) {
 
 const inside = (value, min, max) => Number.isFinite(value) && value >= min && value <= max;
 
-/** Newest first. Leaves out explosions, rows that are not complete and everything outside the map or the seven days. */
-export function parseRecent(answer, now) {
-  if (!Array.isArray(answer?.features)) throw new Error('Not a list of earthquakes');
-  return answer.features
-    .map(({ id, properties }) => ({
-      id: String(id),
-      lon: properties?.lon,
-      lat: properties?.lat,
-      depth: properties?.depth,
-      magnitude: properties?.mag,
-      time: Date.parse(properties?.time),
-      type: properties?.evtype,
-    }))
+/** Newest first. Leaves out rows that are not complete and everything outside the map or the seven days. */
+const onMap = (quakes, now) =>
+  quakes
     .filter(
-      ({ lon, lat, magnitude, time, type }) =>
-        // "ke" is a known earthquake, "se" a suspected one.
-        (type === 'ke' || type === 'se') &&
+      ({ lon, lat, magnitude, time }) =>
         inside(lon, BOUNDS.west, BOUNDS.east) &&
         inside(lat, BOUNDS.south, BOUNDS.north) &&
         inside(magnitude, RECENT_MAGNITUDE, 10) &&
         inside(time, now - RECENT_DAYS * DAY_MS, now + REFRESH_MS),
     )
     .sort((a, b) => b.time - a.time);
+
+export function parseEmsc(answer, now) {
+  if (!Array.isArray(answer?.features)) throw new Error('Not a list of earthquakes');
+  const quakes = answer.features
+    // "ke" is a known earthquake, "se" a suspected one. The others are explosions and the like.
+    .filter(({ properties }) => ['ke', 'se'].includes(properties?.evtype))
+    .map(({ id, properties }) => ({
+      id: String(id),
+      lon: properties.lon,
+      lat: properties.lat,
+      depth: properties.depth,
+      magnitude: properties.mag,
+      time: Date.parse(properties.time),
+    }));
+  return onMap(quakes, now);
 }
 
-export async function fetchRecent() {
+/**
+ * An earthquake is uncertain if SİSMAR grades its solution D, the weakest of four, if it is the first solution
+ * ("ilk"), or if the magnitude comes from the P wave alone (MLp).
+ */
+export function parseSismar(answer, now) {
+  if (!Array.isArray(answer)) throw new Error('Not a list of earthquakes');
+  const quakes = answer.filter(Boolean).map(({ id, lon, lat, depth, mag, magtype, grade, status, t0 }) => ({
+    id: String(id),
+    lon,
+    lat,
+    depth,
+    magnitude: mag,
+    time: t0 * 1000,
+    uncertain: grade === 'D' || status === 'ilk' || magtype === 'MLp',
+  }));
+  return onMap(quakes, now);
+}
+
+/** The first one is shown until the visitor chooses. Root: where the site begins. */
+export const SOURCES = {
+  emsc: { name: 'EMSC', url: recentUrl, parse: parseEmsc },
+  sismar: { name: 'SİSMAR', url: (now, root) => root + SISMAR_PATH, parse: parseSismar },
+};
+
+export async function fetchRecent({ name, url, parse }, root) {
   const now = Date.now(),
-    response = await fetch(recentUrl(now), { signal: AbortSignal.timeout(TIMEOUT_MS), credentials: 'omit' });
-  // 204 is the answer of the service when nothing was found.
+    response = await fetch(url(now, root), { signal: AbortSignal.timeout(TIMEOUT_MS), credentials: 'omit' });
+  // 204 is the answer of EMSC when nothing was found.
   if (response.status === 204) return [];
-  if (!response.ok) throw new Error(`EMSC: ${response.status}`);
-  return parseRecent(await response.json(), now);
+  if (!response.ok) throw new Error(`${name}: ${response.status}`);
+  return parse(await response.json(), now);
 }
