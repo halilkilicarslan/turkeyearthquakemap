@@ -6,7 +6,7 @@
 import { PRIVACY_PATHS, layout, translate } from './layout.mjs';
 
 /** Day of the last change of the text, in both languages. */
-const UPDATED = '2026-12-29';
+const UPDATED = '2026-12-30';
 
 /** How to reach the controller. The mailbox is at Google, the text says so. */
 const CONTACT = { text: 'info@turkiyedepremharitasi.com', href: 'mailto:info@turkiyedepremharitasi.com' };
@@ -120,8 +120,8 @@ export function privacyPage(language) {
     )}</p>
 <h2>${t('Yurt dışı ve saklama süresi', 'Other countries and storage')}</h2>
 <p>${t(
-      `Site, merkezi ABD'de olan Cloudflare'in dünyaya yayılmış sunucularından sunulur. EMSC'nin merkezi Fransa'dadır, yazdığınız e-posta ABD merkezli Google'ın sunucularında durur. Bu yüzden yukarıdaki veriler yurt dışında işlenebilir. Cloudflare'in verileri ne kadar sakladığını ${link('kendi gizlilik politikası', CLOUDFLARE_POLICY)} anlatır. Sitenin ayrı bir veri tabanı yoktur.`,
-      `The site is delivered from the servers of Cloudflare around the world, its head office is in the USA. EMSC is based in France. E-mail that you send is kept on the servers of Google, a company based in the USA. The data above can therefore be processed outside your country. How long Cloudflare keeps data is explained in ${link('its privacy policy', CLOUDFLARE_POLICY)}. The site has no database of its own.`,
+      `Site, merkezi ABD'de olan Cloudflare'in dünyaya yayılmış sunucularından sunulur. EMSC'nin merkezi Fransa'dadır, yazdığınız e-posta ABD merkezli Google'ın sunucularında durur. Bu yüzden yukarıdaki veriler yurt dışında işlenebilir. Cloudflare'in verileri ne kadar sakladığını ${link('kendi gizlilik politikası', CLOUDFLARE_POLICY)} anlatır. Sitenin ziyaretçi verisi tutan bir veri tabanı yoktur.`,
+      `The site is delivered from the servers of Cloudflare around the world, its head office is in the USA. EMSC is based in France. E-mail that you send is kept on the servers of Google, a company based in the USA. The data above can therefore be processed outside your country. How long Cloudflare keeps data is explained in ${link('its privacy policy', CLOUDFLARE_POLICY)}. The site has no database with data of visitors.`,
     )}</p>
 <h2>${t('Haklarınız', 'Your rights')}</h2>
 <p>${t("KVKK madde 11'e göre şu haklara sahipsiniz:", 'Article 11 of the KVKK gives you these rights:')}</p>
