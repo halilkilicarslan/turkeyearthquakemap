@@ -6,6 +6,7 @@ export default [
   js.configs.recommended,
   { rules: { eqeqeq: 'error', 'no-var': 'error', 'prefer-const': ['error', { destructuring: 'all' }] } },
   { files: ['src/**'], languageOptions: { globals: globals.browser } },
+  { files: ['worker/**'], languageOptions: { globals: globals.serviceworker } },
   { files: ['scripts/**', 'tests/**', '*.config.js'], languageOptions: { globals: globals.node } },
   // These also contain functions that run in the page, where src/test-hook.js adds __test.
   {

@@ -25,7 +25,7 @@ An open source, interactive 3D map of earthquakes in Türkiye: the active faults
 - **The film.** "Earthquake Belt: Türkiye" ("Deprem Kuşağı: Türkiye") tells the chain of earthquakes from Erzincan 1939 to İzmit 1999, February 2023 and the silent fault below the Sea of Marmara.
 - **Places shaped by the fault.** A tour of twelve lakes, valleys and plains, in the order of the faults.
 - **Provinces and districts.** Expected ground acceleration, distance to the nearest fault and the earthquakes since 1990 for 81 provinces and 973 districts.
-- **Recent earthquakes.** The last 24 hours or 7 days in and around Türkiye, magnitude 2 and above with a filter, read live from EMSC: [`/map/recent-earthquakes/`](https://turkeyearthquakemap.app/map/recent-earthquakes/). If EMSC does not answer, the card says so and the rest of the map works as before.
+- **Recent earthquakes.** The last 24 hours or 7 days in and around Türkiye, magnitude 2 and above with a filter, read live from EMSC: [`/map/recent-earthquakes/`](https://turkeyearthquakemap.app/map/recent-earthquakes/). SİSMAR, an independent project with more of the small earthquakes, can be chosen as a second source. Its uncertain solutions are hollow points. If a source does not answer, the card says so and the rest of the map works as before.
 - **How the ground moved in 2023.** Satellite measurements of the February 2023 earthquakes move the ground of the map, enlarged 2,000 times. Choose a point to see how many metres it really moved: [`/map/2023-ground-movement/`](https://turkeyearthquakemap.app/map/2023-ground-movement/).
 - **Satellite images.** Six places before and after the earthquakes of 6 February 2023, up to September 2026, with a line to drag between two dates: [`/map/satellite-antakya/`](https://turkeyearthquakemap.app/map/satellite-antakya/). The images are from Sentinel-2, 10 m per pixel, and lie on the relief.
 - **Below the ground.** 14,295 earthquakes since 1990 at their depth.
@@ -39,7 +39,9 @@ npm ci
 npm run dev
 ```
 
-`npm run build` writes the site to `dist/`. It runs on any static server, also in a subfolder. There is no server code, and the code in this repository does not track visitors. Everything in the build comes from the site itself, the font too. Only the view of the recent earthquakes asks another service, EMSC, when a visitor opens it.
+`npm run build` writes the site to `dist/`. It runs on any static server, also in a subfolder. The code in this repository does not track visitors. Everything in the build comes from the site itself, the font too. Only the view of the recent earthquakes asks another service, EMSC, when a visitor opens it.
+
+There is one small piece of server code, [`worker/index.js`](worker/index.js). It hands on the list of SİSMAR, which a browser may not read from another site. Without it, on a plain static server, only that second source is missing.
 
 The live site does count visits: Cloudflare, which hosts it, adds the script of [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/) to the pages. It measures page views and loading times. According to Cloudflare it [stores nothing in the browser](https://developers.cloudflare.com/speed/observatory/rum-beacon/#privacy-information), no cookies either, and [does not fingerprint individuals](https://developers.cloudflare.com/web-analytics/data-metrics/core-web-vitals/#information-collected). The script is not part of this repository, a copy of your own does not have it unless you turn it on.
 
@@ -58,7 +60,7 @@ Full list with licences and known limits: [DATA_LICENSES.md](DATA_LICENSES.md). 
 | Earthquakes with deaths        | [Kandilli Observatory, Büyük Depremler](http://www.koeri.boun.edu.tr/sismo/2/deprem-bilgileri/buyuk-depremler/), [NOAA NCEI Significant Earthquake Database](https://doi.org/10.7289/V5TD9V7K)                                                     |
 | Magnitudes and casualties      | AFAD, the disaster agency of Türkiye, for the 14 earthquakes with a rupture where it has a number. [AFAD table in the 2023 earthquake report](https://www.sbb.gov.tr/wp-content/uploads/2023/03/2023-Kahramanmaras-ve-Hatay-Depremleri-Raporu.pdf) |
 | Earthquakes since 1990         | [USGS ComCat](https://earthquake.usgs.gov/data/comcat/), magnitude 3 and above                                                                                                                                                                     |
-| Earthquakes of the last 7 days | [EMSC](https://www.seismicportal.eu), read live by the browser of the visitor                                                                                                                                                                      |
+| Earthquakes of the last 7 days | [EMSC](https://www.seismicportal.eu), read live by the browser of the visitor. By choice [SİSMAR](https://berat623.github.io/Deprem/), an independent project, through this site                                                                   |
 | Ground movement of 2023        | [Nergizci et al. 2025](https://doi.org/10.5281/zenodo.14927371), Sentinel-1, CC BY 4.0. Rupture: [USGS](https://doi.org/10.5066/P985I7U2)                                                                                                          |
 | Shaking intensity              | [USGS ShakeMap](https://earthquake.usgs.gov/data/shakemap/), [Atlas v4](https://doi.org/10.5066/P98ATOGZ) until 2020. Model estimates, shown for 60 of the 103 earthquakes                                                                         |
 | Terrain                        | [Copernicus DEM](https://registry.opendata.aws/copernicus-dem/), 90 m for the whole country, 30 m in eight regions                                                                                                                                 |
@@ -134,6 +136,7 @@ Plain JavaScript modules, [three.js](https://threejs.org) and [Vite](https://vit
 | `src/ui/`      | Labels, charts, buttons, search, keyboard                                                    |
 | `public/data/` | Data files, see [DATA_LICENSES.md](DATA_LICENSES.md)                                         |
 | `dataset/`     | The same data as CSV, JSON and GeoJSON, written by `npm run data:dataset`                    |
+| `worker/`      | The script of the live site for the list of SİSMAR                                           |
 | `scripts/`     | Checks and the scripts that build the terrain, the hazard layer and the earthquake catalogue |
 | `tests/`       | Data tests and browser tests                                                                 |
 
@@ -156,13 +159,14 @@ The app was ported from a working prototype. Names in the code and in the data f
 The live site runs on [Cloudflare Workers static assets](https://developers.cloudflare.com/workers/static-assets/), set up in `wrangler.jsonc`:
 
 - Cloudflare builds every commit on `master` with `npm run build` and deploys `dist/`. Headers are in `public/_headers`.
+- Only `/api/sismar` runs a script, `worker/index.js`. A single [Durable Object](https://developers.cloudflare.com/durable-objects/), `worker/sismar-list.js`, asks SİSMAR for all data centres together, at most once in 60 seconds, also after an error. Visitors who come at the same time share one request, and each data centre keeps a copy until the next one is allowed. A preview has an object of its own. These requests count towards the daily limit of the free plan, 100,000 for all Workers of the account. Above it this address answers with an error, the static files go on.
 - Cloudflare Web Analytics is turned on for both domains in the Cloudflare dashboard, not in `wrangler.jsonc`. Cloudflare adds its script when it delivers a page, see [Getting started](#getting-started).
 - Every pull request from this repository gets its own preview address, without the recordings of the narrator.
 - The recordings of the narrator are not in the repository, so a second Worker, `earthquake-audio`, serves `/narration*` on the same address. New recordings are uploaded there by hand. It needs a route for each domain, `turkiyedepremharitasi.com/narration*` and `turkeyearthquakemap.app/narration*`.
 - Each language has its own domain, and both domains serve the same files. `turkiyedepremharitasi.com/` is the Turkish page. `turkeyearthquakemap.app/` is the English one: a URL rewrite rule in Cloudflare serves the files of `/en/` there, without changing the address.
 - Redirect rules in Cloudflare lead `/en/` of both domains to `turkeyearthquakemap.app/`, and `turkeyearthquakemap.app/tr/` to `turkiyedepremharitasi.com/`. Cloudflare runs redirects before rewrites, so the two do not loop.
 - Both domains also serve the same `robots.txt`. It names one sitemap for each domain, `sitemap-tr.xml` and `sitemap-en.xml`, because a sitemap may only list pages of its own domain. For Google to crawl the site, Cloudflare must not block AI training bots: it counts Googlebot and Bingbot among them ([announcement](https://blog.cloudflare.com/content-independence-day-ai-options/)).
-- These rules are not in `wrangler.jsonc` because a Worker script in front of the page would count towards the daily request limit, and static files do not. Previews and local copies have no such rules, the English page is at `/en/` there.
+- These rules are not in `wrangler.jsonc` because a Worker script in front of every page would count towards the daily request limit, and static files do not. Previews and local copies have no such rules, the English page is at `/en/` there.
 
 For a copy of your own, change `name` and `routes` in `wrangler.jsonc`, and the address in the `canonical`, `alternate`, `og:url` and `og:image` tags and the structured data of `index.html` and `en/index.html`, in `public/robots.txt` and in `public/sitemap-*.xml`.
 

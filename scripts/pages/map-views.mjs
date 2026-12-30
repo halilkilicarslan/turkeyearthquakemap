@@ -20,11 +20,11 @@ const OWN = [
     link: 'son-depremler',
     tr: [
       'Son depremler',
-      "Türkiye ve çevresinde son 24 saatte ve son 7 günde olan, 2 ve üzeri büyüklükteki depremler üç boyutlu haritada. EMSC'den canlı okunur.",
+      "Türkiye ve çevresinde son 24 saatte ve son 7 günde olan, 2 ve üzeri büyüklükteki depremler üç boyutlu haritada. EMSC'den ya da SİSMAR'dan canlı okunur.",
     ],
     en: [
       'Recent earthquakes',
-      'Earthquakes of magnitude 2 and above in and around Türkiye in the last 24 hours and 7 days, on a 3D map. Read live from EMSC.',
+      'Earthquakes of magnitude 2 and above in and around Türkiye in the last 24 hours and 7 days, on a 3D map. Read live from EMSC or SİSMAR.',
     ],
   },
   {

@@ -1,5 +1,6 @@
 // Points of the recent earthquakes. Those of the last 24 hours are red with a white rim and send out a ring, the older
-// ones are amber with a black rim. The rims set both apart from the orange faults, also without the colours.
+// ones are amber with a black rim. The rims set both apart from the orange faults, also without the colours. Uncertain
+// ones are hollow.
 import * as THREE from 'three';
 import { latToZ, lonToX } from '../geo.js';
 import { reducedMotion } from '../utils.js';
@@ -23,16 +24,16 @@ export const recentPoints = new THREE.Points(
     blending: THREE.CustomBlending,
     blendSrc: THREE.OneFactor,
     blendDst: THREE.OneMinusSrcAlphaFactor,
-    // aA: position in the list, magnitude, age in days
-    vertexShader: `attribute vec3 aA;uniform float uSelected,uB,uW;varying float vNew,vS,vAge,vPhase;
-      void main(){vS=abs(aA.x-uSelected)<.5?1.:0.;vNew=1.-step(1.,aA.z);vAge=aA.z;vPhase=fract(aA.x*.37);
+    // aA: position in the list, magnitude, age in days, 1 if uncertain
+    vertexShader: `attribute vec4 aA;uniform float uSelected,uB,uW;varying float vNew,vS,vAge,vPhase,vHollow;
+      void main(){vS=abs(aA.x-uSelected)<.5?1.:0.;vNew=1.-step(1.,aA.z);vAge=aA.z;vPhase=fract(aA.x*.37);vHollow=aA.w;
       vec4 p=modelViewMatrix*vec4(position,1.);gl_Position=projectionMatrix*p;
-      float s=clamp(uW*pow(max(aA.y-1.,.6),1.35)*.62*uB/-p.z,mix(6.,11.,vNew),46.);gl_PointSize=s*(1.+max(vNew,vS)*1.6);}`,
-    fragmentShader: `uniform float uZ,uFade,uRing;varying float vNew,vS,vAge,vPhase;
+      float s=clamp(uW*pow(max(aA.y-1.,.6),1.35)*.62*uB/-p.z,mix(6.+3.*vHollow,11.,vNew),46.);gl_PointSize=s*(1.+max(vNew,vS)*1.6);}`,
+    fragmentShader: `uniform float uZ,uFade,uRing;varying float vNew,vS,vAge,vPhase,vHollow;
       void main(){float big=max(vNew,vS),r=length(gl_PointCoord-.5)*2.*(1.+big*1.6);
       float dot_=1.-smoothstep(.62,.78,r),edge=1.-smoothstep(.88,1.,r);
       vec3 c=mix(vec3(1.,.64,.08),vec3(1.,.10,.20),vNew);
-      vec4 old=vec4(c*dot_,1.)*edge,fresh=vec4(mix(vec3(1.),c,dot_),1.)*(1.-smoothstep(.88,1.,r)),point=mix(old,fresh,vNew);
+      vec4 old=vec4(c*dot_,1.)*edge,fresh=vec4(mix(vec3(1.),c,dot_),1.)*(1.-smoothstep(.88,1.,r)),point=mix(old,fresh,vNew)*(1.-.9*vHollow*(1.-smoothstep(.3,.45,r)));
       float h=fract(uZ*.4+vPhase),ring=(1.-smoothstep(.0,.12,abs(r-1.-h*1.5)))*(1.-h)*vNew*uRing;
       float mark=(1.-smoothstep(.06,.16,abs(r-1.5)))*vS;
       vec4 glow=mix(vec4(c,1.)*ring,vec4(1.),clamp(mark,0.,1.));
@@ -68,8 +69,8 @@ export function setRecentPoints(quakes) {
   geometry.setAttribute(
     'aA',
     floatAttribute(
-      order.flatMap(([quake, i]) => [i, quake.magnitude, Math.max(0, now - quake.time) / 864e5]),
-      3,
+      order.flatMap(([quake, i]) => [i, quake.magnitude, Math.max(0, now - quake.time) / 864e5, +!!quake.uncertain]),
+      4,
     ),
   );
   recentPoints.geometry.dispose();

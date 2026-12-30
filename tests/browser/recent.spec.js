@@ -1,4 +1,4 @@
-// The live view of the last seven days. The answers of EMSC are written here, no test asks the real service.
+// The live view of the last seven days. The answers of EMSC and SİSMAR are written here, no test asks the real ones.
 import { expect, test } from '@playwright/test';
 import { PAGES, expectNoErrors, mode, openMap, press, settle, steps, visibleText } from './helpers.js';
 
@@ -14,6 +14,41 @@ const FEATURES = [
   quake('van', 5.7, 43.7, 38.9, '2026-12-19T21:36:22Z', 10),
   quake('konya', 3.1, 32.5, 38, '2026-12-23T04:00:00Z'),
 ];
+
+const solution = (id, mag, lon, lat, time, changes) => ({
+  id,
+  t0: Date.parse(time) / 1000,
+  lat,
+  lon,
+  depth: 9.2,
+  mag,
+  magtype: 'ML',
+  grade: 'B',
+  status: 'kesin',
+  ...changes,
+});
+const SOLUTIONS = [
+  solution('weak', 2.2, 30.4, 37.8, '2026-12-25T09:45:00Z', { grade: 'D' }),
+  solution('aegean2', 2.3, 26.6, 38.9, '2026-12-25T09:30:01Z'),
+  solution('van2', 5.6, 43.7, 38.9, '2026-12-19T21:36:23Z', { magtype: 'Mw', grade: 'A' }),
+];
+
+/** The script of the live site is not part of the test build. A list, or null for an error. */
+async function answerSismar(page, solutions) {
+  const source = { solutions, requests: 0 };
+  await page.route('**/api/sismar', (route) => {
+    source.requests++;
+    return source.solutions ? route.fulfill({ json: source.solutions }) : route.fulfill({ status: 502 });
+  });
+  return source;
+}
+
+/** Waits for the list of EMSC first: it draws the card again, and a click on a button of the old card would be lost. */
+async function openSismar(page) {
+  await press(page, '#open-recent');
+  await expect(page.locator('#card [data-recent="aegean"]').first()).toBeVisible();
+  await press(page, '#card [data-source="sismar"]');
+}
 
 /** The map with EMSC behind a switch: a list of earthquakes, or null for a service that is down. */
 async function openWith(page, features, options) {
@@ -90,12 +125,12 @@ test('without EMSC the card says so, the map goes on and a second try works', as
   await expect(card.locator('[data-recent]')).toHaveCount(2);
 });
 
-test('24 hours or 7 days: chosen in the card and in the menu, the map follows', async ({ page }) => {
+test('24 hours or 7 days: chosen in the card, the map follows', async ({ page }) => {
   const { errors, source } = await openWith(page, FEATURES);
   const shown = () => page.evaluate(() => __test.recentQuakes.map(({ id }) => id));
   const card = page.locator('#card');
   await page.locator('#menu-button').click();
-  await page.locator('#menu [data-period="day"]').click();
+  await page.locator('#open-recent').click();
   await expect(card.locator('[data-recent]')).toHaveCount(2);
   await expect(card).toContainText('Son 24 saatte 2 ve üzeri 1 deprem');
   expect(await shown()).toEqual(['aegean']);
@@ -106,8 +141,7 @@ test('24 hours or 7 days: chosen in the card and in the menu, the map follows', 
   await card.locator('[data-recent="van"]').first().click();
   await card.locator('[data-period="day"]').click();
   await expect(page.locator('#recent-selected')).toHaveText('');
-  await page.locator('#menu-button').click();
-  await page.locator('#menu [data-period="week"]').click();
+  await card.locator('[data-period="week"]').click();
   expect(await shown()).toHaveLength(3);
   expect(source.requests, 'both periods come from one answer').toBe(1);
   expectNoErrors(errors);
@@ -117,7 +151,8 @@ test('the magnitude filter changes the map and works together with the period', 
   const { errors, source } = await openWith(page, FEATURES);
   const card = page.locator('#card');
   const shown = () => page.evaluate(() => __test.recentQuakes.map(({ id }) => id));
-  await press(page, '#menu [data-period="week"]');
+  await press(page, '#open-recent');
+  await card.locator('[data-period="week"]').click();
   await expect(card.locator('[data-recent]')).toHaveCount(6);
   await card.locator('[data-magnitude="3"]').click();
   expect(await shown()).toEqual(['konya', 'van']);
@@ -130,6 +165,85 @@ test('the magnitude filter changes the map and works together with the period', 
   expect(await shown()).toEqual(['aegean']);
   expect(source.requests).toBe(1);
   expectNoErrors(errors);
+});
+
+for (const [language, path] of Object.entries(PAGES))
+  test(`SİSMAR as the source, ${language}`, async ({ page }) => {
+    const { errors } = await openWith(page, FEATURES, { path });
+    await answerSismar(page, SOLUTIONS);
+    await page.evaluate(() => (__test.state.detailsOpen = true));
+    await openSismar(page);
+    await expect(page.locator('#card [data-recent="weak"]').first()).toBeVisible();
+    await settle(page);
+    const text = [`## 24 hours\n${await visibleText(page)}`];
+    await press(page, '#card [data-period="week"]');
+    await press(page, '[data-recent="weak"]');
+    await settle(page);
+    text.push(`## 7 days, selected\n${await visibleText(page)}`);
+    expect(text.join('\n\n') + '\n').toMatchSnapshot(language === 'tr' ? 'sismar.txt' : 'en-sismar.txt');
+    expectNoErrors(errors);
+  });
+
+test('EMSC comes first, SİSMAR is asked only when chosen, and going back needs no new request', async ({ page }) => {
+  const { errors, source } = await openWith(page, FEATURES),
+    sismar = await answerSismar(page, SOLUTIONS),
+    card = page.locator('#card'),
+    shown = () => page.evaluate(() => __test.recentQuakes.map(({ id }) => id));
+  await press(page, '#open-recent');
+  await expect(card.locator('[data-recent]')).toHaveCount(2);
+  await expect(card.locator('[data-source="emsc"]')).toHaveAttribute('aria-pressed', 'true');
+  expect(sismar.requests).toBe(0);
+  await card.locator('[data-source="sismar"]').click();
+  await expect(card.locator('[data-recent="weak"] [role="img"]').first()).toHaveAttribute(
+    'aria-label',
+    'Kesinliği düşük',
+  );
+  expect(await shown()).toEqual(['weak', 'aegean2']);
+  await expect(card).toContainText('resmî kurum değil');
+  await expect(card.locator('a[href*="berat623.github.io/Deprem"]')).toBeVisible();
+  // An earthquake that SİSMAR withdraws leaves the map with the next answer.
+  sismar.solutions = SOLUTIONS.slice(1);
+  await page.evaluate(() => __test.refreshRecent());
+  expect(await shown()).toEqual(['aegean2']);
+  await card.locator('[data-source="emsc"]').click();
+  expect(await shown()).toEqual(['aegean']);
+  await expect(card).not.toContainText('resmî kurum değil');
+  expect([source.requests, sismar.requests]).toEqual([1, 2]);
+  expectNoErrors(errors);
+});
+
+test('without SİSMAR the card says so and EMSC can still be chosen', async ({ page }) => {
+  await openWith(page, FEATURES);
+  const sismar = await answerSismar(page, null),
+    card = page.locator('#card');
+  await openSismar(page);
+  await expect(card).toContainText("SİSMAR'ın listesi şu an alınamıyor");
+  sismar.solutions = SOLUTIONS;
+  await card.locator('[data-retry]').click();
+  await expect(card.locator('[data-recent="aegean2"]').first()).toBeVisible();
+  await card.locator('[data-source="emsc"]').click();
+  await expect(card.locator('[data-recent="aegean"]').first()).toBeVisible();
+});
+
+test('an answer of SİSMAR that comes late does not replace the list of EMSC', async ({ page }) => {
+  await openWith(page, FEATURES);
+  let release;
+  const held = new Promise((resolve) => (release = resolve));
+  await page.route('**/api/sismar', async (route) => {
+    await held;
+    await route.fulfill({ json: SOLUTIONS });
+  });
+  const card = page.locator('#card'),
+    answered = page.waitForResponse('**/api/sismar');
+  await openSismar(page);
+  await expect(card).toContainText('Son depremler yükleniyor');
+  await card.locator('[data-source="emsc"]').click();
+  await expect(card.locator('[data-recent="aegean"]').first()).toBeVisible();
+  release();
+  await answered;
+  await page.evaluate(() => __test.refreshRecent());
+  expect(await page.evaluate(() => __test.recentQuakes.map(({ id }) => id))).toEqual(['aegean']);
+  await expect(card.locator('[data-source="emsc"]')).toHaveAttribute('aria-pressed', 'true');
 });
 
 test('a slow answer does not interrupt a visitor who has moved on', async ({ page }) => {

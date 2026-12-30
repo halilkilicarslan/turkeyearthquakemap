@@ -16,7 +16,14 @@ import { showTerrainStop, terrainStop } from '../modes/terrain.js';
 import { setCatalogYear, showDepth } from '../modes/depth.js';
 import { showPlace } from '../modes/place.js';
 import { chooseMovementPlace, showDisplacement, toggleMovement } from '../modes/displacement.js';
-import { chooseMagnitude, choosePeriod, refreshRecent, selectRecentById, showRecent } from '../modes/recent.js';
+import {
+  chooseMagnitude,
+  choosePeriod,
+  chooseSource,
+  refreshRecent,
+  selectRecentById,
+  showRecent,
+} from '../modes/recent.js';
 import { chooseSatelliteDate, showSatellite } from '../modes/satellite.js';
 import { shareView } from '../address.js';
 import { toggleRecord } from '../recorded-stations.js';
@@ -184,9 +191,6 @@ $('open-displacement').onclick = () => showDisplacement();
 
 $('open-recent').onclick = () => showRecent();
 
-for (const button of $('menu').querySelectorAll('[data-period]'))
-  button.onclick = () => choosePeriod(button.dataset.period);
-
 $('open-terrain').onclick = () => showTerrainStop(terrainStop);
 
 $('stop-list').onclick = (event) => {
@@ -233,6 +237,10 @@ $('card').addEventListener('click', (event) => {
   }
   if ('period' in data) {
     choosePeriod(data.period);
+    return;
+  }
+  if ('source' in data) {
+    chooseSource(data.source);
     return;
   }
   if ('magnitude' in data) {
