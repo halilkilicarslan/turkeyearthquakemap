@@ -308,7 +308,7 @@ cankiri-kursunlu,district,Kurşunlu,Çankırı,33.299,40.816,0.41,0.68,85,2,righ
 cankiri-kizilirmak,district,Kızılırmak,Çankırı,34.002,40.382,0.261,0.27,377,3,left-lateral,13,4.8,2000-08-17
 cankiri-orta,district,Orta,Çankırı,33.096,40.603,0.251,0.31,412,4,right-lateral,28,6,2000-06-06
 cankiri-yaprakli,district,Yapraklı,Çankırı,33.882,40.724,0.301,0.36,272,23,right-lateral,10,5.4,2026-12-03
-cankiri-merkez,district,Çankırı Merkez,Çankırı,33.819,40.564,0.285,0.33,313,28,left-lateral,24,5.4,2026-12-03
+cankiri-merkez,district,Çankırı Merkez,Çankırı,33.819,40.564,0.285,0.33,313,28,left-lateral,23,4.9,2023-12-27
 cankiri-cerkes,district,Çerkeş,Çankırı,32.802,40.814,0.443,0.69,50,0,right-lateral,25,6,2000-06-06
 cankiri-sabanozu,district,Şabanözü,Çankırı,33.267,40.465,0.255,0.28,394,20,left-lateral,31,6,2000-06-06
 corum-alaca,district,Alaca,Çorum,34.924,40.163,0.21,0.25,543,11,right-lateral,8,5.2,1996-08-14
@@ -320,7 +320,7 @@ corum-lacin,district,Laçin,Çorum,34.894,40.791,0.287,0.31,306,36,right-lateral
 corum-mecitozu,district,Mecitözü,Çorum,35.301,40.508,0.264,0.28,369,12,right-lateral,25,5.8,1996-08-14
 corum-ortakoy,district,Ortaköy,Çorum,35.237,40.288,0.228,0.25,472,8,right-lateral,6,5.2,1996-08-14
 corum-osmancik,district,Osmancık,Çorum,34.811,41.049,0.448,0.69,46,8,right-lateral,17,5.8,1996-08-14
-corum-oguzlar,district,Oğuzlar,Çorum,34.67,40.769,0.279,0.3,328,37,right-lateral,9,4.8,2005-04-29
+corum-oguzlar,district,Oğuzlar,Çorum,34.67,40.769,0.279,0.3,328,37,right-lateral,10,5.4,2026-12-03
 corum-sungurlu,district,Sungurlu,Çorum,34.315,40.205,0.241,0.26,442,18,right-lateral,16,4.8,1990-08-05
 corum-ugurludag,district,Uğurludağ,Çorum,34.41,40.466,0.252,0.26,408,32,left-lateral,13,4.5,2020-11-17
 corum-merkez,district,Çorum Merkez,Çorum,34.82,40.509,0.26,0.28,381,28,right-lateral,30,5.8,1996-08-14
@@ -588,11 +588,11 @@ kastamonu-daday,district,Daday,Kastamonu,33.353,41.481,0.155,0.21,686,52,right-l
 kastamonu-devrekani,district,Devrekani,Kastamonu,33.948,41.694,0.119,0.15,802,71,right-lateral,2,4.6,2021-02-12
 kastamonu-doganyurt,district,Doğanyurt,Kastamonu,33.434,41.945,0.095,0.1,901,52,reverse,0,,
 kastamonu-hanonu,district,Hanönü,Kastamonu,34.469,41.622,0.128,0.16,772,56,right-lateral,0,,
-kastamonu-merkez,district,Kastamonu Merkez,Kastamonu,33.845,41.314,0.284,0.62,316,30,right-lateral,14,5.4,2026-12-03
+kastamonu-merkez,district,Kastamonu Merkez,Kastamonu,33.845,41.314,0.284,0.62,316,30,right-lateral,13,4.9,2023-12-27
 kastamonu-kure,district,Küre,Kastamonu,33.693,41.802,0.101,0.11,886,69,reverse,0,,
 kastamonu-pinarbasi,district,Pınarbaşı,Kastamonu,33.061,41.631,0.112,0.13,835,75,right-lateral,0,,
 kastamonu-seydiler,district,Seydiler,Kastamonu,33.696,41.65,0.124,0.14,788,69,right-lateral,2,4.6,2021-02-12
-kastamonu-taskopru,district,Taşköprü,Kastamonu,34.218,41.462,0.195,0.48,592,42,right-lateral,5,5.4,2026-12-03
+kastamonu-taskopru,district,Taşköprü,Kastamonu,34.218,41.462,0.195,0.48,592,42,right-lateral,4,4.2,2022-03-27
 kastamonu-tosya,district,Tosya,Kastamonu,34.088,40.998,0.492,0.74,24,2,right-lateral,15,5.4,2026-12-03
 kastamonu-catalzeytin,district,Çatalzeytin,Kastamonu,34.224,41.855,0.098,0.11,895,67,reverse,1,4.1,2003-04-17
 kastamonu-ihsangazi,district,İhsangazi,Kastamonu,33.555,41.162,0.42,0.69,70,17,right-lateral,10,4.9,2023-12-27
