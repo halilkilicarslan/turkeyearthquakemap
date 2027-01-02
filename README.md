@@ -28,7 +28,7 @@ An open source, interactive 3D map of earthquakes in Türkiye: the active faults
 - **Recent earthquakes.** The last 24 hours or 7 days in and around Türkiye, magnitude 2 and above with a filter, read live from EMSC: [`/map/recent-earthquakes/`](https://turkeyearthquakemap.app/map/recent-earthquakes/). SİSMAR, an independent project with more of the small earthquakes, can be chosen as a second source. Its uncertain solutions are hollow points. If a source does not answer, the card says so and the rest of the map works as before.
 - **How the ground moved in 2023.** Satellite measurements of the February 2023 earthquakes move the ground of the map, enlarged 2,000 times. Choose a point to see how many metres it really moved: [`/map/2023-ground-movement/`](https://turkeyearthquakemap.app/map/2023-ground-movement/).
 - **Satellite images.** Six places before and after the earthquakes of 6 February 2023, up to September 2026, with a line to drag between two dates: [`/map/satellite-antakya/`](https://turkeyearthquakemap.app/map/satellite-antakya/). The images are from Sentinel-2, 10 m per pixel, and lie on the relief.
-- **Below the ground.** 14,295 earthquakes since 1990 at their depth.
+- **Below the ground.** 14,302 earthquakes since 1990 at their depth.
 
 ## Getting started
 
